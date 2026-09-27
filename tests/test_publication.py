@@ -1,0 +1,166 @@
+"""Tests de la publication, avec des API LinkedIn, Instagram et Supabase simulées.
+
+    python -m unittest discover tests
+"""
+
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
+
+import yaml  # noqa: E402
+from PIL import Image  # noqa: E402
+
+import instagram  # noqa: E402
+import linkedin  # noqa: E402
+import posts  # noqa: E402
+import publier  # noqa: E402
+
+ENV = {"LINKEDIN_TOKEN": "li", "INSTAGRAM_TOKEN": "ig", "SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_KEY": "k"}
+
+
+class Reponse:
+    def __init__(self, json=None, status=200, headers=None):
+        self._json, self.status_code, self.headers, self.text = json or {}, status, headers or {}, ""
+
+    def json(self):
+        return self._json
+
+
+class FausseAPI:
+    """Répond comme les vraies API et garde la liste des appels."""
+
+    def __init__(self):
+        self.appels = []
+
+    def __call__(self, methode, url, **kw):
+        self.appels.append((methode, url, kw))
+        if "userinfo" in url:
+            return Reponse({"sub": "abc"})
+        if "initializeUpload" in url:
+            sorte = "image" if "images" in url else "document"
+            return Reponse({"value": {"uploadUrl": "https://upload", sorte: f"urn:li:{sorte}:1"}})
+        if "/rest/documents/" in url:
+            return Reponse({"status": "AVAILABLE"})
+        if url.endswith("/rest/posts"):
+            return Reponse(status=201, headers={"x-restli-id": "urn:li:share:42"})
+        if url.endswith("/me"):
+            return Reponse({"user_id": "17", "username": "simeon"})
+        if url.endswith("/media"):
+            return Reponse({"id": f"c{len(self.appels)}"})
+        if url.endswith("/media_publish"):
+            return Reponse({"id": "m1"})
+        if "graph.instagram.com" in url and methode == "GET":
+            return Reponse({"status_code": "FINISHED", "permalink": "https://instagram.com/p/x"})
+        return Reponse()
+
+
+class TestPublication(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.patch_cal = mock.patch.object(posts, "CALENDRIER", self.tmp)
+        self.patch_cal.start()
+        self.patch_env = mock.patch.dict(os.environ, ENV)
+        self.patch_env.start()
+        self.api = FausseAPI()
+        self.patches = [
+            mock.patch("requests.request", self.api),
+            mock.patch("requests.get", lambda url, **kw: self.api("GET", url, **kw)),
+            mock.patch("requests.post", lambda url, **kw: self.api("POST", url, **kw)),
+            mock.patch("requests.put", lambda url, **kw: self.api("PUT", url, **kw)),
+        ]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.patches + [self.patch_cal, self.patch_env]:
+            p.stop()
+        shutil.rmtree(self.tmp)
+        publier.RAPPORT.unlink(missing_ok=True)
+
+    def post(self, nom, date, **donnees):
+        d = self.tmp / nom
+        d.mkdir()
+        for i in range(3):
+            Image.new("RGB", (1080, 1350)).save(d / f"0{i}.png")
+        (d / "c.pdf").write_bytes(b"%PDF-1.4")
+        base = {"date": date.strftime("%Y-%m-%d %H:%M"), "pilier": "conseil"}
+        base.update(donnees)
+        (d / "post.yml").write_text(yaml.safe_dump(base, allow_unicode=True), encoding="utf-8")
+        return d
+
+    def args(self, essai=False):
+        return mock.Mock(essai=essai)
+
+    def test_publie_puis_ne_republie_pas(self):
+        passe = datetime.now(posts.FUSEAU) - timedelta(minutes=5)
+        d = self.post("p1", passe,
+                      linkedin={"texte": "Salut (test) #NextJS", "medias": ["c.pdf"], "titre_document": "Doc"},
+                      instagram={"type": "carrousel", "legende": "Légende", "medias": ["00.png", "01.png"]})
+        self.assertEqual(publier.cmd_publier(self.args()), 0)
+        trace = yaml.safe_load((d / "publie.yml").read_text())
+        self.assertEqual(trace["linkedin"]["id"], "urn:li:share:42")
+        self.assertEqual(trace["instagram"]["url"], "https://instagram.com/p/x")
+
+        corps = next(kw["json"] for m, u, kw in self.api.appels if u.endswith("/rest/posts"))
+        self.assertEqual(corps["commentary"], "Salut \\(test\\) {hashtag|\\#|NextJS}")
+        self.assertEqual(corps["content"]["media"]["id"], "urn:li:document:1")
+        carrousel = next(kw["data"] for m, u, kw in self.api.appels if kw.get("data", {}) and isinstance(kw["data"], dict) and kw["data"].get("media_type") == "CAROUSEL")
+        self.assertEqual(len(carrousel["children"].split(",")), 2)
+        depots = [u for m, u, kw in self.api.appels if "storage/v1/object/contenus/p1/" in u]
+        self.assertEqual([u.rsplit("/", 1)[1] for u in depots], ["00.jpg", "01.jpg"])
+
+        n = len(self.api.appels)
+        publier.cmd_publier(self.args())
+        self.assertEqual(len(self.api.appels), n, "un post déjà publié ne doit pas repartir")
+
+    def test_futur_et_essai(self):
+        futur = datetime.now(posts.FUSEAU) + timedelta(hours=2)
+        self.post("p2", futur, linkedin={"texte": "plus tard"})
+        passe = datetime.now(posts.FUSEAU) - timedelta(minutes=1)
+        d = self.post("p3", passe, linkedin={"texte": "maintenant"})
+        self.assertEqual(publier.cmd_publier(self.args(essai=True)), 0)
+        self.assertEqual(self.api.appels, [])
+        self.assertFalse((d / "publie.yml").exists())
+        self.assertIn("p3", publier.RAPPORT.read_text())
+        self.assertNotIn("p2", publier.RAPPORT.read_text())
+
+    def test_echec_d_un_reseau_n_empeche_pas_l_autre(self):
+        passe = datetime.now(posts.FUSEAU) - timedelta(minutes=1)
+        d = self.post("p4", passe, linkedin={"texte": "ok"},
+                      instagram={"type": "image", "legende": "x", "medias": ["00.png"]})
+        with mock.patch.object(instagram, "publier", side_effect=instagram.ErreurInstagram("refus")):
+            self.assertEqual(publier.cmd_publier(self.args()), 1)
+        trace = yaml.safe_load((d / "publie.yml").read_text())
+        self.assertIn("linkedin", trace)
+        self.assertNotIn("instagram", trace)
+
+    def test_verification(self):
+        futur = datetime.now(posts.FUSEAU) + timedelta(days=1)
+        self.post("mauvais", futur, pilier="actu",
+                  linkedin={"texte": "x" * 3001, "medias": ["c.pdf"]},
+                  instagram={"type": "carrousel", "legende": " ".join(["#a"] * 31), "medias": ["00.png", "absent.png"]})
+        erreurs = posts.verifier(posts.charger(self.tmp / "mauvais"))
+        self.assertTrue(any("sources" in e for e in erreurs))
+        self.assertTrue(any("absent.png" in e for e in erreurs))
+
+        self.post("mauvais2", futur, pilier="actu", sources=["https://exemple.org"],
+                  linkedin={"texte": "x" * 3001, "medias": ["c.pdf"]},
+                  instagram={"type": "carrousel", "legende": " ".join(["#a"] * 31), "medias": ["00.png"]})
+        erreurs = posts.verifier(posts.charger(self.tmp / "mauvais2"))
+        textes = " ".join(erreurs)
+        for attendu in ("3000", "titre_document", "30 au maximum", "2 à 10"):
+            self.assertIn(attendu, textes)
+
+    def test_texte_linkedin(self):
+        self.assertEqual(linkedin.texte_linkedin("a_b @moi #Bénin"), "a\\_b \\@moi {hashtag|\\#|Bénin}")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,67 @@
+# Mise en route
+
+À faire une fois. Compter une heure, surtout pour Meta. Les clés vont dans
+**Settings › Secrets and variables › Actions** du dépôt : elles ne sont
+visibles de personne, ni de Claude.
+
+## 1. LinkedIn
+
+1. Aller sur https://www.linkedin.com/developers/apps et **Create app**.
+   LinkedIn demande une Page entreprise à associer : créer une page simple à ton nom
+   (ou « Siméon Daouda — Développement ») si tu n'en as pas.
+2. Onglet **Products** : ajouter **Share on LinkedIn** et **Sign In with LinkedIn using OpenID Connect**.
+3. Onglet **Auth** : noter le *Client ID* et le *Client Secret*.
+4. Générer le jeton avec l'outil de LinkedIn : https://www.linkedin.com/developers/tools/oauth/token-generator
+   - choisir ton app, cocher `openid`, `profile`, `w_member_social` ;
+   - se connecter, copier le jeton.
+5. Secrets à créer :
+   - `LINKEDIN_TOKEN` : le jeton ;
+   - `LINKEDIN_CLIENT_ID` et `LINKEDIN_CLIENT_SECRET` : pour connaître la date d'expiration.
+
+Le jeton dure **60 jours**. Le workflow *Jetons* ouvre une issue 10 jours avant :
+refaire l'étape 4 et remplacer `LINKEDIN_TOKEN`. Deux minutes.
+
+## 2. Instagram
+
+1. Dans l'app Instagram : **Paramètres › Type de compte › Passer à un compte professionnel**
+   (Créateur ou Entreprise, c'est gratuit).
+2. Sur https://developers.facebook.com/apps : **Créer une app**, cas d'usage
+   **Gérer les messages et le contenu sur Instagram** (API Instagram avec connexion Instagram).
+3. Dans **Instagram › Configuration de l'API avec connexion Instagram** :
+   - **Ajouter un compte** : ton compte Instagram (il est ajouté comme testeur de l'app,
+     ce qui suffit pour publier sur ton propre compte, sans revue de Meta) ;
+   - **Générer un jeton** pour ce compte, avec `instagram_business_basic` et
+     `instagram_business_content_publish`. C'est un jeton longue durée (60 jours).
+4. Secret : `INSTAGRAM_TOKEN`.
+
+Le workflow *Jetons* prolonge ce jeton chaque lundi. Pour qu'il puisse enregistrer
+le nouveau jeton à la place de l'ancien :
+
+5. Créer un jeton GitHub : https://github.com/settings/personal-access-tokens/new
+   - *Repository access* : seulement `contenus` ;
+   - *Permissions* : **Secrets : Read and write**.
+6. Secret : `GH_PAT`.
+
+## 3. Hébergement des images (Supabase)
+
+Instagram télécharge lui-même les fichiers depuis une adresse publique.
+
+1. Dans ton projet Supabase : **Storage › New bucket**, nom `contenus`, **Public bucket** coché.
+2. **Project Settings › API** : copier l'URL du projet et la clé `service_role`.
+3. Secrets : `SUPABASE_URL` et `SUPABASE_SERVICE_KEY`.
+
+## 4. Premier essai
+
+1. **Actions › Jetons › Run workflow** : les deux jetons doivent être « valides ».
+2. **Actions › Publier › Run workflow**, case *Essai* cochée : le résumé liste ce qui
+   partirait maintenant, sans rien publier.
+
+## Variables optionnelles
+
+Dans **Variables** (pas Secrets) :
+
+| Variable | Défaut | Quand la changer |
+|---|---|---|
+| `LINKEDIN_VERSION` | `202608` | LinkedIn retire une version au bout d'un an environ : l'erreur le dira |
+| `INSTAGRAM_VERSION` | `v23.0` | idem pour Meta, environ deux ans |
+| `SUPABASE_BUCKET` | `contenus` | si le bucket porte un autre nom |

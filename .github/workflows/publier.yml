@@ -1,0 +1,70 @@
+# Chaque heure : publie les posts validés (fusionnés dans main) arrivés à leur heure,
+# note le résultat dans leur publie.yml, et ouvre une issue en cas d'échec.
+name: Publier
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: 'Essai : dire ce qui partirait, sans rien publier'
+        type: boolean
+        default: true
+
+# Jamais deux publications en même temps : un post ne doit pas partir deux fois.
+concurrency:
+  group: publier
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - id: publication
+        run: python outils/publier.py publier
+        env:
+          ESSAI: ${{ inputs.essai && '1' || '0' }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SUPABASE_BUCKET: ${{ vars.SUPABASE_BUCKET }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+          INSTAGRAM_VERSION: ${{ vars.INSTAGRAM_VERSION }}
+
+      - name: Garder la trace de ce qui est parti
+        if: always()
+        run: |
+          cat rapport.md >> "$GITHUB_STEP_SUMMARY"
+          git add calendrier/*/publie.yml 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Noter les posts publiés"
+            git push
+          fi
+
+      - name: Signaler l'échec
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create publication --color D93F0B --description "Échec de publication" 2>/dev/null || true
+          ouverte=$(gh issue list --label publication --state open --json number --jq '.[0].number')
+          if [ -n "$ouverte" ]; then
+            gh issue comment "$ouverte" --body-file rapport.md
+          else
+            gh issue create --title "Publication en échec" --label publication --body-file rapport.md
+          fi

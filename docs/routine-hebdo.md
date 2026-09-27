@@ -1,0 +1,60 @@
+# Routine du dimanche : préparer la semaine
+
+Consignes suivies par Claude chaque dimanche. Siméon peut les modifier : la
+routine relit ce fichier à chaque fois.
+
+## Objectif
+
+Une pull request « Semaine du JJ/MM » avec **3 posts** (lundi, mercredi, vendredi,
+8 h 30 heure du Bénin), prêts à publier, que Siméon valide en fusionnant.
+
+## Étapes
+
+1. **Lire** `idees.md` (piliers, idées, règles), `calendrier/` (ce qui est déjà
+   parti ou prévu : ne pas répéter un sujet des 6 dernières semaines).
+2. **Veille** (voir plus bas) : retenir au plus **un** sujet d'actualité, et seulement
+   s'il vaut vraiment un post.
+3. **Choisir** 3 sujets de piliers différents. Répartition type :
+   - lundi : carrousel (guide client ou étude de cas) ;
+   - mercredi : visuel ou astuce de code (conseil dev) ;
+   - vendredi : reel (réalité terrain ou coulisses).
+   Un sujet d'actualité remplace le post du jour qui lui ressemble le plus.
+4. **Produire** chaque post dans `calendrier/AAAA-MM-JJ-sujet/` :
+   - les visuels avec `outils/content_kit.py`, dans un modèle de `modeles/`
+     (en créer un nouveau si besoin, sur le modèle des existants) ;
+   - respecter les règles du glitch (docstring de `content_kit.py`) ;
+   - `post.yml` au format du README, textes LinkedIn et Instagram adaptés à chaque réseau.
+5. **Vérifier** : `python outils/publier.py verifier` doit passer. Regarder chaque
+   visuel produit : lisible sur téléphone, rien de coupé, captures nettes.
+6. **Ouvrir la PR** sur une branche `semaine-AAAA-MM-JJ` (date du lundi), avec dans
+   la description : un tableau jour / réseau / format / sujet, les sources des posts
+   d'actualité, et ce que Siméon doit vérifier en priorité.
+
+## Veille de l'actualité
+
+Chercher ce qui s'est passé **dans les 7 derniers jours** :
+
+- sorties et changements des outils de Siméon : Next.js, React, FastAPI, Flutter,
+  Astro, TypeScript, Android, Chrome ;
+- décisions des plateformes qui touchent ses clients : Google, Meta, WhatsApp Business,
+  stores d'applications ;
+- tech au Bénin et en Afrique de l'Ouest : événements, programmes, lois numériques ;
+- les moments de l'année : rentrée, fêtes, soldes de fin d'année, Vodun Days (janvier),
+  examens : l'astuce qui sert *maintenant* (ex. « ton site est-il prêt pour les
+  commandes de fin d'année ? »).
+
+Un post d'actualité :
+
+- `pilier: actu`, avec `sources:` : lien vers la source **première** (notes de
+  version, annonce officielle), jamais un article qui en résume un autre ;
+- vérifier chaque fait dans la source ; en cas de doute, ne pas faire le post ;
+- apporter l'angle de Siméon : « ce que ça change pour toi », pas un résumé de la news ;
+- dater ce qui est daté (« depuis la version 16 », « annoncé le 12 octobre »).
+
+## Règles permanentes
+
+- Ne dire des produits (QuickEat, ICIBillet…) que ce qu'ils font aujourd'hui :
+  aucun nombre de clients, pas de Mobile Money, pas de commande à emporter pour QuickEat.
+- Aucun chiffre sans source.
+- Tutoiement, phrases courtes, un appel à l'action par post.
+- Ne jamais fusionner la PR soi-même.

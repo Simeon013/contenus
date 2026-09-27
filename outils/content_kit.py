@@ -1,0 +1,339 @@
+"""Boîte à outils des visuels de contenu : la DA du site (couleurs, polices, glitch) en Pillow.
+
+Importée par les modèles (modeles/*.py). Les coordonnées passées aux méthodes
+sont en pixels du visuel final ; le dessin se fait en `s` fois plus grand puis
+est réduit, pour des traits lissés (s=1 pour la vidéo, où la vitesse compte).
+
+Règles du glitch (c'est l'identité, on l'utilise, mais il ne gêne jamais la lecture) :
+- Les captures et le texte courant sont protégés : une déchirure qui les croise
+  passe derrière eux (Canvas.protect, automatique pour shot, code, chip et para).
+- Les titres portent le glitch : dédoublement violet partout (glitch), et une
+  tranche décalée (glitch_slice) sur le titre principal, fine pour rester lisible.
+- Une capture ne se glitche que par son cadre (dédoublé vert / violet), jamais l'image.
+- Deux ou trois déchirures par visuel, dans les zones vides, sur le globe ou
+  derrière une capture. En vidéo, le glitch fort se limite aux transitions.
+"""
+
+import math
+import re
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+FONTS = Path(__file__).resolve().parent / "polices"
+ASSETS = ROOT / "assets"
+
+BLACK = (0, 0, 0)
+GREEN = (30, 242, 160)
+GREEN_SOFT = (196, 255, 230)
+VIOLET = (114, 24, 250)
+VIOLET_SOFT = (140, 111, 216)
+WHITE = (240, 255, 247)
+TEXT = (207, 239, 224)
+MUTED = (143, 179, 162)
+FAINT = (94, 127, 112)
+LINE = (15, 59, 42)
+SURFACE = (3, 16, 10)
+RED = (255, 92, 92)
+
+
+
+# Même projection que le globe du site (src/scripts/globe.ts du portfolio).
+def globe_segments(r, cx, cy, spin, tilt_deg=20, step=10):
+    tilt = math.radians(tilt_deg)
+
+    def project(lat, lon):
+        la, lo = math.radians(lat), math.radians(lon + spin)
+        x, y, z = math.cos(la) * math.sin(lo), math.sin(la), math.cos(la) * math.cos(lo)
+        return (
+            cx + r * x,
+            cy - r * (y * math.cos(tilt) - z * math.sin(tilt)),
+            y * math.sin(tilt) + z * math.cos(tilt),
+        )
+
+    front, back = [], []
+    for lon in range(0, 360, 20):
+        for lat in range(-90, 90, step):
+            a, b = project(lat, lon), project(lat + step, lon)
+            (front if a[2] + b[2] >= 0 else back).append((a[:2], b[:2]))
+    for lat in range(-60, 61, 20):
+        for lon in range(0, 360, step):
+            a, b = project(lat, lon), project(lat, lon + step)
+            (front if a[2] + b[2] >= 0 else back).append((a[:2], b[:2]))
+    return front, back, project(6.37, 2.42)
+
+
+_fonts: dict = {}
+
+
+class Canvas:
+    def __init__(self, w: int, h: int, s: int = 2, margin: int = 84):
+        self.w, self.h, self.s, self.m = w, h, s, margin
+        self.img = Image.new("RGB", (w * s, h * s), BLACK)
+        self.d = ImageDraw.Draw(self.img)
+        self.protected: list = []  # zones que les déchirures contournent
+        self.tears: list = []  # appliquées au rendu, une fois tout dessiné
+        for y in range(0, h * s, 4 * s):
+            self.d.line([(0, y), (w * s, y)], fill=(4, 9, 6), width=1)
+
+    # --- polices ---
+    def font(self, family: str, weight: int, size: int):
+        key = (family, weight, size * self.s)
+        if key not in _fonts:
+            path = FONTS / f"{family}-latin-{weight}-normal.woff"
+            _fonts[key] = ImageFont.truetype(str(path), size * self.s)
+        return _fonts[key]
+
+    def display(self, size, weight=600):
+        return self.font("chakra-petch", weight, size)
+
+    def mono(self, size, weight=400):
+        return self.font("ibm-plex-mono", weight, size)
+
+    def _p(self, *v):
+        return [x * self.s for x in v]
+
+    # --- cadre ---
+    def header(self, y, label="", page=""):
+        f = self.mono(20)
+        self.text((self.m, y), "</SD>", f, GREEN, anchor="lm")
+        if label:
+            self.text((self.w / 2, y), label, self.mono(18), MUTED, anchor="mm")
+        if page:
+            self.text((self.w - self.m, y), page, f, FAINT, anchor="rm")
+        self.hline(y + 34)
+
+    def footer(self, y, left="simeon013.github.io", right="", arrow=False):
+        self.hline(y - 38)
+        f = self.mono(20)
+        self.text((self.m, y), left, f, GREEN, anchor="lm")
+        if right:
+            self.text((self.w - self.m - (40 if arrow else 0), y), right, f, MUTED, anchor="rm")
+        if arrow:
+            self.arrow(self.w - self.m - 28, y)
+
+    def hline(self, y, x0=None, x1=None, fill=LINE):
+        x0 = self.m if x0 is None else x0
+        x1 = self.w - self.m if x1 is None else x1
+        self.d.line([tuple(self._p(x0, y)), tuple(self._p(x1, y))], fill=fill, width=2 * self.s)
+
+    # --- texte ---
+    def text(self, xy, s, f, fill=TEXT, anchor="la"):
+        self.d.text(tuple(self._p(*xy)), s, font=f, fill=fill, anchor=anchor)
+
+    def length(self, s, f):
+        return self.d.textlength(s, font=f) / self.s
+
+    def glitch(self, xy, s, f, fill=WHITE, offset=4, anchor="la"):
+        """Texte dédoublé vert / violet, comme les titres du site."""
+        self.text((xy[0] - offset, xy[1]), s, f, VIOLET, anchor)
+        self.text(xy, s, f, fill, anchor)
+
+    def wrap(self, s, f, width):
+        lines = []
+        for chunk in s.split("\n"):
+            line = ""
+            for word in chunk.split():
+                test = f"{line} {word}".strip()
+                if self.length(test, f) <= width:
+                    line = test
+                else:
+                    lines.append(line)
+                    line = word
+            lines.append(line)
+        return lines
+
+    def glitch_slice(self, xy, s, f, dx=14, band=None, fill=WHITE, offset=4, color=GREEN):
+        """Titre dédoublé dont une tranche horizontale, recopiée en vert, glisse de côté.
+        Par défaut la tranche couvre le haut des majuscules et des hampes, au-dessus
+        des minuscules : leur corps reste intact, le mot se lit.
+        `band` (fractions de la taille de police) force une autre tranche."""
+        self.glitch(xy, s, f, fill, offset)
+        size = f.size / self.s
+        x0, x1 = xy[0] - offset - 4, xy[0] + self.length(s, f) + 4
+        if band:
+            y0, y1 = xy[1] + size * band[0], xy[1] + size * band[1]
+        else:
+            cap_top = f.getbbox("H", anchor="la")[1] / self.s
+            x_top = f.getbbox("x", anchor="la")[1] / self.s
+            y0, y1 = xy[1] + cap_top + 2, xy[1] + x_top - 3
+        box = tuple(int(v * self.s) for v in (x0, y0, x1, y1))
+        # Les lettres restent entières : seule une copie verte de la tranche glisse par-dessus.
+        mask = self.img.crop(box).convert("L").point(lambda v: 255 if v > 60 else 0)
+        self.img.paste(Image.new("RGB", mask.size, color), (box[0] + int(dx * self.s), box[1]), mask)
+
+    def para(self, xy, s, f, width=None, fill=TEXT, leading=1.45, glitch=False, anchor="la", protect=None, slice=None):
+        """Paragraphe replié à `width`. Renvoie l'ordonnée sous la dernière ligne.
+        Le texte courant (non glitché) est protégé des déchirures par défaut.
+        `slice` : numéro de la ligne qui reçoit la tranche décalée (titre principal)."""
+        x, y = xy
+        width = width or self.w - 2 * self.m
+        step = f.size / self.s * leading
+        lines = self.wrap(s, f, width)
+        for i, line in enumerate(lines):
+            if i == slice:
+                self.glitch_slice((x, y), line, f, fill=fill)
+            else:
+                (self.glitch if glitch else self.text)((x, y), line, f, fill, anchor=anchor)
+            y += step
+        if (not glitch) if protect is None else protect:
+            widest = max(self.length(line, f) for line in lines)
+            left = x - widest / 2 if anchor[0] == "m" else x - widest if anchor[0] == "r" else x
+            self.protect(left, xy[1], left + widest, y)
+        return y
+
+    def protect(self, x0, y0, x1, y1, pad=8):
+        """Zone que les déchirures contournent : elles passent derrière."""
+        self.protected.append(tuple(int(v * self.s) for v in (x0 - pad, y0 - pad, x1 + pad, y1 + pad)))
+
+    def tag(self, xy, s, size=30):
+        """Titre écrit comme une balise ouvrante, à la façon du site : <travaux>."""
+        self.text(xy, f"<{s}>", self.display(size), GREEN)
+
+    def chip(self, x, y, label, color=GREEN, size=22, fill=None, dot=False):
+        f = self.mono(size, 500)
+        pad = 18
+        tw = self.length(label, f) + (22 if dot else 0)
+        h = size * 2.3
+        self.box(x, y, x + tw + 2 * pad, y + h, outline=color, fill=fill)
+        tx = x + pad
+        if dot:
+            r = size * 0.28
+            self.d.ellipse(self._p(tx, y + h / 2 - r, tx + 2 * r, y + h / 2 + r), fill=color)
+            tx += 22
+        self.text((tx, y + h / 2), label, f, color, anchor="lm")
+        self.protect(x, y, x + tw + 2 * pad, y + h, pad=4)
+        return x + tw + 2 * pad
+
+    def box(self, x0, y0, x1, y1, outline=LINE, fill=None, width=2, dashed=False):
+        if not dashed:
+            self.d.rectangle(self._p(x0, y0, x1, y1), outline=outline, fill=fill, width=width * self.s)
+            return
+        if fill:
+            self.d.rectangle(self._p(x0, y0, x1, y1), fill=fill)
+        for a, b, c, d in [(x0, y0, x1, y0), (x0, y1, x1, y1), (x0, y0, x0, y1), (x1, y0, x1, y1)]:
+            length = max(abs(c - a), abs(d - b))
+            for t in range(0, int(length), 22):
+                u, v = t / length, min(t + 12, length) / length
+                self.d.line(self._p(a + (c - a) * u, b + (d - b) * u, a + (c - a) * v, b + (d - b) * v), fill=outline, width=width * self.s)
+
+    def bar(self, x, y0, y1, color=GREEN, width=6):
+        self.d.rectangle(self._p(x, y0, x + width, y1), fill=color)
+
+    def arrow(self, x, y, length=26, down=False, fill=MUTED):
+        """Flèche dessinée : la police mono du site n'a ni → ni ↓."""
+        p = self._p
+        if down:
+            self.d.line(p(x, y, x, y + length), fill=fill, width=2 * self.s)
+            self.d.line(p(x - 7, y + length - 8, x, y + length, x + 7, y + length - 8), fill=fill, width=2 * self.s)
+        else:
+            self.d.line(p(x, y, x + length, y), fill=fill, width=2 * self.s)
+            self.d.line(p(x + length - 8, y - 7, x + length, y, x + length - 8, y + 7), fill=fill, width=2 * self.s)
+
+    def cross(self, x, y, size=22, fill=RED):
+        self.d.line(self._p(x, y, x + size, y + size), fill=fill, width=3 * self.s)
+        self.d.line(self._p(x + size, y, x, y + size), fill=fill, width=3 * self.s)
+
+    def check(self, x, y, size=22, fill=GREEN):
+        self.d.line(self._p(x, y + size * 0.55, x + size * 0.38, y + size, x + size, y), fill=fill, width=3 * self.s)
+
+    def strike(self, x0, x1, y, fill=RED):
+        self.d.line(self._p(x0, y, x1, y), fill=fill, width=4 * self.s)
+
+    # --- code ---
+    KEYWORDS = r"\b(?:type|interface|const|export|import|from|await|return|function|string|number)\b"
+
+    def code(self, x, y, lines, size=24, width=None, title=None):
+        """Bloc de code sur fond sombre, coloration minimale dans la palette du site."""
+        f = self.mono(size)
+        step = size * 1.6
+        width = width or self.w - 2 * self.m
+        top = y
+        h = len(lines) * step + 56 + (44 if title else 0)
+        self.box(x, top, x + width, top + h, fill=SURFACE)
+        if title:
+            self.text((x + 28, top + 22), title, self.mono(18), FAINT)
+            y += 44
+        y += 28
+        for line in lines:
+            cx = x + 28
+            if line.lstrip().startswith(("//", "#", "$")):
+                color = FAINT if not line.lstrip().startswith("$") else GREEN
+                self.text((cx, y), line, f, color)
+            else:
+                for tok in re.split(rf"('[^']*'|{self.KEYWORDS})", line):
+                    if not tok:
+                        continue
+                    color = GREEN if tok.startswith("'") else VIOLET_SOFT if re.fullmatch(self.KEYWORDS, tok) else TEXT
+                    self.text((cx, y), tok, f, color)
+                    cx += self.length(tok, f)
+            y += step
+        self.protect(x, top, x + width, top + h, pad=4)
+        return top + h
+
+    # --- images et effets ---
+    def shot(self, path, x, y, w, h=None, radius=14, crop_top=0, glitch=True):
+        """Capture encadrée, protégée des déchirures. Le glitch touche le cadre, pas l'image."""
+        im = Image.open(path).convert("RGB")
+        scale = w * self.s / im.width
+        im = im.resize((int(w * self.s), int(im.height * scale)), Image.LANCZOS)
+        if h is not None:
+            top = int(crop_top * self.s)
+            im = im.crop((0, top, im.width, top + int(h * self.s)))
+        mask = Image.new("L", im.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, im.width - 1, im.height - 1], radius=radius * self.s, fill=255)
+        if glitch:
+            # Cadre dédoublé : deux contours décalés, violet et vert, derrière la capture.
+            for (dx, dy), color in [((-10, 8), VIOLET), ((10, -8), GREEN)]:
+                self.d.rounded_rectangle(
+                    [(x + dx) * self.s, (y + dy) * self.s, (x + dx) * self.s + im.width, (y + dy) * self.s + im.height],
+                    radius=radius * self.s, outline=color, width=2 * self.s,
+                )
+        self.img.paste(im, (int(x * self.s), int(y * self.s)), mask)
+        self.protect(x, y, x + im.width / self.s, y + im.height / self.s, pad=12)
+        self.d.rounded_rectangle(
+            [x * self.s, y * self.s, x * self.s + im.width, y * self.s + im.height], radius=radius * self.s, outline=LINE, width=3 * self.s
+        )
+        return y + im.height / self.s
+
+    def tear(self, y, h, dx, color=VIOLET, alpha=0.28):
+        """Déchirure : une bande décalée et teintée, comme la couche d'écran du site.
+        Appliquée au rendu, derrière les zones protégées."""
+        self.tears.append((y, h, dx, color, alpha))
+
+    def _apply_tears(self):
+        s = self.s
+        saved = [(box, self.img.crop(box)) for box in self.protected]
+        for y, h, dx, color, alpha in self.tears:
+            box = (0, int(y * s), self.w * s, int((y + h) * s))
+            band = self.img.crop(box)
+            band = Image.blend(band, Image.new("RGB", band.size, color), alpha)
+            self.img.paste(band, (int(dx * s), int(y * s)))
+        for box, piece in saved:
+            self.img.paste(piece, box[:2])
+        self.tears = []
+
+    def globe(self, cx, cy, r, spin=-8, bright=(18, 120, 82), pulse=True):
+        s = self.s
+        front, back, origin = globe_segments(r * s, cx * s, cy * s, spin=spin)
+        for a, b in back:
+            self.d.line([a, b], fill=(6, 40, 27), width=1 * s)
+        for a, b in front:
+            self.d.line([a, b], fill=bright, width=max(1, int(1.4 * s)))
+        ox, oy, oz = origin
+        if oz > 0 and pulse:
+            self.d.ellipse([ox - 8 * s, oy - 8 * s, ox + 8 * s, oy + 8 * s], fill=GREEN)
+            for k, rr in enumerate((28, 56, 86)):
+                c = tuple(int(v * (1 - k * 0.3)) for v in GREEN)
+                self.d.ellipse([ox - rr * s, oy - rr * s, ox + rr * s, oy + rr * s], outline=c, width=2 * s)
+
+    def render(self) -> Image.Image:
+        self._apply_tears()
+        return self.img if self.s == 1 else self.img.resize((self.w, self.h), Image.LANCZOS)
+
+    def save(self, path: Path):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        out = self.render()
+        out.save(path, optimize=True)
+        return out

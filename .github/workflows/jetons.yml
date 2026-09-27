@@ -1,0 +1,57 @@
+# Chaque lundi : vérifie le jeton LinkedIn (prévient 10 jours avant son expiration)
+# et prolonge celui d'Instagram de 60 jours, enregistré à la place de l'ancien.
+name: Jetons
+
+on:
+  schedule:
+    - cron: '7 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  jetons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - run: python outils/publier.py jetons
+        env:
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_CLIENT_ID: ${{ secrets.LINKEDIN_CLIENT_ID }}
+          LINKEDIN_CLIENT_SECRET: ${{ secrets.LINKEDIN_CLIENT_SECRET }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+          INSTAGRAM_VERSION: ${{ vars.INSTAGRAM_VERSION }}
+
+      # Écrire un secret demande un jeton GitHub personnel (GH_PAT) : celui du workflow ne le peut pas.
+      - name: Enregistrer le jeton Instagram prolongé
+        if: always() && hashFiles('.jeton_instagram') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -n "$GH_TOKEN" ]; then
+            gh secret set INSTAGRAM_TOKEN < .jeton_instagram
+          else
+            echo "- Instagram : jeton prolongé mais pas enregistré (secret GH_PAT absent)" >> rapport.md
+          fi
+          rm -f .jeton_instagram
+
+      - name: Prévenir
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create jetons --color FBCA04 --description "Jeton d'accès à renouveler" 2>/dev/null || true
+          ouverte=$(gh issue list --label jetons --state open --json number --jq '.[0].number')
+          if [ -n "$ouverte" ]; then
+            gh issue comment "$ouverte" --body-file rapport.md
+          else
+            gh issue create --title "Jeton d'accès à renouveler" --label jetons --body-file rapport.md
+          fi

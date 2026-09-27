@@ -1,0 +1,21 @@
+# Sur chaque pull request (la semaine de contenus à valider) : tous les post.yml
+# sont contrôlés (dates, fichiers, longueurs, formats) avant qu'on puisse fusionner.
+name: Vérifier le calendrier
+
+on:
+  pull_request:
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover tests
+      - run: python outils/publier.py verifier
+      - if: always()
+        run: cat rapport.md >> "$GITHUB_STEP_SUMMARY"
