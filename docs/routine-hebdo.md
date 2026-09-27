@@ -8,6 +8,10 @@ routine relit ce fichier à chaque fois.
 Une pull request « Semaine du JJ/MM » avec **3 posts** (lundi, mercredi, vendredi,
 8 h 30 heure du Bénin), prêts à publier, que Siméon valide en fusionnant.
 
+La semaine préparée est celle qui commence **dans 8 jours** (le lundi d'après) :
+Siméon a toute la semaine pour valider. Si une PR ou des posts existent déjà pour
+cette semaine, ne rien refaire : signaler seulement ce qui manque.
+
 ## Étapes
 
 1. **Lire** `idees.md` (piliers, idées, règles), `calendrier/` (ce qui est déjà
