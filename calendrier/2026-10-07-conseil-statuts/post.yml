@@ -1,0 +1,37 @@
+date: 2026-10-07 08:30
+titre: Un statut, c'est un mot
+pilier: conseil
+sources:
+  - https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness
+
+linkedin:
+  medias: [visuel.png]
+  textes_alternatifs:
+    - "Avant : trois pastilles de couleur sans texte. Après : les mêmes couleurs avec les mots En cuisine, Prête, À encaisser."
+  texte: |
+    Un statut, c'est un mot. Pas juste une couleur.
+
+    Orange = en cuisine, vert = prête, bleu = à encaisser.
+    Ça paraît évident… jusqu'à ce qu'un serveur pressé, en plein service, doive deviner.
+
+    Environ 1 homme sur 12 distingue mal certaines couleurs.
+    Et même sans ça : une pastille seule, il faut l'apprendre. Un mot, on le lit.
+
+    Sur QuickEat, chaque statut porte son mot, en plus de sa couleur. La couleur aide à repérer, le mot dit quoi faire.
+
+    Et toi, dans tes interfaces : couleur seule, ou couleur + mot ?
+
+    #UX #Accessibilité #DéveloppementWeb #Design
+
+instagram:
+  type: image
+  medias: [visuel.png]
+  legende: |
+    Un statut, c'est un mot. Pas juste une couleur. 🎨
+
+    En plein service, personne n'a le temps de deviner ce que veut dire une pastille orange.
+    La couleur aide à repérer, le mot dit quoi faire.
+
+    Enregistre ce post pour ton prochain projet.
+
+    #ux #uxdesign #accessibilite #webdev #developpeur #cotonou #benin #tech229
