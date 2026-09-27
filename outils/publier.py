@@ -79,11 +79,19 @@ def cmd_publier(args) -> int:
 
 def cmd_jetons(_args) -> int:
     lignes, echecs = ["## Jetons d'accès", ""], 0
-    try:
-        lignes.append(f"- LinkedIn : {linkedin.etat_jeton()}")
-    except Exception as e:
-        echecs += 1
-        lignes.append(f"- LinkedIn : À RENOUVELER, {e}")
+    # Un réseau pas encore branché (secret absent) n'est pas une erreur.
+    if not os.environ.get("LINKEDIN_TOKEN"):
+        lignes.append("- LinkedIn : non configuré (secret LINKEDIN_TOKEN absent)")
+    else:
+        try:
+            lignes.append(f"- LinkedIn : {linkedin.etat_jeton()}")
+        except Exception as e:
+            echecs += 1
+            lignes.append(f"- LinkedIn : À RENOUVELER, {e}")
+    if not os.environ.get("INSTAGRAM_TOKEN"):
+        lignes.append("- Instagram : non configuré (secret INSTAGRAM_TOKEN absent)")
+        ecrire_rapport(lignes)
+        return 1 if echecs else 0
     try:
         nom = instagram.compte().get("username", "?")
         jeton, jours = instagram.renouveler_jeton()
