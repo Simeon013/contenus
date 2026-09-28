@@ -37,11 +37,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
-          if [ -n "$GH_TOKEN" ]; then
-            gh secret set INSTAGRAM_TOKEN < .jeton_instagram
-          else
-            echo "- Instagram : jeton prolongé mais pas enregistré (secret GH_PAT absent)" >> rapport.md
+          if [ -z "$GH_TOKEN" ]; then
+            rm -f .jeton_instagram
+            echo "- Instagram : jeton prolongé mais PAS enregistré : secret GH_PAT absent (docs/installation.md, étape 2)" >> rapport.md
+            exit 1
           fi
+          gh secret set INSTAGRAM_TOKEN < .jeton_instagram
           rm -f .jeton_instagram
 
       - name: Prévenir
