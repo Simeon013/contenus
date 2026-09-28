@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  contents: read  # dépôt privé : sans ce droit, le workflow ne peut pas lire le code
   issues: write
 
 jobs:
