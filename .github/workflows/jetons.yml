@@ -1,5 +1,6 @@
-# Chaque lundi : vérifie le jeton LinkedIn (prévient 10 jours avant son expiration)
-# et prolonge celui d'Instagram de 60 jours, enregistré à la place de l'ancien.
+# Chaque lundi : vérifie le jeton LinkedIn (prévient 10 jours avant son expiration),
+# prolonge celui d'Instagram de 60 jours (enregistré à la place de l'ancien), et
+# vérifie le bucket Supabase, ce qui empêche aussi le projet gratuit de se mettre en veille.
 name: Jetons
 
 on:
@@ -28,6 +29,9 @@ jobs:
           LINKEDIN_CLIENT_ID: ${{ secrets.LINKEDIN_CLIENT_ID }}
           LINKEDIN_CLIENT_SECRET: ${{ secrets.LINKEDIN_CLIENT_SECRET }}
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SUPABASE_BUCKET: ${{ vars.SUPABASE_BUCKET }}
           LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
           INSTAGRAM_VERSION: ${{ vars.INSTAGRAM_VERSION }}
 

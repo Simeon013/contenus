@@ -3,7 +3,7 @@
     python outils/publier.py verifier            # contrôle tous les post.yml (lancé sur chaque pull request)
     python outils/publier.py publier             # publie ce qui est arrivé à son heure (lancé chaque heure)
     python outils/publier.py publier --essai     # dit ce qui partirait, sans rien publier
-    python outils/publier.py jetons              # vérifie les jetons, prolonge celui d'Instagram
+    python outils/publier.py jetons              # vérifie jetons et Supabase, prolonge le jeton Instagram
 
 Chaque commande écrit rapport.md, repris par le workflow quand il ouvre une issue.
 """
@@ -88,6 +88,14 @@ def cmd_jetons(_args) -> int:
         except Exception as e:
             echecs += 1
             lignes.append(f"- LinkedIn : À RENOUVELER, {e}")
+    if not os.environ.get("SUPABASE_URL"):
+        lignes.append("- Supabase : non configuré (secret SUPABASE_URL absent)")
+    else:
+        try:
+            lignes.append(f"- Supabase : {medias.verifier()}")
+        except Exception as e:
+            echecs += 1
+            lignes.append(f"- Supabase : PROBLÈME, {e}")
     if not os.environ.get("INSTAGRAM_TOKEN"):
         lignes.append("- Instagram : non configuré (secret INSTAGRAM_TOKEN absent)")
         ecrire_rapport(lignes)
