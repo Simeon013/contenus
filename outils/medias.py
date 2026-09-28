@@ -10,6 +10,7 @@ Secrets : SUPABASE_URL (https://<projet>.supabase.co) et SUPABASE_SERVICE_KEY
 
 import io
 import os
+import urllib.parse
 from pathlib import Path
 
 import requests
@@ -21,7 +22,9 @@ class ErreurMedias(Exception):
 
 
 def _base():
-    return os.environ["SUPABASE_URL"].rstrip("/"), os.environ.get("SUPABASE_BUCKET") or "contenus"
+    # Seul https://<projet>.supabase.co compte : on retire un éventuel chemin collé avec (/rest/v1/…).
+    u = urllib.parse.urlsplit(os.environ["SUPABASE_URL"].strip())
+    return f"{u.scheme}://{u.netloc}", os.environ.get("SUPABASE_BUCKET") or "contenus"
 
 
 def _entetes() -> dict:
