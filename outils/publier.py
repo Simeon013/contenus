@@ -94,13 +94,18 @@ def cmd_jetons(_args) -> int:
         return 1 if echecs else 0
     try:
         nom = instagram.compte().get("username", "?")
-        jeton, jours = instagram.renouveler_jeton()
-        # Le workflow enregistre ce fichier comme nouveau secret, puis le supprime.
-        (ROOT / ".jeton_instagram").write_text(jeton, encoding="utf-8")
-        lignes.append(f"- Instagram (@{nom}) : prolongé, valide {jours:.0f} jours")
     except Exception as e:
         echecs += 1
         lignes.append(f"- Instagram : À RENOUVELER, {e}")
+    else:
+        try:
+            jeton, jours = instagram.renouveler_jeton()
+            # Le workflow enregistre ce fichier comme nouveau secret, puis le supprime.
+            (ROOT / ".jeton_instagram").write_text(jeton, encoding="utf-8")
+            lignes.append(f"- Instagram (@{nom}) : prolongé, valide {jours:.0f} jours")
+        except Exception as e:
+            # Meta refuse de prolonger un jeton de moins de 24 h : il reste valide, on réessaiera lundi prochain.
+            lignes.append(f"- Instagram (@{nom}) : valide, pas prolongé cette fois ({e})")
     ecrire_rapport(lignes)
     return 1 if echecs else 0
 
