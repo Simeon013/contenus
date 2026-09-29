@@ -37,3 +37,15 @@ instagram:
     Étude de cas complète : lien en bio.
 
     #developpeur #webdev #nextjs #fastapi #uxdesign #restaurant #cotonou #benin #tech229
+
+threads:
+  texte: 'Dans un maquis de Cotonou, une commande fait trois allers-retours : le client appelle, le serveur note sur un papier, la cuisine attend le papier.
+
+
+    On a construit QuickEat pour relier la table, la salle et le patron 🧵'
+  medias:
+  - 01-cover.png
+  suite:
+  - Le client scanne le QR code de sa table, commande et suit sa commande en direct. Rien à installer.
+  - 'Le choix technique dont je suis le plus content : les types de l''interface sont générés depuis le schéma de l''API. Un champ renommé casse la compilation, pas l''écran d''un client.'
+  - 'Étude de cas complète : simeon013.github.io/projets/quickeat'

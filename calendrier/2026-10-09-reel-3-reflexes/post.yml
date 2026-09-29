@@ -32,3 +32,20 @@ instagram:
     Abonne-toi pour la suite.
 
     #webdev #developpeur #mobile #ux #performance #cotonou #benin #tech229
+
+threads:
+  texte: '« Ça marche sur mon PC. »
+
+
+    Ok. Et sur un petit Android, en 3G, en plein soleil ?'
+  medias:
+  - reel.mp4
+  suite:
+  - '3 réflexes que j''applique sur chaque projet :
+
+    1. Des images en WebP, à la bonne taille
+
+    2. Des zones tactiles de 44 px minimum
+
+    3. Un contraste lisible au soleil'
+  - Tu testes tes applis sur quel téléphone, toi ?

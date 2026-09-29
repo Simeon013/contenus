@@ -35,3 +35,13 @@ instagram:
     Enregistre ce post pour ton prochain projet.
 
     #ux #uxdesign #accessibilite #webdev #developpeur #cotonou #benin #tech229
+
+threads:
+  texte: 'Un statut, c''est un mot. Pas juste une couleur.
+
+
+    Une pastille orange en plein service : le serveur doit deviner. « En cuisine » écrit dessus : il lit.'
+  medias:
+  - visuel.png
+  suite:
+  - La couleur aide à repérer, le mot dit quoi faire. Sur QuickEat, chaque statut porte les deux.
