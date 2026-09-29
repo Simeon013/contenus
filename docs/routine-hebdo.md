@@ -9,8 +9,9 @@ Une pull request « Semaine du JJ/MM » avec **3 posts** (lundi, mercredi, vendr
 8 h 30 heure du Bénin), prêts à publier, que Siméon valide en fusionnant.
 
 La semaine préparée est celle qui commence **dans 8 jours** (le lundi d'après) :
-Siméon a toute la semaine pour valider. Si une PR ou des posts existent déjà pour
-cette semaine, ne rien refaire : signaler seulement ce qui manque.
+Siméon a toute la semaine pour valider. Si des posts sont déjà prévus cette semaine-là
+(dans `main` ou dans une PR ouverte), les garder et **compléter seulement ce qui manque**
+pour arriver à 3 posts ; si les 3 y sont déjà, ne rien produire et le dire.
 
 ## Étapes
 
