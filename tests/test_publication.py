@@ -21,8 +21,10 @@ import instagram  # noqa: E402
 import linkedin  # noqa: E402
 import posts  # noqa: E402
 import publier  # noqa: E402
+import threads  # noqa: E402
 
-ENV = {"LINKEDIN_TOKEN": "li", "INSTAGRAM_TOKEN": "ig", "SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_KEY": "k"}
+ENV = {"LINKEDIN_TOKEN": "li", "INSTAGRAM_TOKEN": "ig", "THREADS_TOKEN": "th",
+       "SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_KEY": "k"}
 
 
 class Reponse:
@@ -50,6 +52,14 @@ class FausseAPI:
             return Reponse({"status": "AVAILABLE"})
         if url.endswith("/rest/posts"):
             return Reponse(status=201, headers={"x-restli-id": "urn:li:share:42"})
+        if "graph.threads.net" in url:
+            if url.endswith("/me"):
+                return Reponse({"id": "t1", "username": "simeon"})
+            if url.endswith("/threads"):
+                return Reponse({"id": f"tc{len(self.appels)}"})
+            if url.endswith("/threads_publish"):
+                return Reponse({"id": f"tp{len(self.appels)}"})
+            return Reponse({"status": "FINISHED", "permalink": "https://threads.net/@simeon/post/x"})
         if url.endswith("/me"):
             return Reponse({"user_id": "17", "username": "simeon"})
         if url.endswith("/media"):
@@ -157,6 +167,36 @@ class TestPublication(unittest.TestCase):
         textes = " ".join(erreurs)
         for attendu in ("3000", "titre_document", "30 au maximum", "2 à 10"):
             self.assertIn(attendu, textes)
+
+    def test_threads_texte_et_mini_fil(self):
+        passe = datetime.now(posts.FUSEAU) - timedelta(minutes=1)
+        d = self.post("t1", passe, threads={"texte": "Premier", "suite": ["Deux", "Trois"]})
+        self.assertEqual(publier.cmd_publier(self.args()), 0)
+        creations = [kw["data"] for m, u, kw in self.api.appels if u.endswith("/threads") and m == "POST"]
+        self.assertEqual([c["media_type"] for c in creations], ["TEXT", "TEXT", "TEXT"])
+        self.assertNotIn("reply_to_id", creations[0])
+        publies = [u for m, u, kw in self.api.appels if u.endswith("/threads_publish")]
+        self.assertEqual(len(publies), 3)
+        # chaque réponse s'accroche au post publié juste avant
+        self.assertTrue(creations[1]["reply_to_id"].startswith("tp"))
+        self.assertNotEqual(creations[1]["reply_to_id"], creations[2]["reply_to_id"])
+        self.assertEqual(yaml.safe_load((d / "publie.yml").read_text())["threads"]["url"], "https://threads.net/@simeon/post/x")
+
+    def test_threads_carrousel(self):
+        passe = datetime.now(posts.FUSEAU) - timedelta(minutes=1)
+        self.post("t2", passe, threads={"texte": "Images", "medias": ["00.png", "01.png"]})
+        self.assertEqual(publier.cmd_publier(self.args()), 0)
+        creations = [kw["data"] for m, u, kw in self.api.appels if u.endswith("/threads") and m == "POST"]
+        self.assertEqual([c["media_type"] for c in creations], ["IMAGE", "IMAGE", "CAROUSEL"])
+        self.assertEqual(creations[0]["is_carousel_item"], "true")
+
+    def test_threads_limites(self):
+        futur = datetime.now(posts.FUSEAU) + timedelta(days=1)
+        self.post("t3", futur, threads={"texte": "x" * 501, "suite": ["", "y" * 501]})
+        erreurs = " ".join(posts.verifier(posts.charger(self.tmp / "t3")))
+        self.assertIn("501 / 500", erreurs)
+        self.assertIn("réponse 1", erreurs)
+        self.assertIn("réponse 2", erreurs)
 
     def test_texte_linkedin(self):
         self.assertEqual(linkedin.texte_linkedin("a_b @moi #Bénin"), "a\\_b \\@moi {hashtag|\\#|Bénin}")

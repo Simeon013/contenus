@@ -42,6 +42,19 @@ le nouveau jeton à la place de l'ancien :
    - *Permissions* : **Secrets : Read and write**.
 6. Secret : `GH_PAT`.
 
+## 2 bis. Threads
+
+Dans la **même app Meta** que pour Instagram :
+
+1. **Cas d'usage › Ajouter un cas d'usage** : **Accéder à l'API Threads**.
+2. Sur ce cas d'usage, **Personnaliser** › **Autorisations** : ajouter `threads_basic` et `threads_content_publish`.
+3. **Rôles de l'app › Rôles › Ajouter des personnes** : cocher **Testeur Threads** (et rien d'autre), puis entrer ton nom d'utilisateur Threads.
+4. Accepter l'invitation dans Threads : **Paramètres du compte › Autorisations du site web › Invitations** (sur threads.net depuis un navigateur si l'appli ne l'affiche pas).
+5. Générer le jeton : sur le cas d'usage Threads, **Paramètres** › **Générateur de token d'accès utilisateur** (*User Token Generator*) › **Générer** en face de ton compte. Il affiche un jeton longue durée (60 jours), une seule fois.
+6. Secret : `THREADS_TOKEN`.
+
+Le workflow *Jetons* le prolonge chaque lundi, comme celui d'Instagram (il utilise aussi `GH_PAT`).
+
 ## 3. Hébergement des images (Supabase)
 
 Instagram télécharge lui-même les fichiers depuis une adresse publique.
@@ -64,4 +77,5 @@ Dans **Variables** (pas Secrets) :
 |---|---|---|
 | `LINKEDIN_VERSION` | `202608` | LinkedIn retire une version au bout d'un an environ : l'erreur le dira |
 | `INSTAGRAM_VERSION` | `v23.0` | idem pour Meta, environ deux ans |
+| `THREADS_VERSION` | `v1.0` | si Meta publie une nouvelle version de l'API Threads |
 | `SUPABASE_BUCKET` | `contenus` | si le bucket porte un autre nom |

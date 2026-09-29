@@ -1,5 +1,5 @@
 # Chaque lundi : vérifie le jeton LinkedIn (prévient 10 jours avant son expiration),
-# prolonge celui d'Instagram de 60 jours (enregistré à la place de l'ancien), et
+# prolonge ceux d'Instagram et de Threads de 60 jours (enregistrés à la place des anciens), et
 # vérifie le bucket Supabase, ce qui empêche aussi le projet gratuit de se mettre en veille.
 name: Jetons
 
@@ -29,25 +29,28 @@ jobs:
           LINKEDIN_CLIENT_ID: ${{ secrets.LINKEDIN_CLIENT_ID }}
           LINKEDIN_CLIENT_SECRET: ${{ secrets.LINKEDIN_CLIENT_SECRET }}
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           SUPABASE_BUCKET: ${{ vars.SUPABASE_BUCKET }}
           LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
           INSTAGRAM_VERSION: ${{ vars.INSTAGRAM_VERSION }}
+          THREADS_VERSION: ${{ vars.THREADS_VERSION }}
 
       # Écrire un secret demande un jeton GitHub personnel (GH_PAT) : celui du workflow ne le peut pas.
-      - name: Enregistrer le jeton Instagram prolongé
-        if: always() && hashFiles('.jeton_instagram') != ''
+      - name: Enregistrer les jetons Meta prolongés
+        if: always() && (hashFiles('.jeton_instagram') != '' || hashFiles('.jeton_threads') != '')
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            rm -f .jeton_instagram
-            echo "- Instagram : jeton prolongé mais PAS enregistré : secret GH_PAT absent (docs/installation.md, étape 2)" >> rapport.md
+            rm -f .jeton_instagram .jeton_threads
+            echo "- Jetons prolongés mais PAS enregistrés : secret GH_PAT absent (docs/installation.md)" >> rapport.md
             exit 1
           fi
-          gh secret set INSTAGRAM_TOKEN < .jeton_instagram
-          rm -f .jeton_instagram
+          if [ -f .jeton_instagram ]; then gh secret set INSTAGRAM_TOKEN < .jeton_instagram; fi
+          if [ -f .jeton_threads ]; then gh secret set THREADS_TOKEN < .jeton_threads; fi
+          rm -f .jeton_instagram .jeton_threads
 
       - name: Prévenir
         if: failure()

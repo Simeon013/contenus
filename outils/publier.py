@@ -3,7 +3,7 @@
     python outils/publier.py verifier            # contrôle tous les post.yml (lancé sur chaque pull request)
     python outils/publier.py publier             # publie ce qui est arrivé à son heure (lancé chaque heure)
     python outils/publier.py publier --essai     # dit ce qui partirait, sans rien publier
-    python outils/publier.py jetons              # vérifie jetons et Supabase, prolonge le jeton Instagram
+    python outils/publier.py jetons              # vérifie jetons et Supabase, prolonge les jetons Instagram et Threads
 
 Chaque commande écrit rapport.md, repris par le workflow quand il ouvre une issue.
 """
@@ -20,6 +20,7 @@ import instagram  # noqa: E402
 import linkedin  # noqa: E402
 import medias  # noqa: E402
 import posts  # noqa: E402
+import threads  # noqa: E402
 
 ROOT = posts.ROOT
 RAPPORT = ROOT / "rapport.md"
@@ -63,8 +64,8 @@ def cmd_publier(args) -> int:
                 if reseau == "linkedin":
                     infos = linkedin.publier(post)
                 else:
-                    urls = [medias.en_ligne(post.fichier(m), post.nom) for m in post.donnees["instagram"]["medias"]]
-                    infos = instagram.publier(post, urls)
+                    urls = [medias.en_ligne(post.fichier(m), post.nom) for m in post.donnees[reseau].get("medias", [])]
+                    infos = (instagram if reseau == "instagram" else threads).publier(post, urls)
                 infos["date"] = datetime.now(posts.FUSEAU).strftime("%Y-%m-%d %H:%M")
                 post.noter(reseau, infos)
                 lignes.append(f"- **{post.nom}** → {reseau} : publié, {infos['url']}")
@@ -96,24 +97,28 @@ def cmd_jetons(_args) -> int:
         except Exception as e:
             echecs += 1
             lignes.append(f"- Supabase : PROBLÈME, {e}")
-    if not os.environ.get("INSTAGRAM_TOKEN"):
-        lignes.append("- Instagram : non configuré (secret INSTAGRAM_TOKEN absent)")
-        ecrire_rapport(lignes)
-        return 1 if echecs else 0
-    try:
-        nom = instagram.compte().get("username", "?")
-    except Exception as e:
-        echecs += 1
-        lignes.append(f"- Instagram : À RENOUVELER, {e}")
-    else:
+    # Instagram et Threads : jetons Meta de 60 jours, prolongés ici chaque semaine.
+    for nom_reseau, module, secret, fichier in [
+        ("Instagram", instagram, "INSTAGRAM_TOKEN", ".jeton_instagram"),
+        ("Threads", threads, "THREADS_TOKEN", ".jeton_threads"),
+    ]:
+        if not os.environ.get(secret):
+            lignes.append(f"- {nom_reseau} : non configuré (secret {secret} absent)")
+            continue
         try:
-            jeton, jours = instagram.renouveler_jeton()
+            nom = module.compte().get("username", "?")
+        except Exception as e:
+            echecs += 1
+            lignes.append(f"- {nom_reseau} : À RENOUVELER, {e}")
+            continue
+        try:
+            jeton, jours = module.renouveler_jeton()
             # Le workflow enregistre ce fichier comme nouveau secret, puis le supprime.
-            (ROOT / ".jeton_instagram").write_text(jeton, encoding="utf-8")
-            lignes.append(f"- Instagram (@{nom}) : prolongé, valide {jours:.0f} jours")
+            (ROOT / fichier).write_text(jeton, encoding="utf-8")
+            lignes.append(f"- {nom_reseau} (@{nom}) : prolongé, valide {jours:.0f} jours")
         except Exception as e:
             # Meta refuse de prolonger un jeton de moins de 24 h : il reste valide, on réessaiera lundi prochain.
-            lignes.append(f"- Instagram (@{nom}) : valide, pas prolongé cette fois ({e})")
+            lignes.append(f"- {nom_reseau} (@{nom}) : valide, pas prolongé cette fois ({e})")
     ecrire_rapport(lignes)
     return 1 if echecs else 0
 
