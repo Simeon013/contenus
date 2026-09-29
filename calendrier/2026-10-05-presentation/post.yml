@@ -41,12 +41,13 @@ instagram:
     #developpeur #webdev #flutter #freelance #cotonou #benin #tech229
 
 threads:
-  texte: 'Salut Threads 👋 Moi c''est Siméon, dev web et mobile freelance à Cotonou.
+  texte: |
+    Salut Threads 👋 Moi c'est Siméon, dev web et mobile freelance à Cotonou.
 
-
-    Mon truc : transformer un vrai problème de terrain en outil qui tourne. Une commande qui se perd, un billet à contrôler, une file d''attente qui déborde.'
-  medias:
-  - 01-couverture.png
+    Mon truc : transformer un vrai problème de terrain en outil qui tourne. Une commande qui se perd, un billet à contrôler, une file d'attente qui déborde.
+  medias: [01-couverture.png]
   suite:
-  - 'Ici, je partage ce que j''apprends en construisant : des conseils concrets, les coulisses, et les galères aussi.'
-  - Et toi, c'est quoi le problème de terrain que tu rêverais de voir réglé par une appli ?
+    - |
+      Ici, je partage ce que j'apprends en construisant : des conseils concrets, les coulisses, et les galères aussi.
+    - |
+      Et toi, c'est quoi le problème de terrain que tu rêverais de voir réglé par une appli ?
