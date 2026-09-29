@@ -3,7 +3,7 @@
     python outils/publier.py verifier            # contrôle tous les post.yml (lancé sur chaque pull request)
     python outils/publier.py publier             # publie ce qui est arrivé à son heure (lancé chaque heure)
     python outils/publier.py publier --essai     # dit ce qui partirait, sans rien publier
-    python outils/publier.py jetons              # vérifie les jetons, prolonge celui d'Instagram
+    python outils/publier.py jetons              # vérifie jetons et Supabase, prolonge le jeton Instagram
 
 Chaque commande écrit rapport.md, repris par le workflow quand il ouvre une issue.
 """
@@ -79,20 +79,41 @@ def cmd_publier(args) -> int:
 
 def cmd_jetons(_args) -> int:
     lignes, echecs = ["## Jetons d'accès", ""], 0
-    try:
-        lignes.append(f"- LinkedIn : {linkedin.etat_jeton()}")
-    except Exception as e:
-        echecs += 1
-        lignes.append(f"- LinkedIn : À RENOUVELER, {e}")
+    # Un réseau pas encore branché (secret absent) n'est pas une erreur.
+    if not os.environ.get("LINKEDIN_TOKEN"):
+        lignes.append("- LinkedIn : non configuré (secret LINKEDIN_TOKEN absent)")
+    else:
+        try:
+            lignes.append(f"- LinkedIn : {linkedin.etat_jeton()}")
+        except Exception as e:
+            echecs += 1
+            lignes.append(f"- LinkedIn : À RENOUVELER, {e}")
+    if not os.environ.get("SUPABASE_URL"):
+        lignes.append("- Supabase : non configuré (secret SUPABASE_URL absent)")
+    else:
+        try:
+            lignes.append(f"- Supabase : {medias.verifier()}")
+        except Exception as e:
+            echecs += 1
+            lignes.append(f"- Supabase : PROBLÈME, {e}")
+    if not os.environ.get("INSTAGRAM_TOKEN"):
+        lignes.append("- Instagram : non configuré (secret INSTAGRAM_TOKEN absent)")
+        ecrire_rapport(lignes)
+        return 1 if echecs else 0
     try:
         nom = instagram.compte().get("username", "?")
-        jeton, jours = instagram.renouveler_jeton()
-        # Le workflow enregistre ce fichier comme nouveau secret, puis le supprime.
-        (ROOT / ".jeton_instagram").write_text(jeton, encoding="utf-8")
-        lignes.append(f"- Instagram (@{nom}) : prolongé, valide {jours:.0f} jours")
     except Exception as e:
         echecs += 1
         lignes.append(f"- Instagram : À RENOUVELER, {e}")
+    else:
+        try:
+            jeton, jours = instagram.renouveler_jeton()
+            # Le workflow enregistre ce fichier comme nouveau secret, puis le supprime.
+            (ROOT / ".jeton_instagram").write_text(jeton, encoding="utf-8")
+            lignes.append(f"- Instagram (@{nom}) : prolongé, valide {jours:.0f} jours")
+        except Exception as e:
+            # Meta refuse de prolonger un jeton de moins de 24 h : il reste valide, on réessaiera lundi prochain.
+            lignes.append(f"- Instagram (@{nom}) : valide, pas prolongé cette fois ({e})")
     ecrire_rapport(lignes)
     return 1 if echecs else 0
 
