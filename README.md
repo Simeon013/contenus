@@ -1,6 +1,6 @@
 # Contenus
 
-Posts LinkedIn et Instagram de Siméon Daouda, dans la DA du portfolio (simeon013.github.io).
+Posts LinkedIn, Instagram et Threads de Siméon Daouda, dans la DA du portfolio (simeon013.github.io).
 
 ## Comment ça tourne
 
@@ -37,6 +37,14 @@ instagram:
   legende: |
     La légende.
   medias: [01-cover.png, 02-problem.png]
+
+threads:
+  texte: |                      # 500 caractères au plus : court, ton de conversation
+    Une phrase forte ou une question.
+  medias: [01-cover.png]        # facultatif : 0 à 20 images, ou une vidéo
+  suite:                        # facultatif : réponses publiées en chaîne (mini-fil)
+    - Deuxième post du fil.
+    - Troisième post du fil.
 ```
 
 Retirer la section d'un réseau = ne pas publier dessus. Les stories avec sticker (sondage, question) ne passent pas par l'API : elles restent à poster à la main.
@@ -60,4 +68,4 @@ python modeles/exemples.py                 # régénère les exemples de formats
 | Idées, piliers, règles | `idees.md` |
 | Consignes de la routine du dimanche | `docs/routine-hebdo.md` |
 | Mise en route (comptes, jetons, secrets) | `docs/installation.md` |
-| Publication | `outils/publier.py`, `outils/linkedin.py`, `outils/instagram.py`, `outils/medias.py` |
+| Publication | `outils/publier.py`, `outils/linkedin.py`, `outils/instagram.py`, `outils/threads.py`, `outils/medias.py` |

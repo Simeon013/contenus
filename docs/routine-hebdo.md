@@ -28,7 +28,10 @@ pour arriver à 3 posts ; si les 3 y sont déjà, ne rien produire et le dire.
    - les visuels avec `outils/content_kit.py`, dans un modèle de `modeles/`
      (en créer un nouveau si besoin, sur le modèle des existants) ;
    - respecter les règles du glitch (docstring de `content_kit.py`) ;
-   - `post.yml` au format du README, textes LinkedIn et Instagram adaptés à chaque réseau.
+   - `post.yml` au format du README, un texte adapté à chaque réseau :
+     LinkedIn (développé, professionnel), Instagram (légende courte + hashtags),
+     Threads (500 caractères au plus, ton de conversation : une idée forte, une
+     question ou un avis ; un mini-fil avec `suite` quand l'idée mérite 2 à 4 posts).
 5. **Vérifier** : `python outils/publier.py verifier` doit passer. Regarder chaque
    visuel produit : lisible sur téléphone, rien de coupé, captures nettes.
 6. **Ouvrir la PR** sur une branche `semaine-AAAA-MM-JJ` (date du lundi), avec dans

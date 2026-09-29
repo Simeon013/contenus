@@ -16,7 +16,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 CALENDRIER = ROOT / "calendrier"
 FUSEAU = ZoneInfo("Africa/Porto-Novo")  # heure du Bénin, UTC+1 toute l'année
-RESEAUX = ("linkedin", "instagram")
+RESEAUX = ("linkedin", "instagram", "threads")
 TYPES_INSTAGRAM = ("image", "carrousel", "reel", "story")
 IMAGES = (".png", ".jpg", ".jpeg")
 PILIERS = ("conseil", "guide-client", "terrain", "coulisses", "etude-de-cas", "actu")
@@ -78,7 +78,7 @@ def verifier(post: Post, maintenant: datetime | None = None) -> list[str]:
         return [f"date illisible : « {d.get('date')} » (format attendu : 2026-10-05 08:30)"]
 
     if not any(r in d for r in RESEAUX):
-        erreurs.append("aucun réseau : ajouter une section linkedin et/ou instagram")
+        erreurs.append("aucun réseau : ajouter une section linkedin, instagram ou threads")
     if d.get("pilier") not in PILIERS:
         erreurs.append(f"pilier inconnu : « {d.get('pilier')} » (choix : {', '.join(PILIERS)})")
     if d.get("pilier") == "actu" and not d.get("sources"):
@@ -89,7 +89,7 @@ def verifier(post: Post, maintenant: datetime | None = None) -> list[str]:
     if en_attente and post.date < maintenant - timedelta(hours=24):
         erreurs.append(f"date passée depuis plus de 24 h et pas encore publié sur {', '.join(en_attente)} : changer la date")
 
-    for nom in d.get("linkedin", {}).get("medias", []) + d.get("instagram", {}).get("medias", []):
+    for nom in sum((d.get(r, {}).get("medias", []) for r in RESEAUX), []):
         if not post.fichier(nom).exists():
             erreurs.append(f"fichier introuvable : {nom}")
     if erreurs:
@@ -139,4 +139,16 @@ def verifier(post: Post, maintenant: datetime | None = None) -> list[str]:
                     w, h = im.size
                 if not 0.8 <= w / h <= 1.91:
                     erreurs.append(f"instagram : {m} est en {w}×{h}, le fil accepte du 4:5 au 1,91:1")
+    if "threads" in d:
+        th = d["threads"]
+        texte = th.get("texte", "")
+        if not texte.strip():
+            erreurs.append("threads : texte vide")
+        if len(texte.strip()) > 500:
+            erreurs.append(f"threads : texte trop long ({len(texte.strip())} / 500 caractères)")
+        for i, rep in enumerate(th.get("suite", []), 1):
+            if not str(rep).strip() or len(str(rep).strip()) > 500:
+                erreurs.append(f"threads : réponse {i} vide ou de plus de 500 caractères")
+        if len(th.get("medias", [])) > 20:
+            erreurs.append("threads : 20 fichiers au maximum")
     return erreurs

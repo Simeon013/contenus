@@ -38,11 +38,13 @@ jobs:
           ESSAI: ${{ inputs.essai && '1' || '0' }}
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           SUPABASE_BUCKET: ${{ vars.SUPABASE_BUCKET }}
           LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
           INSTAGRAM_VERSION: ${{ vars.INSTAGRAM_VERSION }}
+          THREADS_VERSION: ${{ vars.THREADS_VERSION }}
 
       - name: Garder la trace de ce qui est parti
         if: always()
