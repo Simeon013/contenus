@@ -80,3 +80,11 @@ médias qu'on n'a pas créés, **seulement** s'ils sont réutilisables :
   ou on met le lien.
 - Dans le `post.yml`, la clé `credits:` liste chaque média externe : fichier, auteur,
   licence, lien.
+
+## Animations
+
+De temps à autre (environ un post sur quatre), une petite animation dans la DA plutôt qu'une image fixe : un chiffre qui fond, un titre qui se révèle en brouillage, une liste qui s'écrit, le globe qui tourne. Outils : `outils/animation.py` ; exemple : `modeles/anim_layers_tec.py`.
+- 5 à 8 s, en boucle, sans son ; MP4 1080 × 1350 (fil) ou 1080 × 1920 (reel, story).
+- La première image se lit seule : c'est la miniature.
+- Le texte reste immobile assez longtemps pour être lu ; le glitch fort ne dure que 0,15 s, aux transitions.
+- Instagram : l'animation peut être la première slide d'un carrousel ; Threads : en vidéo ; LinkedIn : garde le PDF pour un carrousel, la vidéo pour un post seul.
