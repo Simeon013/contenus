@@ -46,6 +46,9 @@ Ne jamais produire sur ces créneaux : ils sont préparés avec Siméon.
      et Wikimedia Commons (sans clé). Noter chaque image dans `credits` du `post.yml`
      (fichier, auteur, licence, lien). Si l'accès échoue, redessiner dans la DA et le
      signaler dans la PR, sans chercher d'autre source ;
+   - captures d'écran d'une annonce ou d'un outil : `python outils/capture.py URL fichier.png`
+     (sites officiels autorisés dans l'environnement ; source en crédit). Jamais de
+     photo d'agence de presse (AFP, Reuters, Getty) ;
    - `post.yml` au format du README, un texte adapté à chaque réseau :
      LinkedIn (développé, professionnel), Instagram (légende courte + hashtags),
      Threads (500 caractères au plus, ton de conversation : une idée forte, une
