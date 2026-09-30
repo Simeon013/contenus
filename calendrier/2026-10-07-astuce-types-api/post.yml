@@ -1,0 +1,52 @@
+date: 2026-10-07 08:30
+titre: Arrête d'écrire tes types d'API à la main
+pilier: conseil
+
+linkedin:
+  medias: [visuel.png]
+  textes_alternatifs:
+    - "Avant : un type Order écrit à la main. Après : une commande npx openapi-typescript qui génère les types depuis le schéma OpenAPI."
+  texte: |
+    Arrête d'écrire tes types d'API à la main.
+
+    Tu connais la scène : le back renomme un champ, personne ne prévient le front, et c'est l'utilisateur qui découvre le bug. Un écran vide, un « undefined » au milieu d'une facture.
+
+    Si ton API expose un schéma OpenAPI (FastAPI le génère tout seul sur /openapi.json, et beaucoup d'autres frameworks le font aussi), une commande suffit :
+
+    npx openapi-typescript openapi.json -o schema.d.ts
+
+    Tes types TypeScript sont générés depuis l'API. Le jour où un champ change côté serveur, c'est la compilation qui casse, pas l'écran d'un client.
+
+    Le bonus : plus de débat « c'est le front ou le back qui a raison ». Le schéma fait foi.
+
+    Tu génères tes types, ou tu les écris encore à la main ?
+
+    #TypeScript #OpenAPI #FastAPI #DéveloppementWeb
+
+instagram:
+  type: image
+  medias: [visuel.png]
+  legende: |
+    Le back renomme un champ. Le front n'est pas prévenu. Devine qui trouve le bug ? L'utilisateur. 🙃
+
+    Si ton API a un schéma OpenAPI, génère tes types TypeScript au lieu de les écrire :
+    npx openapi-typescript openapi.json -o schema.d.ts
+
+    Un champ change ? C'est la compilation qui casse, pas l'appli.
+    Partage à ton équipe back 😉
+
+    #typescript #webdev #developpeur #openapi #fastapi #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Le back renomme un champ. Personne ne prévient le front. Devine qui trouve le bug ? L'utilisateur.
+
+    Solution : génère tes types TypeScript depuis le schéma OpenAPI au lieu de les écrire à la main 🧵
+  medias: [visuel.png]
+  suite:
+    - |
+      npx openapi-typescript openapi.json -o schema.d.ts
+
+      FastAPI expose ce schéma tout seul sur /openapi.json.
+    - |
+      Résultat : un champ renommé côté serveur casse la compilation, pas l'écran d'un client. Tu fais comment, toi ?
