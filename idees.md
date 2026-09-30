@@ -58,7 +58,9 @@ Préparés chaque dimanche par la routine (veille des 7 derniers jours).
 
 Pas « voici mon projet », mais pourquoi on l'a fait comme ça : le problème, les tests, les choix, expliqués simplement. Un projet au plus toutes les deux semaines.
 
-- [ ] **La refonte du site de Layers-Tec** : pourquoi la refonte, la démarche, les tests, les choix *(réservé le 14 oct. 2026 ; à préparer avec Siméon)*
+- [x] **La refonte du site de Layers-Tec** : pourquoi la refonte, la démarche, les tests, les choix *(14 oct. 2026)*
+- [ ] Le blog automatique de Layers-Tec : trois brouillons par semaine tirés de l'actualité, relus par une seconde IA avant d'arriver chez un humain (histoire à raconter, sans jargon)
+- [ ] La lettre mensuelle de Layers-Tec : pourquoi on a coupé une liste de 2 023 adresses remplie par des robots
 - [ ] **QuickEat**, raconté par sa démarche : une commande, trois allers-retours ; les choix techniques vulgarisés *(carrousel prêt dans `reserve/`)*
 - [ ] ICIBillet Scan : contrôler un billet en une seconde, même sans réseau
 - [ ] Les coulisses d'un projet en cours (SmartQueue)

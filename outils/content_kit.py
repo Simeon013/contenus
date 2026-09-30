@@ -134,7 +134,9 @@ class Canvas:
         lines = []
         for chunk in s.split("\n"):
             line = ""
-            for word in chunk.split():
+            # Coupe seulement sur les espaces ordinaires : une espace insécable (\u00a0)
+            # garde ensemble « 100 % » ou « couches » et ses guillemets.
+            for word in (w for w in chunk.split(" ") if w):
                 test = f"{line} {word}".strip()
                 if self.length(test, f) <= width:
                     line = test

@@ -21,7 +21,7 @@ Ne jamais produire sur ces créneaux : ils sont préparés avec Siméon.
 
 | Date | Contenu |
 |---|---|
-| mer. 14 octobre 2026 | Étude de cas : la refonte du site de Layers-Tec (démarche, tests, choix) |
+| mer. 14 octobre 2026 | Étude de cas : la refonte du site de Layers-Tec (préparée dans la PR « Étude de cas Layers-Tec ») |
 
 ## Étapes
 
