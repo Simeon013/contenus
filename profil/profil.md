@@ -1,49 +1,59 @@
-# Profils : textes prêts à coller
+# Profils : ce qu'on change, textes prêts à coller
 
-**Promesse commune à tous les réseaux :** *Je transforme un vrai problème de terrain en outil qui tourne.*
-Elle vient du portfolio (« des projets où l'on part d'un vrai problème […] et où l'on repart avec un outil qui tourne ») et relie les quatre publics : commerces et restaurants, événementiel, startups et PME, agences.
+**Rôle des réseaux : une vitrine.** Montrer qui tu es et ce que tu sais faire, pour qu'on te contacte le jour où on a besoin de toi. On mesure les vues de profil et les prises de contact, pas le nombre d'abonnés.
 
-Tous les faits viennent du portfolio : rien d'inventé. Corrige ce qui ne te ressemble pas.
+**Promesse :** *Je transforme un vrai problème de terrain en outil qui tourne.* Tirée de ta propre phrase dans le portfolio.
 
-Visuels : `profil/visuels/` (régénérer : `python modeles/profil.py`) et `profil/logo/` (`python modeles/logo.py`).
+**Décisions prises :** le logo à la place d'une photo · bios en français · le portfolio comme lien unique (pas Bento) · on ne parle pas de l'absence : on reprend avec un post utile.
+
+Fichiers : `logo/` (`python modeles/logo.py`) et `visuels/` (`python modeles/profil.py`).
 
 ---
 
 ## Logo
 
-Le globe du site, centré sur Cotonou, avec le monogramme `SD_` : tes initiales et le curseur du terminal. Régénérer : `python modeles/logo.py`.
+Le globe du site, centré sur Cotonou, avec le monogramme `SD_` : tes initiales et le curseur du terminal.
 
 | Fichier | Usage |
 |---|---|
 | `logo/avatar.png` | **à téléverser** sur LinkedIn, Instagram et Threads |
 | `logo/avatar-glitch.png` | grands formats seulement (visuels, vidéo) |
 | `logo/monogramme.png` | `SD_` sans globe, pour les très petits formats |
-| `logo/favicon.ico` | icône d'onglet (16, 32, 48 px), si on l'adopte pour le site |
+| `logo/favicon.ico` | icône d'onglet, si on l'adopte pour le site (en 16 px, les lettres se lisent mal : à retravailler avant) |
 
 `</SD>` reste la **signature** là où il y a de la place : site, bannière, en-tête des visuels.
 
 **Pourquoi ces choix (mesurés, pas au jugé) :**
-- **Une seule image pour toutes les tailles.** Les réseaux affichent le même fichier sur la page de profil et à 32 px dans les commentaires. L'avatar garde donc seulement le glitch qui reste lisible en petit : le décalage violet derrière les lettres, et une déchirure sur le globe, jamais sur les lettres.
-- **`SD_` plutôt que `</SD>`.** Dans un avatar de 32 px, les lettres de `SD_` font 7,3 px de haut et le D reste distinct du O. Avec `<SD>`, elles tombent à 5,9 px, avec `</SD>` à 5,2 px, et le D se confond avec le O : on lirait « SO ».
+- **Une seule image pour toutes les tailles.** Les réseaux affichent le même fichier sur la page de profil et à 32 px dans les commentaires. L'avatar garde donc seulement le glitch lisible en petit : le décalage violet derrière les lettres, et une déchirure sur le globe, jamais sur les lettres.
+- **`SD_` plutôt que `</SD>`.** Dans un avatar de 32 px, les lettres de `SD_` font 7,3 px de haut et le D reste distinct du O. Avec `<SD>` elles tombent à 5,9 px, avec `</SD>` à 5,2 px, et le D se confond avec le O : on lirait « SO ».
 - **Chakra Petch 700.** Testée contre 7 autres polices sur les confusions D/O et S/5 à la taille de l'avatar. Orbitron et Rajdhani confondent D et O ; Tektur confond S et 5 (« 5D ») ; Chakra Petch passe les deux, et c'est déjà la police du site.
 
 ---
 
 ## LinkedIn
 
-### Photo
-Le logo `logo/avatar.png` (voir la section Logo). Pas de photo : c'est ton choix, et le logo est le même sur les trois réseaux.
+### Ce qu'on change par rapport à aujourd'hui
 
-### Bannière
-`visuels/banniere-linkedin.png` (1584 × 396). Le texte est à droite : la photo de profil recouvre le bas à gauche.
+| Section | Aujourd'hui | À faire |
+|---|---|---|
+| Photo | ancien logo `</SD>` | `logo/avatar.png` |
+| Bannière | « Web & Mobile Developer » | `visuels/banniere-linkedin.png` |
+| Titre | « Freelance Developer \| Flutter & Laravel Expert \| Creator of Innovative Tech Solutions » | titres ci-dessous (français et anglais) |
+| Infos | formules génériques, sans preuve | textes ci-dessous |
+| Expérience | une seule ligne, sans description | trois postes ci-dessous (Layers-Tec, freelance, stage SeniorDev) |
+| Formation | « Licence professionnelle, Computer Programming » | **Licence en Architecture Logicielle** · ESGIS · 2022 |
+| Langues | English, notions de base (+ score Duolingo 23) | **Français** : bilingue ou langue maternelle · **Anglais** : compétence professionnelle limitée (intermédiaire). **Retirer l'application Duolingo** (section « Connecter des applications ») |
+| Certifications (13) | en tête : « Comprendre le marché des Actions », « ChatGPT For Beginners » | **supprimer celles sans rapport avec le dev** (la bourse). LinkedIn les trie par date : on ne peut pas les réordonner |
+| Compétences (19) | « Web Development », « Android Development » en tête | réorganiser : Laravel, Flutter, Next.js, FastAPI, Développement d'applications mobiles en premier |
+| Sélection | absente | voir plus bas |
+| Projets | absente | **ajouter la section** : voir plus bas |
+| Services | absent | voir plus bas |
+| « À l'écoute d'opportunités » | actif | **le garder visible des recruteurs uniquement** (pas de cadre vert) |
+| Coordonnées | portfolio | ajouter GitHub : `github.com/Simeon013` |
 
 ### Titre (français)
 ```
 Développeur web & mobile freelance | Je transforme un vrai problème de terrain en outil qui tourne | Laravel · Flutter · Next.js | Cotonou, Bénin
-```
-Variante avec ta signature :
-```
-Mercenaire du développement · Dev web & mobile freelance | Je transforme un vrai problème de terrain en outil qui tourne | Laravel · Flutter · Next.js | Cotonou
 ```
 
 ### Infos (français)
@@ -52,10 +62,10 @@ Une commande qui se perd entre la table et la cuisine. Un billet à contrôler �
 
 C'est là que j'interviens : je transforme un vrai problème de terrain en outil qui tourne.
 
-Je suis Siméon, développeur web et mobile freelance à Cotonou depuis 2022. Je conçois et développe des sites avec back-office, des applications mobiles et des outils métier, du premier écran à la mise en ligne. Et ce qui est livré reste suivi : corrections, mises à jour, nouvelles fonctionnalités.
+Je suis Siméon, développeur web et mobile à Cotonou : freelance depuis 2022 et membre de l'équipe Layers-Tec. Je conçois et développe des sites avec back-office, des applications mobiles et des outils métier, du premier écran à la mise en ligne. Et ce qui est livré reste suivi : corrections, mises à jour, nouvelles fonctionnalités.
 
 Quelques réalisations :
-→ QuickEat : commande au QR code pour les restaurants. Interface web (Next.js, FastAPI), avec l'équipe Layers-Tec.
+→ QuickEat (Layers-Tec) : commande au QR code pour les restaurants. J'en ai développé l'interface web (Next.js) et contribué à l'API (FastAPI).
 → ICIBillet Scan : les organisateurs contrôlent les billets par QR code à l'entrée des événements (Flutter).
 → Les sites de Layers-Tec et d'Ola Compagny, avec un back-office pour gérer contenus et blog (Laravel, Filament).
 → Une application de gestion d'assurance auto : véhicules, contrats, échéanciers et relances (Flutter).
@@ -69,11 +79,11 @@ Je travaille avec :
 Mes armes : Laravel, Filament, Next.js, FastAPI côté web ; Flutter côté mobile (Android et iOS).
 Formation : Licence en Architecture Logicielle, ESGIS.
 
-Un projet en tête ? Écris-moi en message privé, sur WhatsApp ou par e-mail : tout est sur simeon013.github.io
+Ici, je partage des astuces, de l'actu tech et quelques coulisses. Un projet en tête ? Écris-moi en message privé : WhatsApp et e-mail sont sur simeon013.github.io
 ```
 
 ### Titre et Infos (anglais)
-LinkedIn permet un profil dans une deuxième langue : **Profil › Ajouter un profil dans une autre langue › English**. Les visiteurs anglophones le voient automatiquement.
+Ton profil existe déjà en anglais : mets-y ces textes.
 
 Titre :
 ```
@@ -86,10 +96,10 @@ An order lost between the table and the kitchen. A ticket to check at the door. 
 
 That's where I come in: I turn real-world problems into tools that run.
 
-I'm Siméon, a freelance web and mobile developer based in Cotonou, Benin, since 2022. I design and build websites with back offices, mobile apps and business tools, from the first screen to launch. And what I ship stays looked after: fixes, updates, new features.
+I'm Siméon, a web and mobile developer based in Cotonou, Benin: freelance since 2022 and a member of the Layers-Tec team. I design and build websites with back offices, mobile apps and business tools, from the first screen to launch. And what I ship stays looked after: fixes, updates, new features.
 
 Selected work:
-→ QuickEat: QR-code ordering for restaurants. Web interface (Next.js, FastAPI), with the Layers-Tec team.
+→ QuickEat (Layers-Tec): QR-code ordering for restaurants. I built the web interface (Next.js) and contributed to the API (FastAPI).
 → ICIBillet Scan: event organisers check tickets by QR code at the door (Flutter).
 → Websites for Layers-Tec and Ola Compagny, with a back office for content and blog (Laravel, Filament).
 → A car insurance management app: vehicles, contracts, payment schedules and reminders (Flutter).
@@ -103,104 +113,109 @@ I work with:
 Stack: Laravel, Filament, Next.js, FastAPI on the web; Flutter on mobile (Android and iOS).
 Education: Bachelor's in Software Architecture, ESGIS.
 
-Got a project in mind? Send me a message, or find my WhatsApp and email at simeon013.github.io (English version: /en/).
+Got a project in mind? Send me a message; my WhatsApp and email are at simeon013.github.io (English version: /en/).
 ```
 
+### Expérience
+1. **Développeur web et mobile** · Layers-Tec · *[ta date d'arrivée]* – aujourd'hui · Cotonou
+   *Remplace l'intitulé si le tien est différent ; associe la Page LinkedIn de Layers-Tec pour afficher son logo.*
+   ```
+   Membre de l'équipe Layers-Tec. Sur QuickEat, commande au QR code pour les restaurants : développement de l'interface web (carte côté client, écran de salle des serveurs, back-office du manager) en Next.js, et contributions à l'API FastAPI. Développement du site de Layers-Tec (Laravel, Filament).
+   ```
+2. **Développeur web et mobile freelance** · Indépendant · août 2022 – aujourd'hui · Cotonou
+   ```
+   Sites web avec back-office, applications mobiles Flutter et outils métier pour des entreprises, une ONG et des startups. Réalisations : ICIBillet Scan (contrôle des billets par QR code), site d'Ola Compagny, application de gestion d'assurance auto.
+   ```
+3. **Stagiaire développeur (stage de fin d'études)** · SeniorDev · avril – juillet 2022
+   ```
+   Une plateforme d'envoi de SMS en masse et une application de gestion de stocks pour une PME.
+   ```
+
+### Projets (nouvelle section)
+**Ajouter une section › Recommandé › Ajouter des projets.** Pour chacun : nom, description courte, compétences, lien, et une capture (dans `assets/` du dépôt).
+
+| Projet | Description | Lien |
+|---|---|---|
+| QuickEat | Commande au QR code en restaurant : le client commande depuis sa table, la salle suit en direct. Interface web (Next.js), API FastAPI. | https://simeon013.github.io/projets/quickeat |
+| ICIBillet Scan | Les organisateurs et contrôleurs scannent le QR code des billets pour gérer l'accès aux événements (Flutter). | https://simeon013.github.io/projets/icibillet-scan |
+| Sites Layers-Tec et Ola Compagny | Sites avec back-office pour gérer contenus et blog (Laravel, Filament). | https://layers-tec.com · https://olacompagny.com |
+| SmartQueue (en cours) | Gestion de files d'attente : établissements, services, tickets et historique (Laravel). | https://github.com/Simeon013/SmartQueue |
+
 ### Sélection (*Featured*)
-Dans cet ordre :
 1. **Lien** : https://simeon013.github.io (Portfolio)
 2. **Lien** : https://simeon013.github.io/projets/quickeat (Étude de cas QuickEat)
 3. **Lien** : https://simeon013.github.io/projets/icibillet-scan (Étude de cas ICIBillet Scan)
-4. **Post** : le carrousel de présentation, dès qu'il est publié (5 octobre)
-5. **Lien** : https://simeon013.github.io/cv/simeon-daouda-cv.pdf (CV)
+4. **Lien** : https://simeon013.github.io/cv/simeon-daouda-cv.pdf (CV)
 
 ### Services
-**Profil › Ouvert à › Fournir des services.** C'est gratuit, et ça te fait apparaître quand quelqu'un cherche un prestataire.
+**Profil › Ouvert à › Fournir des services.**
 - Services : *Développement web*, *Développement d'applications mobiles*, *Développement de logiciels*, *Conception web*
-- Lieu : Cotonou, et **Accepte le travail à distance** coché
+- Lieu : Cotonou, **Accepte le travail à distance** coché
 - Description :
 ```
 Je transforme un vrai problème de terrain en outil qui tourne : sites avec back-office, applications mobiles Flutter (Android et iOS) et outils métier, du premier écran à la mise en ligne, puis la maintenance. Pour les commerces et restaurants, l'événementiel, les startups et PME, et les agences qui cherchent un renfort.
 ```
 
-### Expérience
-- **Développeur web et mobile freelance** · Indépendant · 2022 – aujourd'hui · Cotonou
-  `Sites web avec back-office, applications mobiles Flutter et outils métier pour des entreprises, une ONG et des startups. Réalisations : QuickEat (avec Layers-Tec), ICIBillet Scan, sites de Layers-Tec et Ola Compagny.`
-- **Stage de fin d'études** · SeniorDev · avril – juillet 2022
-  `Une plateforme d'envoi de SMS en masse et une application de gestion de stocks pour une PME.`
-- **Layers-Tec** : si tu y as un rôle officiel (membre de l'équipe, associé…), ajoute-le comme expérience à part. Je n'ai pas cette information : je ne l'invente pas.
-
-### Formation
-Licence en Architecture Logicielle · ESGIS · 2022
-
-### Compétences (les 5 premières sont les plus visibles)
-Laravel · Flutter · Next.js · FastAPI · Développement d'applications mobiles · puis Filament, PHP, Dart, Tailwind CSS, MySQL, Figma
+### Recommandations
+Pour une vitrine, c'est ce qui rassure le plus. Demande-en 2 ou 3 : un collègue de Layers-Tec, un client (Ola Compagny par exemple), ton maître de stage chez SeniorDev. **Profil › Plus › Demander une recommandation**, avec un message comme :
+```
+Salut [prénom], j'espère que tu vas bien ! Je remets mon profil LinkedIn à jour. Est-ce que tu accepterais d'écrire quelques lignes sur notre travail ensemble sur [projet] ? Deux ou trois phrases suffisent : ce que j'ai fait, et comment ça s'est passé. Merci beaucoup, et si je peux te rendre la pareille, dis-moi !
+```
 
 ### Réglages
-- URL : garde `linkedin.com/in/simeon013` (cohérent avec GitHub et Instagram).
-- **Coordonnées** : site web (portfolio), e-mail.
-- **Mode créateur** (bouton « Suivre » par défaut) : active-le pour que les visiteurs s'abonnent à tes posts sans devoir t'ajouter.
+- URL : garde `linkedin.com/in/simeon013`.
+- **Mode créateur** (bouton « Suivre » par défaut) : active-le, pour que les gens suivent tes posts sans devoir t'ajouter.
 
 ---
 
 ## Instagram
 
-### Photo
-`logo/avatar.png`, la même que sur LinkedIn et Threads : on te reconnaît d'un réseau à l'autre.
-
-### Nom (64 caractères, pris en compte par la recherche)
-```
-Siméon Daouda · Dev web & mobile
-```
-
-### Nom d'utilisateur
-Garde `@simeon013` : le même que sur GitHub et LinkedIn.
-
-### Catégorie
-*Développeur* (ou *Services informatiques*), affichée sur le profil.
-
-### Bio (150 caractères)
-```
-Mercenaire du développement 🇧🇯
-Je transforme un vrai problème de terrain en appli web ou mobile.
-Conseils · coulisses · projets ↓
-```
-
-### Lien
-`https://simeon013.github.io`
-
-### Boutons de contact (compte professionnel)
-**Modifier le profil › Options de contact** : e-mail et WhatsApp.
-
-### Stories à la une
-Couvertures dans `visuels/une-*.png`. Pour chacune : publie une story avec l'image, ajoute-la à une nouvelle story à la une, puis choisis-la comme couverture.
-
-| À la une | Couverture | Quoi mettre dedans |
+| Champ | Aujourd'hui | Nouveau |
 |---|---|---|
-| Projets | `</>` | une story par réalisation : capture + une phrase + lien |
-| Coulisses | `>_` | tes stories « sur mon écran cette semaine » |
-| Contact | `@` | comment te joindre, ce qu'il faut préparer avant d'écrire |
-| Process | `>>>` | plus tard : comment se passe un projet avec toi, étape par étape |
-| FAQ | `?` | plus tard : les questions que les clients te posent vraiment |
+| Photo | ancien logo | `logo/avatar.png` |
+| Nom | Siméon Daouda | `Siméon Daouda · Dev web & mobile` (le nom est pris en compte par la recherche) |
+| Catégorie | Science, Technology & Engineering | *Développeur* si proposé, sinon garde l'actuelle |
+| Bio | en anglais, générique | ci-dessous |
+| Lien | Bento + 2 autres | **`https://simeon013.github.io` seul** |
+| Boutons de contact | – | **Modifier le profil › Options de contact** : e-mail et WhatsApp |
 
-Commence par **Projets**, **Coulisses** et **Contact**. Mieux vaut trois stories à la une remplies que cinq vides.
+Bio (150 caractères) :
+```
+Dev web & mobile à Cotonou 🇧🇯
+Astuces, actu tech, coulisses et quelques blagues de dev.
+Mercenaire du développement ⚔️
+```
 
-### Posts épinglés (3 maximum)
-1. Le carrousel de présentation (5 octobre)
-2. Le carrousel QuickEat (7 octobre)
-3. Le reel « 3 réflexes mobile » (9 octobre), à remplacer plus tard par ton meilleur contenu
+**Stories à la une** (couvertures dans `visuels/une-*.png`) : commence par **Projets** `</>`, **Coulisses** `>_` et **Contact** `@`. Process `>>>` et FAQ `?` viendront quand tu auras la matière. Mieux vaut trois stories à la une remplies que cinq vides.
+
+**Abonnements :** 530 abonnements pour 81 abonnés, ça fait « follow pour follow ». Trie petit à petit les comptes inactifs, jamais en masse (Instagram n'aime pas ça).
+
+**Anciens posts** (démos Flutter : météo, horloge, login animé) : garde-les, ils montrent ton savoir-faire.
 
 ---
 
 ## Threads
-La bio et la photo viennent d'Instagram à la création du compte. Une fois la publication automatique Threads branchée, on ajustera la bio pour le ton plus « conversation » de Threads.
+
+| Champ | Aujourd'hui | Nouveau |
+|---|---|---|
+| Photo | ancien logo | `logo/avatar.png` (repris d'Instagram) |
+| Bio | en anglais, identique à Instagram | ci-dessous |
+| Lien | `url-r.fr/…` (lien raccourci, fait un peu spam) | **`https://simeon013.github.io`** |
+
+Bio :
+```
+Dev web & mobile à Cotonou 🇧🇯 Je parle code, outils, actu tech, et parfois de mes galères. Mercenaire du développement.
+```
 
 ---
 
 ## Liste de contrôle
-- [ ] LinkedIn : photo, bannière, titre, infos
-- [ ] LinkedIn : profil en anglais
-- [ ] LinkedIn : sélection, services, expérience, compétences, mode créateur
-- [ ] Instagram : nom, bio, lien, catégorie, boutons de contact
+- [ ] Les trois avatars remplacés par `logo/avatar.png`
+- [ ] LinkedIn : bannière, titre et infos (français et anglais)
+- [ ] LinkedIn : expérience (Layers-Tec, freelance, SeniorDev), formation, langues, Duolingo retiré
+- [ ] LinkedIn : certifications triées, compétences réorganisées, GitHub dans les coordonnées
+- [ ] LinkedIn : sections Projets, Sélection, Services ; mode créateur
+- [ ] LinkedIn : 2 ou 3 demandes de recommandation envoyées
+- [ ] Instagram : nom, bio, lien, boutons de contact
 - [ ] Instagram : stories à la une Projets, Coulisses, Contact
-- [ ] Instagram : épingler les posts après publication
+- [ ] Threads : bio et lien
