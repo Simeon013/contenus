@@ -2,10 +2,12 @@
 
     python modeles/etude_layers_tec.py
 
-Sortie : 7 slides 1080 × 1350 et un PDF, dans calendrier/2026-10-14-refonte-layers-tec/.
+Sortie : 8 slides 1080 × 1350 et un PDF, dans calendrier/2026-10-14-refonte-layers-tec/.
 Chiffres tirés de l'historique du dépôt layer-technology/layers-tec (commits du 23 au
 25/09/2026), où chacun est mesuré. Les failles corrigées restent décrites en termes
 généraux : on ne publie pas le détail d'anciennes failles, même fermées.
+Les captures (sources/layers-tec/) viennent des deux versions du site lancées en local
+(avant : commit cfe4193 ; après : main), sur un écran de téléphone de 390 px.
 """
 
 import sys
@@ -14,9 +16,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, VIOLET, WHITE, Canvas  # noqa: E402
 
+SOURCES = ROOT / "sources" / "layers-tec"
 OUT = ROOT / "calendrier" / "2026-10-14-refonte-layers-tec"
 W, H = 1080, 1350
-TOTAL = 7
+TOTAL = 8
 
 
 def slide(i):
@@ -66,6 +69,19 @@ def pourquoi(c):
         c.cross(c.m, y + 8, 22)
         y = c.para((c.m + 48, y), ligne, c.mono(27), width=W - 2 * c.m - 48) + 26
     c.tear(y + 40, 20, -26)
+
+
+def ecrans(c):
+    c.tag((c.m, 170), "avant_après")
+    y = c.para((c.m, 226), "La première impression.", c.display(62),
+               fill=WHITE, leading=1.14, glitch=True, slice=0)
+    y = c.para((c.m, y + 10), "Le haut de la page d'accueil, sur un téléphone.", c.mono(27), fill=TEXT) + 50
+    largeur, ecart = 400, W - 2 * c.m - 2 * 400
+    for i, (nom, fichier, couleur) in enumerate([("AVANT", "avant-mobile.png", MUTED), ("APRÈS", "apres-mobile.png", GREEN)]):
+        x = c.m + i * (largeur + ecart)
+        c.text((x, y), nom, c.mono(24, 500), couleur)
+        c.shot(SOURCES / fichier, x + 10, y + 56, largeur - 20, h=H - 250 - (y + 56), glitch=i == 1)
+    c.tear(H - 200, 16, 24, color=GREEN, alpha=0.2)
 
 
 def fondations(c):
@@ -138,7 +154,7 @@ def resultat(c):
            width=680, fill=WHITE, leading=1.25, protect=True)
 
 
-SLIDES = [accroche, pourquoi, fondations, legerete, couches, tester, resultat]
+SLIDES = [accroche, pourquoi, ecrans, fondations, legerete, couches, tester, resultat]
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)

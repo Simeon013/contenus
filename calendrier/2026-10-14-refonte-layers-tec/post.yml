@@ -29,7 +29,7 @@ linkedin:
 
 instagram:
   type: carrousel
-  medias: [01-accroche.png, 02-pourquoi.png, 03-fondations.png, 04-legerete.png, 05-couches.png, 06-tester.png, 07-resultat.png]
+  medias: [01-accroche.png, 02-pourquoi.png, 03-ecrans.png, 04-fondations.png, 05-legerete.png, 06-couches.png, 07-tester.png, 08-resultat.png]
   legende: |
     4,2 Mo → 100 Ko ⚡ On a refait le site de Layers-Tec.
 
