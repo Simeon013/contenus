@@ -39,6 +39,13 @@ Ne jamais produire sur ces créneaux : ils sont préparés avec Siméon.
    - les visuels avec `outils/content_kit.py`, dans un modèle de `modeles/`
      (en créer un nouveau si besoin, sur le modèle des existants) ;
    - respecter les règles du glitch (docstring de `content_kit.py`) ;
+   - environ un post sur quatre est animé (voir « Animations » dans `docs/ton.md`),
+     de préférence une illustration animée qui explique ;
+   - images venues d'internet : Pexels (clé fournie par l'environnement, en-tête
+     `Authorization` ; si la clé est une variable, elle s'appelle `PEXELS_API_KEY`)
+     et Wikimedia Commons (sans clé). Noter chaque image dans `credits` du `post.yml`
+     (fichier, auteur, licence, lien). Si l'accès échoue, redessiner dans la DA et le
+     signaler dans la PR, sans chercher d'autre source ;
    - `post.yml` au format du README, un texte adapté à chaque réseau :
      LinkedIn (développé, professionnel), Instagram (légende courte + hashtags),
      Threads (500 caractères au plus, ton de conversation : une idée forte, une

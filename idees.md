@@ -101,6 +101,19 @@ Tirés de ta liste Notion « Mes projets ». On construit, on raconte, on publie
 - Quiz : « Qu'est-ce qui cloche sur cet écran ? »
 - Boîte à questions
 
+## 9. Illustrations animées (expliquer en montrant)
+
+Un schéma dans la DA qui s'anime, étape par étape. Marche seul (reel) ou en ouverture d'un carrousel. Règles dans `docs/ton.md` (Animations).
+
+- [ ] Comment ton téléphone lit un QR code : les 3 carrés repères, puis la lecture case par case
+- [ ] Pourquoi un site est lent : les fichiers qui voyagent un par un jusqu'au téléphone, en 3G (avant / après Layers-Tec)
+- [ ] Ce qui se passe quand tu tapes une adresse web : le nom, l'annuaire (DNS), le serveur, la page
+- [ ] Pourquoi on ne garde jamais ton mot de passe en clair : le hachoir (hachage)
+- [ ] Une commande QuickEat : de la table à la cuisine, puis au serveur, en temps réel
+- [ ] Le Wi-Fi expliqué avec des vagues : pourquoi les murs et le micro-ondes le gênent
+- [ ] Le morse lettre par lettre (pour accompagner le projet de démonstration)
+- [ ] Une sauvegarde 3-2-1 : 3 copies, 2 supports, 1 ailleurs (en écho à la blague du délestage)
+
 ---
 
 ## Règles communes
