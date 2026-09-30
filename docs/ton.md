@@ -36,14 +36,47 @@ Certaines idées ne vont que sur un seul (une blague va sur Threads, pas sur Lin
 |---|---|
 | Conseils, astuces, bonnes pratiques, manières de faire | 3 à 4 |
 | Actu tech, outils, liens utiles | 2 à 3 |
-| Histoires, anecdotes, secrets de coulisses | 2 |
+| « Le saviez-vous » : histoires d'inventions et d'anecdotes techniques | 2 |
 | Humour | 1 à 2 |
 | Projets de Siméon (études de cas, coulisses d'un projet) | **1 au maximum** |
+
+**« Le saviez-vous »** : des histoires vraies, surprenantes, pas forcément liées à
+l'informatique ni à Siméon. Une invention inattendue (le four à micro-ondes, le QR code
+né dans une usine de pièces auto), l'origine d'un outil, une anecdote de l'histoire du
+code. Le but : apprendre quelque chose aux gens, avec le sourire. Chaque fait est
+vérifié dans une source première (entreprise, office des brevets, archive, musée) et
+la source est citée ; en cas de doute, on ne publie pas.
+
+**Projets, raconter la démarche** : pas juste « voici mon projet », mais pourquoi on
+l'a fait comme ça, les tests, les choix, expliqués simplement (vulgariser, sans perdre
+personne dans le jargon).
 
 Les projets ne sont jamais le sujet principal. Un post d'astuce peut s'appuyer sur un
 exemple tiré d'un projet, mais le sujet reste l'astuce.
 
-## Rythme
+## Rythme : pas le même partout
 
-3 posts par semaine (lundi, mercredi, vendredi, 8 h 30 heure du Bénin) sur les trois réseaux.
-Threads peut recevoir en plus des posts courts, sans visuel, quand une idée s'y prête.
+| Réseau | Fréquence | Quoi |
+|---|---|---|
+| LinkedIn | 3 par semaine (lun., mer., ven.) | les posts principaux |
+| Instagram | 3 par semaine + 2 ou 3 stories | les posts principaux ; les stories se font à la main (coulisses, sondages) |
+| Threads | 5 par semaine | les 3 posts principaux + **2 posts propres à Threads** (mar., jeu.) : un « saviez-vous » express, une actu, une question, une blague. Texte seul, court |
+
+On garde ce rythme au moins 4 semaines, puis on regarde les statistiques (vues de
+profil, prises de contact, réactions) avant d'augmenter. La régularité compte plus
+que la quantité : mieux vaut 3 posts chaque semaine que 7 une semaine puis rien.
+
+## Images et vidéos venues d'ailleurs
+
+Pour varier (photos d'archives, captures, inventeurs, objets), on peut utiliser des
+médias qu'on n'a pas créés, **seulement** s'ils sont réutilisables :
+
+- **Oui :** domaine public et licences libres (Wikimedia Commons, NASA, Library of
+  Congress, archives nationales), banques libres de droits (Unsplash, Pexels), kits
+  presse officiels, captures d'écran d'un logiciel ou d'un site pour en parler.
+  Toujours avec le crédit demandé par la licence, sur le visuel ou dans le texte.
+- **Non :** reposter la vidéo ou la photo de quelqu'un d'autre trouvée sur un réseau ;
+  une image dont on ne connaît pas la licence. Dans ce cas, on la redessine dans la DA,
+  ou on met le lien.
+- Dans le `post.yml`, la clé `credits:` liste chaque média externe : fichier, auteur,
+  licence, lien.

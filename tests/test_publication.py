@@ -198,6 +198,14 @@ class TestPublication(unittest.TestCase):
         self.assertIn("réponse 1", erreurs)
         self.assertIn("réponse 2", erreurs)
 
+    def test_saviez_vous_et_credits(self):
+        futur = datetime.now(posts.FUSEAU) + timedelta(days=1)
+        self.post("sv", futur, pilier="saviez-vous", threads={"texte": "x"},
+                  credits=[{"fichier": "00.png", "auteur": "NASA"}])
+        erreurs = " ".join(posts.verifier(posts.charger(self.tmp / "sv")))
+        self.assertIn("citer ses sources", erreurs)
+        self.assertIn("manque licence, lien", erreurs)
+
     def test_texte_linkedin(self):
         self.assertEqual(linkedin.texte_linkedin("a_b @moi #Bénin"), "a\\_b \\@moi {hashtag|\\#|Bénin}")
 
