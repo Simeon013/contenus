@@ -19,7 +19,7 @@ OUT = ROOT / "profil" / "visuels"
 
 
 def banniere():
-    c = Canvas(1584, 396, margin=0)
+    c = Canvas(1584, 396, s=4, margin=0, sortie=2)  # 3168 × 792 : net sur les écrans haute densité
     # Globe à gauche, derrière la photo de profil : une signature, pas le sujet.
     c.globe(250, 160, 230, spin=-8)
     c.tear(120, 16, -30)
