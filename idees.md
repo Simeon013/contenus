@@ -105,7 +105,7 @@ Tirés de ta liste Notion « Mes projets ». On construit, on raconte, on publie
 
 Un schéma dans la DA qui s'anime, étape par étape. Marche seul (reel) ou en ouverture d'un carrousel. Règles dans `docs/ton.md` (Animations).
 
-- [ ] Comment ton téléphone lit un QR code : les 3 carrés repères, puis la lecture case par case
+- [ ] Comment ton téléphone lit un QR code : les 3 carrés repères, puis la lecture case par case *(animation prête dans `reserve/anim-qr-lecture/`)*
 - [ ] Pourquoi un site est lent : les fichiers qui voyagent un par un jusqu'au téléphone, en 3G (avant / après Layers-Tec)
 - [ ] Ce qui se passe quand tu tapes une adresse web : le nom, l'annuaire (DNS), le serveur, la page
 - [ ] Pourquoi on ne garde jamais ton mot de passe en clair : le hachoir (hachage)
