@@ -51,7 +51,7 @@ def post_conseil():
                 yy += 74
     y += 410
     y = c.para((c.m, y), "Environ 1 homme sur 12 distingue mal certaines couleurs. Et en plein service, personne n’a le temps de deviner.", c.mono(27), fill=TEXT)
-    c.para((c.m, y + 20), "Sur QuickEat, chaque statut porte son mot.", c.mono(27, 500), fill=GREEN)
+    c.para((c.m, y + 20), "Mets les deux : la couleur pour repérer, le mot pour agir.", c.mono(27, 500), fill=GREEN)
     c.tear(640, 16, -24)
     c.tear(1150, 22, 30, color=GREEN, alpha=0.2)
     c.footer(1280, right="enregistre ce post")
