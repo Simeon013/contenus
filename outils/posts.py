@@ -19,7 +19,8 @@ FUSEAU = ZoneInfo("Africa/Porto-Novo")  # heure du Bénin, UTC+1 toute l'année
 RESEAUX = ("linkedin", "instagram", "threads")
 TYPES_INSTAGRAM = ("image", "carrousel", "reel", "story")
 IMAGES = (".png", ".jpg", ".jpeg")
-PILIERS = ("conseil", "guide-client", "terrain", "coulisses", "etude-de-cas", "actu")
+PILIERS = ("conseil", "outil", "guide-client", "terrain", "coulisses", "etude-de-cas", "actu", "saviez-vous", "humour")
+SOURCES_OBLIGATOIRES = ("actu", "saviez-vous")
 
 
 @dataclass
@@ -81,8 +82,12 @@ def verifier(post: Post, maintenant: datetime | None = None) -> list[str]:
         erreurs.append("aucun réseau : ajouter une section linkedin, instagram ou threads")
     if d.get("pilier") not in PILIERS:
         erreurs.append(f"pilier inconnu : « {d.get('pilier')} » (choix : {', '.join(PILIERS)})")
-    if d.get("pilier") == "actu" and not d.get("sources"):
-        erreurs.append("un post d'actualité doit citer ses sources (clé sources)")
+    if d.get("pilier") in SOURCES_OBLIGATOIRES and not d.get("sources"):
+        erreurs.append(f"un post « {d.get('pilier')} » doit citer ses sources (clé sources)")
+    for credit in d.get("credits", []):
+        manque = [k for k in ("fichier", "auteur", "licence", "lien") if not str(credit.get(k, "")).strip()]
+        if manque:
+            erreurs.append(f"crédit incomplet pour {credit.get('fichier', '?')} : manque {', '.join(manque)}")
 
     maintenant = maintenant or datetime.now(FUSEAU)
     en_attente = [r for r in RESEAUX if post.a_publier(r)]

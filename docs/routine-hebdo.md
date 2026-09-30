@@ -5,13 +5,23 @@ routine relit ce fichier à chaque fois.
 
 ## Objectif
 
-Une pull request « Semaine du JJ/MM » avec **3 posts** (lundi, mercredi, vendredi,
-8 h 30 heure du Bénin), prêts à publier, que Siméon valide en fusionnant.
+Une pull request « Semaine du JJ/MM » avec **3 posts principaux** (lundi, mercredi,
+vendredi, 8 h 30 heure du Bénin) sur les trois réseaux, et **2 posts propres à Threads**
+(mardi et jeudi, 12 h 30 : section `threads` seulement, texte court sans visuel),
+prêts à publier, que Siméon valide en fusionnant.
 
 La semaine préparée est celle qui commence **dans 8 jours** (le lundi d'après) :
 Siméon a toute la semaine pour valider. Si des posts sont déjà prévus cette semaine-là
 (dans `main` ou dans une PR ouverte), les garder et **compléter seulement ce qui manque**
-pour arriver à 3 posts ; si les 3 y sont déjà, ne rien produire et le dire.
+pour arriver à 3 posts principaux et 2 posts Threads ; si tout y est déjà, ne rien produire et le dire.
+
+## Créneaux réservés
+
+Ne jamais produire sur ces créneaux : ils sont préparés avec Siméon.
+
+| Date | Contenu |
+|---|---|
+| mer. 14 octobre 2026 | Étude de cas : la refonte du site de Layers-Tec (démarche, tests, choix) |
 
 ## Étapes
 

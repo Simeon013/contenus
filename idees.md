@@ -1,102 +1,108 @@
-# Idées de contenus
+# Banque d'idées
 
-Ligne éditoriale : **un dev web et mobile qui construit pour le terrain, à Cotonou.** Le ton, le rôle de chaque réseau et le mélange des contenus sont fixés dans `docs/ton.md`, qui prime sur ce fichier.
-Tout part de ce que tu fais vraiment (QuickEat, ICIBillet Scan, tes projets) : c'est ce qui te distingue des comptes qui recyclent des conseils génériques.
+Toutes les idées de contenus, rangées pour qu'on puisse y piocher. Le ton, le rôle de chaque réseau, le mélange et le rythme sont fixés dans `docs/ton.md`, qui prime sur ce fichier.
 
-Exemples visuels dans `exemples/`, regénérés par `python modeles/exemples.py`.
+Quand une idée est publiée, la cocher et noter la date.
 
-## Les 6 piliers
+---
 
-| Pilier | Pour qui | Pourquoi | Exemple fait |
-|---|---|---|---|
-| **Conseils de dev** | autres devs | crédibilité, partages | `01-post-conseil`, `03-code-astuce` |
-| **Guides pour clients** | entrepreneurs, restaurateurs, organisateurs | ceux qui te paient | `02-carrousel-*`, `05-story-sondage` |
-| **Réalité terrain** | tout le monde | ta différence : 3G, petits Android, soleil, salle pleine | `04-opinion`, `08-reel` |
-| **Coulisses / build in public** | tout le monde | confiance, suivi dans le temps | `06-story-coulisses`, `07-miniature` |
-| **Études de cas** | clients | preuve | `calendrier/2026-10-05-quickeat-etude-de-cas/` |
-| **Actu et moments** | tout le monde | être dans le fil au bon moment : sorties d'outils, décisions des plateformes, tech au Bénin, périodes de l'année | veille chaque dimanche (`docs/routine-hebdo.md`) |
+## 1. Le saviez-vous
 
-## Idées par format
+Des histoires vraies et surprenantes : inventions inattendues, origines d'outils, anecdotes de l'histoire du code, pas forcément liées à l'informatique. **Chaque fait se vérifie dans une source première avant publication** (l'entreprise, un office des brevets, un musée, une archive) ; sinon on ne publie pas.
 
-### Visuel unique (post)
-- Un statut, c'est un mot, pas juste une couleur *(fait)*
-- 44 px : la taille minimum d'un bouton, et pourquoi 52 px sur une tablette de serveur
-- Avant / après d'un écran que tu as refait
-- « Le bug de la semaine » : le symptôme, la cause, le correctif, en 3 blocs
-- Une citation « Mercenaire » : ta vision du métier en une phrase
+- [x] Le QR code, inventé en 1994 chez Denso pour suivre des pièces de voiture, l'idée venue d'une partie de go, et un brevet volontairement laissé libre *(5 oct. 2026)*
+- [ ] Le four à micro-ondes, né d'une barre chocolatée qui a fondu dans la poche d'un ingénieur radar (Percy Spencer, Raytheon)
+- [ ] Le « premier bug » informatique : un vrai papillon de nuit coincé dans un ordinateur en 1947 (le carnet de bord est conservé au Smithsonian)
+- [ ] Le Post-it : une colle ratée, trop faible, devenue un produit culte (3M)
+- [ ] Le Velcro, inspiré des fleurs de bardane accrochées aux poils d'un chien (George de Mestral)
+- [ ] Le Wi-Fi et la radioastronomie : une technique pensée pour détecter des trous noirs (CSIRO, Australie)
+- [ ] Pourquoi le symbole @ dans les adresses e-mail (Ray Tomlinson, 1971)
+- [ ] JavaScript, créé en une dizaine de jours en 1995
+- [ ] Python ne doit pas son nom au serpent, mais aux Monty Python
+- [ ] Bluetooth : le nom d'un roi viking, et son logo, ses initiales en runes
+- [ ] Le premier SMS : « Merry Christmas », en 1992
+- [ ] Le mot « robot » vient d'une pièce de théâtre tchèque de 1920
+- [ ] Le premier appareil photo numérique (Kodak, 1975) : 0,01 mégapixel et 23 secondes par photo
+- [ ] Le copier-coller, inventé par Larry Tesler
 
-### Carrousel
-- 5 questions à te poser avant de faire développer ton appli *(fait, 3 slides sur 7)*
-- Site web, appli mobile ou PWA : lequel pour ton business ?
-- Combien de temps prend vraiment une appli, étape par étape (sans chiffres de prix inventés)
-- Étude de cas ICIBillet Scan, sur le modèle de QuickEat
-- Ma stack en 2026, et pourquoi chaque outil
-- 7 erreurs que je vois sur les sites de restaurants à Cotonou
+**Formats :** carrousel de 4-5 slides sur LinkedIn et Instagram (accroche, contexte, déclic, suite, morale) ; version express de 2-3 posts sur Threads. Illustrations redessinées dans la DA, ou photos d'archives libres de droits avec crédit (voir `docs/ton.md`).
 
-### Code / astuce technique
-- Types générés depuis OpenAPI *(fait)*
-- Flutter : un retour sonore et une vibration pour valider un scan
-- Next.js : afficher une commande en temps réel sans recharger la page
-- Images WebP générées au build (ce que fait ton portfolio)
+## 2. Conseils, astuces, manières de faire
 
-### Opinion / débat (fait réagir en commentaires)
-- « Ça marche sur mon PC » *(fait)*
-- Le client n'a pas besoin d'une appli, il a besoin que ça marche
-- Une maquette validée vaut mieux qu'un cahier des charges de 40 pages
+- [x] Un statut, c'est un mot, pas juste une couleur *(12 oct. 2026)*
+- [x] Arrête d'écrire tes types d'API à la main (openapi-typescript) *(7 oct. 2026)*
+- [x] 3 réflexes mobile : petit Android, 3G, plein soleil *(9 oct. 2026)*
+- [ ] 44 px : la taille minimum d'un bouton, et pourquoi 52 px sur une tablette de serveur
+- [ ] Images WebP générées au build : un site deux fois plus léger
+- [ ] Flutter : un retour sonore et une vibration pour valider une action
+- [ ] Afficher des données en temps réel sans recharger la page
+- [ ] « Le bug de la semaine » : le symptôme, la cause, le correctif, en 3 blocs
+- [ ] Site web, appli mobile ou PWA : lequel pour ton business ?
+- [ ] 5 questions à te poser avant de faire développer ton appli *(visuels d'exemple faits)*
 
-### Stories (Instagram, WhatsApp, Facebook)
-- Sondage A/B : appli ou QR code *(fait)*, suivi de la réponse le lendemain
-- Coulisses : ce qui est sur mon écran cette semaine *(fait)*
+## 3. Actu, outils, liens
+
+Préparés chaque dimanche par la routine (veille des 7 derniers jours).
+- Une nouvelle version d'un outil (Next.js, Flutter, Laravel…) : ce qui change vraiment
+- Une décision de Google ou Meta qui touche les commerçants (WhatsApp Business, fiches Google)
+- Un outil gratuit à connaître, testé
+- Un événement tech au Bénin ; les moments de l'année (rentrée, fêtes, Vodun Days)
+
+## 4. Humour
+
+- « Ça marche sur mon PC. » *(visuel d'exemple fait)*
+- Les situations de dev que tout le monde reconnaît : le délestage juste avant de sauvegarder, le client qui veut « juste un petit changement », la 3G en réunion
+- Formats : mème dans la DA, post Threads d'une phrase, story
+
+## 5. Projets : raconter la démarche
+
+Pas « voici mon projet », mais pourquoi on l'a fait comme ça : le problème, les tests, les choix, expliqués simplement. Un projet au plus toutes les deux semaines.
+
+- [ ] **La refonte du site de Layers-Tec** : pourquoi la refonte, la démarche, les tests, les choix *(réservé le 14 oct. 2026 ; à préparer avec Siméon)*
+- [ ] **QuickEat**, raconté par sa démarche : une commande, trois allers-retours ; les choix techniques vulgarisés *(carrousel prêt dans `reserve/`)*
+- [ ] ICIBillet Scan : contrôler un billet en une seconde, même sans réseau
+- [ ] Les coulisses d'un projet en cours (SmartQueue)
+
+## 6. Projets de démonstration, de A à Z
+
+Tirés de ta liste Notion « Mes projets ». On construit, on raconte, on publie : chaque projet donne plusieurs posts (l'idée, les coulisses, la démo, le bilan).
+
+| Projet | Pourquoi il ferait un bon contenu |
+|---|---|
+| **Plateforme de micro-services façon quête** : les missions sont des primes, les prestataires des mercenaires, avec niveaux, compétences et guildes | colle parfaitement à ton personnage de « mercenaire du développement » ; un fil rouge sur plusieurs semaines |
+| Génération de factures et proformas normalisées | un vrai besoin des PME au Bénin ; démo utile |
+| Paiement du loyer à distance pour les locataires | un problème de terrain concret |
+| Apprentissage des langues locales | fort ancrage local, très partageable |
+| Apprendre le morse | petite démo ludique, rapide à faire |
+| Jeu à record unique (on valide son score et on le compare) | démo amusante, engageante |
+| Calendrier de l'avent avec une notification par jour | démo de saison (décembre) |
+| Recettes de cuisine avec suivi en direct et aide de l'IA | démo IA grand public |
+| Réseau social d'anecdotes anonymes | idée originale, à cadrer (modération) |
+| Documentation de tous les langages · gestion d'école · gestion d'entreprise · app de dons · app contre les addictions · plateforme d'applis mobiles · jeu d'échecs mythologique · site de Lux Optical · ton blog | projets plus longs, à choisir selon le temps disponible |
+
+## 7. Propositions de refonte (concepts)
+
+« Si je devais refaire le site de… », ou « si ce cinéma avait une appli, je la verrais comme ça ». Montre ton savoir-faire sur un cas réel, et peut ouvrir une conversation avec l'établissement.
+
+- **Pistes :** la base Notion « Prospects Entreprises - Opportunités Web » (cliniques, BTP, garages déjà repérés), des lieux connus au Bénin (cinéma, maquis, pharmacie, école).
+- **Règles :**
+  - toujours bienveillant : montrer ce qu'on améliore, jamais se moquer de l'existant ;
+  - annoncer clairement un **concept non sollicité**, sans lien avec l'établissement ;
+  - pas de faux chiffres ni de fausses promesses sur leur activité ;
+  - de préférence, envoyer d'abord le concept à l'établissement ; s'il n'aime pas, on anonymise ou on ne publie pas.
+- **Formats :** carrousel avant / après, reel de la maquette qui défile, et le post qui explique les 3 changements clés.
+
+## 8. Stories et formats courts (à la main)
+
+- Sondages (« appli ou QR code ? ») et suivi de la réponse le lendemain
+- « Sur mon écran cette semaine »
 - Quiz : « Qu'est-ce qui cloche sur cet écran ? »
-- Boîte à questions : « Pose-moi ta question sur ton projet d'appli »
-- Compte à rebours avant la mise en ligne d'un projet
+- Boîte à questions
 
-### Vidéo courte (Reels, TikTok, Shorts), 10 à 45 s
-- Texte animé sans voix : 3 réflexes mobile *(fait, `08-reel.mp4`)*
-- Enregistrement d'écran accéléré : une fonctionnalité de zéro à fini
-- POV : « le serveur reçoit la commande de la table 12 » (démo produit filmée en vrai, dans un resto pilote)
-- Face caméra : « Une question qu'on me pose tout le temps… »
-- Avant / après avec une transition glitch
+---
 
-### Vidéo longue / miniature (YouTube, LinkedIn)
-- « J'ai codé le suivi de commande » *(miniature faite)* : un build commenté de 8 à 12 min
-- Revue de site : j'améliore le site d'un commerce de Cotonou en direct (avec son accord)
-
-### Actu et astuces du moment
-- Une nouvelle version de Next.js ou de Flutter : ce qui change vraiment pour un projet en cours
-- Une décision de Meta ou Google qui touche les commerçants (WhatsApp Business, fiches Google…)
-- Un événement tech à Cotonou : ce que j'en retiens
-- Les moments de l'année : « ton site est-il prêt pour les commandes de fin d'année ? », la rentrée, les Vodun Days
-- Règle : source première citée, angle « ce que ça change pour toi », au plus un par semaine sauf urgence
-
-### Texte seul (LinkedIn, fil X / Threads)
-- Récit : le jour où un bout de papier perdu a fait naître QuickEat
-- Leçon : ce que j'ai appris en livrant une appli utilisée debout et pressé
-- Fil de 6 tweets : le contrat d'API expliqué simplement
-
-## Rythme proposé (tenable seul)
-
-| Jour | Format | Pilier |
-|---|---|---|
-| Lundi | carrousel | guide client ou étude de cas |
-| Mercredi | visuel ou code | conseil dev |
-| Vendredi | reel | réalité terrain ou coulisses |
-| 2 à 3 fois par semaine | stories | sondage, coulisses, questions |
-
-Une idée se décline en plusieurs formats : un carrousel donne un reel, deux stories et un post texte.
-
-## Le glitch : l'identité, sans gêner la lecture
-
-Appliqué automatiquement par `outils/content_kit.py` :
-
-- **Captures et texte courant protégés.** Une déchirure qui les croise passe derrière : l'image démonstrative et le texte restent nets.
-- **Les titres portent le glitch.** Dédoublement violet partout, et sur le titre principal une tranche recopiée en vert qui glisse sur le haut des lettres. Les lettres restent entières.
-- **Une capture se glitche par son cadre** (dédoublé vert / violet), jamais par l'image.
-- **Deux ou trois déchirures par visuel**, dans les zones vides, sur le globe ou derrière une capture.
-- **En vidéo**, le glitch fort se limite aux transitions (0,2 s) : pendant la lecture, le texte est stable.
-
-## Règles
-
-- Ne dire que ce que les produits font aujourd'hui (règle de l'étude de cas du portfolio, `src/data/case-studies.ts`).
-- Pas de chiffres inventés : ni clients, ni prix, ni statistiques sans source.
-- Toujours finir par une action : enregistrer, commenter, répondre au sondage, aller voir l'étude de cas.
+## Règles communes
+- Ne dire des produits que ce qu'ils font aujourd'hui.
+- Aucun chiffre sans source.
+- Toujours finir par une action : enregistrer, commenter, répondre, aller voir.
+- Le glitch : l'identité, sans gêner la lecture (règles dans `outils/content_kit.py`).
