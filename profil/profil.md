@@ -5,14 +5,34 @@ Elle vient du portfolio (« des projets où l'on part d'un vrai problème […] 
 
 Tous les faits viennent du portfolio : rien d'inventé. Corrige ce qui ne te ressemble pas.
 
-Visuels : `profil/visuels/` (régénérer : `python modeles/profil.py`).
+Visuels : `profil/visuels/` (régénérer : `python modeles/profil.py`) et `profil/logo/` (`python modeles/logo.py`).
+
+---
+
+## Logo
+
+Le globe du site, centré sur Cotonou, avec le monogramme `SD_` : tes initiales et le curseur du terminal. Régénérer : `python modeles/logo.py`.
+
+| Fichier | Usage |
+|---|---|
+| `logo/avatar.png` | **à téléverser** sur LinkedIn, Instagram et Threads |
+| `logo/avatar-glitch.png` | grands formats seulement (visuels, vidéo) |
+| `logo/monogramme.png` | `SD_` sans globe, pour les très petits formats |
+| `logo/favicon.ico` | icône d'onglet (16, 32, 48 px), si on l'adopte pour le site |
+
+`</SD>` reste la **signature** là où il y a de la place : site, bannière, en-tête des visuels.
+
+**Pourquoi ces choix (mesurés, pas au jugé) :**
+- **Une seule image pour toutes les tailles.** Les réseaux affichent le même fichier sur la page de profil et à 32 px dans les commentaires. L'avatar garde donc seulement le glitch qui reste lisible en petit : le décalage violet derrière les lettres, et une déchirure sur le globe, jamais sur les lettres.
+- **`SD_` plutôt que `</SD>`.** Dans un avatar de 32 px, les lettres de `SD_` font 7,3 px de haut et le D reste distinct du O. Avec `<SD>`, elles tombent à 5,9 px, avec `</SD>` à 5,2 px, et le D se confond avec le O : on lirait « SO ».
+- **Chakra Petch 700.** Testée contre 7 autres polices sur les confusions D/O et S/5 à la taille de l'avatar. Orbitron et Rajdhani confondent D et O ; Tektur confond S et 5 (« 5D ») ; Chakra Petch passe les deux, et c'est déjà la police du site.
 
 ---
 
 ## LinkedIn
 
 ### Photo
-Ton visage, net et bien éclairé, fond simple, cadré épaules et tête. Pas de logo ni d'avatar : sur LinkedIn, un visage inspire confiance.
+Le logo `logo/avatar.png` (voir la section Logo). Pas de photo : c'est ton choix, et le logo est le même sur les trois réseaux.
 
 ### Bannière
 `visuels/banniere-linkedin.png` (1584 × 396). Le texte est à droite : la photo de profil recouvre le bas à gauche.
@@ -126,7 +146,7 @@ Laravel · Flutter · Next.js · FastAPI · Développement d'applications mobile
 ## Instagram
 
 ### Photo
-La même que sur LinkedIn : on doit te reconnaître d'un réseau à l'autre.
+`logo/avatar.png`, la même que sur LinkedIn et Threads : on te reconnaît d'un réseau à l'autre.
 
 ### Nom (64 caractères, pris en compte par la recherche)
 ```
