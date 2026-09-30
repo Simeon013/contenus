@@ -15,14 +15,15 @@ pour arriver à 3 posts ; si les 3 y sont déjà, ne rien produire et le dire.
 
 ## Étapes
 
-1. **Lire** `idees.md` (piliers, idées, règles), `calendrier/` (ce qui est déjà
-   parti ou prévu : ne pas répéter un sujet des 6 dernières semaines).
+1. **Lire** `docs/ton.md` (ton, rôle de chaque réseau, mélange de contenus : **il prime
+   sur tout le reste**), `idees.md` (idées, règles) et `calendrier/` (ce qui est déjà
+   parti ou prévu : ne pas répéter un sujet des 6 dernières semaines, et respecter
+   le mélange, notamment **un post sur un projet au plus toutes les deux semaines**).
 2. **Veille** (voir plus bas) : retenir au plus **un** sujet d'actualité, et seulement
    s'il vaut vraiment un post.
-3. **Choisir** 3 sujets de piliers différents. Répartition type :
-   - lundi : carrousel (guide client ou étude de cas) ;
-   - mercredi : visuel ou astuce de code (conseil dev) ;
-   - vendredi : reel (réalité terrain ou coulisses).
+3. **Choisir** 3 sujets de types différents, selon le mélange de `docs/ton.md`
+   (conseil, actu ou outil, histoire, humour, projet). Varier les formats sur la
+   semaine : un carrousel, un visuel ou une astuce de code, un reel ou un texte.
    Un sujet d'actualité remplace le post du jour qui lui ressemble le plus.
 4. **Produire** chaque post dans `calendrier/AAAA-MM-JJ-sujet/` :
    - les visuels avec `outils/content_kit.py`, dans un modèle de `modeles/`

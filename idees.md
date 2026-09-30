@@ -1,6 +1,6 @@
 # Idées de contenus
 
-Ligne éditoriale : **un dev web et mobile qui construit pour le terrain, à Cotonou.**
+Ligne éditoriale : **un dev web et mobile qui construit pour le terrain, à Cotonou.** Le ton, le rôle de chaque réseau et le mélange des contenus sont fixés dans `docs/ton.md`, qui prime sur ce fichier.
 Tout part de ce que tu fais vraiment (QuickEat, ICIBillet Scan, tes projets) : c'est ce qui te distingue des comptes qui recyclent des conseils génériques.
 
 Exemples visuels dans `exemples/`, regénérés par `python modeles/exemples.py`.
