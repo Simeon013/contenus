@@ -2,6 +2,9 @@
 # note le résultat dans leur publie.yml, et ouvre une issue en cas d'échec.
 name: Publier
 
+# GitHub ne garantit pas l'heure des tâches planifiées (en pratique : toutes les 4 à 7 h).
+# L'heure exacte est donnée par une routine Claude qui lance ce workflow (essai: false)
+# à 8 h 16 et 12 h 16 en semaine ; la planification ci-dessous reste en secours.
 on:
   schedule:
     - cron: '23 * * * *'
@@ -25,7 +28,11 @@ jobs:
   publier:
     runs-on: ubuntu-latest
     steps:
+      # Toujours le dernier état de main : une exécution mise en attente doit voir
+      # les publie.yml notés par la précédente, sinon un post partirait deux fois.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -55,7 +62,8 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Noter les posts publiés"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
 
       - name: Signaler l'échec
