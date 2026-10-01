@@ -79,3 +79,23 @@ Dans **Variables** (pas Secrets) :
 | `INSTAGRAM_VERSION` | `v23.0` | idem pour Meta, environ deux ans |
 | `THREADS_VERSION` | `v1.0` | si Meta publie une nouvelle version de l'API Threads |
 | `SUPABASE_BUCKET` | `contenus` | si le bucket porte un autre nom |
+
+## Heure exacte (Supabase pg_cron)
+
+GitHub ne lance pas les tâches planifiées à l'heure : en pratique toutes les 4 à 7 h.
+Supabase lance donc le workflow « Publier » à 8 h 16 et 12 h 16 (heure du Bénin, du lundi
+au vendredi) par l'API GitHub, avec un jeton qui n'a que le droit « Actions ».
+
+1. **Jeton GitHub** : GitHub › photo › Settings › Developer settings › Personal access
+   tokens › Fine-grained tokens › Generate new token. Nom : `Déclencheur publication`.
+   Expiration : 1 an (noter la date). Repository access : *Only select repositories* ›
+   `contenus`. Permissions › Repository permissions › **Actions : Read and write**.
+   Generate, copier le jeton (il ne se réaffiche pas).
+2. **Supabase** : projet des contenus › SQL Editor › New query, coller le script
+   `outils/heure_exacte.sql` en remplaçant `COLLE_TON_JETON_ICI` par le jeton, puis Run.
+   Le jeton est rangé dans le coffre (Vault) de Supabase, pas dans le dépôt.
+3. Vérifier : Actions › Publier doit montrer une exécution « workflow_dispatch » après
+   le test du script (rien n'est publié tant qu'aucun post n'est à l'heure).
+
+Pour changer d'heure : `select cron.alter_job(...)`, ou supprimer les tâches avec
+`select cron.unschedule('publier-8h16');` puis relancer le script. Heures en UTC (Bénin = UTC+1).

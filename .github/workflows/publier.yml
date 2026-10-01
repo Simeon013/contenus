@@ -3,8 +3,9 @@
 name: Publier
 
 # GitHub ne garantit pas l'heure des tâches planifiées (en pratique : toutes les 4 à 7 h).
-# L'heure exacte est donnée par une routine Claude qui lance ce workflow (essai: false)
-# à 8 h 16 et 12 h 16 en semaine ; la planification ci-dessous reste en secours.
+# L'heure exacte est donnée par Supabase (pg_cron) qui lance ce workflow (essai: false)
+# à 8 h 16 et 12 h 16 en semaine : voir docs/installation.md, « Heure exacte ».
+# La planification ci-dessous reste en secours.
 on:
   schedule:
     - cron: '23 * * * *'
