@@ -1,9 +1,12 @@
 """Illustration animée : comment ton téléphone lit un QR code, en 6 étapes.
 
-    python modeles/anim_qr_lecture.py            # la vidéo
-    python modeles/anim_qr_lecture.py apercu     # 7 images fixes, une par étape
+    python modeles/anim_qr_lecture.py            # les deux vidéos
+    python modeles/anim_qr_lecture.py apercu     # 7 images fixes par format, une par étape
 
-Sortie : reserve/anim-qr-lecture/qr-lecture.mp4 (1080 × 1350, 20,5 s, sans son).
+Sortie dans calendrier/2026-10-19-qr-lecture/ (20,5 s, piste son muette) :
+qr-lecture-4x5.mp4 (1080 × 1350, LinkedIn) et qr-lecture-9x16.mp4 (1080 × 1920, reel
+Instagram et Threads ; titre et code dans la zone centrale 3:4 de la grille Instagram,
+rien d'important dans le bas, caché par l'interface des reels).
 
 Le QR code est un vrai code (version 4, correction H) vers le portfolio ; l'ordre de lecture
 en zigzag, les motifs repères, d'alignement et de synchronisation sont ceux de la norme
@@ -24,8 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 from animation import FPS, adoucir, brouiller, video  # noqa: E402
 from content_kit import BLACK, FAINT, GREEN, MUTED, ROOT, TEXT, VIOLET, WHITE, Canvas  # noqa: E402
 
-OUT = ROOT / "reserve" / "anim-qr-lecture"
-W, H = 1080, 1350
+OUT = ROOT / "calendrier" / "2026-10-19-qr-lecture"
 URL = "https://simeon013.github.io"
 
 # --- le code et sa structure -------------------------------------------------
@@ -62,11 +64,27 @@ TACHE = (13, 13, 21, 22)  # lignes 13-20, colonnes 13-21 : une zone de données
 MOD = 30  # taille d'une case dans le calque, en pixels du rendu (échelle 2)
 MARGE = 2  # zone blanche autour du code, en cases
 COTE = (N + 2 * MARGE) * MOD
-TAILLE = 540  # côté du code à l'écran, en pixels finaux
-CX, CY = W / 2, 690
-PLAT = [(CX - TAILLE / 2, CY - TAILLE / 2), (CX + TAILLE / 2, CY - TAILLE / 2),
-        (CX + TAILLE / 2, CY + TAILLE / 2), (CX - TAILLE / 2, CY + TAILLE / 2)]
-BIAIS = [(CX - 230, CY - 250), (CX + 290, CY - 205), (CX + 250, CY + 285), (CX - 285, CY + 235)]
+# Mise en page par format : position du code (centre, côté), du titre, de la légende,
+# de la ligne d'info (bits, « toujours lisible ») et bande où tombent les déchirures.
+FORMATS = {
+    "4x5": dict(W=1080, H=1350, tag=150, titre=200, titre_px=56, cy=690, taille=540, legende=1030, info=990, dechirures=(360, 1000), nom_px=40, texte_px=25, info_px=22),
+    "9x16": dict(W=1080, H=1920, tag=280, titre=330, titre_px=64, cy=930, taille=640, legende=1340, info=1290, dechirures=(500, 1450), nom_px=46, texte_px=30, info_px=26),
+}
+
+
+def regler(nom):
+    """Choisit le format : toutes les fonctions de dessin lisent ces valeurs."""
+    global F, W, H, CX, CY, TAILLE, PLAT, BIAIS
+    F = FORMATS[nom]
+    W, H, CY, TAILLE = F["W"], F["H"], F["cy"], F["taille"]
+    CX = W / 2
+    PLAT = [(CX - TAILLE / 2, CY - TAILLE / 2), (CX + TAILLE / 2, CY - TAILLE / 2),
+            (CX + TAILLE / 2, CY + TAILLE / 2), (CX - TAILLE / 2, CY + TAILLE / 2)]
+    k = TAILLE / 540  # le biais est dessiné pour un code de 540 px
+    BIAIS = [(CX - 230 * k, CY - 250 * k), (CX + 290 * k, CY - 205 * k), (CX + 250 * k, CY + 285 * k), (CX - 285 * k, CY + 235 * k)]
+
+
+regler("4x5")
 
 ETAPES = [
     ("Repérer", "Les 3 grands carrés des coins disent où est le code, sa taille et dans quel sens il est."),
@@ -199,8 +217,8 @@ def image(t):
     i = int(t * FPS)
     c = Canvas(W, H)
     c.header(70, "COMMENT ÇA MARCHE", f"{etape:02d}/06" if etape else "")
-    c.tag((c.m, 150), "comment_ça_marche")
-    c.para((c.m, 200), "Comment ton téléphone lit un\u00a0QR\u00a0code", c.display(56), fill=WHITE,
+    c.tag((c.m, F["tag"]), "comment_ça_marche")
+    c.para((c.m, F["titre"]), "Comment ton téléphone lit un\u00a0QR\u00a0code", c.display(F["titre_px"]), fill=WHITE,
            leading=1.1, glitch=True, slice=0, width=W - 2 * c.m)
 
     if etape < 2:
@@ -211,7 +229,7 @@ def image(t):
         quad = PLAT
     poser(c, calque(etape, u, t), quad)
 
-    y = 1030
+    y = F["legende"]
     if etape == 0:
         c.para((c.m, y + 20), "Ce que fait ton téléphone en un instant, étape\u00a0par\u00a0étape.", c.display(36, 500),
                fill=TEXT, leading=1.25, width=W - 2 * c.m)
@@ -219,16 +237,16 @@ def image(t):
         nom, detail = ETAPES[etape - 1]
         p = u / 0.5
         c.text((c.m, y), f"0{etape}", c.display(48), VIOLET)
-        c.text((c.m + 96, y + 4), brouiller(nom, p, i), c.display(40), WHITE)
-        c.para((c.m + 96, y + 64), brouiller(detail, p * 0.8, i + 1), c.mono(25), width=W - 2 * c.m - 96, fill=TEXT)
+        c.text((c.m + 96, y + 4), brouiller(nom, p, i), c.display(F["nom_px"]), WHITE)
+        c.para((c.m + 96, y + 20 + F["nom_px"] * 1.1), brouiller(detail, p * 0.8, i + 1), c.mono(F["texte_px"]), width=W - 2 * c.m - 96, fill=TEXT)
         if etape == 4:
             n = int(adoucir((u - 0.2) / 2.6) * len(ORDRE))
             bits = "".join("1" if M[r, cc] else "0" for r, cc in ORDRE[max(0, n - 32):n])
             bits = " ".join(bits[k:k + 8] for k in range(0, len(bits), 8))
-            c.text((W / 2, 990), bits, c.mono(22), MUTED, anchor="mm")
+            c.text((W / 2, F["info"]), bits, c.mono(F["info_px"]), MUTED, anchor="mm")
         if etape == 5 and u >= 2.3:
-            c.check(W / 2 - 110, 978, 20)
-            c.text((W / 2 - 80, 990), "toujours lisible", c.mono(22, 500), GREEN, anchor="lm")
+            c.check(W / 2 - 110, F["info"] - 12, 20)
+            c.text((W / 2 - 80, F["info"]), "toujours lisible", c.mono(F["info_px"], 500), GREEN, anchor="lm")
         if etape == 6:
             c.box(CX - 250, CY - 50, CX + 250, CY + 50, outline=GREEN, fill=(3, 16, 10))
             c.glitch((CX, CY), "simeon013.github.io", c.display(44), fill=GREEN, anchor="mm")
@@ -239,7 +257,7 @@ def image(t):
             rnd = random.Random(i)
             c.protected.clear()
             for _ in range(4):
-                c.tear(rnd.randint(360, 1000), rnd.randint(12, 48), rnd.randint(-50, 50),
+                c.tear(rnd.randint(*F["dechirures"]), rnd.randint(12, 48), rnd.randint(-50, 50),
                        color=rnd.choice([VIOLET, GREEN]), alpha=0.3)
     c.footer(H - 70, right="enregistre pour plus tard")
     return c.render()
@@ -259,10 +277,11 @@ def verifier_tache():
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     verifier_tache()
-    if sys.argv[1:] == ["apercu"]:
-        for k, t in enumerate([0] + [d + 2.4 for d in DEBUTS]):
-            image(t).save(OUT / f"apercu-{k}.png")
-        print(f"aperçus dans {OUT.relative_to(ROOT)}")
-    else:
-        video(image, DUREE, OUT / "qr-lecture.mp4")
-        print(f"{(OUT / 'qr-lecture.mp4').relative_to(ROOT)} ({DUREE} s)")
+    for nom in FORMATS:
+        regler(nom)
+        if sys.argv[1:] == ["apercu"]:
+            for k, t in enumerate([0] + [d + 2.4 for d in DEBUTS]):
+                image(t).save(OUT / f"apercu-{nom}-{k}.png")
+        else:
+            video(image, DUREE, OUT / f"qr-lecture-{nom}.mp4")
+            print(f"{(OUT / f'qr-lecture-{nom}.mp4').relative_to(ROOT)} ({DUREE} s)")
