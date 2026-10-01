@@ -6,8 +6,8 @@ routine relit ce fichier à chaque fois.
 ## Objectif
 
 Une pull request « Semaine du JJ/MM » avec **3 posts principaux** (lundi, mercredi,
-vendredi, 8 h 30 heure du Bénin) sur les trois réseaux, et **2 posts propres à Threads**
-(mardi et jeudi, 12 h 30 : section `threads` seulement, texte court sans visuel),
+vendredi, 8 h 15 heure du Bénin) sur les trois réseaux, et **2 posts propres à Threads**
+(mardi et jeudi, 12 h 15 : section `threads` seulement, texte court sans visuel),
 prêts à publier, que Siméon valide en fusionnant.
 
 La semaine préparée est celle qui commence **dans 8 jours** (le lundi d'après) :

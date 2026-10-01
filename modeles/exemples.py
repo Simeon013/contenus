@@ -29,7 +29,7 @@ def post_conseil():
     c = Canvas(1080, 1350)
     c.header(70, "CONSEIL UX · 01")
     c.tag((c.m, 170), "conseil")
-    y = c.para((c.m, 226), "Un statut, c’est un mot. Pas juste une couleur.", c.display(70), fill=WHITE, leading=1.12, glitch=True, slice=0)
+    y = c.para((c.m, 226), "Un statut, c’est un mot.\nPas juste une couleur.", c.display(70), fill=WHITE, leading=1.12, glitch=True, slice=0)
 
     y += 50
     half = (c.w - 2 * c.m - 30) / 2
@@ -51,7 +51,7 @@ def post_conseil():
                 yy += 74
     y += 410
     y = c.para((c.m, y), "Environ 1 homme sur 12 distingue mal certaines couleurs. Et en plein service, personne n’a le temps de deviner.", c.mono(27), fill=TEXT)
-    c.para((c.m, y + 20), "Mets les deux : la couleur pour repérer, le mot pour agir.", c.mono(27, 500), fill=GREEN)
+    c.para((c.m, y + 20), "Mets les deux : la couleur pour repérer,\nle mot pour agir.", c.mono(27, 500), fill=GREEN)
     c.tear(640, 16, -24)
     c.tear(1150, 22, 30, color=GREEN, alpha=0.2)
     c.footer(1280, right="enregistre ce post")
