@@ -144,8 +144,8 @@ def tester(c):
 
 
 def resultat(c):
-    c.globe(W - 130, 1060, 250)
-    c.tear(990, 22, -30)
+    c.globe(W - 190, 930, 210)  # au-dessus du pied de page
+    c.tear(880, 22, -30)
     c.tag((c.m, 170), "le_résultat")
     y = c.para((c.m, 226), "Un site rapide, sûr, et qui dit vrai.", c.display(72),
                fill=WHITE, leading=1.1, glitch=True, slice=1)

@@ -46,7 +46,10 @@ def video(image, duree, sortie, fps=FPS):
     w, h = premiere.size
     proc = subprocess.Popen(
         [exe, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-",
-         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "slow", "-movflags", "+faststart", str(sortie)],
+         # piste son muette : certains réseaux refusent ou traitent mal une vidéo sans audio
+         "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest", "-map", "0:v", "-map", "1:a",
+         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "slow",
+         "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(sortie)],
         stdin=subprocess.PIPE,
     )
     proc.stdin.write(premiere.tobytes())
