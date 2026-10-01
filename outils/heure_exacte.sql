@@ -1,4 +1,4 @@
--- Lance le workflow « Publier » à l'heure exacte (voir docs/installation.md, « Heure exacte »).
+-- Lance le workflow « Publier » dans les créneaux de publication (docs/installation.md, « Heure de publication »).
 -- À coller dans Supabase › SQL Editor, après avoir remplacé COLLE_TON_JETON_ICI.
 
 create extension if not exists pg_cron;
@@ -31,9 +31,11 @@ begin
 end;
 $$;
 
--- Heures en UTC : 7 h 16 et 11 h 16 UTC = 8 h 16 et 12 h 16 au Bénin, du lundi au vendredi.
-select cron.schedule('publier-8h16', '16 7 * * 1-5', 'select prive.declencher_publication()');
-select cron.schedule('publier-12h16', '16 11 * * 1-5', 'select prive.declencher_publication()');
+-- Toutes les 10 minutes dans les créneaux, du lundi au vendredi. Heures en UTC (Bénin = UTC+1) :
+--   6 h-8 h 50 UTC  = 7 h-9 h 50 au Bénin (posts du matin, heure tirée entre 7 h 30 et 9 h 45)
+--   11 h-12 h 50 UTC = 12 h-13 h 50 au Bénin (posts Threads, heure tirée entre 12 h et 13 h 45)
+select cron.schedule('publier-matin', '*/10 6-8 * * 1-5', 'select prive.declencher_publication()');
+select cron.schedule('publier-midi', '*/10 11-12 * * 1-5', 'select prive.declencher_publication()');
 
 -- Test immédiat : lance le workflow une fois (rien ne part si aucun post n'est à l'heure).
 select prive.declencher_publication();

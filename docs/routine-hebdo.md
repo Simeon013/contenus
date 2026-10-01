@@ -6,9 +6,12 @@ routine relit ce fichier à chaque fois.
 ## Objectif
 
 Une pull request « Semaine du JJ/MM » avec **3 posts principaux** (lundi, mercredi,
-vendredi, 8 h 15 heure du Bénin) sur les trois réseaux, et **2 posts propres à Threads**
-(mardi et jeudi, 12 h 15 : section `threads` seulement, texte court sans visuel),
-prêts à publier, que Siméon valide en fusionnant.
+vendredi, à une heure tirée au hasard entre 7 h 30 et 9 h 45, heure du Bénin) sur les trois
+réseaux, et **2 posts propres à Threads** (mardi et jeudi, entre 12 h et 13 h 45 : section
+`threads` seulement, texte court sans visuel). L'heure change chaque jour, jamais une heure
+ronde (:00, :30) : la publication doit avoir l'air faite à la main. Hors de ces créneaux,
+rien ne part à l'heure : Supabase ne lance la publication que dans ces créneaux, toutes les
+10 minutes. Le tout prêt à publier, que Siméon valide en fusionnant.
 
 La semaine préparée est celle qui commence **dans 8 jours** (le lundi d'après) :
 Siméon a toute la semaine pour valider. Si des posts sont déjà prévus cette semaine-là

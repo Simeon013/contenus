@@ -21,7 +21,7 @@ Un post urgent (actualité, astuce du moment) suit le même chemin, en plus cour
 Un dossier par post dans `calendrier/`, nommé `AAAA-MM-JJ-sujet`, avec ses fichiers et un `post.yml` :
 
 ```yaml
-date: 2026-10-05 08:15          # heure du Bénin (part à la vérification de :23 qui suit)
+date: 2026-10-05 08:41          # heure du Bénin, tirée au hasard dans le créneau (7 h 30-9 h 45 ou 12 h-13 h 45)
 titre: QuickEat, étude de cas   # pour s'y retrouver, jamais publié
 pilier: etude-de-cas            # conseil | guide-client | terrain | coulisses | etude-de-cas | actu
 sources: []                     # obligatoire pour « actu » : liens vérifiés

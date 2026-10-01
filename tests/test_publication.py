@@ -71,6 +71,9 @@ class FausseAPI:
         return Reponse()
 
 
+DE_NUIT = publier.de_nuit  # la vraie fonction, remplacée dans les autres tests
+
+
 class TestPublication(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
@@ -84,6 +87,7 @@ class TestPublication(unittest.TestCase):
             mock.patch("requests.get", lambda url, **kw: self.api("GET", url, **kw)),
             mock.patch("requests.post", lambda url, **kw: self.api("POST", url, **kw)),
             mock.patch("requests.put", lambda url, **kw: self.api("PUT", url, **kw)),
+            mock.patch.object(publier, "de_nuit", lambda moment: False),  # tests lancés à toute heure
         ]
         for p in self.patches:
             p.start()
@@ -140,6 +144,20 @@ class TestPublication(unittest.TestCase):
         self.assertFalse((d / "publie.yml").exists())
         self.assertIn("p3", publier.RAPPORT.read_text())
         self.assertNotIn("p2", publier.RAPPORT.read_text())
+
+    def test_pas_de_publication_la_nuit(self):
+        passe = datetime.now(posts.FUSEAU) - timedelta(minutes=1)
+        d = self.post("p4", passe, linkedin={"texte": "la nuit"})
+        with mock.patch.object(publier, "de_nuit", lambda moment: True):
+            self.assertEqual(publier.cmd_publier(self.args()), 0)
+        self.assertEqual(self.api.appels, [])
+        self.assertFalse((d / "publie.yml").exists())
+        self.assertIn("attend le matin", publier.RAPPORT.read_text())
+
+    def test_heures_de_nuit(self):
+        jour = datetime(2026, 10, 5, tzinfo=posts.FUSEAU)
+        nuit = [h for h in range(24) if DE_NUIT(jour.replace(hour=h))]
+        self.assertEqual(nuit, [0, 1, 2, 3, 4, 5, 6, 22, 23])
 
     def test_echec_d_un_reseau_n_empeche_pas_l_autre(self):
         passe = datetime.now(posts.FUSEAU) - timedelta(minutes=1)
