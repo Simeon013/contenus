@@ -68,8 +68,10 @@ _fonts: dict = {}
 
 
 class Canvas:
-    def __init__(self, w: int, h: int, s: int = 2, margin: int = 84):
-        self.w, self.h, self.s, self.m = w, h, s, margin
+    def __init__(self, w: int, h: int, s: int = 2, margin: int = 84, sortie: int = 1):
+        """`sortie` : facteur de la taille du fichier final (2 = deux fois plus de pixels,
+        pour les écrans haute densité ; dessiner alors avec s >= 2 * sortie)."""
+        self.w, self.h, self.s, self.m, self.sortie = w, h, s, margin, sortie
         self.img = Image.new("RGB", (w * s, h * s), BLACK)
         self.d = ImageDraw.Draw(self.img)
         self.protected: list = []  # zones que les déchirures contournent
@@ -332,7 +334,8 @@ class Canvas:
 
     def render(self) -> Image.Image:
         self._apply_tears()
-        return self.img if self.s == 1 else self.img.resize((self.w, self.h), Image.LANCZOS)
+        taille = (self.w * self.sortie, self.h * self.sortie)
+        return self.img if self.img.size == taille else self.img.resize(taille, Image.LANCZOS)
 
     def save(self, path: Path):
         path.parent.mkdir(parents=True, exist_ok=True)
