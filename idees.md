@@ -58,7 +58,9 @@ Préparés chaque dimanche par la routine (veille des 7 derniers jours).
 
 Pas « voici mon projet », mais pourquoi on l'a fait comme ça : le problème, les tests, les choix, expliqués simplement. Un projet au plus toutes les deux semaines.
 
-- [ ] **La refonte du site de Layers-Tec** : pourquoi la refonte, la démarche, les tests, les choix *(réservé le 14 oct. 2026 ; à préparer avec Siméon)*
+- [x] **La refonte du site de Layers-Tec** : pourquoi la refonte, la démarche, les tests, les choix *(14 oct. 2026)*
+- [ ] Le blog automatique de Layers-Tec : trois brouillons par semaine tirés de l'actualité, relus par une seconde IA avant d'arriver chez un humain (histoire à raconter, sans jargon)
+- [ ] La lettre mensuelle de Layers-Tec : pourquoi on a coupé une liste de 2 023 adresses remplie par des robots
 - [ ] **QuickEat**, raconté par sa démarche : une commande, trois allers-retours ; les choix techniques vulgarisés *(carrousel prêt dans `reserve/`)*
 - [ ] ICIBillet Scan : contrôler un billet en une seconde, même sans réseau
 - [ ] Les coulisses d'un projet en cours (SmartQueue)
@@ -98,6 +100,19 @@ Tirés de ta liste Notion « Mes projets ». On construit, on raconte, on publie
 - « Sur mon écran cette semaine »
 - Quiz : « Qu'est-ce qui cloche sur cet écran ? »
 - Boîte à questions
+
+## 9. Illustrations animées (expliquer en montrant)
+
+Un schéma dans la DA qui s'anime, étape par étape. Marche seul (reel) ou en ouverture d'un carrousel. Règles dans `docs/ton.md` (Animations).
+
+- [ ] Comment ton téléphone lit un QR code : les 3 carrés repères, puis la lecture case par case
+- [ ] Pourquoi un site est lent : les fichiers qui voyagent un par un jusqu'au téléphone, en 3G (avant / après Layers-Tec)
+- [ ] Ce qui se passe quand tu tapes une adresse web : le nom, l'annuaire (DNS), le serveur, la page
+- [ ] Pourquoi on ne garde jamais ton mot de passe en clair : le hachoir (hachage)
+- [ ] Une commande QuickEat : de la table à la cuisine, puis au serveur, en temps réel
+- [ ] Le Wi-Fi expliqué avec des vagues : pourquoi les murs et le micro-ondes le gênent
+- [ ] Le morse lettre par lettre (pour accompagner le projet de démonstration)
+- [ ] Une sauvegarde 3-2-1 : 3 copies, 2 supports, 1 ailleurs (en écho à la blague du délestage)
 
 ---
 

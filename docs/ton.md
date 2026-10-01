@@ -80,3 +80,16 @@ médias qu'on n'a pas créés, **seulement** s'ils sont réutilisables :
   ou on met le lien.
 - Dans le `post.yml`, la clé `credits:` liste chaque média externe : fichier, auteur,
   licence, lien.
+
+## Animations
+
+De temps à autre (environ un post sur quatre), une animation plutôt qu'une image fixe. Deux sortes :
+
+1. **Les illustrations animées qui expliquent** (la plus utile) : un schéma dessiné dans la DA qui s'anime pour montrer comment une chose marche. Exemples : un QR code qui se dessine puis se lit, les fichiers d'une page web qui voyagent jusqu'au téléphone, un mot de passe qui passe dans le hachoir, une commande qui va de la table à la cuisine. Idées rangées dans `idees.md` (section 9).
+2. **Le texte animé** : un chiffre qui fond, un titre qui se révèle en brouillage, une liste qui s'écrit. Exemple : `modeles/anim_layers_tec.py`.
+
+Outils : `outils/animation.py` (rendu image par image, encodage MP4) avec les formes de `content_kit.py`.
+- 6 à 20 s pour une explication, 5 à 8 s pour du texte animé ; sans son (le texte porte le message) ; MP4 1080 × 1350 (fil) ou 1080 × 1920 (reel, story).
+- La première image se lit seule : c'est la miniature.
+- Une étape à la fois ; chaque étape reste immobile assez longtemps pour être lue ; le glitch fort ne dure que 0,15 s, aux transitions.
+- Instagram : reel, ou première slide d'un carrousel ; Threads : vidéo ; LinkedIn : vidéo pour un post seul (un carrousel PDF ne peut pas contenir de vidéo).

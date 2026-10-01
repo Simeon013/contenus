@@ -1,0 +1,53 @@
+date: 2026-10-14 09:44
+titre: Étude de cas — la refonte du site de Layers-Tec
+pilier: etude-de-cas
+sources:
+  - historique du dépôt layer-technology/layers-tec, commits du 23 au 25 septembre 2026 (chiffres mesurés)
+
+linkedin:
+  titre_document: La refonte du site de Layers-Tec
+  medias: [carrousel.pdf]
+  texte: |
+    4,2 Mo → 100 Ko. C'est le poids de la page d'accueil de Layers-Tec, avant et après sa refonte.
+
+    Le site tournait sur un thème acheté. Pratique au départ, mais ça se voyait : 60 fichiers à charger pour l'accueil, des chiffres de démonstration jamais remplacés (« 100 % satisfaction »), des pages qui ne se ressemblaient pas, et des failles de sécurité.
+
+    La démarche, sans jargon :
+
+    1. Les fondations d'abord. On met à jour les briques du site : de 57 alertes de sécurité à 3. On ferme les failles. On ajoute des tests automatiques.
+    2. Alléger. 8 fichiers au lieu de 60 pour l'accueil, des images au bon format et à la bonne taille (206 Ko → 7 Ko par couverture). Le site s'ouvre vite, même en 3G.
+    3. La cohérence. Layers, ça veut dire « couches » : chaque service est présenté comme une couche d'un même ensemble. 9 pages de services sur 1 seul gabarit, des textes réécrits, aucun chiffre sans source.
+    4. Tester avant de basculer. Un site de test caché de Google, 12 pages vérifiées sur téléphone, tablette et ordinateur, une sauvegarde, et les anciennes adresses qui redirigent vers les nouvelles.
+
+    En ligne depuis le 25 septembre : layers-tec.com
+
+    Le détail, étape par étape, dans le carrousel 👉
+
+    Et ton site : rapide, sûr, à jour ?
+
+    #DéveloppementWeb #Performance #Laravel #Refonte #Cotonou
+
+instagram:
+  type: carrousel
+  medias: [00-accroche-animee.mp4, 02-pourquoi.png, 03-ecrans.png, 04-fondations.png, 05-legerete.png, 06-couches.png, 07-tester.png, 08-resultat.png]
+  legende: |
+    4,2 Mo → 100 Ko ⚡ On a refait le site de Layers-Tec.
+
+    Un thème acheté, trop lourd, des faux chiffres, des failles : on a tout repris. D'abord les fondations, puis on allège, on rend tout cohérent, et on teste avant de mettre en ligne.
+
+    Glisse pour la démarche, étape par étape.
+    Le résultat : layers-tec.com
+
+    #webdev #refonte #siteweb #performance #developpeur #cotonou #benin #tech229
+
+threads:
+  texte: |
+    On a refait le site de Layers-Tec. Page d'accueil : 4,2 Mo → 100 Ko 🧵
+  medias: [00-accroche-animee.mp4]
+  suite:
+    - |
+      Avant : un thème acheté. 60 fichiers à charger pour l'accueil, des chiffres de démo jamais remplacés (« 100 % satisfaction »), des failles de sécurité.
+    - |
+      La démarche : les fondations d'abord (57 alertes de sécurité → 3), puis alléger (60 fichiers → 8), puis rendre tout cohérent. Layers veut dire « couches » : chaque service est une couche d'un même ensemble.
+    - |
+      Et jamais de travaux sur le site en ligne : un site de test caché de Google, 12 pages vérifiées sur trois tailles d'écran, puis la bascule. layers-tec.com
