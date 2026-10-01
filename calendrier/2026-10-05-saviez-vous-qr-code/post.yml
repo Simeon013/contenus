@@ -1,0 +1,54 @@
+date: 2026-10-05 08:41
+titre: Le saviez-vous — le QR code et la partie de go
+pilier: saviez-vous
+sources:
+  - https://www.qrcode.com/en/history/
+  - https://www.qrcode.com/en/patent.html
+  - https://www.denso.com/global/en/driven-base/career-life/qr-hara_2408/
+  - https://www.jpo.go.jp/e/news/koho/innovation/01_qrcode_e.html
+
+linkedin:
+  titre_document: Le QR code et la partie de go
+  medias: [carrousel.pdf]
+  texte: |
+    Le QR code a été inventé pour… des pièces de voiture.
+
+    Japon, 1994. Chez Denso, fabricant de pièces automobiles, le code-barres ne suit plus : une vingtaine de caractères au maximum, et il faut le viser dans le bon sens.
+
+    L'ingénieur Masahiro Hara cherche mieux. Le déclic vient d'une partie de go : des pierres noires et blanches sur une grille, une information qu'on lit dans les deux sens, d'un coup d'œil.
+
+    Et le vrai coup de génie est ailleurs : Denso garde le brevet, mais décide de ne pas l'exercer pour les QR codes standard. Libre et gratuit, il a fini partout : menus, billets, paiements, colis.
+
+    La morale : une bonne idée vient parfois d'un plateau de jeu. Et la laisser libre peut la rendre universelle.
+
+    PS : le QR code de la dernière slide est un vrai 😉
+
+    Sources : Denso Wave (qrcode.com), Japan Patent Office.
+
+    #LeSaviezVous #Innovation #Tech #Histoire
+
+instagram:
+  type: carrousel
+  medias: [01-accroche.png, 02-probleme.png, 03-idee.png, 04-liberte.png, 05-fin.png]
+  legende: |
+    Le QR code a été inventé pour des pièces de voiture 🚗 Et l'idée est venue d'une partie de go.
+
+    Japon, 1994 : Masahiro Hara, ingénieur chez Denso, cherche un code qui stocke plus que le code-barres et se lit vite. Le déclic ? Des pierres noires et blanches sur un plateau.
+
+    Glisse jusqu'au bout : le dernier QR code est un vrai 👀
+
+    Sources : Denso Wave (qrcode.com).
+
+    #lesaviezvous #qrcode #innovation #tech #histoire #developpeur #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Le QR code a été inventé pour… des pièces de voiture. Et l'idée est venue d'une partie de go 🧵
+  medias: [01-accroche.png]
+  suite:
+    - |
+      Japon, 1994. Chez Denso, le code-barres ne suffit plus : une vingtaine de caractères, et il faut le viser dans le bon sens. L'ingénieur Masahiro Hara cherche mieux.
+    - |
+      Le déclic : une partie de go à la pause déjeuner. Du noir et du blanc sur une grille, une info qu'on lit dans les deux sens.
+    - |
+      Le coup de génie : Denso garde le brevet mais ne l'exerce pas pour les QR codes standard. Libre, il a fini partout. Source : qrcode.com (Denso Wave).

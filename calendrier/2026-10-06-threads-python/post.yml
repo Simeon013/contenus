@@ -1,0 +1,13 @@
+date: 2026-10-06 13:10
+titre: Threads — Python et les Monty Python
+pilier: saviez-vous
+sources:
+  - https://docs.python.org/3/faq/general.html
+
+threads:
+  texte: |
+    Le langage Python ne doit rien au serpent 🐍
+
+    Son créateur, Guido van Rossum, lisait les scripts des Monty Python quand il a commencé à le coder. Il voulait un nom court, unique et un peu mystérieux.
+
+    Voilà comment un langage sérieux porte le nom d'une troupe de comiques. Source : la FAQ officielle de Python.

@@ -43,12 +43,21 @@ def cmd_verifier(_args) -> int:
     return 1 if total else 0
 
 
+def de_nuit(moment: datetime) -> bool:
+    """Pas de publication entre 22 h et 7 h (heure du Bénin) : personne ne la verrait.
+    Un post en retard attend alors la première vérification du matin."""
+    return moment.hour >= 22 or moment.hour < 7
+
+
 def cmd_publier(args) -> int:
     maintenant = datetime.now(posts.FUSEAU)
     lignes, echecs = [f"## Publication du {maintenant:%d/%m/%Y %H:%M} (heure du Bénin)", ""], 0
     for post in posts.tous():
         reseaux = [r for r in posts.RESEAUX if post.a_publier(r)]
         if not reseaux or post.date > maintenant:
+            continue
+        if de_nuit(maintenant):
+            lignes.append(f"- **{post.nom}** : attend le matin (pas de publication entre 22 h et 7 h)")
             continue
         erreurs = posts.verifier(post, maintenant)
         if erreurs:

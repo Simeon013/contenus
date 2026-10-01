@@ -1,0 +1,53 @@
+date: 2026-12-31 08:30  # à planifier : déplacer dans calendrier/ avec la bonne date
+titre: QuickEat, étude de cas
+pilier: etude-de-cas
+
+linkedin:
+  titre_document: QuickEat — étude de cas
+  medias: [carrousel.pdf]
+  texte: |
+    Dans un maquis de Cotonou, une commande fait trois allers-retours.
+
+    Le client appelle. Le serveur note sur un bout de papier. La cuisine attend ce papier.
+    Les bons se perdent, l'addition se reconstitue de mémoire, et le patron ne sait ce qui s'est vendu qu'en fin de journée.
+
+    Avec l'équipe Layers-Tec, on a construit QuickEat pour relier les trois acteurs de la salle :
+    → le client scanne le QR code de sa table, commande et suit sa commande, sans rien installer ;
+    → la salle voit chaque table à la seconde ;
+    → le patron pilote depuis son téléphone.
+
+    J'ai développé l'interface web (Next.js) et contribué à l'API (FastAPI).
+    Trois choix techniques qui ont compté, dans le carrousel 👉
+
+    QuickEat est en bêta depuis septembre 2026 avec des restaurants pilotes à Cotonou.
+    Étude de cas complète : https://simeon013.github.io/projets/quickeat
+
+    #NextJS #FastAPI #DéveloppementWeb #Restauration #Cotonou #Bénin
+
+instagram:
+  type: carrousel
+  medias: [01-cover.png, 02-problem.png, 03-answer.png, 04-guest.png, 05-floor.png, 06-manager.png, 07-choices.png, 08-role.png, 09-outro.png]
+  legende: |
+    Une commande, trois allers-retours. On a voulu les supprimer. 🍽️
+
+    QuickEat : le client commande depuis sa table, la salle suit en direct, le patron pilote depuis son téléphone.
+    J'ai développé l'interface web, avec l'équipe Layers-Tec.
+
+    Glisse pour voir le produit et les choix techniques.
+    Étude de cas complète : lien en bio.
+
+    #developpeur #webdev #nextjs #fastapi #uxdesign #restaurant #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Dans un maquis de Cotonou, une commande fait trois allers-retours : le client appelle, le serveur note sur un papier, la cuisine attend le papier.
+
+    On a construit QuickEat pour relier la table, la salle et le patron 🧵
+  medias: [01-cover.png]
+  suite:
+    - |
+      Le client scanne le QR code de sa table, commande et suit sa commande en direct. Rien à installer.
+    - |
+      Le choix technique dont je suis le plus content : les types de l'interface sont générés depuis le schéma de l'API. Un champ renommé casse la compilation, pas l'écran d'un client.
+    - |
+      Étude de cas complète : simeon013.github.io/projets/quickeat

@@ -79,3 +79,28 @@ Dans **Variables** (pas Secrets) :
 | `INSTAGRAM_VERSION` | `v23.0` | idem pour Meta, environ deux ans |
 | `THREADS_VERSION` | `v1.0` | si Meta publie une nouvelle version de l'API Threads |
 | `SUPABASE_BUCKET` | `contenus` | si le bucket porte un autre nom |
+
+## Heure de publication (Supabase pg_cron)
+
+GitHub ne lance pas les tâches planifiées à l'heure : en pratique toutes les 4 à 7 h.
+Supabase lance donc le workflow « Publier » par l'API GitHub **toutes les 10 minutes dans
+les créneaux** (heure du Bénin, du lundi au vendredi) : 7 h-9 h 50 et 12 h-13 h 50. Chaque
+post a une heure tirée au hasard dans son créneau (7 h 30-9 h 45 ou 12 h-13 h 45) et part
+au plus 10 minutes après. Le jeton utilisé n'a que le droit « Actions » sur ce dépôt.
+Environ 30 lancements par jour de semaine, soit ~660 minutes d'Actions par mois (le
+forfait gratuit des dépôts privés en compte 2 000).
+
+1. **Jeton GitHub** : GitHub › photo › Settings › Developer settings › Personal access
+   tokens › Fine-grained tokens › Generate new token. Nom : `Déclencheur publication`.
+   Expiration : 1 an (noter la date). Repository access : *Only select repositories* ›
+   `contenus`. Permissions › Repository permissions › **Actions : Read and write**.
+   Generate, copier le jeton (il ne se réaffiche pas).
+2. **Supabase** : projet des contenus › SQL Editor › New query, coller le script
+   `outils/heure_exacte.sql` en remplaçant `COLLE_TON_JETON_ICI` par le jeton, puis Run.
+   Le jeton est rangé dans le coffre (Vault) de Supabase, pas dans le dépôt.
+3. Vérifier : Actions › Publier doit montrer une exécution « workflow_dispatch » après
+   le test du script (rien n'est publié tant qu'aucun post n'est à l'heure).
+
+Pour changer les créneaux : `select cron.unschedule('publier-matin');` (et
+`publier-midi`), puis relancer les deux `cron.schedule` du script avec d'autres heures.
+Heures en UTC (Bénin = UTC+1, toute l'année).

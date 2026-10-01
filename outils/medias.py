@@ -51,7 +51,7 @@ def en_ligne(chemin: Path, dossier: str) -> str:
     url, bucket = _base()
     if chemin.suffix.lower() in (".png", ".jpg", ".jpeg"):
         tampon = io.BytesIO()
-        Image.open(chemin).convert("RGB").save(tampon, "JPEG", quality=92, optimize=True)
+        Image.open(chemin).convert("RGB").save(tampon, "JPEG", quality=95, subsampling=0, optimize=True)  # 4:4:4 : texte coloré net
         donnees, nom, type_ = tampon.getvalue(), chemin.stem + ".jpg", "image/jpeg"
     elif chemin.suffix.lower() == ".mp4":
         donnees, nom, type_ = chemin.read_bytes(), chemin.name, "video/mp4"
