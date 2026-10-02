@@ -62,6 +62,13 @@ Ne jamais produire sur ces créneaux : ils sont préparés avec Siméon.
 6. **Ouvrir la PR** sur une branche `semaine-AAAA-MM-JJ` (date du lundi), avec dans
    la description : un tableau jour / réseau / format / sujet, les sources des posts
    d'actualité, et ce que Siméon doit vérifier en priorité.
+7. **Mettre à jour le tableau de bord** (la page privée de Siméon) une fois la PR ouverte :
+   - `python outils/tableau.py` (lit main et les branches non fusionnées : les posts de
+     la PR apparaissent « À valider ») ;
+   - lire la page avec l'outil Artifact (`action: "read"`, `url` ci-dessous), puis la
+     republier au même `url` avec `file_path: tableau/index.html`, `root: tableau` et dans
+     `files` chaque fichier de `tableau/m/` (chemins relatifs à `tableau/`) ;
+   - URL du tableau de bord : https://claude.ai/artifact/Aj3nyA8sPpWkxcDjMqyVxi
 
 ## Veille de l'actualité
 

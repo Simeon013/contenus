@@ -1,0 +1,351 @@
+<title>Tableau de bord SD_</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+/* Mise en page : un poste de pilotage. En haut l'essentiel (prochain post, ce qui attend
+   ta validation) ; dessous le calendrier semaine par semaine, chaque jour se déplie sur
+   l'aperçu du post par réseau ; un second onglet pour la banque d'idées.
+   Une seule ambiance, sombre, celle du portfolio. */
+:root {
+  color-scheme: dark;
+  --noir: #000;
+  --surface: #03100a;
+  --surface-2: #061a11;
+  --ligne: #0f3b2a;
+  --vert: #1ef2a0;
+  --violet: #8c6fd8;
+  --violet-fort: #7218fa;
+  --blanc: #f0fff7;
+  --texte: #cfefe0;
+  --gris: #8fb3a2;
+  --pale: #5e7f70;
+  --ambre: #f2b84b;
+  --rouge: #ff6b6b;
+  --titre: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--noir); color: var(--texte);
+  font: 15px/1.6 var(--mono);
+  padding-inline: clamp(16px, 4vw, 40px); padding-block: 24px 64px;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.016) 0 1px, transparent 1px 3px);
+}
+.page { max-width: 1180px; margin-inline: auto; display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--titre); color: var(--blanc); margin: 0; text-wrap: balance; }
+a { color: var(--vert); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--vert); outline-offset: 3px; }
+
+.tete { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; border-bottom: 1px solid var(--ligne); padding-bottom: 20px; }
+.tete .balise { color: var(--vert); font: 600 16px var(--titre); margin: 0 0 4px; }
+.tete h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.05; text-shadow: -3px 0 var(--violet-fort); }
+.genere { font-size: 12px; color: var(--pale); margin: 0; }
+
+.resume { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
+.bloc { border: 1px solid var(--ligne); background: var(--surface); padding: 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.bloc .etiquette { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.bloc .valeur { font: 600 22px/1.2 var(--titre); color: var(--blanc); }
+.bloc .detail { font-size: 13px; color: var(--texte); }
+.bloc.alerte { border-color: var(--ambre); }
+.bloc.alerte .valeur { color: var(--ambre); }
+.bloc a.action { justify-self: start; margin-top: 4px; font-size: 13px; }
+
+.onglets { display: flex; gap: 4px; border-bottom: 1px solid var(--ligne); }
+.onglets button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--gris); font: 600 16px var(--titre); padding: 10px 14px; cursor: pointer; }
+.onglets button[aria-selected="true"] { color: var(--blanc); border-bottom-color: var(--vert); }
+
+.filtres { display: flex; flex-wrap: wrap; gap: 8px; }
+.filtres button { background: var(--surface); border: 1px solid var(--ligne); color: var(--texte); font: 500 13px var(--mono); padding: 5px 12px; cursor: pointer; }
+.filtres button[aria-pressed="true"] { border-color: var(--vert); color: var(--vert); }
+
+.semaine { display: grid; gap: 8px; }
+.semaine > h2 { font-size: 20px; margin: 10px 0 2px; }
+.semaine > h2 small { font: 400 13px var(--mono); color: var(--gris); margin-left: 10px; }
+
+details.jour { border: 1px solid var(--ligne); background: var(--surface); }
+details.jour[open] { border-color: #1a5a40; }
+details.jour > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 118px 1fr auto; gap: 6px 16px; align-items: center; padding: 12px 16px; }
+details.jour > summary::-webkit-details-marker { display: none; }
+.quand { display: grid; line-height: 1.25; }
+.quand b { font: 700 15px var(--titre); color: var(--blanc); }
+.quand span { font-size: 13px; color: var(--gris); font-variant-numeric: tabular-nums; }
+.quoi { display: grid; gap: 4px; min-width: 0; }
+.quoi h3 { font-size: 16px; line-height: 1.3; }
+.puces { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.puce { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border: 1px solid var(--ligne); color: var(--gris); }
+.puce.reseau { color: var(--texte); }
+.etat { font: 500 12px var(--mono); padding: 3px 10px; border: 1px solid currentColor; white-space: nowrap; justify-self: end; }
+.etat.attente { color: var(--ambre); }
+.etat.valide { color: var(--violet); }
+.etat.publie { color: var(--vert); }
+.etat.retard { color: var(--rouge); }
+@media (max-width: 640px) {
+  details.jour > summary { grid-template-columns: 1fr auto; }
+  .quoi { grid-column: 1 / -1; grid-row: 2; }
+}
+
+.corps-jour { border-top: 1px solid var(--ligne); padding: 16px; display: grid; gap: 14px; }
+.info-jour { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--gris); }
+.info-jour a { word-break: break-all; }
+.apercus { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; align-items: start; }
+.apercu { border: 1px solid var(--ligne); background: var(--noir); display: grid; min-width: 0; }
+.apercu header { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--ligne); font-size: 12px; }
+.apercu header strong { font: 600 14px var(--titre); color: var(--blanc); }
+.apercu header span { color: var(--gris); text-transform: uppercase; letter-spacing: .05em; }
+.defile { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; background: #000; }
+.defile img, .defile video { flex: 0 0 100%; width: 100%; max-width: 100%; scroll-snap-align: start; display: block; background: #000; }
+.compte-slides { font-size: 11px; color: var(--pale); padding: 4px 12px 0; }
+.texte-post { font: 14px/1.55 var(--sans); color: var(--texte); white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; margin: 0; }
+.texte-post .tag { color: var(--vert); }
+.fil { list-style: none; margin: 0; padding: 0 12px 12px 26px; display: grid; gap: 8px; }
+.fil li { font: 14px/1.5 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere; border-left: 1px solid var(--ligne); padding-left: 10px; }
+.lien-publie { padding: 0 12px 12px; font-size: 13px; }
+
+.idees { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; align-items: start; }
+.idees section { border: 1px solid var(--ligne); background: var(--surface); padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.idees h3 { font-size: 18px; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.idees h3 small { font: 400 12px var(--mono); color: var(--gris); white-space: nowrap; }
+.idees .intro { font-size: 13px; color: var(--gris); margin: 0; }
+.idees ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.idees li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font: 14px/1.45 var(--sans); }
+.idees li::before { content: ""; width: 12px; height: 12px; border: 1.5px solid var(--gris); margin-top: 4px; }
+.idees li.fait { color: var(--pale); }
+.idees li.fait::before { background: var(--vert); border-color: var(--vert); }
+.idees li .date { font: 12px var(--mono); color: var(--vert); margin-left: 6px; }
+.idees li .detail { display: block; font-size: 13px; color: var(--gris); }
+
+.vide { border: 1px dashed var(--ligne); padding: 20px; color: var(--gris); text-align: center; }
+.pied { border-top: 1px solid var(--ligne); padding-top: 18px; font-size: 13px; color: var(--gris); display: grid; gap: 4px; }
+.pied p { margin: 0; max-width: 80ch; }
+</style>
+
+<div class="page">
+  <header class="tete">
+    <div>
+      <p class="balise">&lt;tableau_de_bord&gt;</p>
+      <h1>Contenus</h1>
+    </div>
+    <p class="genere" id="genere"></p>
+  </header>
+
+  <section class="resume" id="resume" aria-label="Résumé"></section>
+
+  <nav class="onglets" role="tablist">
+    <button role="tab" id="t-cal" aria-selected="true" aria-controls="calendrier">Calendrier</button>
+    <button role="tab" id="t-idees" aria-selected="false" aria-controls="idees">Idées</button>
+  </nav>
+
+  <section id="calendrier" role="tabpanel" aria-labelledby="t-cal">
+    <div class="filtres" id="filtres" style="margin-bottom:14px"></div>
+    <div id="semaines" style="display:grid;gap:18px"></div>
+  </section>
+
+  <section id="idees" role="tabpanel" aria-labelledby="t-idees" hidden>
+    <div class="idees" id="liste-idees"></div>
+  </section>
+
+  <footer class="pied">
+    <p>Cette page est générée depuis le dépôt <a id="lien-depot" href="#">contenus</a> : ce que tu vois ici est exactement ce qui partira. Elle est mise à jour chaque dimanche par la routine, et à chaque vérification.</p>
+    <p>Valider une semaine : ouvrir sa pull request, puis « Merge pull request » › « Confirm merge ».</p>
+  </footer>
+</div>
+
+<script>
+const D = /*DONNEES*/null;
+const RESEAUX = { linkedin: "LinkedIn", instagram: "Instagram", threads: "Threads" };
+const JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const PILIERS = { "saviez-vous": "le saviez-vous", "etude-de-cas": "étude de cas", conseil: "conseil", outil: "outil", actu: "actu", humour: "humour", terrain: "terrain", coulisses: "coulisses", "guide-client": "guide client" };
+
+// Heure du Bénin (UTC+1, sans changement d'heure) quelle que soit celle de l'appareil.
+const benin = iso => { const d = new Date(iso); return new Date(d.getTime() + (d.getTimezoneOffset() + 60) * 60000); };
+const heure = d => `${d.getHours()} h ${String(d.getMinutes()).padStart(2, "0")}`;
+const el = (tag, attrs = {}, ...enfants) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v);
+  }
+  for (const c of enfants) if (c) e.append(c);
+  return e;
+};
+
+function etatDe(p) {
+  if (p.etat === "publie") return ["publie", "Publié"];
+  if (p.etat === "attente") return ["attente", "À valider"];
+  if (new Date(p.date).getTime() + 20 * 60000 < Date.now()) return ["retard", "Devrait être en ligne"];
+  return ["valide", "Validé"];
+}
+
+function lienPR(p) {
+  return `${D.depot}/pulls?q=is%3Apr+is%3Aopen+head%3A${encodeURIComponent(p.branche)}`;
+}
+
+function texteAvecTags(s) {
+  const pre = el("pre", { class: "texte-post" });
+  for (const morceau of s.trim().split(/(#[\p{L}\p{N}_]+)/u)) {
+    if (/^#[\p{L}\p{N}_]+$/u.test(morceau)) pre.append(el("span", { class: "tag", text: morceau }));
+    else pre.append(morceau);
+  }
+  return pre;
+}
+
+function apercu(nom, r, publie) {
+  const carte = el("article", { class: "apercu" },
+    el("header", {}, el("strong", { text: RESEAUX[nom] }), el("span", { text: r.forme })));
+  if (r.medias.length) {
+    const defile = el("div", { class: "defile" });
+    for (const m of r.medias) {
+      if (m.endsWith(".mp4")) defile.append(el("video", { src: m + "#t=0.1", controls: "", preload: "metadata", playsinline: "" }));
+      else defile.append(el("img", { src: m, alt: "", loading: "lazy" }));
+    }
+    carte.append(defile);
+    if (r.medias.length > 1) carte.append(el("div", { class: "compte-slides", text: `${r.medias.length} slides · fais défiler →` }));
+  }
+  if (r.texte) carte.append(texteAvecTags(r.texte));
+  if (r.suite && r.suite.length) {
+    const fil = el("ol", { class: "fil" });
+    r.suite.forEach(s => fil.append(el("li", { text: s.trim() })));
+    carte.append(fil);
+  }
+  if (publie && publie[nom] && publie[nom].url) {
+    carte.append(el("div", { class: "lien-publie" }, el("a", { href: publie[nom].url, target: "_blank", rel: "noopener", text: "Voir le post en ligne ↗" })));
+  }
+  return carte;
+}
+
+function jour(p) {
+  const d = benin(p.date);
+  const [cls, libelle] = etatDe(p);
+  const puces = el("div", { class: "puces" });
+  if (p.pilier) puces.append(el("span", { class: "puce", text: PILIERS[p.pilier] || p.pilier }));
+  for (const r of Object.keys(p.reseaux)) puces.append(el("span", { class: "puce reseau", text: RESEAUX[r] }));
+  const det = el("details", { class: "jour" },
+    el("summary", {},
+      el("div", { class: "quand" }, el("b", { text: `${JOURS[d.getDay()]} ${d.getDate()}` }), el("span", { text: heure(d) })),
+      el("div", { class: "quoi" }, el("h3", { text: p.titre }), puces),
+      el("span", { class: `etat ${cls}`, text: libelle })));
+  det.addEventListener("toggle", () => {
+    if (!det.open || det.dataset.rempli) return;
+    det.dataset.rempli = "1";
+    const corps = el("div", { class: "corps-jour" });
+    const info = el("div", { class: "info-jour" });
+    if (p.etat === "attente") info.append(el("a", { href: lienPR(p), target: "_blank", rel: "noopener", text: "Ouvrir la pull request pour valider ↗" }));
+    if (p.sources && p.sources.length) {
+      const s = el("span", {}, "Sources : ");
+      p.sources.forEach((u, i) => { if (i) s.append(" · "); s.append(/^https?:/.test(u) ? el("a", { href: u, target: "_blank", rel: "noopener", text: new URL(u).hostname }) : u); });
+      info.append(s);
+    }
+    if (info.childNodes.length) corps.append(info);
+    const grille = el("div", { class: "apercus" });
+    for (const nom of Object.keys(RESEAUX)) if (p.reseaux[nom]) grille.append(apercu(nom, p.reseaux[nom], p.publie));
+    corps.append(grille);
+    det.append(corps);
+  });
+  return det;
+}
+
+function lundi(d) { const l = new Date(d); l.setDate(l.getDate() - ((l.getDay() + 6) % 7)); return l; }
+
+let filtre = "avenir";
+function calendrier() {
+  const zone = document.getElementById("semaines");
+  zone.replaceChildren();
+  const debutJour = benin(new Date().toISOString()); debutJour.setHours(0, 0, 0, 0);
+  const liste = D.posts.filter(p => filtre === "tout" || (filtre === "avenir" ? benin(p.date) >= debutJour : p.etat === "publie"));
+  if (!liste.length) { zone.append(el("p", { class: "vide", text: "Rien ici pour le moment." })); return; }
+  const parSemaine = new Map();
+  for (const p of liste) {
+    const l = lundi(benin(p.date)); const cle = l.toDateString();
+    if (!parSemaine.has(cle)) parSemaine.set(cle, { lundi: l, posts: [] });
+    parSemaine.get(cle).posts.push(p);
+  }
+  for (const { lundi: l, posts } of parSemaine.values()) {
+    const attente = posts.filter(p => p.etat === "attente").length;
+    const h = el("h2", {}, `Semaine du ${l.getDate()} ${MOIS[l.getMonth()]}`,
+      el("small", { text: `${posts.length} post${posts.length > 1 ? "s" : ""}${attente ? ` · ${attente} à valider` : ""}` }));
+    const s = el("div", { class: "semaine" }, h);
+    posts.forEach(p => s.append(jour(p)));
+    zone.append(s);
+  }
+}
+
+function resume() {
+  const zone = document.getElementById("resume");
+  const maintenant = Date.now();
+  const prochain = D.posts.find(p => p.etat !== "publie" && new Date(p.date).getTime() > maintenant);
+  const attente = D.posts.filter(p => p.etat === "attente");
+  const publies = D.posts.filter(p => p.etat === "publie").length;
+  const blocs = [];
+  if (prochain) {
+    const d = benin(prochain.date);
+    blocs.push(el("div", { class: "bloc" }, el("span", { class: "etiquette", text: "Prochain post" }),
+      el("span", { class: "valeur", text: `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}, ${heure(d)}` }),
+      el("span", { class: "detail", text: prochain.titre })));
+  }
+  const b = el("div", { class: "bloc" + (attente.length ? " alerte" : "") }, el("span", { class: "etiquette", text: "À valider" }),
+    el("span", { class: "valeur", text: attente.length ? `${attente.length} post${attente.length > 1 ? "s" : ""}` : "Rien" }),
+    el("span", { class: "detail", text: attente.length ? "Dans une pull request ouverte." : "Tout ce qui est prévu est validé." }));
+  if (attente.length) b.append(el("a", { class: "action", href: lienPR(attente[0]), target: "_blank", rel: "noopener", text: "Ouvrir la pull request ↗" }));
+  blocs.push(b);
+  const prevus = D.posts.filter(p => p.etat !== "publie" && new Date(p.date).getTime() > maintenant).length;
+  blocs.push(el("div", { class: "bloc" }, el("span", { class: "etiquette", text: "Programmés" }),
+    el("span", { class: "valeur", text: `${prevus} post${prevus > 1 ? "s" : ""}` }),
+    el("span", { class: "detail", text: `${publies} déjà publié${publies > 1 ? "s" : ""}` })));
+  const toutes = D.idees.flatMap(s => s.items);
+  blocs.push(el("div", { class: "bloc" }, el("span", { class: "etiquette", text: "Banque d'idées" }),
+    el("span", { class: "valeur", text: `${toutes.filter(i => !i.fait).length} en réserve` }),
+    el("span", { class: "detail", text: `${toutes.filter(i => i.fait).length} déjà utilisées` })));
+  zone.replaceChildren(...blocs);
+}
+
+function filtres() {
+  const zone = document.getElementById("filtres");
+  for (const [cle, libelle] of [["avenir", "À venir"], ["publies", "Publiés"], ["tout", "Tout"]]) {
+    const b = el("button", { type: "button", "aria-pressed": String(cle === filtre), text: libelle });
+    b.addEventListener("click", () => { filtre = cle; zone.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); calendrier(); });
+    zone.append(b);
+  }
+}
+
+function idees() {
+  const zone = document.getElementById("liste-idees");
+  for (const s of D.idees) {
+    if (!s.items.length) continue;
+    const faits = s.items.filter(i => i.fait).length;
+    const sec = el("section", {}, el("h3", {}, s.titre, el("small", { text: faits ? `${faits} / ${s.items.length} faits` : `${s.items.length} idées` })));
+    if (s.intro) sec.append(el("p", { class: "intro", text: s.intro.replace(/\*\*/g, "").replace(/`/g, "") }));
+    const ul = el("ul");
+    for (const i of s.items) {
+      const li = el("li", { class: i.fait ? "fait" : "" });
+      const t = el("span", { text: i.texte.replace(/\*\*/g, "").replace(/`/g, "") });
+      if (i.date) t.append(el("span", { class: "date", text: i.date }));
+      if (i.detail) t.append(el("span", { class: "detail", text: i.detail }));
+      li.append(t);
+      ul.append(li);
+    }
+    sec.append(ul);
+    zone.append(sec);
+  }
+}
+
+function onglets() {
+  const boutons = [document.getElementById("t-cal"), document.getElementById("t-idees")];
+  const panneaux = [document.getElementById("calendrier"), document.getElementById("idees")];
+  const choisir = i => {
+    boutons.forEach((b, j) => b.setAttribute("aria-selected", String(i === j)));
+    panneaux.forEach((p, j) => { p.hidden = i !== j; });
+    try { localStorage.setItem("tableau-onglet", String(i)); } catch (e) {}
+  };
+  boutons.forEach((b, i) => b.addEventListener("click", () => choisir(i)));
+  let i = 0; try { i = Number(localStorage.getItem("tableau-onglet")) || 0; } catch (e) {}
+  if (location.hash === "#idees") i = 1;
+  choisir(i);
+}
+
+const g = benin(D.genere);
+document.getElementById("genere").textContent = `Mis à jour le ${g.getDate()} ${MOIS[g.getMonth()]} à ${heure(g)}`;
+document.getElementById("lien-depot").href = D.depot;
+resume(); filtres(); calendrier(); idees(); onglets();
+</script>
