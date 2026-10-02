@@ -8,15 +8,26 @@ routine relit ce fichier à chaque fois.
 Une pull request « Semaine du JJ/MM » avec **3 posts principaux** (lundi, mercredi,
 vendredi, à une heure tirée au hasard entre 7 h 30 et 9 h 45, heure du Bénin) sur les trois
 réseaux, et **2 posts propres à Threads** (mardi et jeudi, entre 12 h et 13 h 45 : section
-`threads` seulement, texte court sans visuel). L'heure change chaque jour, jamais une heure
+`threads` seulement, texte court sans visuel). Le week-end, plus léger : **samedi**, un post
+Instagram + Threads entre 10 h et 11 h 40 (humour, « saviez-vous » express, coulisses) et
+**dimanche**, un post Threads seul entre 17 h et 18 h 40 (une question, un avis, le récap de
+la semaine) ; jamais LinkedIn le week-end. L'heure change chaque jour, jamais une heure
 ronde (:00, :30) : la publication doit avoir l'air faite à la main. Hors de ces créneaux,
 rien ne part à l'heure : Supabase ne lance la publication que dans ces créneaux, toutes les
 10 minutes. Le tout prêt à publier, que Siméon valide en fusionnant.
 
-La semaine préparée est celle qui commence **dans 8 jours** (le lundi d'après) :
-Siméon a toute la semaine pour valider. Si des posts sont déjà prévus cette semaine-là
-(dans `main` ou dans une PR ouverte), les garder et **compléter seulement ce qui manque**
-pour arriver à 3 posts principaux et 2 posts Threads ; si tout y est déjà, ne rien produire et le dire.
+**Trois semaines d'avance.** Chaque dimanche, la semaine préparée est celle qui commence
+**dans 15 jours** (le 3e lundi à venir) : Siméon a largement le temps de valider. Si une
+semaine plus proche manque encore (au démarrage ou après une pause), la rattraper d'abord,
+**au plus deux semaines par passage**, une PR par semaine. Si des posts sont déjà prévus une
+semaine (dans `main` ou dans une PR ouverte), les garder et **compléter seulement ce qui
+manque** ; si tout y est, ne rien produire et le dire.
+
+**L'actualité ne se prépare pas trois semaines à l'avance.** Les posts préparés loin restent
+intemporels (aucun « cette semaine », aucune nouveauté datée). L'actu se fait à part : chaque
+dimanche, au plus **un** post d'actualité pour la semaine qui commence le lendemain, sur un
+créneau Threads seul (mardi ou jeudi) ou en remplacement d'un post de cette semaine, dans une
+petite PR « Actu de la semaine du JJ/MM » à valider vite.
 
 ## Créneaux réservés
 
@@ -34,7 +45,7 @@ Ne jamais produire sur ces créneaux : ils sont préparés avec Siméon.
    parti ou prévu : ne pas répéter un sujet des 6 dernières semaines, et respecter
    le mélange, notamment **un post sur un projet au plus toutes les deux semaines**).
 2. **Veille** (voir plus bas) : retenir au plus **un** sujet d'actualité, et seulement
-   s'il vaut vraiment un post.
+   s'il vaut vraiment un post ; il va dans la semaine qui commence le lendemain (PR « Actu »).
 3. **Choisir** 3 sujets de types différents, selon le mélange de `docs/ton.md`
    (conseil, actu ou outil, histoire, humour, projet). Varier les formats sur la
    semaine : un carrousel, un visuel ou une astuce de code, un reel ou un texte.

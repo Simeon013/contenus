@@ -31,7 +31,6 @@
   --menu: 236px;
 }
 * { box-sizing: border-box; }
-html, body { height: 100%; }
 body { margin: 0; background: var(--fond); color: var(--texte); font: 14px/1.5 var(--sans); }
 h1, h2, h3, h4 { font-family: var(--titre); color: var(--blanc); margin: 0; text-wrap: balance; }
 a { color: var(--vert); }
@@ -40,8 +39,9 @@ button { font: inherit; color: inherit; }
 .mono { font-family: var(--mono); }
 
 /* --- structure --- */
-.app { display: grid; grid-template-columns: var(--menu) minmax(0, 1fr); height: 100%; }
-.menu { background: var(--panneau); border-right: 1px solid var(--ligne); display: flex; flex-direction: column; padding: 18px 12px; gap: 18px; overflow-y: auto; }
+.app { display: grid; grid-template-columns: var(--menu) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+/* le menu reste fixe pendant que le contenu défile */
+.menu { position: sticky; top: 0; align-self: start; height: 100vh; height: 100dvh; background: var(--panneau); border-right: 1px solid var(--ligne); display: flex; flex-direction: column; padding: 18px 12px; gap: 18px; overflow-y: auto; }
 .marque { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
 .logo { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--ligne-forte); background: var(--surface); font: 700 15px var(--titre); color: var(--vert); text-shadow: -2px 0 var(--violet-fort); }
 .marque strong { display: block; font: 700 17px var(--titre); color: var(--blanc); line-height: 1.1; }
@@ -59,7 +59,7 @@ button { font: inherit; color: inherit; }
 .connexions span { display: flex; align-items: center; gap: 8px; }
 .connexions span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--vert); }
 
-.principal { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+.principal { display: flex; flex-direction: column; min-width: 0; }
 .barre { display: flex; align-items: center; gap: 12px; padding: 12px 24px; border-bottom: 1px solid var(--ligne); background: var(--panneau); position: sticky; top: 0; z-index: 5; }
 .barre h1 { font-size: 22px; white-space: nowrap; }
 .recherche { margin-left: auto; position: relative; width: min(320px, 40vw); }
@@ -73,7 +73,7 @@ button { font: inherit; color: inherit; }
 .bouton svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
 .burger { display: none; background: none; border: 1px solid var(--ligne); padding: 6px; cursor: pointer; }
 .burger svg { width: 20px; height: 20px; stroke: var(--blanc); fill: none; stroke-width: 1.8; display: block; }
-.vue { padding: 24px; overflow-y: auto; flex: 1; display: grid; gap: 20px; align-content: start; }
+.vue { padding: 24px; display: grid; gap: 20px; align-content: start; }
 
 /* --- éléments communs --- */
 .carte { background: var(--surface); border: 1px solid var(--ligne); padding: 16px; min-width: 0; display: grid; gap: 12px; align-content: start; }
@@ -120,7 +120,7 @@ button { font: inherit; color: inherit; }
 .ligne-post:hover { background: var(--surface-2); }
 .vignette { width: 52px; height: 52px; object-fit: cover; background: #000; border: 1px solid var(--ligne); display: block; }
 .vignette.vide { display: grid; place-items: center; font: 600 11px var(--mono); color: var(--pale); }
-.ligne-post .t { font: 600 14px/1.3 var(--sans); color: var(--blanc); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ligne-post .t { display: block; font: 600 14px/1.3 var(--sans); color: var(--blanc); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ligne-post .m { font: 12px var(--mono); color: var(--gris); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 3px; }
 
 .barres { display: grid; gap: 10px; }
@@ -151,7 +151,6 @@ button { font: inherit; color: inherit; }
 .mois .case { min-height: 118px; border-right: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); padding: 6px; display: grid; gap: 4px; align-content: start; background: var(--fond); min-width: 0; }
 .mois .case.hors { background: var(--panneau); }
 .mois .case.hors .num { color: var(--pale); }
-.mois .case.weekend { background: #020906; }
 .mois .num { font: 600 13px var(--titre); color: var(--texte); display: flex; justify-content: space-between; }
 .mois .case.aujourdhui .num b { background: var(--vert); color: #000; padding: 0 6px; }
 .semaine-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
@@ -227,14 +226,14 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
 .champ .valeur { font: 13px var(--mono); color: var(--vert); grid-row: 1 / span 2; grid-column: 2; text-align: right; }
 
 /* panneau de détail */
-.voile { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 20; }
-.panneau-detail { position: fixed; top: 0; right: 0; bottom: 0; width: min(620px, 100vw); background: var(--panneau); border-left: 1px solid var(--ligne-forte); z-index: 21; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); }
-.panneau-detail > header { padding: 16px 20px; border-bottom: 1px solid var(--ligne); display: grid; gap: 8px; }
+.voile { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 40; }
+.panneau-detail { position: fixed; top: 0; right: 0; bottom: 0; width: min(620px, 100vw); background: var(--panneau); border-left: 1px solid var(--ligne-forte); z-index: 41; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); }
+.panneau-detail > header { flex: none; padding: 16px 20px; border-bottom: 1px solid var(--ligne); display: grid; gap: 8px; }
 .panneau-detail .haut { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
 .panneau-detail h2 { font-size: 20px; }
 .panneau-detail .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 12.5px var(--mono); color: var(--gris); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.onglets-reseaux { display: flex; border-bottom: 1px solid var(--ligne); padding: 0 20px; gap: 4px; }
+.onglets-reseaux { flex: none; display: flex; border-bottom: 1px solid var(--ligne); padding: 0 20px; gap: 4px; }
 .onglets-reseaux button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 12px; cursor: pointer; font: 600 14px var(--titre); color: var(--gris); }
 .onglets-reseaux button[aria-selected="true"] { color: var(--blanc); border-bottom-color: var(--vert); }
 .contenu-detail { overflow-y: auto; padding: 18px 20px 40px; display: grid; gap: 14px; align-content: start; }
@@ -254,39 +253,94 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
 .infos-post a { word-break: break-all; }
 
 /* fenêtre, message */
-.modale { position: fixed; inset: 0; display: grid; place-items: center; z-index: 30; background: rgba(0,0,0,.65); padding: 16px; }
+.modale { position: fixed; inset: 0; display: grid; place-items: center; z-index: 50; background: rgba(0,0,0,.65); padding: 16px; }
 .modale form { background: var(--panneau); border: 1px solid var(--ligne-forte); width: min(520px, 100%); padding: 20px; display: grid; gap: 14px; }
 .modale label { display: grid; gap: 6px; font: 600 13px var(--sans); color: var(--blanc); }
 .modale input, .modale select, .modale textarea { background: var(--surface); border: 1px solid var(--ligne); color: var(--blanc); padding: 9px; font: 14px var(--sans); }
 .modale textarea { min-height: 110px; resize: vertical; }
 .modale .note { font-size: 12.5px; color: var(--gris); margin: 0; }
 .modale .boutons { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
-.toast { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 50%; translate: -50% 0; background: var(--surface-2); border: 1px solid var(--vert); color: var(--blanc); padding: 10px 16px; z-index: 40; font-size: 13px; max-width: calc(100vw - 32px); }
+.toast { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 50%; translate: -50% 0; background: var(--surface-2); border: 1px solid var(--vert); color: var(--blanc); padding: 10px 16px; z-index: 60; font-size: 13px; max-width: calc(100vw - 32px); }
 .vide { border: 1px dashed var(--ligne); padding: 24px; text-align: center; color: var(--gris); }
+.seulement-mobile, .nav-bas, .loupe { display: none !important; }
+.puces-jour { display: grid; gap: 4px; min-width: 0; }
+.agenda { display: grid; gap: 14px; }
+.agenda h3 { font-size: 14px; color: var(--gris); font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+.agenda .jour-agenda { display: grid; gap: 4px; }
+.loupe { background: none; border: 1px solid var(--ligne-forte); width: 38px; height: 38px; place-items: center; cursor: pointer; }
+.loupe svg { width: 17px; height: 17px; stroke: var(--blanc); fill: none; stroke-width: 1.8; }
+.nav-bas a, .nav-bas button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; color: var(--gris); text-decoration: none; background: none; border: 0; border-top: 2px solid transparent; font: 600 11px var(--sans); cursor: pointer; }
+.nav-bas svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+.nav-bas [aria-current="page"] { color: var(--vert); border-top-color: var(--vert); }
+.nav-bas .pastille { position: relative; }
+.nav-bas .pastille b { position: absolute; top: -6px; right: -10px; background: var(--ambre); color: #000; font: 600 10px var(--mono); padding: 0 4px; }
 
 @media (max-width: 1100px) {
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grille-accueil { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
+  .seulement-ordi { display: none !important; }
+  .seulement-mobile { display: grid !important; }
+  .nav-bas { display: grid !important; }
+  .loupe { display: grid !important; }
   .app { grid-template-columns: minmax(0, 1fr); }
-  .menu { position: fixed; inset: 0 auto 0 0; width: 260px; z-index: 25; translate: -100% 0; transition: translate .2s; padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
-  .app.menu-ouvert .menu { translate: 0 0; }
-  .burger { display: block; }
-  .barre { padding: 10px 16px; top: env(safe-area-inset-top, 0px); }
-  .barre h1 { font-size: 18px; }
-  .recherche { display: none; }
+  /* le menu complet devient un tiroir, ouvert par « Plus » dans la barre du bas */
+  .menu { position: fixed; top: 0; bottom: 0; left: 0; height: auto; width: min(280px, 82vw); z-index: 35; translate: -105% 0; transition: translate .2s;
+    padding-top: calc(18px + env(safe-area-inset-top, 0px)); padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .app.menu-ouvert .menu { translate: 0 0; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .6); }
+  .nav-bas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    background: var(--panneau); border-top: 1px solid var(--ligne); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .barre { padding: 10px 16px; top: env(safe-area-inset-top, 0px); gap: 8px; flex-wrap: wrap; }
+  .barre h1 { font-size: 20px; flex: 1; }
+  .loupe { display: grid; }
+  .recherche { display: none; order: 9; width: 100%; margin-left: 0; }
+  .barre.recherche-ouverte .recherche { display: block; }
   .barre .bouton .libelle { display: none; }
-  .vue { padding: 16px; }
-  .bande { grid-template-columns: repeat(7, minmax(120px, 1fr)); overflow-x: auto; }
-  .mois .case { min-height: 64px; padding: 4px; }
-  .mois .case .puce-post { padding: 0; height: 6px; border-left-width: 0; background: var(--violet); }
-  .mois .case .puce-post.attente { background: var(--ambre); }
-  .mois .case .puce-post.publie { background: var(--vert); }
-  .mois .case .puce-post .h, .mois .case .puce-post .t { display: none; }
-  .semaine-cal { grid-template-columns: minmax(0, 1fr); }
-  .semaine-cal .col { min-height: 0; }
-  .legende-etats { margin-left: 0; }
+  .barre .bouton { width: 38px; height: 38px; justify-content: center; padding: 0; }
+  .vue { padding: 16px 16px calc(80px + env(safe-area-inset-bottom, 0px)); gap: 16px; }
+  .kpis { gap: 10px; }
+  .kpi { padding: 12px; }
+  .kpi .valeur { font-size: 21px; }
+  .carte { padding: 14px; }
+  .ligne-post { grid-template-columns: 48px minmax(0, 1fr); padding: 10px 4px; }
+  .ligne-post > .etat { grid-column: 2; justify-self: start; }
+  .vignette { width: 48px; height: 48px; }
+  .barre-pilier { grid-template-columns: 96px minmax(0, 1fr) 44px; }
+  /* calendrier : une grille compacte avec des points, et la liste du jour choisi dessous */
+  .outils-cal { gap: 8px; }
+  .outils-cal h2 { min-width: 0; font-size: 19px; flex-basis: 100%; order: -1; }
+  .legende-etats { display: none; }
+  .mois .nom-jour { padding: 6px 0; text-align: center; font-size: 10px; letter-spacing: .02em; }
+  .mois .case { min-height: 52px; padding: 5px 2px; cursor: pointer; justify-items: center; gap: 5px; }
+  .mois .num { justify-content: center; font-size: 13px; }
+  .mois .case.choisie { box-shadow: inset 0 0 0 2px var(--vert); }
+  .mois .puces-jour { display: flex; gap: 3px; justify-content: center; flex-wrap: wrap; }
+  .mois .puce-post { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: var(--violet); pointer-events: none; }
+  .mois .puce-post.attente { background: var(--ambre); }
+  .mois .puce-post.publie { background: var(--vert); }
+  .mois .puce-post.retard { background: var(--rouge); }
+  .mois .puce-post .h, .mois .puce-post .t { display: none; }
+  .semaine-cal { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .semaine-cal .col { min-height: 0; grid-template-columns: 64px minmax(0, 1fr); align-items: start; }
+  .semaine-cal .col > .carte-post { grid-column: 2; grid-template-columns: 64px minmax(0, 1fr); padding: 0; border-top-width: 1px; border-left: 3px solid var(--violet); }
+  .semaine-cal .col > .carte-post.attente { border-left-color: var(--ambre); }
+  .semaine-cal .col > .carte-post.publie { border-left-color: var(--vert); }
+  .semaine-cal .col > .carte-post img { grid-row: 1 / span 3; height: 100%; aspect-ratio: auto; }
+  .semaine-cal .col > .carte-post .h { padding-top: 6px; }
+  .semaine-cal .col.vide-jour { display: none; }
+  /* idées : une colonne à la fois, on glisse pour passer à la suivante */
+  .tableau-idees { grid-auto-columns: 86%; scroll-snap-type: x mandatory; }
+  .colonne-idees { scroll-snap-align: start; max-height: none; }
+  .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .reglages { grid-template-columns: minmax(0, 1fr); }
+  .champ .valeur { font-size: 12px; }
+  .panneau-detail > header { padding: 14px 16px; }
+  .panneau-detail h2 { font-size: 18px; }
+  .contenu-detail { padding: 14px 12px 40px; }
+  .onglets-reseaux { padding: 0 8px; overflow-x: auto; }
+  .actions .bouton { flex: 1 1 auto; justify-content: center; }
+  .toast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .menu { transition: none; } }
 </style>
@@ -304,8 +358,8 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
 
   <div class="principal">
     <header class="barre">
-      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <h1 id="titre-vue">Accueil</h1>
+      <button class="loupe" id="loupe" type="button" aria-label="Rechercher"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <label class="recherche"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="recherche" type="search" placeholder="Rechercher un post, une idée…" aria-label="Rechercher"></label>
       <button class="bouton" type="button" id="btn-idee"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="libelle">Nouvelle idée</span></button>
@@ -313,6 +367,7 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
     </header>
     <main class="vue" id="vue"></main>
   </div>
+  <nav class="nav-bas" id="nav-bas" aria-label="Navigation"></nav>
 </div>
 
 <script>
@@ -337,6 +392,7 @@ const maintenantB = () => benin(Date.now());
 const cleJour = d => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 const heure = d => `${d.getHours()} h ${String(d.getMinutes()).padStart(2, "0")}`;
 const lundiDe = d => { const l = new Date(d); l.setHours(0, 0, 0, 0); l.setDate(l.getDate() - ((l.getDay() + 6) % 7)); return l; };
+const estMobile = () => matchMedia("(max-width: 860px)").matches;
 const court = t => { const c = t.replace(/^(Threads|Le saviez-vous|Étude de cas)\s*—\s*/i, ""); return c.charAt(0).toUpperCase() + c.slice(1); };
 const propre = t => t.replace(/\*/g, "").replace(/`/g, "");
 
@@ -515,6 +571,13 @@ function vueAccueil(zone) {
       posts.map(puce)));
   }
   const fin = new Date(l); fin.setDate(l.getDate() + 6);
+  const agenda = el("div", { class: "agenda seulement-mobile" });
+  for (let i = 0; i < 7; i++) {
+    const j = new Date(l); j.setDate(l.getDate() + i);
+    const posts = POSTS.filter(p => cleJour(p.d) === cleJour(j));
+    if (posts.length) agenda.append(el("div", { class: "jour-agenda" }, el("h3", { text: `${JOURS_L[j.getDay()]} ${j.getDate()}` }), posts.map(lignePost)));
+  }
+  if (!agenda.childNodes.length) agenda.append(el("p", { class: "legende", text: "Rien de prévu cette semaine." }));
 
   // équilibre des contenus sur les 10 prochains posts (ou les derniers)
   const fenetre = (futurs.length >= 5 ? futurs : POSTS).slice(0, 10);
@@ -533,7 +596,7 @@ function vueAccueil(zone) {
   zone.append(el("div", { class: "grille-accueil" },
     el("div", { class: "colonne" },
       el("section", { class: "carte" }, el("header", {}, el("h2", { text: `Semaine du ${l.getDate()} au ${fin.getDate()} ${MOIS[fin.getMonth()]}` }),
-        el("a", { href: "#calendrier", text: "Voir le calendrier →" })), bande),
+        el("a", { href: "#calendrier", text: "Calendrier →" })), el("div", { class: "seulement-ordi" }, bande), agenda),
       el("section", { class: "carte" }, el("header", {}, el("h2", { text: "Prochaines publications" }), el("a", { href: "#publications", text: "Tout voir →" })),
         futurs.length ? el("div", { class: "liste-posts" }, futurs.slice(0, 6).map(lignePost)) : el("p", { class: "vide", text: "Rien de programmé." }))),
     el("div", { class: "colonne" },
@@ -541,16 +604,14 @@ function vueAccueil(zone) {
         el("p", { class: "legende", text: `Sur les ${fenetre.length} prochains posts. Zone pointillée : le mélange visé par la charte.` })),
       el("section", { class: "carte" }, el("header", {}, el("h2", { text: "Automatisations" }), el("a", { href: "#reglages", text: "Réglages →" })),
         el("div", { class: "auto" },
-          el("div", {}, icone("horloge"), el("p", { style: "margin:0" }, el("b", { text: "Routine du dimanche" }), el("span", { text: `Prépare la semaine suivante · prochain passage ${JOURS[prochainDimanche.getDay()]} ${prochainDimanche.getDate()} ${MOIS[prochainDimanche.getMonth()]}, 17 h 47` }))),
-          el("div", {}, icone("eclair"), el("p", { style: "margin:0" }, el("b", { text: "Publication" }), el("span", { text: "Toutes les 10 min, 7 h-9 h 50 et 12 h-13 h 50, du lundi au vendredi" }))),
+          el("div", {}, icone("horloge"), el("p", { style: "margin:0" }, el("b", { text: "Routine du dimanche" }), el("span", { text: `Garde 3 semaines d'avance · prochain passage ${JOURS[prochainDimanche.getDay()]} ${prochainDimanche.getDate()} ${MOIS[prochainDimanche.getMonth()]}, 17 h 47` }))),
+          el("div", {}, icone("eclair"), el("p", { style: "margin:0" }, el("b", { text: "Publication" }), el("span", { text: "Toutes les 10 min dans les créneaux : semaine 7 h-9 h 50 et 12 h-13 h 50, samedi 10 h-11 h 50, dimanche 17 h-18 h 50" }))),
           el("div", {}, icone("lune"), el("p", { style: "margin:0" }, el("b", { text: "Pause la nuit" }), el("span", { text: "Rien ne part entre 22 h et 7 h" }))))))));
 }
 
 function puce(p) {
   const [c] = etatDe(p);
-  return el("button", { class: `puce-post ${c}`, type: "button", title: court(p.titre), onclick: e => {
-    if (innerWidth <= 860 && e.currentTarget.closest(".mois")) return;  // sur téléphone, le jour s'ouvre en semaine
-    e.stopPropagation(); ouvrirPost(p); } },
+  return el("button", { class: `puce-post ${c}`, type: "button", title: court(p.titre), onclick: e => { e.stopPropagation(); ouvrirPost(p); } },
     el("span", { class: "h", text: `${heure(p.d)} · ${Object.keys(p.reseaux).map(r => RESEAUX[r][1]).join(" ")}` }),
     el("span", { class: "t", text: court(p.titre) }));
 }
@@ -561,7 +622,7 @@ function lignePost(p) {
     badgeEtat(p));
 }
 
-let calMode = "mois", calRef = null;
+let calMode = "mois", calRef = null, calJour = null;
 function vueCalendrier(zone) {
   if (!calRef) { const f = POSTS.find(p => p.d >= lundiDe(maintenantB())); calRef = f ? new Date(f.d) : maintenantB(); }
   const libelle = el("h2");
@@ -581,6 +642,11 @@ function vueCalendrier(zone) {
     corps.replaceChildren();
     if (calMode === "mois") {
       libelle.textContent = `${MOIS[calRef.getMonth()][0].toUpperCase()}${MOIS[calRef.getMonth()].slice(1)} ${calRef.getFullYear()}`;
+      if (!calJour || calJour.getMonth() !== calRef.getMonth()) {
+        const auMois = POSTS.filter(p => p.d.getMonth() === calRef.getMonth() && p.d.getFullYear() === calRef.getFullYear());
+        const a = maintenantB();
+        calJour = a.getMonth() === calRef.getMonth() && a.getFullYear() === calRef.getFullYear() ? a : (auMois[0] ? new Date(auMois[0].d) : new Date(calRef));
+      }
       const premier = new Date(calRef.getFullYear(), calRef.getMonth(), 1);
       const debut = lundiDe(premier);
       const grille = el("div", { class: "mois" }, ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"].map(j => el("div", { class: "nom-jour", text: j })));
@@ -588,12 +654,18 @@ function vueCalendrier(zone) {
       for (let i = 0; i < nbCases; i++) {
         const j = new Date(debut); j.setDate(debut.getDate() + i);
         const posts = POSTS.filter(p => cleJour(p.d) === cleJour(j));
-        grille.append(el("div", { class: "case" + (j.getMonth() !== calRef.getMonth() ? " hors" : "") + (j.getDay() % 6 === 0 ? " weekend" : "") + (cleJour(j) === auj ? " aujourdhui" : ""),
+        grille.append(el("div", { class: "case" + (j.getMonth() !== calRef.getMonth() ? " hors" : "") + (cleJour(j) === auj ? " aujourdhui" : ""),
           // un clic sur le jour (hors post) ouvre sa semaine : utile sur téléphone, où les posts sont des traits
-          onclick: () => { calRef = new Date(j); calMode = "semaine"; afficher(); } },
-          el("div", { class: "num" }, el("b", { text: String(j.getDate()) })), posts.map(puce)));
+          // sur téléphone, toucher un jour affiche ses posts sous la grille
+          onclick: () => { if (estMobile()) { calJour = new Date(j); rendre(); } } },
+          el("div", { class: "num" }, el("b", { text: String(j.getDate()) })), el("div", { class: "puces-jour" }, posts.map(puce))));
+        if (calJour && cleJour(j) === cleJour(calJour)) grille.lastChild.classList.add("choisie");
       }
       corps.append(grille);
+      const choisis = POSTS.filter(p => calJour && cleJour(p.d) === cleJour(calJour));
+      corps.append(el("section", { class: "carte seulement-mobile", style: "margin-top:14px" },
+        el("header", {}, el("h2", { text: calJour ? `${JOURS_L[calJour.getDay()]} ${calJour.getDate()} ${MOIS[calJour.getMonth()]}` : "" })),
+        choisis.length ? el("div", { class: "liste-posts" }, choisis.map(lignePost)) : el("p", { class: "legende", style: "margin:0", text: "Rien de prévu ce jour-là." })));
     } else {
       const l = lundiDe(calRef), f = new Date(l); f.setDate(l.getDate() + 6);
       libelle.textContent = `Du ${l.getDate()} ${MOIS[l.getMonth()]} au ${f.getDate()} ${MOIS[f.getMonth()]}`;
@@ -601,7 +673,7 @@ function vueCalendrier(zone) {
       for (let i = 0; i < 7; i++) {
         const j = new Date(l); j.setDate(l.getDate() + i);
         const posts = POSTS.filter(p => cleJour(p.d) === cleJour(j));
-        sem.append(el("div", { class: "col" + (cleJour(j) === auj ? " aujourdhui" : "") },
+        sem.append(el("div", { class: "col" + (cleJour(j) === auj ? " aujourdhui" : "") + (posts.length ? "" : " vide-jour") },
           el("header", {}, el("span", { text: JOURS_L[j.getDay()] }), el("b", { text: String(j.getDate()) })),
           posts.map(p => { const [c] = etatDe(p); return el("button", { class: `carte-post ${c}`, type: "button", onclick: () => ouvrirPost(p) },
             p.vignette ? el("img", { src: p.vignette, alt: "", loading: "lazy" }) : null,
@@ -628,7 +700,8 @@ function vuePublications(zone, q = "") {
       && (filtreReseau === "tous" || p.reseaux[filtreReseau])
       && (!q || (p.titre + JSON.stringify(p.reseaux)).toLowerCase().includes(q.toLowerCase())));
     if (!liste.length) { corps.replaceChildren(el("p", { class: "vide", text: "Aucune publication ne correspond." })); return; }
-    corps.replaceChildren(el("div", { class: "tableau-wrap" }, el("table", {},
+    corps.replaceChildren(el("section", { class: "carte seulement-mobile" }, el("div", { class: "liste-posts" }, liste.map(lignePost))),
+      el("div", { class: "tableau-wrap seulement-ordi" }, el("table", {},
       el("thead", {}, el("tr", {}, ["", "Date", "Publication", "Type", "Réseaux", "État"].map(t => el("th", { text: t })))),
       el("tbody", {}, liste.map(p => el("tr", { onclick: () => ouvrirPost(p), tabindex: "0", onkeydown: e => { if (e.key === "Enter") ouvrirPost(p); } },
         el("td", {}, vignette(p)), el("td", { class: "date", text: `${JOURS[p.d.getDay()]} ${p.d.getDate()} ${MOIS[p.d.getMonth()].slice(0, 4)}. ${heure(p.d)}` }),
@@ -691,10 +764,11 @@ function vueReglages(zone) {
     el("button", { class: "lien", type: "button", onclick: bientot("Modifier les réglages") }, "Modifier")), ...champs);
   zone.append(el("div", { class: "reglages" },
     carte("Créneaux de publication", champ("Posts sur les 3 réseaux", "Heure tirée au hasard, différente chaque jour", "7 h 30 – 9 h 45"),
-      champ("Posts Threads seuls", "Mardi et jeudi", "12 h – 13 h 45"), champ("Pause la nuit", "Un post en retard attend le matin", "22 h – 7 h")),
-    carte("Rythme par réseau", champ("LinkedIn", "Le plus pro des trois", "3 / semaine"), champ("Instagram", "Visuel, détendu, + stories à la main", "3 / semaine"),
-      champ("Threads", "Spontané, actu, avis", "5 / semaine")),
-    carte("Automatisations", champ("Routine du dimanche", "Prépare la semaine suivante, ouvre la pull request, met à jour cette app", "17 h 47"),
+      champ("Posts Threads seuls", "Mardi et jeudi", "12 h – 13 h 45"), champ("Samedi", "Instagram + Threads, contenu léger", "10 h – 11 h 40"),
+      champ("Dimanche", "Threads : question, avis, récap", "17 h – 18 h 40"), champ("Pause la nuit", "Un post en retard attend le matin", "22 h – 7 h")),
+    carte("Rythme par réseau", champ("LinkedIn", "Le plus pro des trois", "3 / semaine"), champ("Instagram", "Visuel, détendu, + stories à la main", "4 / semaine"),
+      champ("Threads", "Spontané, actu, avis", "7 / semaine"), champ("Avance", "Contenus prêts à l'avance (l'actu reste à la semaine)", "3 semaines")),
+    carte("Automatisations", champ("Routine du dimanche", "Prépare la semaine dans 3 semaines + l'actu de la semaine suivante, met à jour cette app", "17 h 47"),
       champ("Déclenchement", "Supabase lance la publication dans les créneaux", "toutes les 10 min"),
       champ("Jetons d'accès", "Instagram et Threads prolongés, LinkedIn vérifié", "chaque lundi")),
     carte("Comptes branchés", champ("LinkedIn", "Page personnelle", "branché"), champ("Instagram", "Compte professionnel", "branché"),
@@ -713,17 +787,29 @@ function menu() {
     lien("publications"), el("span", { class: "groupe", text: "Créer" }), lien("idees"), lien("medias"),
     el("span", { class: "groupe", text: "Suivre" }), lien("stats", el("span", { class: "bientot", text: "bientôt" })), lien("reglages"));
 }
+function navBas() {
+  const zone = document.getElementById("nav-bas");
+  const lien = (cle, libelle) => el("a", { href: `#${cle}`, "data-vue": cle },
+    el("span", { class: "pastille" }, icone(cle), cle === "calendrier" && ATTENTE.length ? el("b", { text: String(ATTENTE.length) }) : null), libelle);
+  zone.append(lien("accueil", "Accueil"), lien("calendrier", "Calendrier"), lien("publications", "Posts"), lien("idees", "Idées"),
+    el("button", { type: "button", id: "plus", "data-vue": "plus", "aria-label": "Plus de menus",
+      onclick: e => { e.stopPropagation(); document.getElementById("app").classList.toggle("menu-ouvert"); } },
+      el("span", { html: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>' }).firstChild, "Plus"));
+}
 function afficher() {
   const cle = VUES[location.hash.slice(1)] ? location.hash.slice(1) : "accueil";
   document.getElementById("titre-vue").textContent = VUES[cle][0];
-  document.querySelectorAll(".nav a").forEach(a => a.dataset.vue === cle ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const plus = ["medias", "stats", "reglages"].includes(cle);
+  document.querySelectorAll(".nav a, .nav-bas [data-vue]").forEach(a =>
+    (a.dataset.vue === cle || (plus && a.dataset.vue === "plus")) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const zone = document.getElementById("vue");
   zone.replaceChildren();
-  zone.scrollTop = 0;
+  window.scrollTo(0, 0);
   VUES[cle][1](zone, document.getElementById("recherche").value.trim());
   document.getElementById("app").classList.remove("menu-ouvert");
 }
 menu();
+navBas();
 const g = benin(D.genere);
 document.getElementById("maj").textContent = `Mis à jour le ${g.getDate()} ${MOIS[g.getMonth()].slice(0, 4)}. à ${heure(g)}`;
 document.getElementById("lien-depot").href = D.depot;
@@ -731,7 +817,16 @@ const valider = document.getElementById("btn-valider");
 if (ATTENTE.length) valider.href = lienPR(ATTENTE[0]);
 else { valider.removeAttribute("href"); valider.setAttribute("aria-disabled", "true"); valider.title = "Rien à valider"; valider.addEventListener("click", () => toast("Rien à valider : tout ce qui est prévu est déjà validé.")); }
 document.getElementById("btn-idee").addEventListener("click", () => nouvelleIdee());
-document.getElementById("burger").addEventListener("click", () => document.getElementById("app").classList.toggle("menu-ouvert"));
+document.getElementById("loupe").addEventListener("click", () => {
+  const barre = document.querySelector(".barre");
+  barre.classList.toggle("recherche-ouverte");
+  if (barre.classList.contains("recherche-ouverte")) document.getElementById("recherche").focus();
+});
+// toucher en dehors du tiroir le referme
+document.addEventListener("click", e => {
+  const app = document.getElementById("app");
+  if (app.classList.contains("menu-ouvert") && !e.target.closest(".menu")) app.classList.remove("menu-ouvert");
+});
 document.getElementById("recherche").addEventListener("input", e => {
   const q = e.target.value.trim();
   const cle = location.hash.slice(1);
