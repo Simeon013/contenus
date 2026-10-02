@@ -1,18 +1,19 @@
-<title>Tableau de bord SD_</title>
+<title>Contenus SD_</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Mise en page : un poste de pilotage. En haut l'essentiel (prochain post, ce qui attend
-   ta validation) ; dessous le calendrier semaine par semaine, chaque jour se déplie sur
-   l'aperçu du post par réseau ; un second onglet pour la banque d'idées.
-   Une seule ambiance, sombre, celle du portfolio. */
+/* Mise en page : une application. Menu latéral fixe (en tiroir sur téléphone), barre du
+   haut avec recherche et actions, contenu de la vue au centre, panneau de détail d'un post
+   qui glisse depuis la droite. Une seule ambiance, sombre, celle du portfolio. */
 :root {
   color-scheme: dark;
-  --noir: #000;
-  --surface: #03100a;
-  --surface-2: #061a11;
-  --ligne: #0f3b2a;
+  --fond: #000;
+  --panneau: #030d08;
+  --surface: #06150e;
+  --surface-2: #0a1f15;
+  --ligne: #10392a;
+  --ligne-forte: #1a5a40;
   --vert: #1ef2a0;
   --violet: #8c6fd8;
   --violet-fort: #7218fa;
@@ -22,330 +23,721 @@
   --pale: #5e7f70;
   --ambre: #f2b84b;
   --rouge: #ff6b6b;
+  --cyan: #5ad1ff;
+  --rose: #ff8fc8;
   --titre: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
   --sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --menu: 236px;
 }
 * { box-sizing: border-box; }
-body {
-  margin: 0; background: var(--noir); color: var(--texte);
-  font: 15px/1.6 var(--mono);
-  padding-inline: clamp(16px, 4vw, 40px); padding-block: 24px 64px;
-  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.016) 0 1px, transparent 1px 3px);
-}
-.page { max-width: 1180px; margin-inline: auto; display: grid; gap: 28px; }
-h1, h2, h3 { font-family: var(--titre); color: var(--blanc); margin: 0; text-wrap: balance; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 14px/1.5 var(--sans); }
+h1, h2, h3, h4 { font-family: var(--titre); color: var(--blanc); margin: 0; text-wrap: balance; }
 a { color: var(--vert); }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--vert); outline-offset: 3px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--vert); outline-offset: 2px; }
+.mono { font-family: var(--mono); }
 
-.tete { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; border-bottom: 1px solid var(--ligne); padding-bottom: 20px; }
-.tete .balise { color: var(--vert); font: 600 16px var(--titre); margin: 0 0 4px; }
-.tete h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.05; text-shadow: -3px 0 var(--violet-fort); }
-.genere { font-size: 12px; color: var(--pale); margin: 0; }
+/* --- structure --- */
+.app { display: grid; grid-template-columns: var(--menu) minmax(0, 1fr); height: 100%; }
+.menu { background: var(--panneau); border-right: 1px solid var(--ligne); display: flex; flex-direction: column; padding: 18px 12px; gap: 18px; overflow-y: auto; }
+.marque { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+.logo { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--ligne-forte); background: var(--surface); font: 700 15px var(--titre); color: var(--vert); text-shadow: -2px 0 var(--violet-fort); }
+.marque strong { display: block; font: 700 17px var(--titre); color: var(--blanc); line-height: 1.1; }
+.marque span { font: 12px var(--mono); color: var(--gris); }
+.nav { display: grid; gap: 2px; }
+.nav .groupe { font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--pale); padding: 12px 10px 4px; }
+.nav a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; color: var(--texte); text-decoration: none; border-left: 2px solid transparent; font-weight: 500; }
+.nav a svg { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.nav a:hover { background: var(--surface); }
+.nav a[aria-current="page"] { background: var(--surface-2); border-left-color: var(--vert); color: var(--blanc); }
+.nav a .compteur { margin-left: auto; font: 11px var(--mono); background: var(--ambre); color: #000; padding: 0 6px; }
+.nav a .bientot, .bientot { margin-left: auto; font: 10px var(--mono); color: var(--pale); border: 1px solid var(--ligne); padding: 0 5px; text-transform: uppercase; letter-spacing: .04em; }
+.menu .bas { margin-top: auto; display: grid; gap: 8px; padding: 0 8px; font: 12px var(--mono); color: var(--pale); }
+.connexions { display: grid; gap: 4px; }
+.connexions span { display: flex; align-items: center; gap: 8px; }
+.connexions span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--vert); }
 
-.resume { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
-.bloc { border: 1px solid var(--ligne); background: var(--surface); padding: 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
-.bloc .etiquette { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
-.bloc .valeur { font: 600 22px/1.2 var(--titre); color: var(--blanc); }
-.bloc .detail { font-size: 13px; color: var(--texte); }
-.bloc.alerte { border-color: var(--ambre); }
-.bloc.alerte .valeur { color: var(--ambre); }
-.bloc a.action { justify-self: start; margin-top: 4px; font-size: 13px; }
+.principal { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+.barre { display: flex; align-items: center; gap: 12px; padding: 12px 24px; border-bottom: 1px solid var(--ligne); background: var(--panneau); position: sticky; top: 0; z-index: 5; }
+.barre h1 { font-size: 22px; white-space: nowrap; }
+.recherche { margin-left: auto; position: relative; width: min(320px, 40vw); }
+.recherche input { width: 100%; background: var(--surface); border: 1px solid var(--ligne); color: var(--blanc); padding: 8px 10px 8px 32px; font: 13px var(--sans); }
+.recherche svg { position: absolute; left: 9px; top: 50%; translate: 0 -50%; width: 15px; height: 15px; stroke: var(--gris); fill: none; stroke-width: 1.8; }
+.bouton { display: inline-flex; align-items: center; gap: 7px; background: var(--surface); border: 1px solid var(--ligne-forte); color: var(--blanc); padding: 8px 12px; font: 600 13px var(--sans); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.bouton:hover { border-color: var(--vert); }
+.bouton.principal-btn { background: var(--vert); color: #000; border-color: var(--vert); }
+.bouton.principal-btn:hover { background: var(--blanc); border-color: var(--blanc); }
+.bouton[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.bouton svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
+.burger { display: none; background: none; border: 1px solid var(--ligne); padding: 6px; cursor: pointer; }
+.burger svg { width: 20px; height: 20px; stroke: var(--blanc); fill: none; stroke-width: 1.8; display: block; }
+.vue { padding: 24px; overflow-y: auto; flex: 1; display: grid; gap: 20px; align-content: start; }
 
-.onglets { display: flex; gap: 4px; border-bottom: 1px solid var(--ligne); }
-.onglets button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--gris); font: 600 16px var(--titre); padding: 10px 14px; cursor: pointer; }
-.onglets button[aria-selected="true"] { color: var(--blanc); border-bottom-color: var(--vert); }
+/* --- éléments communs --- */
+.carte { background: var(--surface); border: 1px solid var(--ligne); padding: 16px; min-width: 0; display: grid; gap: 12px; align-content: start; }
+.carte > header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.carte > header h2 { font-size: 16px; }
+.carte > header a, .carte > header button.lien { font: 12px var(--mono); color: var(--vert); background: none; border: 0; cursor: pointer; text-decoration: none; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.kpi { background: var(--surface); border: 1px solid var(--ligne); padding: 14px 16px; display: grid; gap: 4px; min-width: 0; }
+.kpi .etiquette { font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.kpi .valeur { font: 700 26px/1.15 var(--titre); color: var(--blanc); font-variant-numeric: tabular-nums; }
+.kpi .detail { font-size: 13px; color: var(--texte); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kpi.alerte { border-color: var(--ambre); }
+.kpi.alerte .valeur { color: var(--ambre); }
+.kpi.vert .valeur { color: var(--vert); }
+.grille-accueil { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.colonne { display: grid; gap: 14px; min-width: 0; }
 
-.filtres { display: flex; flex-wrap: wrap; gap: 8px; }
-.filtres button { background: var(--surface); border: 1px solid var(--ligne); color: var(--texte); font: 500 13px var(--mono); padding: 5px 12px; cursor: pointer; }
-.filtres button[aria-pressed="true"] { border-color: var(--vert); color: var(--vert); }
-
-.semaine { display: grid; gap: 8px; }
-.semaine > h2 { font-size: 20px; margin: 10px 0 2px; }
-.semaine > h2 small { font: 400 13px var(--mono); color: var(--gris); margin-left: 10px; }
-
-details.jour { border: 1px solid var(--ligne); background: var(--surface); }
-details.jour[open] { border-color: #1a5a40; }
-details.jour > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 118px 1fr auto; gap: 6px 16px; align-items: center; padding: 12px 16px; }
-details.jour > summary::-webkit-details-marker { display: none; }
-.quand { display: grid; line-height: 1.25; }
-.quand b { font: 700 15px var(--titre); color: var(--blanc); }
-.quand span { font-size: 13px; color: var(--gris); font-variant-numeric: tabular-nums; }
-.quoi { display: grid; gap: 4px; min-width: 0; }
-.quoi h3 { font-size: 16px; line-height: 1.3; }
-.puces { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.puce { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border: 1px solid var(--ligne); color: var(--gris); }
-.puce.reseau { color: var(--texte); }
-.etat { font: 500 12px var(--mono); padding: 3px 10px; border: 1px solid currentColor; white-space: nowrap; justify-self: end; }
+.etat { display: inline-flex; align-items: center; gap: 6px; font: 500 11px var(--mono); padding: 2px 8px; border: 1px solid currentColor; white-space: nowrap; }
+.etat::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .etat.attente { color: var(--ambre); }
 .etat.valide { color: var(--violet); }
 .etat.publie { color: var(--vert); }
 .etat.retard { color: var(--rouge); }
-@media (max-width: 640px) {
-  details.jour > summary { grid-template-columns: 1fr auto; }
-  .quoi { grid-column: 1 / -1; grid-row: 2; }
+.pilier { font: 11px var(--mono); padding: 1px 7px; border: 1px solid; white-space: nowrap; }
+.reseaux { display: inline-flex; gap: 4px; }
+.reseaux b { font: 600 10px var(--mono); width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid var(--ligne-forte); color: var(--texte); }
+
+/* semaine de l'accueil */
+.bande { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.bande .j { border: 1px solid var(--ligne); background: var(--panneau); min-height: 120px; padding: 8px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.bande .j.aujourdhui { border-color: var(--vert); }
+.bande .j header { display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--gris); }
+.bande .j header b { font: 700 15px var(--titre); color: var(--blanc); }
+.puce-post { display: grid; gap: 2px; text-align: left; background: var(--surface-2); border: 0; border-left: 3px solid var(--violet); padding: 5px 7px; cursor: pointer; min-width: 0; width: 100%; }
+.puce-post:hover { background: #0e2a1d; }
+.puce-post .h { font: 11px var(--mono); color: var(--gris); }
+.puce-post .t { font: 500 12px/1.3 var(--sans); color: var(--blanc); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.puce-post.attente { border-left-color: var(--ambre); }
+.puce-post.publie { border-left-color: var(--vert); }
+.puce-post.retard { border-left-color: var(--rouge); }
+
+.liste-posts { display: grid; gap: 2px; }
+.ligne-post { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px; background: none; border: 0; border-bottom: 1px solid var(--ligne); cursor: pointer; text-align: left; width: 100%; }
+.ligne-post:hover { background: var(--surface-2); }
+.vignette { width: 52px; height: 52px; object-fit: cover; background: #000; border: 1px solid var(--ligne); display: block; }
+.vignette.vide { display: grid; place-items: center; font: 600 11px var(--mono); color: var(--pale); }
+.ligne-post .t { font: 600 14px/1.3 var(--sans); color: var(--blanc); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ligne-post .m { font: 12px var(--mono); color: var(--gris); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 3px; }
+
+.barres { display: grid; gap: 10px; }
+.barre-pilier { display: grid; grid-template-columns: 110px minmax(0, 1fr) 54px; gap: 10px; align-items: center; font-size: 13px; }
+.barre-pilier .piste { height: 8px; background: var(--panneau); border: 1px solid var(--ligne); position: relative; }
+.barre-pilier .piste i { position: absolute; inset: 0 auto 0 0; }
+.barre-pilier .piste .cible { position: absolute; top: -4px; bottom: -4px; border-left: 1px dashed var(--gris); border-right: 1px dashed var(--gris); background: rgba(143,179,162,.08); }
+.barre-pilier .n { font: 12px var(--mono); color: var(--gris); text-align: right; }
+.legende { font: 12px var(--mono); color: var(--pale); }
+.auto { display: grid; gap: 10px; }
+.auto div { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 13px; }
+.auto svg { width: 16px; height: 16px; stroke: var(--vert); fill: none; stroke-width: 1.8; margin-top: 2px; }
+.auto b { color: var(--blanc); font-weight: 600; display: block; }
+.auto span { color: var(--gris); }
+
+/* calendrier */
+.outils-cal { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.outils-cal h2 { font-size: 22px; min-width: 200px; }
+.groupe-btn { display: inline-flex; border: 1px solid var(--ligne-forte); }
+.groupe-btn button { background: var(--surface); border: 0; padding: 7px 12px; cursor: pointer; font: 600 13px var(--sans); color: var(--texte); }
+.groupe-btn button + button { border-left: 1px solid var(--ligne-forte); }
+.groupe-btn button[aria-pressed="true"] { background: var(--vert); color: #000; }
+.icone-btn { background: var(--surface); border: 1px solid var(--ligne-forte); width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer; }
+.icone-btn svg { width: 16px; height: 16px; stroke: var(--blanc); fill: none; stroke-width: 2; }
+.legende-etats { display: flex; flex-wrap: wrap; gap: 12px; margin-left: auto; }
+.mois { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--ligne); border-left: 1px solid var(--ligne); }
+.mois .nom-jour { font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); padding: 8px; border-right: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); background: var(--panneau); }
+.mois .case { min-height: 118px; border-right: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); padding: 6px; display: grid; gap: 4px; align-content: start; background: var(--fond); min-width: 0; }
+.mois .case.hors { background: var(--panneau); }
+.mois .case.hors .num { color: var(--pale); }
+.mois .case.weekend { background: #020906; }
+.mois .num { font: 600 13px var(--titre); color: var(--texte); display: flex; justify-content: space-between; }
+.mois .case.aujourdhui .num b { background: var(--vert); color: #000; padding: 0 6px; }
+.semaine-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.semaine-cal .col { border: 1px solid var(--ligne); background: var(--panneau); min-height: 420px; display: grid; align-content: start; gap: 8px; padding: 8px; min-width: 0; }
+.semaine-cal .col.aujourdhui { border-color: var(--vert); }
+.semaine-cal .col header { font: 12px var(--mono); color: var(--gris); display: grid; }
+.semaine-cal .col header b { font: 700 20px var(--titre); color: var(--blanc); }
+.carte-post { display: grid; gap: 6px; text-align: left; background: var(--surface-2); border: 1px solid var(--ligne); border-top: 3px solid var(--violet); padding: 0 0 8px; cursor: pointer; width: 100%; min-width: 0; }
+.carte-post:hover { border-color: var(--ligne-forte); }
+.carte-post.attente { border-top-color: var(--ambre); }
+.carte-post.publie { border-top-color: var(--vert); }
+.carte-post.retard { border-top-color: var(--rouge); }
+.carte-post img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: #000; max-width: 100%; }
+.carte-post .h { font: 11px var(--mono); color: var(--gris); padding: 0 8px; }
+.carte-post .t { font: 600 12.5px/1.3 var(--sans); color: var(--blanc); padding: 0 8px; }
+.carte-post .reseaux { padding: 0 8px; }
+
+/* publications */
+.filtres { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filtre { background: var(--surface); border: 1px solid var(--ligne); color: var(--texte); font: 500 12.5px var(--sans); padding: 6px 11px; cursor: pointer; }
+.filtre[aria-pressed="true"] { border-color: var(--vert); color: var(--vert); }
+.tableau-wrap { overflow-x: auto; border: 1px solid var(--ligne); }
+table { border-collapse: collapse; width: 100%; min-width: 760px; }
+th { text-align: left; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); padding: 10px 12px; background: var(--panneau); border-bottom: 1px solid var(--ligne); white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--ligne); vertical-align: middle; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--surface); }
+td .t { font-weight: 600; color: var(--blanc); }
+td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* idées */
+.tableau-idees { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 8px; align-items: start; }
+.colonne-idees { background: var(--panneau); border: 1px solid var(--ligne); display: grid; gap: 8px; padding: 10px; align-content: start; max-height: calc(100vh - 220px); overflow-y: auto; }
+.colonne-idees > header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; position: sticky; top: -10px; background: var(--panneau); padding: 4px 2px 8px; border-bottom: 1px solid var(--ligne); }
+.colonne-idees > header h3 { font-size: 15px; }
+.colonne-idees > header small { font: 11px var(--mono); color: var(--gris); white-space: nowrap; }
+.idee { background: var(--surface); border: 1px solid var(--ligne); padding: 10px; display: grid; gap: 6px; font-size: 13px; color: var(--texte); }
+.idee.faite { opacity: .6; }
+.idee .detail { font-size: 12px; color: var(--gris); }
+.idee footer { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+.idee .date { font: 11px var(--mono); color: var(--vert); }
+.idee .programmer { background: none; border: 1px solid var(--ligne); font: 11px var(--mono); color: var(--gris); padding: 2px 7px; cursor: pointer; }
+.idee .programmer:hover { color: var(--blanc); border-color: var(--ligne-forte); }
+.ajout-colonne { background: none; border: 1px dashed var(--ligne-forte); color: var(--gris); padding: 8px; cursor: pointer; font: 12px var(--mono); }
+
+/* médias */
+.galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.media { background: var(--surface); border: 1px solid var(--ligne); cursor: pointer; display: grid; text-align: left; padding: 0; min-width: 0; }
+.media:hover { border-color: var(--ligne-forte); }
+.media .cadre { position: relative; aspect-ratio: 4 / 5; background: #000; overflow: hidden; max-width: 100%; }
+.media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media .type { position: absolute; top: 6px; right: 6px; font: 10px var(--mono); background: rgba(0,0,0,.75); color: var(--blanc); padding: 1px 6px; border: 1px solid var(--ligne); }
+.media .info { padding: 8px; display: grid; gap: 2px; }
+.media .info b { font: 600 12px/1.3 var(--sans); color: var(--blanc); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.media .info span { font: 11px var(--mono); color: var(--gris); }
+
+/* bientôt */
+.a-venir { border: 1px dashed var(--ligne-forte); background: var(--panneau); padding: 20px; display: grid; gap: 10px; }
+.a-venir h2 { font-size: 18px; }
+.a-venir p { margin: 0; color: var(--gris); max-width: 70ch; }
+.squelette { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.squelette .carte { min-height: 150px; }
+.squelette .os { background: linear-gradient(90deg, var(--surface-2), #0e2a1d, var(--surface-2)); height: 10px; }
+.histogramme { display: flex; align-items: end; gap: 6px; height: 80px; }
+.histogramme i { flex: 1; background: var(--surface-2); border: 1px solid var(--ligne); }
+
+/* réglages */
+.reglages { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; align-items: start; }
+.champ { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--ligne); align-items: center; }
+.champ:last-child { border-bottom: 0; }
+.champ b { color: var(--blanc); font-weight: 600; }
+.champ span { color: var(--gris); font-size: 13px; grid-column: 1; }
+.champ .valeur { font: 13px var(--mono); color: var(--vert); grid-row: 1 / span 2; grid-column: 2; text-align: right; }
+
+/* panneau de détail */
+.voile { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 20; }
+.panneau-detail { position: fixed; top: 0; right: 0; bottom: 0; width: min(620px, 100vw); background: var(--panneau); border-left: 1px solid var(--ligne-forte); z-index: 21; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); }
+.panneau-detail > header { padding: 16px 20px; border-bottom: 1px solid var(--ligne); display: grid; gap: 8px; }
+.panneau-detail .haut { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.panneau-detail h2 { font-size: 20px; }
+.panneau-detail .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 12.5px var(--mono); color: var(--gris); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.onglets-reseaux { display: flex; border-bottom: 1px solid var(--ligne); padding: 0 20px; gap: 4px; }
+.onglets-reseaux button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 12px; cursor: pointer; font: 600 14px var(--titre); color: var(--gris); }
+.onglets-reseaux button[aria-selected="true"] { color: var(--blanc); border-bottom-color: var(--vert); }
+.contenu-detail { overflow-y: auto; padding: 18px 20px 40px; display: grid; gap: 14px; align-content: start; }
+.apercu { border: 1px solid var(--ligne); background: var(--fond); max-width: 440px; width: 100%; justify-self: center; }
+.apercu .entete { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.apercu .entete .av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--ligne-forte); font: 700 11px var(--titre); color: var(--vert); }
+.apercu .entete b { display: block; font: 600 13px var(--sans); color: var(--blanc); }
+.apercu .entete span { font: 11px var(--mono); color: var(--gris); }
+.defile { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: #000; }
+.defile img, .defile video { flex: 0 0 100%; width: 100%; max-width: 100%; scroll-snap-align: start; display: block; }
+.compte-slides { font: 11px var(--mono); color: var(--pale); padding: 6px 12px 0; }
+.texte-post { font: 14px/1.55 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; margin: 0; color: var(--texte); }
+.texte-post .tag { color: var(--cyan); }
+.fil { list-style: none; margin: 0; padding: 0 12px 12px 30px; display: grid; gap: 10px; }
+.fil li { font: 14px/1.5 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere; border-left: 2px solid var(--ligne); padding-left: 10px; }
+.infos-post { display: grid; gap: 6px; font-size: 13px; color: var(--gris); border-top: 1px solid var(--ligne); padding-top: 12px; }
+.infos-post a { word-break: break-all; }
+
+/* fenêtre, message */
+.modale { position: fixed; inset: 0; display: grid; place-items: center; z-index: 30; background: rgba(0,0,0,.65); padding: 16px; }
+.modale form { background: var(--panneau); border: 1px solid var(--ligne-forte); width: min(520px, 100%); padding: 20px; display: grid; gap: 14px; }
+.modale label { display: grid; gap: 6px; font: 600 13px var(--sans); color: var(--blanc); }
+.modale input, .modale select, .modale textarea { background: var(--surface); border: 1px solid var(--ligne); color: var(--blanc); padding: 9px; font: 14px var(--sans); }
+.modale textarea { min-height: 110px; resize: vertical; }
+.modale .note { font-size: 12.5px; color: var(--gris); margin: 0; }
+.modale .boutons { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.toast { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 50%; translate: -50% 0; background: var(--surface-2); border: 1px solid var(--vert); color: var(--blanc); padding: 10px 16px; z-index: 40; font-size: 13px; max-width: calc(100vw - 32px); }
+.vide { border: 1px dashed var(--ligne); padding: 24px; text-align: center; color: var(--gris); }
+
+@media (max-width: 1100px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grille-accueil { grid-template-columns: minmax(0, 1fr); }
 }
-
-.corps-jour { border-top: 1px solid var(--ligne); padding: 16px; display: grid; gap: 14px; }
-.info-jour { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--gris); }
-.info-jour a { word-break: break-all; }
-.apercus { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; align-items: start; }
-.apercu { border: 1px solid var(--ligne); background: var(--noir); display: grid; min-width: 0; }
-.apercu header { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--ligne); font-size: 12px; }
-.apercu header strong { font: 600 14px var(--titre); color: var(--blanc); }
-.apercu header span { color: var(--gris); text-transform: uppercase; letter-spacing: .05em; }
-.defile { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; background: #000; }
-.defile img, .defile video { flex: 0 0 100%; width: 100%; max-width: 100%; scroll-snap-align: start; display: block; background: #000; }
-.compte-slides { font-size: 11px; color: var(--pale); padding: 4px 12px 0; }
-.texte-post { font: 14px/1.55 var(--sans); color: var(--texte); white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; margin: 0; }
-.texte-post .tag { color: var(--vert); }
-.fil { list-style: none; margin: 0; padding: 0 12px 12px 26px; display: grid; gap: 8px; }
-.fil li { font: 14px/1.5 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere; border-left: 1px solid var(--ligne); padding-left: 10px; }
-.lien-publie { padding: 0 12px 12px; font-size: 13px; }
-
-.idees { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; align-items: start; }
-.idees section { border: 1px solid var(--ligne); background: var(--surface); padding: 16px; display: grid; gap: 10px; min-width: 0; }
-.idees h3 { font-size: 18px; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-.idees h3 small { font: 400 12px var(--mono); color: var(--gris); white-space: nowrap; }
-.idees .intro { font-size: 13px; color: var(--gris); margin: 0; }
-.idees ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.idees li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font: 14px/1.45 var(--sans); }
-.idees li::before { content: ""; width: 12px; height: 12px; border: 1.5px solid var(--gris); margin-top: 4px; }
-.idees li.fait { color: var(--pale); }
-.idees li.fait::before { background: var(--vert); border-color: var(--vert); }
-.idees li .date { font: 12px var(--mono); color: var(--vert); margin-left: 6px; }
-.idees li .detail { display: block; font-size: 13px; color: var(--gris); }
-
-.vide { border: 1px dashed var(--ligne); padding: 20px; color: var(--gris); text-align: center; }
-.pied { border-top: 1px solid var(--ligne); padding-top: 18px; font-size: 13px; color: var(--gris); display: grid; gap: 4px; }
-.pied p { margin: 0; max-width: 80ch; }
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .menu { position: fixed; inset: 0 auto 0 0; width: 260px; z-index: 25; translate: -100% 0; transition: translate .2s; padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
+  .app.menu-ouvert .menu { translate: 0 0; }
+  .burger { display: block; }
+  .barre { padding: 10px 16px; top: env(safe-area-inset-top, 0px); }
+  .barre h1 { font-size: 18px; }
+  .recherche { display: none; }
+  .barre .bouton .libelle { display: none; }
+  .vue { padding: 16px; }
+  .bande { grid-template-columns: repeat(7, minmax(120px, 1fr)); overflow-x: auto; }
+  .mois .case { min-height: 64px; padding: 4px; }
+  .mois .case .puce-post { padding: 0; height: 6px; border-left-width: 0; background: var(--violet); }
+  .mois .case .puce-post.attente { background: var(--ambre); }
+  .mois .case .puce-post.publie { background: var(--vert); }
+  .mois .case .puce-post .h, .mois .case .puce-post .t { display: none; }
+  .semaine-cal { grid-template-columns: minmax(0, 1fr); }
+  .semaine-cal .col { min-height: 0; }
+  .legende-etats { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .menu { transition: none; } }
 </style>
 
-<div class="page">
-  <header class="tete">
-    <div>
-      <p class="balise">&lt;tableau_de_bord&gt;</p>
-      <h1>Contenus</h1>
+<div class="app" id="app">
+  <aside class="menu" id="menu" aria-label="Menu">
+    <div class="marque"><div class="logo">SD_</div><div><strong>Contenus</strong><span>Siméon Daouda</span></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="bas">
+      <div class="connexions" aria-label="Réseaux branchés"><span>LinkedIn</span><span>Instagram</span><span>Threads</span></div>
+      <div id="maj"></div>
+      <a id="lien-depot" href="#" target="_blank" rel="noopener">Dépôt GitHub ↗</a>
     </div>
-    <p class="genere" id="genere"></p>
-  </header>
+  </aside>
 
-  <section class="resume" id="resume" aria-label="Résumé"></section>
-
-  <nav class="onglets" role="tablist">
-    <button role="tab" id="t-cal" aria-selected="true" aria-controls="calendrier">Calendrier</button>
-    <button role="tab" id="t-idees" aria-selected="false" aria-controls="idees">Idées</button>
-  </nav>
-
-  <section id="calendrier" role="tabpanel" aria-labelledby="t-cal">
-    <div class="filtres" id="filtres" style="margin-bottom:14px"></div>
-    <div id="semaines" style="display:grid;gap:18px"></div>
-  </section>
-
-  <section id="idees" role="tabpanel" aria-labelledby="t-idees" hidden>
-    <div class="idees" id="liste-idees"></div>
-  </section>
-
-  <footer class="pied">
-    <p>Cette page est générée depuis le dépôt <a id="lien-depot" href="#">contenus</a> : ce que tu vois ici est exactement ce qui partira. Elle est mise à jour chaque dimanche par la routine, et à chaque vérification.</p>
-    <p>Valider une semaine : ouvrir sa pull request, puis « Merge pull request » › « Confirm merge ».</p>
-  </footer>
+  <div class="principal">
+    <header class="barre">
+      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <h1 id="titre-vue">Accueil</h1>
+      <label class="recherche"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="recherche" type="search" placeholder="Rechercher un post, une idée…" aria-label="Rechercher"></label>
+      <button class="bouton" type="button" id="btn-idee"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="libelle">Nouvelle idée</span></button>
+      <a class="bouton principal-btn" id="btn-valider" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><span class="libelle">Valider</span></a>
+    </header>
+    <main class="vue" id="vue"></main>
+  </div>
 </div>
 
 <script>
 const D = /*DONNEES*/null;
-const RESEAUX = { linkedin: "LinkedIn", instagram: "Instagram", threads: "Threads" };
-const JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
-const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-const PILIERS = { "saviez-vous": "le saviez-vous", "etude-de-cas": "étude de cas", conseil: "conseil", outil: "outil", actu: "actu", humour: "humour", terrain: "terrain", coulisses: "coulisses", "guide-client": "guide client" };
 
-// Heure du Bénin (UTC+1, sans changement d'heure) quelle que soit celle de l'appareil.
-const benin = iso => { const d = new Date(iso); return new Date(d.getTime() + (d.getTimezoneOffset() + 60) * 60000); };
+// ---------- outils ----------
+const RESEAUX = { linkedin: ["LinkedIn", "in"], instagram: ["Instagram", "ig"], threads: ["Threads", "th"] };
+const JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+const JOURS_L = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const PILIERS = {
+  "saviez-vous": ["Le saviez-vous", "#8c6fd8"], conseil: ["Conseil", "#1ef2a0"], outil: ["Outil", "#1ef2a0"],
+  actu: ["Actu", "#5ad1ff"], humour: ["Humour", "#f2b84b"], terrain: ["Terrain", "#5ad1ff"],
+  coulisses: ["Coulisses", "#ff8fc8"], "etude-de-cas": ["Projet", "#ff8fc8"], "guide-client": ["Guide client", "#1ef2a0"],
+};
+// Mélange visé sur 10 posts (docs/ton.md)
+const CIBLES = [["Conseils", ["conseil", "outil", "guide-client", "terrain"], 3, 4], ["Actu, outils", ["actu"], 2, 3],
+  ["Le saviez-vous", ["saviez-vous"], 2, 2], ["Humour", ["humour"], 1, 2], ["Projets", ["etude-de-cas", "coulisses"], 0, 1]];
+
+const benin = v => { const d = new Date(v); return new Date(d.getTime() + (d.getTimezoneOffset() + 60) * 60000); };
+const maintenantB = () => benin(Date.now());
+const cleJour = d => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 const heure = d => `${d.getHours()} h ${String(d.getMinutes()).padStart(2, "0")}`;
-const el = (tag, attrs = {}, ...enfants) => {
+const lundiDe = d => { const l = new Date(d); l.setHours(0, 0, 0, 0); l.setDate(l.getDate() - ((l.getDay() + 6) % 7)); return l; };
+const court = t => { const c = t.replace(/^(Threads|Le saviez-vous|Étude de cas)\s*—\s*/i, ""); return c.charAt(0).toUpperCase() + c.slice(1); };
+const propre = t => t.replace(/\*/g, "").replace(/`/g, "");
+
+function el(tag, attrs = {}, ...enfants) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
-    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v);
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v;
+    else if (k === "html") e.innerHTML = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
   }
-  for (const c of enfants) if (c) e.append(c);
+  for (const c of enfants.flat()) if (c !== null && c !== undefined && c !== false) e.append(c);
   return e;
+}
+const ICONES = {
+  accueil: '<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
+  calendrier: '<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  publications: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+  idees: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>',
+  medias: '<rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/>',
+  stats: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  reglages: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+  horloge: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  eclair: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  lune: '<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
+  gauche: '<path d="m15 18-6-6 6-6"/>', droite: '<path d="m9 18 6-6-6-6"/>', fermer: '<path d="M6 6l12 12M18 6 6 18"/>',
 };
+const icone = n => el("span", { html: `<svg viewBox="0 0 24 24">${ICONES[n]}</svg>` }).firstChild;
+
+function toast(msg) {
+  document.querySelector(".toast")?.remove();
+  const t = el("div", { class: "toast", role: "status", text: msg });
+  document.body.append(t);
+  setTimeout(() => t.remove(), 3200);
+}
+const bientot = quoi => () => toast(`${quoi} : prévu pour la prochaine version.`);
 
 function etatDe(p) {
   if (p.etat === "publie") return ["publie", "Publié"];
   if (p.etat === "attente") return ["attente", "À valider"];
-  if (new Date(p.date).getTime() + 20 * 60000 < Date.now()) return ["retard", "Devrait être en ligne"];
-  return ["valide", "Validé"];
+  if (new Date(p.date).getTime() + 20 * 60000 < Date.now()) return ["retard", "En retard"];
+  return ["valide", "Programmé"];
 }
+const badgeEtat = p => { const [c, l] = etatDe(p); return el("span", { class: `etat ${c}`, text: l }); };
+const badgePilier = p => { const [l, c] = PILIERS[p.pilier] || [p.pilier, "#8fb3a2"]; return el("span", { class: "pilier", style: `color:${c};border-color:${c}55`, text: l }); };
+const badgeReseaux = p => el("span", { class: "reseaux", title: Object.keys(p.reseaux).map(r => RESEAUX[r][0]).join(", ") }, Object.keys(p.reseaux).map(r => el("b", { text: RESEAUX[r][1] })));
+const vignette = p => p.vignette ? el("img", { class: "vignette", src: p.vignette, alt: "", loading: "lazy" }) : el("span", { class: "vignette vide", text: "Aa" });
+const lienPR = p => `${D.depot}/pulls?q=is%3Apr+is%3Aopen+head%3A${encodeURIComponent(p.branche)}`;
 
-function lienPR(p) {
-  return `${D.depot}/pulls?q=is%3Apr+is%3Aopen+head%3A${encodeURIComponent(p.branche)}`;
-}
+const POSTS = D.posts.map(p => ({ ...p, d: benin(p.date) })).sort((a, b) => a.d - b.d);
+const ATTENTE = POSTS.filter(p => p.etat === "attente");
 
+// ---------- panneau de détail ----------
 function texteAvecTags(s) {
   const pre = el("pre", { class: "texte-post" });
-  for (const morceau of s.trim().split(/(#[\p{L}\p{N}_]+)/u)) {
-    if (/^#[\p{L}\p{N}_]+$/u.test(morceau)) pre.append(el("span", { class: "tag", text: morceau }));
-    else pre.append(morceau);
-  }
+  for (const m of s.trim().split(/(#[\p{L}\p{N}_]+)/u)) pre.append(/^#[\p{L}\p{N}_]+$/u.test(m) ? el("span", { class: "tag", text: m }) : m);
   return pre;
 }
-
-function apercu(nom, r, publie) {
+function apercuReseau(p, nom) {
+  const r = p.reseaux[nom];
   const carte = el("article", { class: "apercu" },
-    el("header", {}, el("strong", { text: RESEAUX[nom] }), el("span", { text: r.forme })));
+    el("div", { class: "entete" }, el("span", { class: "av", text: "SD_" }),
+      el("div", {}, el("b", { text: "Siméon Daouda" }), el("span", { text: `${RESEAUX[nom][0]} · ${r.forme}` }))));
+  if (nom !== "instagram" && r.texte) carte.append(texteAvecTags(r.texte));
   if (r.medias.length) {
-    const defile = el("div", { class: "defile" });
-    for (const m of r.medias) {
-      if (m.endsWith(".mp4")) defile.append(el("video", { src: m + "#t=0.1", controls: "", preload: "metadata", playsinline: "" }));
-      else defile.append(el("img", { src: m, alt: "", loading: "lazy" }));
-    }
-    carte.append(defile);
+    carte.append(el("div", { class: "defile" }, r.medias.map(m => m.endsWith(".mp4")
+      ? el("video", { src: m + "#t=0.1", controls: true, preload: "metadata", playsinline: true })
+      : el("img", { src: m, alt: "", loading: "lazy" }))));
     if (r.medias.length > 1) carte.append(el("div", { class: "compte-slides", text: `${r.medias.length} slides · fais défiler →` }));
   }
-  if (r.texte) carte.append(texteAvecTags(r.texte));
-  if (r.suite && r.suite.length) {
-    const fil = el("ol", { class: "fil" });
-    r.suite.forEach(s => fil.append(el("li", { text: s.trim() })));
-    carte.append(fil);
-  }
-  if (publie && publie[nom] && publie[nom].url) {
-    carte.append(el("div", { class: "lien-publie" }, el("a", { href: publie[nom].url, target: "_blank", rel: "noopener", text: "Voir le post en ligne ↗" })));
-  }
+  if (nom === "instagram" && r.texte) carte.append(texteAvecTags(r.texte));
+  if (r.suite?.length) carte.append(el("ol", { class: "fil" }, r.suite.map(s => el("li", { text: s.trim() }))));
   return carte;
 }
-
-function jour(p) {
-  const d = benin(p.date);
-  const [cls, libelle] = etatDe(p);
-  const puces = el("div", { class: "puces" });
-  if (p.pilier) puces.append(el("span", { class: "puce", text: PILIERS[p.pilier] || p.pilier }));
-  for (const r of Object.keys(p.reseaux)) puces.append(el("span", { class: "puce reseau", text: RESEAUX[r] }));
-  const det = el("details", { class: "jour" },
-    el("summary", {},
-      el("div", { class: "quand" }, el("b", { text: `${JOURS[d.getDay()]} ${d.getDate()}` }), el("span", { text: heure(d) })),
-      el("div", { class: "quoi" }, el("h3", { text: p.titre }), puces),
-      el("span", { class: `etat ${cls}`, text: libelle })));
-  det.addEventListener("toggle", () => {
-    if (!det.open || det.dataset.rempli) return;
-    det.dataset.rempli = "1";
-    const corps = el("div", { class: "corps-jour" });
-    const info = el("div", { class: "info-jour" });
-    if (p.etat === "attente") info.append(el("a", { href: lienPR(p), target: "_blank", rel: "noopener", text: "Ouvrir la pull request pour valider ↗" }));
-    if (p.sources && p.sources.length) {
-      const s = el("span", {}, "Sources : ");
-      p.sources.forEach((u, i) => { if (i) s.append(" · "); s.append(/^https?:/.test(u) ? el("a", { href: u, target: "_blank", rel: "noopener", text: new URL(u).hostname }) : u); });
-      info.append(s);
-    }
-    if (info.childNodes.length) corps.append(info);
-    const grille = el("div", { class: "apercus" });
-    for (const nom of Object.keys(RESEAUX)) if (p.reseaux[nom]) grille.append(apercu(nom, p.reseaux[nom], p.publie));
-    corps.append(grille);
-    det.append(corps);
-  });
-  return det;
-}
-
-function lundi(d) { const l = new Date(d); l.setDate(l.getDate() - ((l.getDay() + 6) % 7)); return l; }
-
-let filtre = "avenir";
-function calendrier() {
-  const zone = document.getElementById("semaines");
-  zone.replaceChildren();
-  const debutJour = benin(new Date().toISOString()); debutJour.setHours(0, 0, 0, 0);
-  const liste = D.posts.filter(p => filtre === "tout" || (filtre === "avenir" ? benin(p.date) >= debutJour : p.etat === "publie"));
-  if (!liste.length) { zone.append(el("p", { class: "vide", text: "Rien ici pour le moment." })); return; }
-  const parSemaine = new Map();
-  for (const p of liste) {
-    const l = lundi(benin(p.date)); const cle = l.toDateString();
-    if (!parSemaine.has(cle)) parSemaine.set(cle, { lundi: l, posts: [] });
-    parSemaine.get(cle).posts.push(p);
-  }
-  for (const { lundi: l, posts } of parSemaine.values()) {
-    const attente = posts.filter(p => p.etat === "attente").length;
-    const h = el("h2", {}, `Semaine du ${l.getDate()} ${MOIS[l.getMonth()]}`,
-      el("small", { text: `${posts.length} post${posts.length > 1 ? "s" : ""}${attente ? ` · ${attente} à valider` : ""}` }));
-    const s = el("div", { class: "semaine" }, h);
-    posts.forEach(p => s.append(jour(p)));
-    zone.append(s);
-  }
-}
-
-function resume() {
-  const zone = document.getElementById("resume");
-  const maintenant = Date.now();
-  const prochain = D.posts.find(p => p.etat !== "publie" && new Date(p.date).getTime() > maintenant);
-  const attente = D.posts.filter(p => p.etat === "attente");
-  const publies = D.posts.filter(p => p.etat === "publie").length;
-  const blocs = [];
-  if (prochain) {
-    const d = benin(prochain.date);
-    blocs.push(el("div", { class: "bloc" }, el("span", { class: "etiquette", text: "Prochain post" }),
-      el("span", { class: "valeur", text: `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}, ${heure(d)}` }),
-      el("span", { class: "detail", text: prochain.titre })));
-  }
-  const b = el("div", { class: "bloc" + (attente.length ? " alerte" : "") }, el("span", { class: "etiquette", text: "À valider" }),
-    el("span", { class: "valeur", text: attente.length ? `${attente.length} post${attente.length > 1 ? "s" : ""}` : "Rien" }),
-    el("span", { class: "detail", text: attente.length ? "Dans une pull request ouverte." : "Tout ce qui est prévu est validé." }));
-  if (attente.length) b.append(el("a", { class: "action", href: lienPR(attente[0]), target: "_blank", rel: "noopener", text: "Ouvrir la pull request ↗" }));
-  blocs.push(b);
-  const prevus = D.posts.filter(p => p.etat !== "publie" && new Date(p.date).getTime() > maintenant).length;
-  blocs.push(el("div", { class: "bloc" }, el("span", { class: "etiquette", text: "Programmés" }),
-    el("span", { class: "valeur", text: `${prevus} post${prevus > 1 ? "s" : ""}` }),
-    el("span", { class: "detail", text: `${publies} déjà publié${publies > 1 ? "s" : ""}` })));
-  const toutes = D.idees.flatMap(s => s.items);
-  blocs.push(el("div", { class: "bloc" }, el("span", { class: "etiquette", text: "Banque d'idées" }),
-    el("span", { class: "valeur", text: `${toutes.filter(i => !i.fait).length} en réserve` }),
-    el("span", { class: "detail", text: `${toutes.filter(i => i.fait).length} déjà utilisées` })));
-  zone.replaceChildren(...blocs);
-}
-
-function filtres() {
-  const zone = document.getElementById("filtres");
-  for (const [cle, libelle] of [["avenir", "À venir"], ["publies", "Publiés"], ["tout", "Tout"]]) {
-    const b = el("button", { type: "button", "aria-pressed": String(cle === filtre), text: libelle });
-    b.addEventListener("click", () => { filtre = cle; zone.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); calendrier(); });
-    zone.append(b);
-  }
-}
-
-function idees() {
-  const zone = document.getElementById("liste-idees");
-  for (const s of D.idees) {
-    if (!s.items.length) continue;
-    const faits = s.items.filter(i => i.fait).length;
-    const sec = el("section", {}, el("h3", {}, s.titre, el("small", { text: faits ? `${faits} / ${s.items.length} faits` : `${s.items.length} idées` })));
-    if (s.intro) sec.append(el("p", { class: "intro", text: s.intro.replace(/\*\*/g, "").replace(/`/g, "") }));
-    const ul = el("ul");
-    for (const i of s.items) {
-      const li = el("li", { class: i.fait ? "fait" : "" });
-      const t = el("span", { text: i.texte.replace(/\*\*/g, "").replace(/`/g, "") });
-      if (i.date) t.append(el("span", { class: "date", text: i.date }));
-      if (i.detail) t.append(el("span", { class: "detail", text: i.detail }));
-      li.append(t);
-      ul.append(li);
-    }
-    sec.append(ul);
-    zone.append(sec);
-  }
-}
-
-function onglets() {
-  const boutons = [document.getElementById("t-cal"), document.getElementById("t-idees")];
-  const panneaux = [document.getElementById("calendrier"), document.getElementById("idees")];
-  const choisir = i => {
-    boutons.forEach((b, j) => b.setAttribute("aria-selected", String(i === j)));
-    panneaux.forEach((p, j) => { p.hidden = i !== j; });
-    try { localStorage.setItem("tableau-onglet", String(i)); } catch (e) {}
+function ouvrirPost(p, reseau) {
+  fermerPanneau();
+  const noms = Object.keys(RESEAUX).filter(n => p.reseaux[n]);
+  let actif = reseau && p.reseaux[reseau] ? reseau : noms[0];
+  const contenu = el("div", { class: "contenu-detail" });
+  const onglets = el("div", { class: "onglets-reseaux", role: "tablist" });
+  const rendre = () => {
+    onglets.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.r === actif)));
+    contenu.replaceChildren(apercuReseau(p, actif));
+    const lien = p.publie?.[actif]?.url;
+    const infos = el("div", { class: "infos-post" });
+    if (lien) infos.append(el("span", {}, "En ligne : ", el("a", { href: lien, target: "_blank", rel: "noopener", text: lien })));
+    if (p.sources?.length) infos.append(el("span", {}, "Sources : ", p.sources.map((u, i) => [i ? " · " : "", /^https?:/.test(u) ? el("a", { href: u, target: "_blank", rel: "noopener", text: new URL(u).hostname }) : u])));
+    infos.append(el("span", { class: "mono", text: `Dossier : calendrier/${p.nom}` }));
+    contenu.append(infos);
   };
-  boutons.forEach((b, i) => b.addEventListener("click", () => choisir(i)));
-  let i = 0; try { i = Number(localStorage.getItem("tableau-onglet")) || 0; } catch (e) {}
-  if (location.hash === "#idees") i = 1;
-  choisir(i);
+  noms.forEach(n => onglets.append(el("button", { type: "button", role: "tab", "data-r": n, text: RESEAUX[n][0], onclick: () => { actif = n; rendre(); } })));
+  const actions = el("div", { class: "actions" });
+  if (p.etat === "attente") actions.append(el("a", { class: "bouton principal-btn", href: lienPR(p), target: "_blank", rel: "noopener", text: "Valider dans GitHub ↗" }));
+  actions.append(
+    el("button", { class: "bouton", type: "button", onclick: bientot("Demander une modification"), text: "Demander une modification" }),
+    el("button", { class: "bouton", type: "button", onclick: bientot("Reprogrammer"), text: "Reprogrammer" }),
+    el("button", { class: "bouton", type: "button", onclick: bientot("Dupliquer"), text: "Dupliquer" }));
+  const panneau = el("aside", { class: "panneau-detail", role: "dialog", "aria-modal": "true", "aria-label": p.titre },
+    el("header", {},
+      el("div", { class: "haut" }, el("div", { class: "meta" }, badgeEtat(p), badgePilier(p), badgeReseaux(p)),
+        el("button", { class: "icone-btn", type: "button", "aria-label": "Fermer", onclick: fermerPanneau }, icone("fermer"))),
+      el("h2", { text: court(p.titre) }),
+      el("div", { class: "meta", text: `${JOURS_L[p.d.getDay()]} ${p.d.getDate()} ${MOIS[p.d.getMonth()]} ${p.d.getFullYear()} · ${heure(p.d)} (heure du Bénin)` }),
+      actions),
+    onglets, contenu);
+  document.body.append(el("div", { class: "voile", onclick: fermerPanneau }), panneau);
+  rendre();
+  panneau.querySelector(".icone-btn").focus();
+}
+function fermerPanneau() { document.querySelectorAll(".voile, .panneau-detail").forEach(n => n.remove()); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") { fermerPanneau(); document.querySelector(".modale")?.remove(); } });
+
+// ---------- nouvelle idée ----------
+function nouvelleIdee(type) {
+  const types = D.idees.map(s => s.titre);
+  const texte = el("textarea", { id: "idee-texte", required: true, placeholder: "Ex. : Le premier e-mail, envoyé en 1971 : à qui, et qu'est-ce qu'il disait ?" });
+  const choix = el("select", { id: "idee-type" }, types.map(t => el("option", { value: t, selected: t === type, text: t })));
+  const note = el("input", { id: "idee-note", placeholder: "Source, lien, format envisagé… (facultatif)" });
+  const fermer = () => modale.remove();
+  const modale = el("div", { class: "modale", onclick: e => { if (e.target === modale) fermer(); } },
+    el("form", { onsubmit: e => {
+      e.preventDefault();
+      const t = `Idée (${choix.value}) : ${texte.value.trim()}${note.value.trim() ? `\nNote : ${note.value.trim()}` : ""}`;
+      navigator.clipboard?.writeText(t).then(() => { toast("Idée copiée : colle-la dans la conversation, je l'ajoute à la banque."); fermer(); },
+        () => { texte.select(); toast("Copie impossible : sélectionne le texte et copie-le."); });
+    } },
+      el("h2", { text: "Nouvelle idée" }),
+      el("label", {}, "Type", choix), el("label", {}, "L'idée", texte), el("label", {}, "Note", note),
+      el("p", { class: "note", text: "Version 1 : l'idée est copiée pour que tu me l'envoies. L'enregistrement direct dans la banque arrive dans la prochaine version." }),
+      el("div", { class: "boutons" }, el("button", { class: "bouton", type: "button", onclick: fermer, text: "Annuler" }),
+        el("button", { class: "bouton principal-btn", type: "submit", text: "Copier l'idée" }))));
+  document.body.append(modale);
+  texte.focus();
 }
 
+// ---------- vues ----------
+const VUES = {
+  accueil: ["Accueil", vueAccueil], calendrier: ["Calendrier", vueCalendrier], publications: ["Publications", vuePublications],
+  idees: ["Idées", vueIdees], medias: ["Médias", vueMedias], stats: ["Statistiques", vueStats], reglages: ["Réglages", vueReglages],
+};
+
+function vueAccueil(zone) {
+  const now = Date.now();
+  const futurs = POSTS.filter(p => p.etat !== "publie" && new Date(p.date).getTime() > now);
+  const prochain = futurs[0];
+  const publies = POSTS.filter(p => p.etat === "publie");
+  const enReserve = D.idees.flatMap(s => s.items).filter(i => !i.fait).length;
+  const compte = el("span", { class: "detail" });
+  const majCompte = () => {
+    if (!prochain) return;
+    const ms = new Date(prochain.date).getTime() - Date.now();
+    const j = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+    compte.textContent = ms > 0 ? `dans ${j ? j + " j " : ""}${h} h ${String(m).padStart(2, "0")} · ${court(prochain.titre)}` : court(prochain.titre);
+  };
+  majCompte(); setInterval(majCompte, 30000);
+  zone.append(el("section", { class: "kpis" },
+    el("div", { class: "kpi" }, el("span", { class: "etiquette", text: "Prochain post" }),
+      el("span", { class: "valeur", text: prochain ? `${JOURS[prochain.d.getDay()]} ${prochain.d.getDate()} · ${heure(prochain.d)}` : "—" }), compte),
+    el("div", { class: "kpi" + (ATTENTE.length ? " alerte" : "") }, el("span", { class: "etiquette", text: "À valider" }),
+      el("span", { class: "valeur", text: String(ATTENTE.length) }), el("span", { class: "detail", text: ATTENTE.length ? "dans une pull request ouverte" : "tout est validé" })),
+    el("div", { class: "kpi" }, el("span", { class: "etiquette", text: "Programmés" }),
+      el("span", { class: "valeur", text: String(futurs.length) }), el("span", { class: "detail", text: `${publies.length} publié${publies.length > 1 ? "s" : ""} au total` })),
+    el("div", { class: "kpi vert" }, el("span", { class: "etiquette", text: "Idées en réserve" }),
+      el("span", { class: "valeur", text: String(enReserve) }), el("span", { class: "detail", text: `${D.idees.length} catégories` }))));
+
+  // semaine en cours (ou la prochaine semaine qui a des posts)
+  const auj = maintenantB();
+  let l = lundiDe(auj);
+  if (!POSTS.some(p => lundiDe(p.d).getTime() === l.getTime()) && futurs[0]) l = lundiDe(futurs[0].d);
+  const bande = el("div", { class: "bande" });
+  for (let i = 0; i < 7; i++) {
+    const j = new Date(l); j.setDate(l.getDate() + i);
+    const posts = POSTS.filter(p => cleJour(p.d) === cleJour(j));
+    bande.append(el("div", { class: "j" + (cleJour(j) === cleJour(auj) ? " aujourdhui" : "") },
+      el("header", {}, el("span", { text: JOURS[j.getDay()] }), el("b", { text: String(j.getDate()) })),
+      posts.map(puce)));
+  }
+  const fin = new Date(l); fin.setDate(l.getDate() + 6);
+
+  // équilibre des contenus sur les 10 prochains posts (ou les derniers)
+  const fenetre = (futurs.length >= 5 ? futurs : POSTS).slice(0, 10);
+  const barres = el("div", { class: "barres" }, CIBLES.map(([nom, cles, min, max]) => {
+    const n = fenetre.filter(p => cles.includes(p.pilier)).length;
+    const total = Math.max(fenetre.length, 1);
+    const ok = n >= Math.round(min * total / 10) && n <= Math.ceil(max * total / 10);
+    return el("div", { class: "barre-pilier" }, el("span", { text: nom }),
+      el("span", { class: "piste" },
+        el("span", { class: "cible", style: `left:${min * 10}%;width:${Math.max((max - min) * 10, 1)}%` }),
+        el("i", { style: `width:${n / total * 100}%;background:${ok ? "var(--vert)" : "var(--ambre)"}` })),
+      el("span", { class: "n", text: `${n} / ${total}` }));
+  }));
+
+  const prochainDimanche = new Date(auj); prochainDimanche.setDate(auj.getDate() + ((7 - auj.getDay()) % 7 || (auj.getHours() * 60 + auj.getMinutes() >= 17 * 60 + 47 ? 7 : 0)));
+  zone.append(el("div", { class: "grille-accueil" },
+    el("div", { class: "colonne" },
+      el("section", { class: "carte" }, el("header", {}, el("h2", { text: `Semaine du ${l.getDate()} au ${fin.getDate()} ${MOIS[fin.getMonth()]}` }),
+        el("a", { href: "#calendrier", text: "Voir le calendrier →" })), bande),
+      el("section", { class: "carte" }, el("header", {}, el("h2", { text: "Prochaines publications" }), el("a", { href: "#publications", text: "Tout voir →" })),
+        futurs.length ? el("div", { class: "liste-posts" }, futurs.slice(0, 6).map(lignePost)) : el("p", { class: "vide", text: "Rien de programmé." }))),
+    el("div", { class: "colonne" },
+      el("section", { class: "carte" }, el("header", {}, el("h2", { text: "Équilibre des contenus" })), barres,
+        el("p", { class: "legende", text: `Sur les ${fenetre.length} prochains posts. Zone pointillée : le mélange visé par la charte.` })),
+      el("section", { class: "carte" }, el("header", {}, el("h2", { text: "Automatisations" }), el("a", { href: "#reglages", text: "Réglages →" })),
+        el("div", { class: "auto" },
+          el("div", {}, icone("horloge"), el("p", { style: "margin:0" }, el("b", { text: "Routine du dimanche" }), el("span", { text: `Prépare la semaine suivante · prochain passage ${JOURS[prochainDimanche.getDay()]} ${prochainDimanche.getDate()} ${MOIS[prochainDimanche.getMonth()]}, 17 h 47` }))),
+          el("div", {}, icone("eclair"), el("p", { style: "margin:0" }, el("b", { text: "Publication" }), el("span", { text: "Toutes les 10 min, 7 h-9 h 50 et 12 h-13 h 50, du lundi au vendredi" }))),
+          el("div", {}, icone("lune"), el("p", { style: "margin:0" }, el("b", { text: "Pause la nuit" }), el("span", { text: "Rien ne part entre 22 h et 7 h" }))))))));
+}
+
+function puce(p) {
+  const [c] = etatDe(p);
+  return el("button", { class: `puce-post ${c}`, type: "button", title: court(p.titre), onclick: e => {
+    if (innerWidth <= 860 && e.currentTarget.closest(".mois")) return;  // sur téléphone, le jour s'ouvre en semaine
+    e.stopPropagation(); ouvrirPost(p); } },
+    el("span", { class: "h", text: `${heure(p.d)} · ${Object.keys(p.reseaux).map(r => RESEAUX[r][1]).join(" ")}` }),
+    el("span", { class: "t", text: court(p.titre) }));
+}
+function lignePost(p) {
+  return el("button", { class: "ligne-post", type: "button", onclick: () => ouvrirPost(p) }, vignette(p),
+    el("span", { style: "min-width:0" }, el("span", { class: "t", text: court(p.titre) }),
+      el("span", { class: "m" }, `${JOURS[p.d.getDay()]} ${p.d.getDate()} ${MOIS[p.d.getMonth()].slice(0, 4)}. · ${heure(p.d)}`, badgePilier(p), badgeReseaux(p))),
+    badgeEtat(p));
+}
+
+let calMode = "mois", calRef = null;
+function vueCalendrier(zone) {
+  if (!calRef) { const f = POSTS.find(p => p.d >= lundiDe(maintenantB())); calRef = f ? new Date(f.d) : maintenantB(); }
+  const libelle = el("h2");
+  const corps = el("div");
+  const aller = n => { if (calMode === "mois") calRef.setMonth(calRef.getMonth() + n, 1); else calRef.setDate(calRef.getDate() + 7 * n); rendre(); };
+  const modes = el("div", { class: "groupe-btn", role: "group", "aria-label": "Affichage" });
+  [["mois", "Mois"], ["semaine", "Semaine"]].forEach(([k, t]) => modes.append(el("button", { type: "button", "aria-pressed": String(calMode === k), text: t,
+    onclick: e => { calMode = k; modes.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); rendre(); } })));
+  zone.append(el("div", { class: "outils-cal" },
+    el("button", { class: "icone-btn", type: "button", "aria-label": "Précédent", onclick: () => aller(-1) }, icone("gauche")),
+    el("button", { class: "icone-btn", type: "button", "aria-label": "Suivant", onclick: () => aller(1) }, icone("droite")),
+    el("button", { class: "bouton", type: "button", text: "Aujourd'hui", onclick: () => { calRef = maintenantB(); rendre(); } }),
+    libelle, modes,
+    el("div", { class: "legende-etats" }, [["attente", "À valider"], ["valide", "Programmé"], ["publie", "Publié"]].map(([c, t]) => el("span", { class: `etat ${c}`, text: t })))), corps);
+  const auj = cleJour(maintenantB());
+  function rendre() {
+    corps.replaceChildren();
+    if (calMode === "mois") {
+      libelle.textContent = `${MOIS[calRef.getMonth()][0].toUpperCase()}${MOIS[calRef.getMonth()].slice(1)} ${calRef.getFullYear()}`;
+      const premier = new Date(calRef.getFullYear(), calRef.getMonth(), 1);
+      const debut = lundiDe(premier);
+      const grille = el("div", { class: "mois" }, ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"].map(j => el("div", { class: "nom-jour", text: j })));
+      const nbCases = Math.ceil(((premier.getDay() + 6) % 7 + new Date(calRef.getFullYear(), calRef.getMonth() + 1, 0).getDate()) / 7) * 7;
+      for (let i = 0; i < nbCases; i++) {
+        const j = new Date(debut); j.setDate(debut.getDate() + i);
+        const posts = POSTS.filter(p => cleJour(p.d) === cleJour(j));
+        grille.append(el("div", { class: "case" + (j.getMonth() !== calRef.getMonth() ? " hors" : "") + (j.getDay() % 6 === 0 ? " weekend" : "") + (cleJour(j) === auj ? " aujourdhui" : ""),
+          // un clic sur le jour (hors post) ouvre sa semaine : utile sur téléphone, où les posts sont des traits
+          onclick: () => { calRef = new Date(j); calMode = "semaine"; afficher(); } },
+          el("div", { class: "num" }, el("b", { text: String(j.getDate()) })), posts.map(puce)));
+      }
+      corps.append(grille);
+    } else {
+      const l = lundiDe(calRef), f = new Date(l); f.setDate(l.getDate() + 6);
+      libelle.textContent = `Du ${l.getDate()} ${MOIS[l.getMonth()]} au ${f.getDate()} ${MOIS[f.getMonth()]}`;
+      const sem = el("div", { class: "semaine-cal" });
+      for (let i = 0; i < 7; i++) {
+        const j = new Date(l); j.setDate(l.getDate() + i);
+        const posts = POSTS.filter(p => cleJour(p.d) === cleJour(j));
+        sem.append(el("div", { class: "col" + (cleJour(j) === auj ? " aujourdhui" : "") },
+          el("header", {}, el("span", { text: JOURS_L[j.getDay()] }), el("b", { text: String(j.getDate()) })),
+          posts.map(p => { const [c] = etatDe(p); return el("button", { class: `carte-post ${c}`, type: "button", onclick: () => ouvrirPost(p) },
+            p.vignette ? el("img", { src: p.vignette, alt: "", loading: "lazy" }) : null,
+            el("span", { class: "h", text: heure(p.d) }), el("span", { class: "t", text: court(p.titre) }), badgeReseaux(p)); })));
+      }
+      corps.append(sem);
+    }
+  }
+  rendre();
+}
+
+let filtreEtat = "tous", filtreReseau = "tous";
+function vuePublications(zone, q = "") {
+  const barre = el("div", { class: "filtres" });
+  const corps = el("div");
+  const groupe = (valeurs, get, set) => valeurs.map(([k, t]) => el("button", { class: "filtre", type: "button", "aria-pressed": String(get() === k), text: t,
+    onclick: e => { set(k); e.currentTarget.parentNode.querySelectorAll(`[data-g="${valeurs[0][0]}"]`).forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); rendre(); }, "data-g": valeurs[0][0] }));
+  barre.append(...groupe([["tous", "Tous"], ["attente", "À valider"], ["valide", "Programmés"], ["publie", "Publiés"]], () => filtreEtat, v => filtreEtat = v),
+    el("span", { style: "width:12px" }),
+    ...groupe([["tous", "Tous réseaux"], ["linkedin", "LinkedIn"], ["instagram", "Instagram"], ["threads", "Threads"]], () => filtreReseau, v => filtreReseau = v));
+  zone.append(barre, corps);
+  function rendre() {
+    const liste = POSTS.filter(p => (filtreEtat === "tous" || etatDe(p)[0] === filtreEtat || (filtreEtat === "valide" && etatDe(p)[0] === "retard"))
+      && (filtreReseau === "tous" || p.reseaux[filtreReseau])
+      && (!q || (p.titre + JSON.stringify(p.reseaux)).toLowerCase().includes(q.toLowerCase())));
+    if (!liste.length) { corps.replaceChildren(el("p", { class: "vide", text: "Aucune publication ne correspond." })); return; }
+    corps.replaceChildren(el("div", { class: "tableau-wrap" }, el("table", {},
+      el("thead", {}, el("tr", {}, ["", "Date", "Publication", "Type", "Réseaux", "État"].map(t => el("th", { text: t })))),
+      el("tbody", {}, liste.map(p => el("tr", { onclick: () => ouvrirPost(p), tabindex: "0", onkeydown: e => { if (e.key === "Enter") ouvrirPost(p); } },
+        el("td", {}, vignette(p)), el("td", { class: "date", text: `${JOURS[p.d.getDay()]} ${p.d.getDate()} ${MOIS[p.d.getMonth()].slice(0, 4)}. ${heure(p.d)}` }),
+        el("td", {}, el("span", { class: "t", text: court(p.titre) })), el("td", {}, badgePilier(p)), el("td", {}, badgeReseaux(p)), el("td", {}, badgeEtat(p))))))));
+  }
+  rendre();
+}
+
+let voirUtilisees = false;
+function vueIdees(zone, q = "") {
+  const total = D.idees.flatMap(s => s.items);
+  const bascule = el("button", { class: "filtre", type: "button", "aria-pressed": String(voirUtilisees), text: "Afficher les idées déjà utilisées",
+    onclick: () => { voirUtilisees = !voirUtilisees; zone.replaceChildren(); vueIdees(zone, q); } });
+  zone.append(el("div", { class: "filtres" },
+    el("span", { class: "legende", text: `${total.filter(i => !i.fait).length} idées en réserve · ${total.filter(i => i.fait).length} utilisées` }), bascule));
+  const tableau = el("div", { class: "tableau-idees" });
+  for (const s of D.idees) {
+    const items = s.items.filter(i => (voirUtilisees || !i.fait) && (!q || (i.texte + (i.detail || "")).toLowerCase().includes(q.toLowerCase())));
+    tableau.append(el("section", { class: "colonne-idees" },
+      el("header", {}, el("h3", { text: s.titre }), el("small", { text: `${s.items.filter(i => !i.fait).length} en réserve` })),
+      items.map(i => el("article", { class: "idee" + (i.fait ? " faite" : "") }, el("span", { text: propre(i.texte) }),
+        i.detail ? el("span", { class: "detail", text: propre(i.detail) }) : null,
+        el("footer", {}, i.fait ? el("span", { class: "date", text: `✓ ${i.date || "utilisée"}` }) : el("span"),
+          i.fait ? null : el("button", { class: "programmer", type: "button", text: "Programmer", onclick: bientot("Programmer une idée") })))),
+      el("button", { class: "ajout-colonne", type: "button", text: "+ Ajouter une idée", onclick: () => nouvelleIdee(s.titre) })));
+  }
+  zone.append(tableau);
+}
+
+function vueMedias(zone) {
+  const g = el("div", { class: "galerie" });
+  for (const p of POSTS) {
+    const vus = new Set();
+    for (const n of Object.keys(RESEAUX)) for (const m of p.reseaux[n]?.medias || []) {
+      if (vus.has(m)) continue; vus.add(m);
+      const video = m.endsWith(".mp4");
+      const image = video ? (m.replace(/\.mp4$/, "-vignette.jpg")) : m;
+      g.append(el("button", { class: "media", type: "button", onclick: () => ouvrirPost(p, n) },
+        el("span", { class: "cadre" }, el("img", { src: image, alt: "", loading: "lazy" }),
+          el("span", { class: "type", text: video ? "▶ vidéo" : "image" })),
+        el("span", { class: "info" }, el("b", { text: court(p.titre) }), el("span", { text: `${p.d.getDate()} ${MOIS[p.d.getMonth()].slice(0, 4)}. · ${m.split("/").pop()}` }))));
+    }
+  }
+  zone.append(el("div", { class: "filtres" }, el("span", { class: "legende", text: "Tous les visuels et vidéos des posts. Clique pour voir le post." }),
+    el("button", { class: "bouton", type: "button", onclick: bientot("Importer un média"), style: "margin-left:auto" }, "Importer", el("span", { class: "bientot", text: "bientôt" }))), g);
+}
+
+function vueStats(zone) {
+  zone.append(el("section", { class: "a-venir" }, el("h2", { text: "Les statistiques arrivent après les premières publications" }),
+    el("p", { text: "Pour chaque post : vues, réactions, commentaires, enregistrements et visites de profil, récupérés auprès de LinkedIn, Instagram et Threads. Puis ce qui marche le mieux, par type de contenu, par réseau et par heure de publication." })),
+    el("div", { class: "squelette" }, ["Vues par semaine", "Visites de profil", "Meilleurs posts", "Par type de contenu"].map((t, i) =>
+      el("section", { class: "carte" }, el("header", {}, el("h2", { text: t }), el("span", { class: "bientot", text: "bientôt" })),
+        i % 2 ? el("div", { style: "display:grid;gap:10px" }, [80, 55, 35].map(w => el("div", { class: "os", style: `width:${w}%` })))
+          : el("div", { class: "histogramme" }, [30, 55, 40, 70, 50, 85, 60].map(h => el("i", { style: `height:${h}%` })))))));
+}
+
+function vueReglages(zone) {
+  const champ = (titre, detail, valeur) => el("div", { class: "champ" }, el("b", { text: titre }), el("span", { text: detail }), el("span", { class: "valeur", text: valeur }));
+  const carte = (titre, ...champs) => el("section", { class: "carte" }, el("header", {}, el("h2", { text: titre }),
+    el("button", { class: "lien", type: "button", onclick: bientot("Modifier les réglages") }, "Modifier")), ...champs);
+  zone.append(el("div", { class: "reglages" },
+    carte("Créneaux de publication", champ("Posts sur les 3 réseaux", "Heure tirée au hasard, différente chaque jour", "7 h 30 – 9 h 45"),
+      champ("Posts Threads seuls", "Mardi et jeudi", "12 h – 13 h 45"), champ("Pause la nuit", "Un post en retard attend le matin", "22 h – 7 h")),
+    carte("Rythme par réseau", champ("LinkedIn", "Le plus pro des trois", "3 / semaine"), champ("Instagram", "Visuel, détendu, + stories à la main", "3 / semaine"),
+      champ("Threads", "Spontané, actu, avis", "5 / semaine")),
+    carte("Automatisations", champ("Routine du dimanche", "Prépare la semaine suivante, ouvre la pull request, met à jour cette app", "17 h 47"),
+      champ("Déclenchement", "Supabase lance la publication dans les créneaux", "toutes les 10 min"),
+      champ("Jetons d'accès", "Instagram et Threads prolongés, LinkedIn vérifié", "chaque lundi")),
+    carte("Comptes branchés", champ("LinkedIn", "Page personnelle", "branché"), champ("Instagram", "Compte professionnel", "branché"),
+      champ("Threads", "Même compte qu'Instagram", "branché"), champ("Supabase", "Stockage des médias + horloge", "branché")),
+    el("section", { class: "carte" }, el("header", {}, el("h2", { text: "Liens utiles" })),
+      el("div", { class: "auto" }, [["Dépôt des contenus", D.depot], ["Pull requests", `${D.depot}/pulls`], ["Exécutions de publication", `${D.depot}/actions/workflows/publier.yml`],
+        ["Charte de ton", `${D.depot}/blob/main/docs/ton.md`], ["Banque d'idées", `${D.depot}/blob/main/idees.md`]].map(([t, u]) =>
+        el("a", { href: u, target: "_blank", rel: "noopener", text: `${t} ↗` }))))));
+}
+
+// ---------- navigation ----------
+function menu() {
+  const nav = document.getElementById("nav");
+  const lien = (cle, extra) => el("a", { href: `#${cle}`, "data-vue": cle }, icone(cle), VUES[cle][0], extra);
+  nav.append(el("span", { class: "groupe", text: "Piloter" }), lien("accueil"), lien("calendrier", ATTENTE.length ? el("span", { class: "compteur", text: String(ATTENTE.length) }) : null),
+    lien("publications"), el("span", { class: "groupe", text: "Créer" }), lien("idees"), lien("medias"),
+    el("span", { class: "groupe", text: "Suivre" }), lien("stats", el("span", { class: "bientot", text: "bientôt" })), lien("reglages"));
+}
+function afficher() {
+  const cle = VUES[location.hash.slice(1)] ? location.hash.slice(1) : "accueil";
+  document.getElementById("titre-vue").textContent = VUES[cle][0];
+  document.querySelectorAll(".nav a").forEach(a => a.dataset.vue === cle ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const zone = document.getElementById("vue");
+  zone.replaceChildren();
+  zone.scrollTop = 0;
+  VUES[cle][1](zone, document.getElementById("recherche").value.trim());
+  document.getElementById("app").classList.remove("menu-ouvert");
+}
+menu();
 const g = benin(D.genere);
-document.getElementById("genere").textContent = `Mis à jour le ${g.getDate()} ${MOIS[g.getMonth()]} à ${heure(g)}`;
+document.getElementById("maj").textContent = `Mis à jour le ${g.getDate()} ${MOIS[g.getMonth()].slice(0, 4)}. à ${heure(g)}`;
 document.getElementById("lien-depot").href = D.depot;
-resume(); filtres(); calendrier(); idees(); onglets();
+const valider = document.getElementById("btn-valider");
+if (ATTENTE.length) valider.href = lienPR(ATTENTE[0]);
+else { valider.removeAttribute("href"); valider.setAttribute("aria-disabled", "true"); valider.title = "Rien à valider"; valider.addEventListener("click", () => toast("Rien à valider : tout ce qui est prévu est déjà validé.")); }
+document.getElementById("btn-idee").addEventListener("click", () => nouvelleIdee());
+document.getElementById("burger").addEventListener("click", () => document.getElementById("app").classList.toggle("menu-ouvert"));
+document.getElementById("recherche").addEventListener("input", e => {
+  const q = e.target.value.trim();
+  const cle = location.hash.slice(1);
+  if (q && cle !== "idees" && cle !== "publications") { location.hash = "publications"; return; }
+  afficher();
+});
+window.addEventListener("hashchange", afficher);
+afficher();
 </script>

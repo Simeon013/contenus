@@ -67,6 +67,10 @@ def media(fichier: Path, dossier_post: str, contenu: bytes | None = None) -> str
             shutil.copy(fichier, dest)
         else:
             dest.write_bytes(contenu)
+        if dest.suffix == ".mp4":  # image fixe de la vidéo, pour les vignettes et la médiathèque
+            from animation import ffmpeg
+            subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-ss", "1.5", "-i", str(dest), "-frames:v", "1",
+                            "-vf", "scale=360:-2", str(dest.with_name(dest.stem + "-vignette.jpg"))], check=False)
     return str(dest.relative_to(SORTIE))
 
 
@@ -109,7 +113,31 @@ def lire_post(nom, donnees, lire_fichier, fichiers, etat, branche=None, publie=N
         p["reseaux"]["threads"] = {"texte": th.get("texte", ""), "suite": th.get("suite", []),
                                    "medias": medias_de(th.get("medias")),
                                    "forme": "mini-fil" if th.get("suite") else "post"}
+    p["vignette"] = vignette(p)
     return p
+
+
+def vignette(p):
+    """Petite image carrée-ish du post pour le calendrier et les listes : la première image,
+    ou une image tirée de la vidéo (à 1,5 s, quand le texte est en place)."""
+    for nom in ("instagram", "linkedin", "threads"):
+        for m in p["reseaux"].get(nom, {}).get("medias", []):
+            source = SORTIE / m
+            dest = source.with_name(source.stem + "-vignette.jpg")
+            if dest.exists():
+                return str(dest.relative_to(SORTIE))
+            if m.endswith(".mp4"):
+                from animation import ffmpeg
+                subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-ss", "1.5", "-i", str(source),
+                                "-frames:v", "1", "-vf", "scale=360:-2", str(dest)], check=False)
+                if not dest.exists():
+                    continue
+            else:
+                im = Image.open(source).convert("RGB")
+                im.thumbnail((360, 640), Image.LANCZOS)
+                im.save(dest, "JPEG", quality=82, optimize=True)
+            return str(dest.relative_to(SORTIE))
+    return None
 
 
 def posts_de_main():
@@ -160,7 +188,8 @@ def idees():
         titre, _, corps = bloc.partition("\n")
         if titre.startswith("Règles"):
             continue
-        s = {"titre": re.sub(r"^\d+\.\s*", "", titre.strip()), "intro": "", "items": []}
+        s = {"titre": re.sub(r"^\d+\.\s*", "", titre.strip()), "intro": "", "items": [],
+             "cle": re.sub(r"[^a-z]+", "-", titre.lower().split(".", 1)[-1]).strip("-")[:24]}
         for ligne in corps.splitlines():
             m = re.match(r"^- \[( |x)\] (.*)", ligne)
             if m:
