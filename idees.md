@@ -115,6 +115,7 @@ Un schéma dans la DA qui s'anime, étape par étape. Marche seul (reel) ou en o
 - [ ] Une sauvegarde 3-2-1 : 3 copies, 2 supports, 1 ailleurs (en écho à la blague du délestage)
 
 ---
+- [ ] Comment fonctionne internet. Vulgariser le fonctionnement d'internet, expliquer comment fonctionne internet. Avec de l'animation, de l'illustration et tout. *(ajoutée depuis l'app le 02/10/2026)*
 
 ## Règles communes
 - Ne dire des produits que ce qu'ils font aujourd'hui.
