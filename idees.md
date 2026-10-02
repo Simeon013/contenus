@@ -39,6 +39,8 @@ Des histoires vraies et surprenantes : inventions inattendues, origines d'outils
 - [ ] « Le bug de la semaine » : le symptôme, la cause, le correctif, en 3 blocs
 - [ ] Site web, appli mobile ou PWA : lequel pour ton business ?
 - [ ] 5 questions à te poser avant de faire développer ton appli *(visuels d'exemple faits)*
+- [ ] Je ne sais pas si je suis dans le bon type de contenu, mais je le mets ici. 
+J'aimerais parler du fait que pour moi, l'ia est une bonne opportunité du fait que j'ai de plus en plus l'impression et le ressenti que je n'arrive pas a faire tout ce que je veux faire en seulement 24h. J'ai l'impression que 24h c'est peu pour une journée. Et donc avec l'ia, je peux relayer quelques tâches a l'ia. Il travaille en autonomie lui seul sur plusieurs sections pour diverses tâches. Et meme peut travailler pendant que je dors. *(ajoutée depuis l'app le 02/10/2026)*
 
 ## 3. Actu, outils, liens
 
