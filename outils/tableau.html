@@ -363,7 +363,7 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
       <label class="recherche"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="recherche" type="search" placeholder="Rechercher un post, une idée…" aria-label="Rechercher"></label>
       <button class="bouton" type="button" id="btn-idee"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="libelle">Nouvelle idée</span></button>
-      <a class="bouton principal-btn" id="btn-valider" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><span class="libelle">Valider</span></a>
+      <button class="bouton principal-btn" id="btn-valider" type="button"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><span class="libelle">Valider</span></button>
     </header>
     <main class="vue" id="vue"></main>
   </div>
@@ -442,6 +442,76 @@ const badgeReseaux = p => el("span", { class: "reseaux", title: Object.keys(p.re
 const vignette = p => p.vignette ? el("img", { class: "vignette", src: p.vignette, alt: "", loading: "lazy" }) : el("span", { class: "vignette vide", text: "Aa" });
 const lienPR = p => `${D.depot}/pulls?q=is%3Apr+is%3Aopen+head%3A${encodeURIComponent(p.branche)}`;
 
+// ---------- validation depuis l'app ----------
+// Le bouton appelle ton connecteur Supabase (avec tes droits, sans jeton dans la page) :
+// prive.valider(branche) lance sur GitHub le workflow « Valider », qui fusionne la PR.
+const PROJET_SUPABASE = "ujithhyzbfuyabogulzs";
+let promesseMcp = null;
+const mcp = () => promesseMcp ??= (window.claude?.use ? window.claude.use("mcp").catch(() => null) : Promise.resolve(null));
+function lignes(res) {
+  // execute_sql renvoie un texte qui entoure le JSON des lignes : on n'en garde que le tableau
+  const p = res?.payload;
+  const txt = typeof p === "string" ? p : (p && typeof p.result === "string" ? p.result : (res?.content?.[0]?.text || ""));
+  const debut = txt.indexOf("["), fin = txt.lastIndexOf("]");
+  try { return debut >= 0 && fin > debut ? JSON.parse(txt.slice(debut, fin + 1)) : []; } catch (e) { return []; }
+}
+const sql = (m, query) => m.callTool("Supabase", "execute_sql", { project_id: PROJET_SUPABASE, query });
+const pause = ms => new Promise(r => setTimeout(r, ms));
+function messageErreur(e) {
+  switch (e?.code) {
+    case "server_not_connected": return "Supabase n'est pas branché pour toi : ajoute-le dans claude.ai › Paramètres › Connecteurs.";
+    case "needs_reauth": return "Ta connexion Supabase a expiré : reconnecte-la dans claude.ai › Paramètres › Connecteurs.";
+    case "not_in_manifest": return "Tu n'as pas autorisé Supabase pour cette page : recharge-la et accepte la demande.";
+    case "selection_required": return "Plusieurs connecteurs Supabase : choisis-en un quand la page te le demande.";
+    case "tool_error": return `Supabase a refusé : ${e.message}`;
+    case "blocked_by_policy": case "approval_required": return "Ton organisation bloque cet outil pour cette page.";
+    default: return "La validation n'a pas pu partir. Rien n'a été fusionné, sauf avis contraire sur GitHub.";
+  }
+}
+async function validerBranche(branche) {
+  if (!/^[A-Za-z0-9._\/-]{1,100}$/.test(branche)) return toast("Nom de branche inattendu : valide dans GitHub.");
+  const m = await mcp();
+  if (!m) { window.open(lienPR({ branche }), "_blank", "noopener"); return; }
+  toast("Validation en cours…");
+  try {
+    const id = lignes(await sql(m, `select prive.valider('${branche}') as requete`))[0]?.requete;
+    if (!id) throw { code: "tool_error", message: "aucune requête créée" };
+    let code = null;
+    for (let i = 0; i < 6 && code === null; i++) {
+      await pause(1500);
+      const r = lignes(await sql(m, `select status_code from net._http_response where id = ${Number(id)}`))[0];
+      if (r) code = r.status_code;
+    }
+    if (code === 204) {
+      ATTENTE.filter(p => p.branche === branche).forEach(p => { p.etat = "valide"; });
+      ATTENTE.splice(0, ATTENTE.length, ...ATTENTE.filter(p => p.branche !== branche));
+      document.getElementById("nav").replaceChildren(); document.getElementById("nav-bas").replaceChildren(); menu(); navBas(); boutonValider();
+      fermerPanneau(); document.querySelector(".modale")?.remove(); afficher();
+      toast("Validé ✓ GitHub fusionne la semaine dans la minute. Les posts partiront aux heures prévues.");
+    } else if (code === null) {
+      toast("Envoyé, mais pas encore de réponse de GitHub : vérifie dans une minute.");
+    } else {
+      toast(`GitHub a répondu ${code} : rien n'a été fusionné. Valide dans GitHub en attendant.`);
+    }
+  } catch (e) { toast(messageErreur(e)); }
+}
+function fenetreValider() {
+  const parBranche = new Map();
+  ATTENTE.forEach(p => { if (!parBranche.has(p.branche)) parBranche.set(p.branche, []); parBranche.get(p.branche).push(p); });
+  if (!parBranche.size) return toast("Rien à valider : tout ce qui est prévu est déjà validé.");
+  const fermer = () => modale.remove();
+  const modale = el("div", { class: "modale", onclick: e => { if (e.target === modale) fermer(); } },
+    el("form", { onsubmit: e => e.preventDefault() },
+      el("h2", { text: "Valider" }),
+      el("p", { class: "note", text: "Une fois validés, les posts partiront tout seuls aux heures prévues." }),
+      [...parBranche].map(([b, posts]) => el("section", { class: "carte" },
+        el("header", {}, el("h2", { text: `${posts.length} post${posts.length > 1 ? "s" : ""} à valider` }), el("a", { href: lienPR({ branche: b }), target: "_blank", rel: "noopener", text: "Voir sur GitHub ↗" })),
+        el("div", { class: "liste-posts" }, posts.map(p => el("span", { class: "legende", text: `${JOURS[p.d.getDay()]} ${p.d.getDate()} · ${heure(p.d)} · ${court(p.titre)}` }))),
+        el("button", { class: "bouton principal-btn", type: "button", text: "Valider ces posts", onclick: e => { e.currentTarget.disabled = true; validerBranche(b); } }))),
+      el("div", { class: "boutons" }, el("button", { class: "bouton", type: "button", onclick: fermer, text: "Fermer" }))));
+  document.body.append(modale);
+}
+
 const POSTS = D.posts.map(p => ({ ...p, d: benin(p.date) })).sort((a, b) => a.d - b.d);
 const ATTENTE = POSTS.filter(p => p.etat === "attente");
 
@@ -485,7 +555,7 @@ function ouvrirPost(p, reseau) {
   };
   noms.forEach(n => onglets.append(el("button", { type: "button", role: "tab", "data-r": n, text: RESEAUX[n][0], onclick: () => { actif = n; rendre(); } })));
   const actions = el("div", { class: "actions" });
-  if (p.etat === "attente") actions.append(el("a", { class: "bouton principal-btn", href: lienPR(p), target: "_blank", rel: "noopener", text: "Valider dans GitHub ↗" }));
+  if (p.etat === "attente") actions.append(el("button", { class: "bouton principal-btn", type: "button", text: "Valider", onclick: () => validerBranche(p.branche) }));
   actions.append(
     el("button", { class: "bouton", type: "button", onclick: bientot("Demander une modification"), text: "Demander une modification" }),
     el("button", { class: "bouton", type: "button", onclick: bientot("Reprogrammer"), text: "Reprogrammer" }),
@@ -813,9 +883,13 @@ navBas();
 const g = benin(D.genere);
 document.getElementById("maj").textContent = `Mis à jour le ${g.getDate()} ${MOIS[g.getMonth()].slice(0, 4)}. à ${heure(g)}`;
 document.getElementById("lien-depot").href = D.depot;
-const valider = document.getElementById("btn-valider");
-if (ATTENTE.length) valider.href = lienPR(ATTENTE[0]);
-else { valider.removeAttribute("href"); valider.setAttribute("aria-disabled", "true"); valider.title = "Rien à valider"; valider.addEventListener("click", () => toast("Rien à valider : tout ce qui est prévu est déjà validé.")); }
+function boutonValider() {
+  const b = document.getElementById("btn-valider");
+  b.setAttribute("aria-disabled", ATTENTE.length ? "false" : "true");
+  b.title = ATTENTE.length ? `${ATTENTE.length} post(s) à valider` : "Rien à valider";
+}
+document.getElementById("btn-valider").addEventListener("click", fenetreValider);
+boutonValider();
 document.getElementById("btn-idee").addEventListener("click", () => nouvelleIdee());
 document.getElementById("loupe").addEventListener("click", () => {
   const barre = document.querySelector(".barre");
