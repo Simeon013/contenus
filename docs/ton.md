@@ -89,7 +89,7 @@ De temps à autre (environ un post sur quatre), une animation plutôt qu'une ima
 2. **Le texte animé** : un chiffre qui fond, un titre qui se révèle en brouillage, une liste qui s'écrit. Exemple : `modeles/anim_layers_tec.py`.
 
 Outils : `outils/animation.py` (rendu image par image, encodage MP4) avec les formes de `content_kit.py`.
-- 6 à 20 s pour une explication, 5 à 8 s pour du texte animé ; sans son (le texte porte le message) ; MP4 1080 × 1350 (fil) ou 1080 × 1920 (reel, story).
+- 25 à 40 s pour une explication, avec **au moins 5 s par étape** (le texte apparaît en moins d'une seconde puis ne bouge plus : compter 1 s pour 20 caractères à lire) ; 5 à 8 s pour du texte animé ; sans son (le texte porte le message) ; MP4 1080 × 1350 (fil) ou 1080 × 1920 (reel, story).
 - La première image se lit seule : c'est la miniature.
 - Une étape à la fois ; chaque étape reste immobile assez longtemps pour être lue ; le glitch fort ne dure que 0,15 s, aux transitions.
 - Instagram : reel, ou première slide d'un carrousel ; Threads : vidéo ; LinkedIn : vidéo pour un post seul (un carrousel PDF ne peut pas contenir de vidéo).

@@ -3,7 +3,7 @@
     python modeles/anim_qr_lecture.py            # les deux vidéos
     python modeles/anim_qr_lecture.py apercu     # 7 images fixes par format, une par étape
 
-Sortie dans calendrier/2026-10-19-qr-lecture/ (20,5 s, piste son muette) :
+Sortie dans calendrier/2026-10-19-qr-lecture/ (37,5 s, piste son muette) :
 qr-lecture-4x5.mp4 (1080 × 1350, LinkedIn) et qr-lecture-9x16.mp4 (1080 × 1920, reel
 Instagram et Threads ; titre et code dans la zone centrale 3:4 de la grille Instagram,
 rien d'important dans le bas, caché par l'interface des reels).
@@ -94,9 +94,12 @@ ETAPES = [
     ("Réparer", "Des cases de secours permettent de retrouver jusqu'à 30 % des données abîmées."),
     ("Ouvrir", "Les 1 et les 0 deviennent du texte : ici, l'adresse de mon portfolio."),
 ]
-INTRO, PAS = 2.0, 3.0
+# Rythme : chaque étape reste 5,5 s à l'écran. Le texte apparaît en 0,6 s puis ne bouge plus
+# (au moins 4,5 s pour lire ~90 caractères) ; l'animation du code se joue sur les ~4 premières
+# secondes (ses temps internes, pensés pour 3 s, sont étirés par LENTEUR).
+INTRO, PAS, LENTEUR = 3.0, 5.5, 1.3
 DEBUTS = [INTRO + i * PAS for i in range(len(ETAPES))]
-DUREE = DEBUTS[-1] + 3.5
+DUREE = DEBUTS[-1] + 7.0  # la dernière étape (l'adresse) reste plus longtemps
 
 
 def case(r, c):
@@ -214,6 +217,7 @@ def melange(a, b, p):
 def image(t):
     etape = max([0] + [i + 1 for i, d in enumerate(DEBUTS) if t >= d])
     u = t - (DEBUTS[etape - 1] if etape else 0)
+    ua = u / LENTEUR  # temps de l'animation du code, plus lent que celui du texte
     i = int(t * FPS)
     c = Canvas(W, H)
     c.header(70, "COMMENT ÇA MARCHE", f"{etape:02d}/06" if etape else "")
@@ -224,10 +228,10 @@ def image(t):
     if etape < 2:
         quad = BIAIS
     elif etape == 2:
-        quad = melange(BIAIS, PLAT, adoucir((u - 0.5) / 1.3))
+        quad = melange(BIAIS, PLAT, adoucir((ua - 0.5) / 1.3))
     else:
         quad = PLAT
-    poser(c, calque(etape, u, t), quad)
+    poser(c, calque(etape, ua, t), quad)
 
     y = F["legende"]
     if etape == 0:
@@ -235,16 +239,16 @@ def image(t):
                fill=TEXT, leading=1.25, width=W - 2 * c.m)
     else:
         nom, detail = ETAPES[etape - 1]
-        p = u / 0.5
+        p = u / 0.4
         c.text((c.m, y), f"0{etape}", c.display(48), VIOLET)
         c.text((c.m + 96, y + 4), brouiller(nom, p, i), c.display(F["nom_px"]), WHITE)
-        c.para((c.m + 96, y + 20 + F["nom_px"] * 1.1), brouiller(detail, p * 0.8, i + 1), c.mono(F["texte_px"]), width=W - 2 * c.m - 96, fill=TEXT)
+        c.para((c.m + 96, y + 20 + F["nom_px"] * 1.1), brouiller(detail, (u - 0.1) / 0.5, i + 1), c.mono(F["texte_px"]), width=W - 2 * c.m - 96, fill=TEXT)
         if etape == 4:
-            n = int(adoucir((u - 0.2) / 2.6) * len(ORDRE))
+            n = int(adoucir((ua - 0.2) / 2.6) * len(ORDRE))
             bits = "".join("1" if M[r, cc] else "0" for r, cc in ORDRE[max(0, n - 32):n])
             bits = " ".join(bits[k:k + 8] for k in range(0, len(bits), 8))
             c.text((W / 2, F["info"]), bits, c.mono(F["info_px"]), MUTED, anchor="mm")
-        if etape == 5 and u >= 2.3:
+        if etape == 5 and ua >= 2.3:
             c.check(W / 2 - 110, F["info"] - 12, 20)
             c.text((W / 2 - 80, F["info"]), "toujours lisible", c.mono(F["info_px"], 500), GREEN, anchor="lm")
         if etape == 6:
