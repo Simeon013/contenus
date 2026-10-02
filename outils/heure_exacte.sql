@@ -36,6 +36,9 @@ $$;
 --   11 h-12 h 50 UTC = 12 h-13 h 50 au Bénin (posts Threads, heure tirée entre 12 h et 13 h 45)
 select cron.schedule('publier-matin', '*/10 6-8 * * 1-5', 'select prive.declencher_publication()');
 select cron.schedule('publier-midi', '*/10 11-12 * * 1-5', 'select prive.declencher_publication()');
+-- Week-end : samedi 10 h-11 h 50 au Bénin (9 h-10 h 50 UTC), dimanche 17 h-18 h 50 (16 h-17 h 50 UTC).
+select cron.schedule('publier-samedi', '*/10 9-10 * * 6', 'select prive.declencher_publication()');
+select cron.schedule('publier-dimanche', '*/10 16-17 * * 0', 'select prive.declencher_publication()');
 
 -- Test immédiat : lance le workflow une fois (rien ne part si aucun post n'est à l'heure).
 select prive.declencher_publication();

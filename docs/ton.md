@@ -58,9 +58,9 @@ exemple tiré d'un projet, mais le sujet reste l'astuce.
 
 | Réseau | Fréquence | Quoi |
 |---|---|---|
-| LinkedIn | 3 par semaine (lun., mer., ven.) | les posts principaux |
-| Instagram | 3 par semaine + 2 ou 3 stories | les posts principaux ; les stories se font à la main (coulisses, sondages) |
-| Threads | 5 par semaine | les 3 posts principaux + **2 posts propres à Threads** (mar., jeu.) : un « saviez-vous » express, une actu, une question, une blague. Texte seul, court |
+| LinkedIn | 3 par semaine (lun., mer., ven.) | les posts principaux ; jamais le week-end |
+| Instagram | 4 par semaine + 2 ou 3 stories | les 3 posts principaux + **le samedi**, un post léger (humour, « saviez-vous » express, coulisses) ; les stories se font à la main |
+| Threads | 7 par semaine | les 3 posts principaux + **2 posts propres à Threads** (mar., jeu.) + le post du samedi + **le dimanche**, une question, un avis ou le récap de la semaine. Texte seul, court |
 
 On garde ce rythme au moins 4 semaines, puis on regarde les statistiques (vues de
 profil, prises de contact, réactions) avant d'augmenter. La régularité compte plus
