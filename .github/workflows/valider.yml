@@ -1,0 +1,33 @@
+# Valider une semaine depuis l'app : fusionne la pull request ouverte de la branche donnée.
+# Lancé par Supabase (fonction prive.valider) quand Siméon appuie sur « Valider ».
+name: Valider
+
+on:
+  workflow_dispatch:
+    inputs:
+      branche:
+        description: 'Branche de la pull request à fusionner'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  valider:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fusionner la pull request de la branche
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCHE: ${{ inputs.branche }}
+        run: |
+          set -e
+          numero=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCHE" --state open --json number --jq '.[0].number')
+          if [ -z "$numero" ]; then
+            echo "Aucune pull request ouverte pour la branche $BRANCHE : rien à valider." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh pr merge "$numero" --repo "$GITHUB_REPOSITORY" --merge
+          echo "Pull request #$numero ($BRANCHE) fusionnée depuis l'app." >> "$GITHUB_STEP_SUMMARY"
