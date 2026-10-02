@@ -18,7 +18,7 @@ W, H = 1080, 1350
 
 def visuel():
     c = Canvas(W, H)
-    c.header(70, "HUMOUR · VIE DE DEV")
+    c.header(70, "VIE DE DEV")
     c.tag((c.m, 170), "le_client")
     y = c.para((c.m, 226), "« C'est juste un petit changement. »", c.display(68), fill=WHITE,
                leading=1.12, glitch=True, slice=0, width=W - 2 * c.m)
@@ -45,7 +45,7 @@ def visuel():
     c.arrow(c.m, y + 22, length=30, fill=GREEN)
     c.glitch((c.m + 50, y), "et mon week-end.", c.display(40), fill=GREEN, offset=4)
     c.tear(y + 110, 18, -26)
-    c.footer(H - 70, right="tague ton chef de projet")
+    c.footer(H - 70, right="partage à ton chef de projet")
     return c.save(OUT / "visuel.png")
 
 
