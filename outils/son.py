@@ -1,0 +1,167 @@
+"""Habillage sonore maison, généré par programme : aucun morceau ni bruitage emprunté,
+donc aucun droit à vérifier.
+
+- `musique(duree)` : une boucle douce façon petit jeu vidéo (accords tenus, arpège
+  feutré, basse ronde), très en retrait ;
+- les effets : `glitch()` aux transitions, `tic()` quand le texte s'écrit, `blip()` pour
+  un élément qui s'allume, `reussite()` à la fin ;
+- `mixer(...)` assemble le tout et `ajouter_son(video, pistes)` remplace la piste muette.
+
+Règles : la musique reste discrète (le texte porte le message, beaucoup regardent sans le
+son) ; les effets ponctuent, ils ne bavardent pas ; fondu au début et à la fin.
+"""
+
+import subprocess
+import wave
+from pathlib import Path
+
+import numpy as np
+
+TAUX = 48000
+
+
+def _t(duree):
+    return np.arange(int(duree * TAUX)) / TAUX
+
+
+def note(n):
+    """Fréquence d'une note MIDI (69 = la 440 Hz)."""
+    return 440.0 * 2 ** ((n - 69) / 12)
+
+
+def adoucir(signal, coupure=2500.0):
+    """Filtre passe-bas simple : enlève l'aigreur des ondes « 8 bits »."""
+    a = np.exp(-2 * np.pi * coupure / TAUX)
+    sortie = np.empty_like(signal)
+    y = 0.0
+    for i, x in enumerate(signal):
+        y = (1 - a) * x + a * y
+        sortie[i] = y
+    return sortie
+
+
+def enveloppe(n, attaque=0.01, relache=0.1):
+    e = np.ones(n)
+    a, r = int(attaque * TAUX), int(relache * TAUX)
+    if a:
+        e[:a] = np.linspace(0, 1, a)
+    if r:
+        e[-r:] *= np.linspace(1, 0, r)
+    return e
+
+
+def triangle(f, duree):
+    t = _t(duree)
+    return 2 * np.abs(2 * ((t * f) % 1) - 1) - 1
+
+
+def carre_doux(f, duree, cycle=0.25):
+    t = _t(duree)
+    return np.where((t * f) % 1 < cycle, 1.0, -1.0) * 0.5 + np.sin(2 * np.pi * f * t) * 0.5
+
+
+def musique(duree, tempo=84):
+    """Boucle la-mineur / fa / do / sol : nappe, arpège et basse, mixées à faible niveau."""
+    temps = 60 / tempo
+    mesure = 4 * temps
+    accords = [(57, [69, 72, 76]), (53, [65, 69, 72]), (48, [64, 67, 72]), (55, [62, 67, 71])]
+    piste = np.zeros(int((duree + 2 * mesure) * TAUX))
+    debut, k = 0.0, 0
+    while debut < duree:
+        basse, notes = accords[k % 4]
+        i0 = int(debut * TAUX)
+        # nappe : accord tenu, attaque lente
+        nappe = sum(np.sin(2 * np.pi * note(n) * _t(mesure)) for n in notes) / len(notes)
+        nappe *= enveloppe(len(nappe), attaque=0.6, relache=0.6) * 0.30
+        # basse ronde : deux notes par mesure
+        b = np.concatenate([triangle(note(basse - 12), mesure / 2) * enveloppe(int(mesure / 2 * TAUX), 0.01, 0.3)] * 2)
+        b = b[:len(nappe)] * 0.35
+        piste[i0:i0 + len(nappe)] += nappe
+        piste[i0:i0 + len(b)] += b
+        # arpège feutré, en croches, pas sur toutes les mesures (respiration)
+        if k % 2 == 0 or k > 3:
+            for j in range(8):
+                n = notes[j % 3] + (12 if j % 4 == 3 else 0)
+                a = carre_doux(note(n), temps / 2) * enveloppe(int(temps / 2 * TAUX), 0.005, 0.18) * 0.16
+                j0 = i0 + int(j * temps / 2 * TAUX)
+                piste[j0:j0 + len(a)] += a
+        debut += mesure
+        k += 1
+    piste = adoucir(piste[:int(duree * TAUX)], 1800)
+    fondu = int(1.5 * TAUX)
+    piste[:fondu] *= np.linspace(0, 1, fondu)
+    piste[-fondu:] *= np.linspace(1, 0, fondu)
+    return piste
+
+
+def glitch(duree=0.16, graine=0):
+    """Grésillement court : bruit haché, comme un écran qui saute."""
+    rnd = np.random.default_rng(graine)
+    n = int(duree * TAUX)
+    bruit = rnd.uniform(-1, 1, n)
+    bloc = 120  # réduction d'échantillonnage : le côté « numérique »
+    bruit = np.repeat(bruit[::bloc], bloc)[:n]
+    hache = (np.arange(n) // int(0.02 * TAUX)) % 2
+    return adoucir(bruit * hache * enveloppe(n, 0.002, 0.06), 5000) * 0.35
+
+
+def tic(graine=0):
+    """Petit cliquetis de frappe, très court."""
+    rnd = np.random.default_rng(graine)
+    n = int(0.018 * TAUX)
+    return rnd.uniform(-1, 1, n) * np.linspace(1, 0, n) ** 3 * 0.18
+
+
+def blip(n=84, duree=0.09):
+    """Bip de jeu : un élément s'allume."""
+    return carre_doux(note(n), duree) * enveloppe(int(duree * TAUX), 0.002, 0.05) * 0.30
+
+
+def reussite():
+    """Petit arpège montant : c'est gagné."""
+    sons = [blip(n, 0.11) for n in (72, 76, 79, 84)]
+    pas = int(0.09 * TAUX)
+    sortie = np.zeros(pas * 3 + len(sons[-1]))
+    for i, s in enumerate(sons):
+        sortie[i * pas:i * pas + len(s)] += s
+    return sortie
+
+
+MUSIQUE_DB = -24  # niveau moyen de la musique de fond : en retrait, audible sur un téléphone
+EFFETS = 1.8      # gain des effets, au-dessus de la musique
+
+
+def mixer(duree, musique_piste, effets):
+    """`effets` : liste de (instant en s, signal). La musique est ramenée à MUSIQUE_DB
+    (moyenne), les effets gardent leur niveau propre (crêtes vers -10 dB)."""
+    piste = musique_piste[:int(duree * TAUX)].copy()
+    rms = np.sqrt(np.mean(piste ** 2)) or 1
+    piste *= 10 ** (MUSIQUE_DB / 20) / rms
+    for instant, s in effets:
+        i0 = int(instant * TAUX)
+        if i0 >= len(piste):
+            continue
+        fin = min(len(piste), i0 + len(s))
+        piste[i0:fin] += s[:fin - i0] * EFFETS
+    piste = np.tanh(piste * 1.1) / 1.1  # écrête en douceur si deux sons se cumulent
+    return np.stack([piste, piste], axis=1)
+
+
+def ecrire_wav(chemin, stereo):
+    donnees = (np.clip(stereo, -1, 1) * 32767).astype("<i2")
+    with wave.open(str(chemin), "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(TAUX)
+        w.writeframes(donnees.tobytes())
+
+
+def ajouter_son(video, wav):
+    """Remplace la piste son de `video` par `wav`, sans réencoder l'image."""
+    from animation import ffmpeg
+    video = Path(video)
+    tmp = video.with_suffix(".tmp.mp4")
+    subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(video), "-i", str(wav),
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-shortest", "-movflags", "+faststart", str(tmp)], check=True)
+    tmp.replace(video)

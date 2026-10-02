@@ -1,0 +1,53 @@
+date: 2026-10-19 08:53
+titre: Comment ton téléphone lit un QR code (illustration animée)
+pilier: saviez-vous
+sources:
+  - https://www.qrcode.com/en/about/
+  - https://www.qrcode.com/en/about/error_correction.html
+
+linkedin:
+  medias: [qr-lecture-4x5.mp4]
+  titre_video: Comment ton téléphone lit un QR code
+  texte: |
+    Il y a deux semaines, l'histoire du QR code. Aujourd'hui : ce que fait ton téléphone quand il en lit un.
+
+    En un instant, il enchaîne 6 étapes :
+    1. Repérer : les 3 grands carrés des coins donnent la position du code, sa taille et son sens.
+    2. Redresser : un petit carré aide à corriger l'angle quand le code est pris de biais.
+    3. Quadriller : des lignes en pointillés donnent la grille. Chaque case vaut 1 (noire) ou 0 (claire).
+    4. Lire : case par case, deux colonnes à la fois, en zigzag depuis le coin en bas à droite.
+    5. Réparer : des cases de secours permettent de retrouver jusqu'à 30 % des données abîmées.
+    6. Ouvrir : les 1 et les 0 redeviennent du texte, ici l'adresse de mon portfolio.
+
+    L'étape 5 est ma préférée : c'est elle qui permet de lire un QR code à moitié effacé, ou avec un logo collé au milieu.
+
+    Le code de la vidéo est un vrai, et la tache aussi : je l'ai testée, il se lit toujours.
+
+    Source : Denso Wave (qrcode.com), l'inventeur du QR code.
+
+    #LeSaviezVous #QRCode #Tech #CommentÇaMarche
+
+instagram:
+  type: reel
+  medias: [qr-lecture-9x16.mp4]
+  legende: |
+    Ce que fait ton téléphone quand il lit un QR code, en 6 étapes 📱
+
+    Repérer, redresser, quadriller, lire, réparer, ouvrir. Le tout en un instant.
+    Et oui : même abîmé, un QR code peut encore se lire 👀
+
+    Enregistre pour l'expliquer à quelqu'un 😉
+
+    Source : Denso Wave (qrcode.com).
+
+    #qrcode #lesaviezvous #tech #commentcamarche #developpeur #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Ce que fait ton téléphone quand il lit un QR code, en 6 étapes et en un instant 🧵
+  medias: [qr-lecture-9x16.mp4]
+  suite:
+    - |
+      Les 3 grands carrés des coins disent où est le code et dans quel sens. Les lignes en pointillés donnent la grille. Ensuite, il lit les cases une par une, en zigzag.
+    - |
+      Le meilleur : des cases de secours permettent de retrouver jusqu'à 30 % des données abîmées. C'est pour ça qu'un QR code taché ou avec un logo au milieu marche encore. Source : qrcode.com (Denso Wave).
