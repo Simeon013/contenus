@@ -19,7 +19,7 @@ linkedin:
 
     Le bonus : plus de débat « c'est le front ou le back qui a raison ». Le schéma fait foi.
 
-    Tu génères tes types, ou tu les écris encore à la main ?
+    Enregistre ce post pour ton prochain projet, et partage-le à ton équipe back.
 
     #TypeScript #OpenAPI #FastAPI #DéveloppementWeb
 
@@ -49,4 +49,4 @@ threads:
 
       FastAPI expose ce schéma tout seul sur /openapi.json.
     - |
-      Résultat : un champ renommé côté serveur casse la compilation, pas l'écran d'un client. Tu fais comment, toi ?
+      Résultat : un champ renommé côté serveur casse la compilation, pas l'écran d'un client.

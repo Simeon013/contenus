@@ -1,0 +1,11 @@
+date: 2026-10-11 17:34
+titre: Le meilleur code, c'est celui qu'on n'a pas écrit
+pilier: conseil
+
+threads:
+  texte: |
+    Le meilleur code, c'est souvent celui qu'on n'a pas eu à écrire.
+
+    Avant d'ajouter une fonctionnalité, une seule question : quel problème réel elle règle, et pour qui ?
+
+    Pas de réponse claire ? Elle attendra. Chaque ligne en plus, c'est une ligne à tester, à maintenir et à expliquer.

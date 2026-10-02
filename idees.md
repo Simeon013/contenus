@@ -119,5 +119,5 @@ Un schéma dans la DA qui s'anime, étape par étape. Marche seul (reel) ou en o
 ## Règles communes
 - Ne dire des produits que ce qu'ils font aujourd'hui.
 - Aucun chiffre sans source.
-- Toujours finir par une action : enregistrer, commenter, répondre, aller voir.
+- Finir par une chute ou une action qui ne dépend de personne : enregistrer, partager, aller voir. Pas de question qui attend des réponses tant que l'audience est petite (voir `docs/ton.md`).
 - Le glitch : l'identité, sans gêner la lecture (règles dans `outils/content_kit.py`).

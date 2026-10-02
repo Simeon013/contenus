@@ -28,7 +28,7 @@ Certaines idées ne vont que sur un seul (une blague va sur Threads, pas sur Lin
 |---|---|---|---|
 | LinkedIn | être repéré par les clients et les recruteurs | le plus pro des trois, mais détendu | texte développé, carrousel PDF, retour d'expérience |
 | Instagram | être vu, donner envie | détente, visuel | carrousels d'astuces, reels, mèmes de dev |
-| Threads | être dans la conversation | spontané, news, avis | texte court (500 caractères), mini-fil, question, lien vers un outil |
+| Threads | être dans la conversation | spontané, news, avis | texte court (500 caractères), mini-fil, avis tranché, lien vers un outil |
 
 ## Le mélange (sur 10 posts)
 
@@ -54,13 +54,22 @@ personne dans le jargon).
 Les projets ne sont jamais le sujet principal. Un post d'astuce peut s'appuyer sur un
 exemple tiré d'un projet, mais le sujet reste l'astuce.
 
+## Pas de questions qui attendent des réponses
+
+L'audience est encore petite : une question en fin de post (« Et toi ? », « Tu fais comment ? »)
+reste sans réponse et donne l'impression d'un compte vide. Chaque post se suffit à lui-même :
+il finit par une chute, un avis, ou une action qui ne dépend de personne (« enregistre ce
+post », « partage-le à ton équipe », « mes contacts sont sur simeon013.github.io »). Jamais
+de « première semaine » ni de récap qui suppose un public fidèle. On réintroduira les
+questions quand les posts commenceront à recevoir des réponses.
+
 ## Rythme : pas le même partout
 
 | Réseau | Fréquence | Quoi |
 |---|---|---|
 | LinkedIn | 3 par semaine (lun., mer., ven.) | les posts principaux ; jamais le week-end |
 | Instagram | 4 par semaine + 2 ou 3 stories | les 3 posts principaux + **le samedi**, un post léger (humour, « saviez-vous » express, coulisses) ; les stories se font à la main |
-| Threads | 7 par semaine | les 3 posts principaux + **2 posts propres à Threads** (mar., jeu.) + le post du samedi + **le dimanche**, une question, un avis ou le récap de la semaine. Texte seul, court |
+| Threads | 7 par semaine | les 3 posts principaux + **2 posts propres à Threads** (mar., jeu.) + le post du samedi + **le dimanche**, un avis ou une réflexion de dev. Texte seul, court |
 
 On garde ce rythme au moins 4 semaines, puis on regarde les statistiques (vues de
 profil, prises de contact, réactions) avant d'augmenter. La régularité compte plus
