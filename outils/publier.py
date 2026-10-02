@@ -77,6 +77,10 @@ def cmd_publier(args) -> int:
                     infos = (instagram if reseau == "instagram" else threads).publier(post, urls)
                 infos["date"] = datetime.now(posts.FUSEAU).strftime("%Y-%m-%d %H:%M")
                 post.noter(reseau, infos)
+                try:  # l'app voit le post parti, avec son lien, sans attendre sa mise à jour
+                    medias.rpc("noter_publication", p_dossier=post.nom, p_reseau=reseau, p_url=infos.get("url"))
+                except Exception:
+                    pass
                 lignes.append(f"- **{post.nom}** → {reseau} : publié, {infos['url']}")
             except Exception as e:  # un réseau en échec ne bloque pas les autres
                 echecs += 1

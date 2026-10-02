@@ -59,8 +59,9 @@ def media(fichier: Path, dossier_post: str, contenu: bytes | None = None) -> str
     if fichier.suffix.lower() in IMAGES:
         dest = dest_dir / (fichier.stem + ".jpg")
         im = Image.open(io.BytesIO(contenu) if contenu is not None else fichier).convert("RGB")
-        im.thumbnail((720, 1280), Image.LANCZOS)
-        im.save(dest, "JPEG", quality=86, optimize=True)
+        # pleine taille (1080 px) et sans sous-échantillonnage des couleurs : l'aperçu
+        # doit être aussi net que ce qui part sur les réseaux
+        im.save(dest, "JPEG", quality=93, subsampling=0, optimize=True)
     else:
         dest = dest_dir / fichier.name
         if contenu is None:
@@ -70,7 +71,7 @@ def media(fichier: Path, dossier_post: str, contenu: bytes | None = None) -> str
         if dest.suffix == ".mp4":  # image fixe de la vidéo, pour les vignettes et la médiathèque
             from animation import ffmpeg
             subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-ss", "1.5", "-i", str(dest), "-frames:v", "1",
-                            "-vf", "scale=360:-2", str(dest.with_name(dest.stem + "-vignette.jpg"))], check=False)
+                            "-vf", "scale=540:-2", "-q:v", "3", str(dest.with_name(dest.stem + "-vignette.jpg"))], check=False)
     return str(dest.relative_to(SORTIE))
 
 
@@ -129,12 +130,12 @@ def vignette(p):
             if m.endswith(".mp4"):
                 from animation import ffmpeg
                 subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-ss", "1.5", "-i", str(source),
-                                "-frames:v", "1", "-vf", "scale=360:-2", str(dest)], check=False)
+                                "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "3", str(dest)], check=False)
                 if not dest.exists():
                     continue
             else:
                 im = Image.open(source).convert("RGB")
-                im.thumbnail((360, 640), Image.LANCZOS)
+                im.thumbnail((540, 960), Image.LANCZOS)
                 im.save(dest, "JPEG", quality=82, optimize=True)
             return str(dest.relative_to(SORTIE))
     return None

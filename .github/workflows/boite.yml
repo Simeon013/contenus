@@ -1,0 +1,45 @@
+# Ranger dans le dépôt les idées et les demandes envoyées depuis l'app.
+# Lancé par Supabase à chaque envoi, et une fois par jour en secours.
+name: Boîte
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 4 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: boite
+  cancel-in-progress: false
+
+jobs:
+  boite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Ranger les idées et les demandes
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python outils/boite.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A idees.md boite
+          git diff --cached --quiet && exit 0
+          git commit -m "Depuis l'app : idées et demandes rangées"
+          for essai in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
