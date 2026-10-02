@@ -3,7 +3,7 @@
     python modeles/anim_qr_lecture.py            # les deux vidéos
     python modeles/anim_qr_lecture.py apercu     # 7 images fixes par format, une par étape
 
-Sortie dans calendrier/2026-10-19-qr-lecture/ (37,5 s, piste son muette) :
+Sortie dans calendrier/2026-10-19-qr-lecture/ (37,5 s, avec habillage sonore : `python modeles/anim_qr_lecture.py son` refait seulement le son) :
 qr-lecture-4x5.mp4 (1080 × 1350, LinkedIn) et qr-lecture-9x16.mp4 (1080 × 1920, reel
 Instagram et Threads ; titre et code dans la zone centrale 3:4 de la grille Instagram,
 rien d'important dans le bas, caché par l'interface des reels).
@@ -267,6 +267,31 @@ def image(t):
     return c.render()
 
 
+def bande_son(sortie):
+    """Musique douce en fond + effets calés sur l'image (mêmes temps que image())."""
+    import son
+    effets = []
+    for k, d in enumerate(DEBUTS, 1):
+        effets.append((d, son.glitch(graine=k)))  # transition
+        effets += [(d + 0.06 + j * 0.045, son.tic(graine=k * 100 + j)) for j in range(12)]  # le texte s'écrit
+        if k == 1:  # les 3 repères s'allument
+            effets += [(d + (0.25 + i * 0.3) * LENTEUR, son.blip(n)) for i, n in enumerate((79, 83, 86))]
+        elif k == 2:  # le petit carré
+            effets.append((d + 0.2 * LENTEUR, son.blip(88)))
+        elif k == 3:  # la grille
+            effets.append((d + 0.9 * LENTEUR, son.blip(76, 0.15)))
+        elif k == 4:  # lecture case par case : cliquetis très discret
+            effets += [(d + (0.2 + j * 0.13) * LENTEUR, son.tic(graine=900 + j) * 0.6) for j in range(20)]
+        elif k == 5:  # la tache, puis la réparation qui monte, puis « toujours lisible »
+            effets += [(d + (1.2 + j * 0.25) * LENTEUR, son.blip(n, 0.08)) for j, n in enumerate((72, 76, 79, 84))]
+            effets.append((d + 2.3 * LENTEUR, son.blip(91, 0.12)))
+        elif k == 6:  # l'adresse apparaît
+            effets.append((d + 0.3, son.reussite()))
+    piste = son.mixer(DUREE, son.musique(DUREE), effets)
+    son.ecrire_wav(sortie, piste)
+    return sortie
+
+
 def verifier_tache():
     """Le code taché doit rester lisible : sinon on ne montre pas cette étape."""
     import cv2
@@ -281,6 +306,14 @@ def verifier_tache():
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     verifier_tache()
+    if sys.argv[1:] == ["son"]:  # refaire seulement le son des vidéos existantes
+        import son
+        wav = bande_son(OUT / "bande-son.wav")
+        for nom in FORMATS:
+            son.ajouter_son(OUT / f"qr-lecture-{nom}.mp4", wav)
+        wav.unlink()
+        print("son ajouté aux deux vidéos")
+        sys.exit()
     for nom in FORMATS:
         regler(nom)
         if sys.argv[1:] == ["apercu"]:
@@ -289,3 +322,9 @@ if __name__ == "__main__":
         else:
             video(image, DUREE, OUT / f"qr-lecture-{nom}.mp4")
             print(f"{(OUT / f'qr-lecture-{nom}.mp4').relative_to(ROOT)} ({DUREE} s)")
+    if sys.argv[1:] != ["apercu"]:
+        import son
+        wav = bande_son(OUT / "bande-son.wav")
+        for nom in FORMATS:
+            son.ajouter_son(OUT / f"qr-lecture-{nom}.mp4", wav)
+        wav.unlink()
