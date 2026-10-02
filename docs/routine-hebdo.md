@@ -44,6 +44,14 @@ Ne jamais produire sur ces créneaux : ils sont préparés avec Siméon.
    sur tout le reste**), `idees.md` (idées, règles) et `calendrier/` (ce qui est déjà
    parti ou prévu : ne pas répéter un sujet des 6 dernières semaines, et respecter
    le mélange, notamment **un post sur un projet au plus toutes les deux semaines**).
+   Lire aussi **`boite/demandes.md`** : ce que Siméon a demandé depuis l'app (modifier
+   un post, programmer une idée). Chaque demande non cochée passe **avant** les sujets
+   de la semaine : l'appliquer (sur la branche du post s'il n'est pas encore fusionné,
+   sinon dans la PR de la semaine), puis la cocher et écrire en dessous, en retrait,
+   une ligne `→ ce qui a été fait` (Siméon la lit dans l'app). `- [x]` = faite,
+   `- [-]` = pas faite (dire pourquoi sur la ligne `→`). Une idée « à programmer »
+   devient un post à la date demandée, qui arrive « À valider ».
+   Les nouvelles idées envoyées depuis l'app sont déjà rangées dans `idees.md`.
 2. **Veille** (voir plus bas) : retenir au plus **un** sujet d'actualité, et seulement
    s'il vaut vraiment un post ; il va dans la semaine qui commence le lendemain (PR « Actu »).
 3. **Choisir** 3 sujets de types différents, selon le mélange de `docs/ton.md`

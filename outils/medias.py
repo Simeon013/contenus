@@ -66,3 +66,12 @@ def en_ligne(chemin: Path, dossier: str) -> str:
     if r.status_code >= 400:
         raise ErreurMedias(f"dépôt de {nom} : HTTP {r.status_code} {r.text[:300]}")
     return f"{url}/storage/v1/object/public/{bucket}/{dossier}/{nom}"
+
+
+def rpc(fonction: str, **params):
+    """Appelle une fonction SQL publique de Supabase avec la clé service (app, boîte, publications)."""
+    url, _ = _base()
+    r = requests.post(f"{url}/rest/v1/rpc/{fonction}", headers={**_entetes(), "Content-Type": "application/json"},
+                      json=params, timeout=30)
+    r.raise_for_status()
+    return r.json() if r.content else None

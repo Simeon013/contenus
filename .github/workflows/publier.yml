@@ -64,8 +64,11 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Noter les posts publiés"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            # l'app peut pousser en même temps (modification, idée) : on réessaie
+            for essai in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              sleep 5
+            done
           fi
 
       - name: Signaler l'échec

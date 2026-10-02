@@ -110,7 +110,7 @@ button { font: inherit; color: inherit; }
 .puce-post { display: grid; gap: 2px; text-align: left; background: var(--surface-2); border: 0; border-left: 3px solid var(--violet); padding: 5px 7px; cursor: pointer; min-width: 0; width: 100%; }
 .puce-post:hover { background: #0e2a1d; }
 .puce-post .h { font: 11px var(--mono); color: var(--gris); }
-.puce-post .t { font: 500 12px/1.3 var(--sans); color: var(--blanc); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.puce-post .t { font: 500 12px/1.3 var(--sans); overflow-wrap: anywhere; hyphens: auto; color: var(--blanc); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .puce-post.attente { border-left-color: var(--ambre); }
 .puce-post.publie { border-left-color: var(--vert); }
 .puce-post.retard { border-left-color: var(--rouge); }
@@ -182,7 +182,7 @@ td .t { font-weight: 600; color: var(--blanc); }
 td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* idées */
-.tableau-idees { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 8px; align-items: start; }
+.tableau-idees { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; align-items: start; }
 .colonne-idees { background: var(--panneau); border: 1px solid var(--ligne); display: grid; gap: 8px; padding: 10px; align-content: start; max-height: calc(100vh - 220px); overflow-y: auto; }
 .colonne-idees > header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; position: sticky; top: -10px; background: var(--panneau); padding: 4px 2px 8px; border-bottom: 1px solid var(--ligne); }
 .colonne-idees > header h3 { font-size: 15px; }
@@ -236,7 +236,7 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
 .onglets-reseaux { flex: none; display: flex; border-bottom: 1px solid var(--ligne); padding: 0 20px; gap: 4px; }
 .onglets-reseaux button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 12px; cursor: pointer; font: 600 14px var(--titre); color: var(--gris); }
 .onglets-reseaux button[aria-selected="true"] { color: var(--blanc); border-bottom-color: var(--vert); }
-.contenu-detail { overflow-y: auto; padding: 18px 20px 40px; display: grid; gap: 14px; align-content: start; }
+.contenu-detail { overflow-y: auto; overflow-x: hidden; padding: 18px 20px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
 .apercu { border: 1px solid var(--ligne); background: var(--fond); max-width: 440px; width: 100%; justify-self: center; }
 .apercu .entete { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
 .apercu .entete .av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--ligne-forte); font: 700 11px var(--titre); color: var(--vert); }
@@ -249,17 +249,40 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
 .texte-post .tag { color: var(--cyan); }
 .fil { list-style: none; margin: 0; padding: 0 12px 12px 30px; display: grid; gap: 10px; }
 .fil li { font: 14px/1.5 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere; border-left: 2px solid var(--ligne); padding-left: 10px; }
-.infos-post { display: grid; gap: 6px; font-size: 13px; color: var(--gris); border-top: 1px solid var(--ligne); padding-top: 12px; }
+.infos-post { display: grid; gap: 6px; font-size: 13px; color: var(--gris); border-top: 1px solid var(--ligne); padding-top: 12px; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
 .infos-post a { word-break: break-all; }
 
 /* fenêtre, message */
 .modale { position: fixed; inset: 0; display: grid; place-items: center; z-index: 50; background: rgba(0,0,0,.65); padding: 16px; }
 .modale form { background: var(--panneau); border: 1px solid var(--ligne-forte); width: min(520px, 100%); padding: 20px; display: grid; gap: 14px; }
 .modale label { display: grid; gap: 6px; font: 600 13px var(--sans); color: var(--blanc); }
-.modale input, .modale select, .modale textarea { background: var(--surface); border: 1px solid var(--ligne); color: var(--blanc); padding: 9px; font: 14px var(--sans); }
+.modale input, .modale select, .modale textarea { width: 100%; min-width: 0; background: var(--surface); border: 1px solid var(--ligne); color: var(--blanc); padding: 9px; font: 14px var(--sans); }
 .modale textarea { min-height: 110px; resize: vertical; }
 .modale .note { font-size: 12.5px; color: var(--gris); margin: 0; }
 .modale .boutons { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.modale form { grid-template-columns: minmax(0, 1fr); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+.modale p.legende { overflow-wrap: anywhere; }
+.bouton.danger { color: var(--rouge); border-color: color-mix(in srgb, var(--rouge) 45%, transparent); }
+.bouton.danger:hover { background: var(--rouge); color: #000; border-color: var(--rouge); }
+.bouton:disabled { opacity: .6; cursor: progress; }
+.edition { display: grid; gap: 10px; }
+.edition .legende { margin: 6px 0 0; font: 600 12px var(--mono); color: var(--gris); }
+.edition .note { font-size: 12.5px; color: var(--gris); margin: 0; }
+.edition .boutons { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.champ-texte { display: grid; gap: 4px; }
+.champ-texte textarea { width: 100%; min-height: 180px; resize: vertical; background: var(--surface); border: 1px solid var(--ligne-forte); color: var(--blanc);
+  padding: 12px; font: 14.5px/1.55 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere; }
+.champ-texte textarea:focus, .modale textarea:focus, .modale input:focus, .modale select:focus { outline: 2px solid var(--vert); outline-offset: -1px; }
+.compte { justify-self: end; font: 11px var(--mono); color: var(--gris); }
+.compte.trop { color: var(--rouge); font-weight: 600; }
+.ligne-champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ligne-champs input { width: 100%; min-width: 0; }
+.idee .nouvelle { font: 600 10px var(--mono); color: #000; background: var(--vert); padding: 1px 6px; text-transform: uppercase; letter-spacing: .04em; justify-self: start; }
+.demandes { display: grid; gap: 10px; max-width: 760px; }
+.demande > header { justify-content: flex-start; flex-wrap: wrap; align-items: center; }
+.demande .message { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--texte); font-size: 14px; line-height: 1.5; }
+.demande .reponse { margin: 0; padding: 10px; border-left: 3px solid var(--vert); background: var(--surface-2); color: var(--texte); font-size: 13.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.demande button.lien { justify-self: start; text-align: left; background: none; border: 0; padding: 0; color: var(--vert); font: 600 13px var(--sans); cursor: pointer; }
 .toast { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 50%; translate: -50% 0; background: var(--surface-2); border: 1px solid var(--vert); color: var(--blanc); padding: 10px 16px; z-index: 60; font-size: 13px; max-width: calc(100vw - 32px); }
 .vide { border: 1px dashed var(--ligne); padding: 24px; text-align: center; color: var(--gris); }
 .seulement-mobile, .nav-bas, .loupe { display: none !important; }
@@ -329,9 +352,14 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
   .semaine-cal .col > .carte-post img { grid-row: 1 / span 3; height: 100%; aspect-ratio: auto; }
   .semaine-cal .col > .carte-post .h { padding-top: 6px; }
   .semaine-cal .col.vide-jour { display: none; }
-  /* idées : une colonne à la fois, on glisse pour passer à la suivante */
-  .tableau-idees { grid-auto-columns: 86%; scroll-snap-type: x mandatory; }
-  .colonne-idees { scroll-snap-align: start; max-height: none; }
+  /* idées : les catégories les unes sous les autres, sans défilement de côté */
+  .tableau-idees { grid-template-columns: minmax(0, 1fr); }
+  .colonne-idees { max-height: none; }
+  .colonne-idees > header { position: static; cursor: pointer; }
+  .colonne-idees > header::after { content: "−"; font: 600 18px var(--mono); color: var(--vert); margin-left: 4px; }
+  .colonne-idees.repliee > header::after { content: "+"; }
+  .colonne-idees.repliee > header { border-bottom: 0; padding-bottom: 4px; }
+  .colonne-idees.repliee > :not(header) { display: none; }
   .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .reglages { grid-template-columns: minmax(0, 1fr); }
   .champ .valeur { font-size: 12px; }
@@ -341,6 +369,11 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
   .onglets-reseaux { padding: 0 8px; overflow-x: auto; }
   .actions .bouton { flex: 1 1 auto; justify-content: center; }
   .toast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .modale { place-items: end stretch; padding: 0; }
+  .modale form { width: 100%; max-height: 92dvh; padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); border-left: 0; border-right: 0; border-bottom: 0; }
+  .modale input, .modale select, .modale textarea, .champ-texte textarea { font-size: 16px; }
+  .modale .boutons .bouton, .edition .boutons .bouton { flex: 1 1 0; justify-content: center; min-height: 44px; }
+  .champ-texte textarea { min-height: 220px; }
 }
 @media (prefers-reduced-motion: reduce) { .menu { transition: none; } }
 </style>
@@ -408,6 +441,7 @@ function el(tag, attrs = {}, ...enfants) {
   return e;
 }
 const ICONES = {
+  demandes: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
   accueil: '<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
   calendrier: '<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   publications: '<path d="M4 6h16M4 12h16M4 18h10"/>',
@@ -428,7 +462,6 @@ function toast(msg) {
   document.body.append(t);
   setTimeout(() => t.remove(), 3200);
 }
-const bientot = quoi => () => toast(`${quoi} : prévu pour la prochaine version.`);
 
 function etatDe(p) {
   if (p.etat === "publie") return ["publie", "Publié"];
@@ -468,32 +501,60 @@ function messageErreur(e) {
     default: return "La validation n'a pas pu partir. Rien n'a été fusionné, sauf avis contraire sur GitHub.";
   }
 }
+// --- appels à Supabase depuis l'app (connecteur de Siméon, ses droits) ---
+const lit = v => "'" + String(v ?? "").replace(/\u0000/g, "").replace(/'/g, "''") + "'";
+async function appeler(query, { silencieux = false } = {}) {
+  const m = await mcp();
+  if (!m) { if (!silencieux) toast("Cette action passe par Supabase : ouvre l'app sur claude.ai, avec le connecteur Supabase branché."); return null; }
+  try { return lignes(await sql(m, query)); }
+  catch (e) { if (!silencieux) toast(messageErreur(e)); return null; }
+}
+async function reponseGithub(id) {
+  for (let i = 0; i < 8; i++) {
+    await pause(1500);
+    const r = await appeler(`select status_code from net._http_response where id = ${Number(id)}`, { silencieux: true });
+    if (r && r[0]) return r[0].status_code;
+  }
+  return null;
+}
+// Lance un workflow GitHub via Supabase et attend que GitHub l'accepte (204).
+async function lancer(query, succes) {
+  const r = await appeler(query);
+  if (!r) return false;
+  const id = r[0] && Object.values(r[0])[0];
+  if (!id) { toast("Rien n'est parti : réessaie."); return false; }
+  const code = await reponseGithub(id);
+  if (code === 204) { toast(succes); return true; }
+  if (code === null) { toast("Envoyé, mais GitHub n'a pas encore répondu : vérifie dans une minute."); return true; }
+  toast(`GitHub a répondu ${code} : rien n'a été modifié.`);
+  return false;
+}
+function fenetre(titre, corps, libelle, action, note) {
+  const fermer = () => modale.remove();
+  const bouton = el("button", { class: "bouton principal-btn", type: "submit", text: libelle });
+  const modale = el("div", { class: "modale", onclick: e => { if (e.target === modale) fermer(); } },
+    el("form", { onsubmit: async e => {
+      e.preventDefault();
+      bouton.disabled = true; bouton.textContent = "Envoi…";
+      if (await action()) fermer(); else { bouton.disabled = false; bouton.textContent = libelle; }
+    } },
+      el("h2", { text: titre }), corps, note ? el("p", { class: "note", text: note }) : null,
+      el("div", { class: "boutons" }, el("button", { class: "bouton", type: "button", onclick: fermer, text: "Annuler" }), bouton)));
+  document.body.append(modale);
+  modale.querySelector("textarea, input, select")?.focus();
+  return modale;
+}
+
 async function validerBranche(branche) {
   if (!/^[A-Za-z0-9._\/-]{1,100}$/.test(branche)) return toast("Nom de branche inattendu : valide dans GitHub.");
-  const m = await mcp();
-  if (!m) { window.open(lienPR({ branche }), "_blank", "noopener"); return; }
+  if (!(await mcp())) { window.open(lienPR({ branche }), "_blank", "noopener"); return; }
   toast("Validation en cours…");
-  try {
-    const id = lignes(await sql(m, `select prive.valider('${branche}') as requete`))[0]?.requete;
-    if (!id) throw { code: "tool_error", message: "aucune requête créée" };
-    let code = null;
-    for (let i = 0; i < 6 && code === null; i++) {
-      await pause(1500);
-      const r = lignes(await sql(m, `select status_code from net._http_response where id = ${Number(id)}`))[0];
-      if (r) code = r.status_code;
-    }
-    if (code === 204) {
-      ATTENTE.filter(p => p.branche === branche).forEach(p => { p.etat = "valide"; });
-      ATTENTE.splice(0, ATTENTE.length, ...ATTENTE.filter(p => p.branche !== branche));
-      document.getElementById("nav").replaceChildren(); document.getElementById("nav-bas").replaceChildren(); menu(); navBas(); boutonValider();
-      fermerPanneau(); document.querySelector(".modale")?.remove(); afficher();
-      toast("Validé ✓ GitHub fusionne la semaine dans la minute. Les posts partiront aux heures prévues.");
-    } else if (code === null) {
-      toast("Envoyé, mais pas encore de réponse de GitHub : vérifie dans une minute.");
-    } else {
-      toast(`GitHub a répondu ${code} : rien n'a été fusionné. Valide dans GitHub en attendant.`);
-    }
-  } catch (e) { toast(messageErreur(e)); }
+  const ok = await lancer(`select prive.valider(${lit(branche)}) as requete`, "Validé ✓ GitHub fusionne dans la minute. Les posts partiront aux heures prévues.");
+  if (ok) {
+    ATTENTE.filter(p => p.branche === branche).forEach(p => { p.etat = "valide"; });
+    ATTENTE.splice(0, ATTENTE.length, ...ATTENTE.filter(p => p.branche !== branche));
+    rafraichir();
+  }
 }
 function fenetreValider() {
   const parBranche = new Map();
@@ -514,6 +575,38 @@ function fenetreValider() {
 
 const POSTS = D.posts.map(p => ({ ...p, d: benin(p.date) })).sort((a, b) => a.d - b.d);
 const ATTENTE = POSTS.filter(p => p.etat === "attente");
+// Demandes envoyées depuis l'app (Supabase, chargées en direct ; celles déjà traitées viennent aussi du dépôt)
+const DEMANDES = [];
+const STATUTS = { a_faire: ["attente", "Envoyée"], transmise: ["valide", "Transmise à Claude"], faite: ["publie", "Faite"], refusee: ["retard", "Pas faite"] };
+function rafraichir() {
+  document.getElementById("nav").replaceChildren(); menu();
+  document.getElementById("nav-bas").replaceChildren(); navBas();
+  boutonValider();
+  if (!document.querySelector(".panneau-detail")) afficher();
+}
+// Au démarrage : ce qui a changé depuis la génération de la page (publications, idées, demandes)
+async function chargerDirect() {
+  const r = await appeler(`select jsonb_build_object(
+      'publications', (select coalesce(jsonb_agg(to_jsonb(p)), '[]') from app.publications p),
+      'idees', (select coalesce(jsonb_agg(to_jsonb(i) order by i.id desc), '[]') from app.idees i where i.cree > ${lit(D.genere)}::timestamptz),
+      'demandes', (select coalesce(jsonb_agg(to_jsonb(d) order by d.id desc), '[]') from (select * from app.demandes order by id desc limit 50) d)
+    ) as direct`, { silencieux: true });
+  const x = r?.[0]?.direct;
+  if (!x) return;
+  for (const pub of x.publications || []) {
+    const p = POSTS.find(q => q.nom === pub.dossier);
+    if (!p) continue;
+    p.publie = { ...(p.publie || {}), [pub.reseau]: { url: pub.url } };
+    if (Object.keys(p.reseaux).every(n => p.publie[n])) p.etat = "publie";
+  }
+  for (const i of (x.idees || []).reverse()) {
+    const s = D.idees.find(t => t.titre.toLowerCase() === i.categorie.toLowerCase());
+    if (s && !s.items.some(it => it.texte.startsWith(i.texte.trim())))
+      s.items.unshift({ texte: i.texte.trim() + (i.note ? ` — ${i.note.trim()}` : ""), fait: false, date: "", nouvelle: true });
+  }
+  DEMANDES.splice(0, DEMANDES.length, ...(x.demandes || []));
+  rafraichir();
+}
 
 // ---------- panneau de détail ----------
 function texteAvecTags(s) {
@@ -556,10 +649,11 @@ function ouvrirPost(p, reseau) {
   noms.forEach(n => onglets.append(el("button", { type: "button", role: "tab", "data-r": n, text: RESEAUX[n][0], onclick: () => { actif = n; rendre(); } })));
   const actions = el("div", { class: "actions" });
   if (p.etat === "attente") actions.append(el("button", { class: "bouton principal-btn", type: "button", text: "Valider", onclick: () => validerBranche(p.branche) }));
-  actions.append(
-    el("button", { class: "bouton", type: "button", onclick: bientot("Demander une modification"), text: "Demander une modification" }),
-    el("button", { class: "bouton", type: "button", onclick: bientot("Reprogrammer"), text: "Reprogrammer" }),
-    el("button", { class: "bouton", type: "button", onclick: bientot("Dupliquer"), text: "Dupliquer" }));
+  if (p.etat !== "publie") actions.append(
+    el("button", { class: "bouton", type: "button", text: "Modifier le texte", onclick: () => editerTexte(p, actif, contenu, rendre) }),
+    el("button", { class: "bouton", type: "button", text: "Reprogrammer", onclick: () => reprogrammer(p) }),
+    el("button", { class: "bouton", type: "button", text: "Demander à Claude", onclick: () => demander(p) }),
+    el("button", { class: "bouton danger", type: "button", text: "Retirer", onclick: () => retirer(p) }));
   const panneau = el("aside", { class: "panneau-detail", role: "dialog", "aria-modal": "true", "aria-label": p.titre },
     el("header", {},
       el("div", { class: "haut" }, el("div", { class: "meta" }, badgeEtat(p), badgePilier(p), badgeReseaux(p)),
@@ -572,36 +666,134 @@ function ouvrirPost(p, reseau) {
   rendre();
   panneau.querySelector(".icone-btn").focus();
 }
+// ---------- actions sur un post ----------
+const LIMITES = { linkedin: 3000, instagram: 2200, threads: 500 };
+const CHAMP = { linkedin: "linkedin.texte", instagram: "instagram.legende", threads: "threads.texte" };
+function zoneTexte(valeur, limite, id) {
+  const t = el("textarea", { id, rows: "8" });
+  t.value = valeur;
+  const compte = el("span", { class: "compte" });
+  const maj = () => { compte.textContent = `${t.value.length} / ${limite}`; compte.classList.toggle("trop", t.value.length > limite); };
+  t.addEventListener("input", maj); maj();
+  return [t, el("label", { class: "champ-texte" }, t, compte)];
+}
+function editerTexte(p, reseau, contenu, rendre) {
+  const r = p.reseaux[reseau];
+  const champs = [];
+  const [t0, z0] = zoneTexte(r.texte || "", LIMITES[reseau], "edition-texte");
+  champs.push([CHAMP[reseau], t0, r.texte || ""]);
+  const zones = [el("p", { class: "legende", text: `${RESEAUX[reseau][0]} · ${reseau === "instagram" ? "légende" : "texte du post"}` }), z0];
+  (r.suite || []).forEach((s, i) => {
+    const [t, z] = zoneTexte(s, LIMITES.threads, `edition-suite-${i}`);
+    champs.push([`threads.suite.${i}`, t, s]);
+    zones.push(el("p", { class: "legende", text: `Réponse ${i + 1} du fil` }), z);
+  });
+  const enregistrer = el("button", { class: "bouton principal-btn", type: "submit", text: "Enregistrer" });
+  const form = el("form", { class: "edition", onsubmit: async e => {
+    e.preventDefault();
+    const changes = champs.filter(([, t, avant]) => t.value.trim() !== avant.trim());
+    if (!changes.length) return rendre();
+    if (changes.some(([c, t]) => t.value.length > LIMITES[c.split(".")[0]])) return toast("Un texte dépasse la limite du réseau : raccourcis-le.");
+    enregistrer.disabled = true; enregistrer.textContent = "Envoi…";
+    let ok = true;
+    for (const [champ, t] of changes) {
+      ok = await lancer(`select prive.modifier(${lit(p.nom)}, ${lit(p.branche || "main")}, 'texte', ${lit(champ)}, ${lit(t.value)}) as requete`,
+        "Texte enregistré ✓ Il est mis à jour sur GitHub dans la minute.") && ok;
+      if (!ok) break;
+      const [, cle, i] = champ.split(".");
+      if (cle === "suite") r.suite[Number(i)] = t.value; else r.texte = t.value;
+    }
+    if (ok) rendre(); else { enregistrer.disabled = false; enregistrer.textContent = "Enregistrer"; }
+  } }, zones,
+    el("p", { class: "note", text: "Vérifié avant d'être enregistré (longueur, format). Si ça ne passe pas, rien n'est modifié." }),
+    el("div", { class: "boutons" }, el("button", { class: "bouton", type: "button", text: "Annuler", onclick: rendre }), enregistrer));
+  contenu.replaceChildren(form);
+  form.querySelector("textarea").focus();
+}
+// Créneaux de publication (heure du Bénin), comme outils/modifier.py
+function creneau(dateStr, p) {
+  const j = new Date(dateStr + "T12:00").getDay();
+  const seulThreads = Object.keys(p.reseaux).every(r => r === "threads");
+  if (j === 6) return ["samedi", 10 * 60 + 5, 11 * 60 + 40];
+  if (j === 0) return ["dimanche", 17 * 60 + 5, 18 * 60 + 40];
+  return seulThreads ? ["Threads", 12 * 60, 13 * 60 + 45] : ["matin", 7 * 60 + 30, 9 * 60 + 45];
+}
+const hm = m => `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`;
+function reprogrammer(p) {
+  const pad = n => String(n).padStart(2, "0");
+  const jour = el("input", { type: "date", id: "nouvelle-date", required: true, value: `${p.d.getFullYear()}-${pad(p.d.getMonth() + 1)}-${pad(p.d.getDate())}` });
+  const h = el("input", { type: "time", id: "nouvelle-heure", required: true, value: `${pad(p.d.getHours())}:${pad(p.d.getMinutes())}` });
+  const aide = el("p", { class: "note" });
+  const maj = () => { if (!jour.value) return; const [n, a, b] = creneau(jour.value, p); aide.textContent = `Créneau ${n} ce jour-là : entre ${hm(a)} et ${hm(b)}.`; };
+  jour.addEventListener("input", maj); maj();
+  fenetre("Reprogrammer", [el("div", { class: "ligne-champs" }, el("label", {}, "Jour", jour), el("label", {}, "Heure", h)), aide], "Reprogrammer", async () => {
+    const [n, a, b] = creneau(jour.value, p);
+    const [hh, mm] = h.value.split(":").map(Number);
+    const j = new Date(jour.value + "T12:00").getDay();
+    if ((j === 0 || j === 6) && p.reseaux.linkedin) { toast("Pas de LinkedIn le week-end : choisis un jour de semaine."); return false; }
+    if (hh * 60 + mm < a || hh * 60 + mm > b) { toast(`Hors du créneau ${n} : entre ${hm(a)} et ${hm(b)}.`); return false; }
+    const valeur = `${jour.value} ${h.value}`;
+    const ok = await lancer(`select prive.modifier(${lit(p.nom)}, ${lit(p.branche || "main")}, 'date', '', ${lit(valeur)}) as requete`,
+      `Reprogrammé ✓ ${valeur.replace(" ", " à ")}.`);
+    if (ok) { p.date = valeur.replace(" ", "T") + ":00+01:00"; p.d = benin(p.date); fermerPanneau(); rafraichir(); }
+    return ok;
+  }, "Vérifié avant d'être enregistré : une date passée ou hors créneau est refusée.");
+}
+function demander(p) {
+  const t = el("textarea", { id: "demande-texte", required: true, rows: "5", placeholder: "Ex. : refais le visuel avec un fond plus clair ; remplace l'exemple par un cas de restaurant…" });
+  fenetre("Demander à Claude", [el("label", {}, `À propos de « ${court(p.titre)} »`, t)], "Envoyer", async () => {
+    const r = await appeler(`select prive.demander(${lit(p.nom)}, 'modification', ${lit(t.value)}) as id`);
+    if (!r) return false;
+    DEMANDES.unshift({ id: r[0]?.id, dossier: p.nom, type: "modification", message: t.value, statut: "a_faire", cree: new Date().toISOString() });
+    toast("Demande envoyée ✓ Je la traite au prochain passage (au plus tard dimanche).");
+    rafraichir(); return true;
+  }, "Pour ce qu'on ne peut pas faire d'un clic : un visuel à refaire, un sujet à reprendre, une source à vérifier.");
+}
+function retirer(p) {
+  fenetre("Retirer ce post ?", [el("p", { class: "legende", style: "margin:0", text: `« ${court(p.titre)} » ne partira pas. Il est gardé de côté (dossier annules/) : on peut le remettre plus tard.` })],
+    "Retirer", async () => {
+      const ok = await lancer(`select prive.modifier(${lit(p.nom)}, ${lit(p.branche || "main")}, 'retirer', '', '') as requete`, "Retiré ✓ Le post ne partira pas.");
+      if (ok) { POSTS.splice(POSTS.indexOf(p), 1); fermerPanneau(); rafraichir(); }
+      return ok;
+    });
+}
+
 function fermerPanneau() { document.querySelectorAll(".voile, .panneau-detail").forEach(n => n.remove()); }
 document.addEventListener("keydown", e => { if (e.key === "Escape") { fermerPanneau(); document.querySelector(".modale")?.remove(); } });
 
 // ---------- nouvelle idée ----------
 function nouvelleIdee(type) {
   const types = D.idees.map(s => s.titre);
-  const texte = el("textarea", { id: "idee-texte", required: true, placeholder: "Ex. : Le premier e-mail, envoyé en 1971 : à qui, et qu'est-ce qu'il disait ?" });
+  const texte = el("textarea", { id: "idee-texte", required: true, rows: "4", placeholder: "Ex. : Le premier e-mail, envoyé en 1971 : à qui, et qu'est-ce qu'il disait ?" });
   const choix = el("select", { id: "idee-type" }, types.map(t => el("option", { value: t, selected: t === type, text: t })));
   const note = el("input", { id: "idee-note", placeholder: "Source, lien, format envisagé… (facultatif)" });
-  const fermer = () => modale.remove();
-  const modale = el("div", { class: "modale", onclick: e => { if (e.target === modale) fermer(); } },
-    el("form", { onsubmit: e => {
-      e.preventDefault();
-      const t = `Idée (${choix.value}) : ${texte.value.trim()}${note.value.trim() ? `\nNote : ${note.value.trim()}` : ""}`;
-      navigator.clipboard?.writeText(t).then(() => { toast("Idée copiée : colle-la dans la conversation, je l'ajoute à la banque."); fermer(); },
-        () => { texte.select(); toast("Copie impossible : sélectionne le texte et copie-le."); });
-    } },
-      el("h2", { text: "Nouvelle idée" }),
-      el("label", {}, "Type", choix), el("label", {}, "L'idée", texte), el("label", {}, "Note", note),
-      el("p", { class: "note", text: "Version 1 : l'idée est copiée pour que tu me l'envoies. L'enregistrement direct dans la banque arrive dans la prochaine version." }),
-      el("div", { class: "boutons" }, el("button", { class: "bouton", type: "button", onclick: fermer, text: "Annuler" }),
-        el("button", { class: "bouton principal-btn", type: "submit", text: "Copier l'idée" }))));
-  document.body.append(modale);
-  texte.focus();
+  fenetre("Nouvelle idée", [el("label", {}, "Type", choix), el("label", {}, "L'idée", texte), el("label", {}, "Note", note)], "Enregistrer", async () => {
+    const r = await appeler(`select prive.ajouter_idee(${lit(choix.value)}, ${lit(texte.value)}, ${lit(note.value)}) as id`);
+    if (!r) return false;
+    const s = D.idees.find(x => x.titre === choix.value);
+    s?.items.unshift({ texte: texte.value.trim() + (note.value.trim() ? ` — ${note.value.trim()}` : ""), fait: false, date: "", nouvelle: true });
+    toast("Idée enregistrée ✓ Elle est rangée dans la banque d'idées.");
+    rafraichir(); return true;
+  });
+}
+function programmerIdee(idee, categorie) {
+  const quand = el("input", { id: "programmer-quand", placeholder: "Ex. : la semaine du 26 octobre, un samedi, avant fin novembre…" });
+  const precision = el("textarea", { id: "programmer-precision", rows: "3", placeholder: "Format, angle, réseau… (facultatif)" });
+  fenetre("Programmer cette idée", [el("p", { class: "legende", style: "margin:0", text: idee }), el("label", {}, "Quand", quand), el("label", {}, "Précisions", precision)],
+    "Envoyer à Claude", async () => {
+      const message = `Idée (${categorie}) : ${idee}\nQuand : ${quand.value.trim() || "dès que possible"}${precision.value.trim() ? `\nPrécisions : ${precision.value.trim()}` : ""}`;
+      const r = await appeler(`select prive.demander(null, 'programmer', ${lit(message)}) as id`);
+      if (!r) return false;
+      DEMANDES.unshift({ id: r[0]?.id, dossier: null, type: "programmer", message, statut: "a_faire", cree: new Date().toISOString() });
+      toast("Envoyé ✓ Le post sera préparé et t'attendra « À valider ».");
+      rafraichir(); return true;
+    }, "Je prépare le post (textes, visuel) et il arrive dans l'app pour validation.");
 }
 
 // ---------- vues ----------
 const VUES = {
   accueil: ["Accueil", vueAccueil], calendrier: ["Calendrier", vueCalendrier], publications: ["Publications", vuePublications],
-  idees: ["Idées", vueIdees], medias: ["Médias", vueMedias], stats: ["Statistiques", vueStats], reglages: ["Réglages", vueReglages],
+  idees: ["Idées", vueIdees], demandes: ["Demandes", vueDemandes], medias: ["Médias", vueMedias], stats: ["Statistiques", vueStats], reglages: ["Réglages", vueReglages],
 };
 
 function vueAccueil(zone) {
@@ -781,6 +973,7 @@ function vuePublications(zone, q = "") {
 }
 
 let voirUtilisees = false;
+const ouvertes = new Set();  // catégories dépliées sur mobile
 function vueIdees(zone, q = "") {
   const total = D.idees.flatMap(s => s.items);
   const bascule = el("button", { class: "filtre", type: "button", "aria-pressed": String(voirUtilisees), text: "Afficher les idées déjà utilisées",
@@ -788,16 +981,23 @@ function vueIdees(zone, q = "") {
   zone.append(el("div", { class: "filtres" },
     el("span", { class: "legende", text: `${total.filter(i => !i.fait).length} idées en réserve · ${total.filter(i => i.fait).length} utilisées` }), bascule));
   const tableau = el("div", { class: "tableau-idees" });
-  for (const s of D.idees) {
+  D.idees.forEach((s, n) => {
     const items = s.items.filter(i => (voirUtilisees || !i.fait) && (!q || (i.texte + (i.detail || "")).toLowerCase().includes(q.toLowerCase())));
-    tableau.append(el("section", { class: "colonne-idees" },
-      el("header", {}, el("h3", { text: s.titre }), el("small", { text: `${s.items.filter(i => !i.fait).length} en réserve` })),
-      items.map(i => el("article", { class: "idee" + (i.fait ? " faite" : "") }, el("span", { text: propre(i.texte) }),
+    if (q && !items.length) return;
+    // sur mobile : catégories repliées (la première ouverte), un toucher sur le titre les déplie
+    const ouverte = q || n === 0 || ouvertes.has(s.titre);
+    const colonne = el("section", { class: "colonne-idees" + (ouverte ? "" : " repliee") });
+    const entete = el("header", { role: "button", tabindex: "0", "aria-expanded": String(!!ouverte),
+      onclick: () => { if (!estMobile()) return; const r = colonne.classList.toggle("repliee"); entete.setAttribute("aria-expanded", String(!r)); r ? ouvertes.delete(s.titre) : ouvertes.add(s.titre); } },
+      el("h3", { text: s.titre }), el("small", { text: `${s.items.filter(i => !i.fait).length} en réserve` }));
+    tableau.append(colonne);
+    colonne.append(entete,
+      ...items.map(i => el("article", { class: "idee" + (i.fait ? " faite" : "") }, i.nouvelle ? el("span", { class: "nouvelle", text: "nouvelle" }) : null, el("span", { text: propre(i.texte) }),
         i.detail ? el("span", { class: "detail", text: propre(i.detail) }) : null,
         el("footer", {}, i.fait ? el("span", { class: "date", text: `✓ ${i.date || "utilisée"}` }) : el("span"),
-          i.fait ? null : el("button", { class: "programmer", type: "button", text: "Programmer", onclick: bientot("Programmer une idée") })))),
-      el("button", { class: "ajout-colonne", type: "button", text: "+ Ajouter une idée", onclick: () => nouvelleIdee(s.titre) })));
-  }
+          i.fait ? null : el("button", { class: "programmer", type: "button", text: "Programmer", onclick: () => programmerIdee(propre(i.texte), s.titre) })))),
+      el("button", { class: "ajout-colonne", type: "button", text: "+ Ajouter une idée", onclick: () => nouvelleIdee(s.titre) }));
+  });
   zone.append(tableau);
 }
 
@@ -816,7 +1016,27 @@ function vueMedias(zone) {
     }
   }
   zone.append(el("div", { class: "filtres" }, el("span", { class: "legende", text: "Tous les visuels et vidéos des posts. Clique pour voir le post." }),
-    el("button", { class: "bouton", type: "button", onclick: bientot("Importer un média"), style: "margin-left:auto" }, "Importer", el("span", { class: "bientot", text: "bientôt" }))), g);
+), g);
+}
+
+function vueDemandes(zone) {
+  zone.append(el("div", { class: "filtres" }, el("span", { class: "legende", text: "Ce que tu m'as demandé depuis l'app. Je le traite au prochain passage, au plus tard le dimanche." })));
+  if (!DEMANDES.length) {
+    zone.append(el("section", { class: "a-venir" }, el("h2", { text: "Aucune demande pour l'instant" }),
+      el("p", { text: "Depuis un post : « Demander à Claude ». Depuis une idée : « Programmer ». Elles s'affichent ici avec leur avancement." })));
+    return;
+  }
+  zone.append(el("div", { class: "demandes" }, DEMANDES.map(d => {
+    const [c, l] = STATUTS[d.statut] || ["valide", d.statut];
+    const p = d.dossier && POSTS.find(q => q.nom === d.dossier);
+    const quand = benin(d.cree);
+    return el("article", { class: "carte demande" },
+      el("header", {}, el("span", { class: `etat ${c}`, text: l }),
+        el("span", { class: "legende", text: `${d.type === "programmer" ? "Idée à programmer" : "Modification"} · ${quand.getDate()} ${MOIS[quand.getMonth()].slice(0, 4)}. à ${heure(quand)}` })),
+      p ? el("button", { class: "lien", type: "button", text: court(p.titre), onclick: () => ouvrirPost(p) }) : null,
+      el("p", { class: "message", text: d.message }),
+      d.reponse ? el("p", { class: "reponse", text: d.reponse }) : null);
+  })));
 }
 
 function vueStats(zone) {
@@ -830,8 +1050,7 @@ function vueStats(zone) {
 
 function vueReglages(zone) {
   const champ = (titre, detail, valeur) => el("div", { class: "champ" }, el("b", { text: titre }), el("span", { text: detail }), el("span", { class: "valeur", text: valeur }));
-  const carte = (titre, ...champs) => el("section", { class: "carte" }, el("header", {}, el("h2", { text: titre }),
-    el("button", { class: "lien", type: "button", onclick: bientot("Modifier les réglages") }, "Modifier")), ...champs);
+  const carte = (titre, ...champs) => el("section", { class: "carte" }, el("header", {}, el("h2", { text: titre })), ...champs);
   zone.append(el("div", { class: "reglages" },
     carte("Créneaux de publication", champ("Posts sur les 3 réseaux", "Heure tirée au hasard, différente chaque jour", "7 h 30 – 9 h 45"),
       champ("Posts Threads seuls", "Mardi et jeudi", "12 h – 13 h 45"), champ("Samedi", "Instagram + Threads, contenu léger", "10 h – 11 h 40"),
@@ -854,7 +1073,7 @@ function menu() {
   const nav = document.getElementById("nav");
   const lien = (cle, extra) => el("a", { href: `#${cle}`, "data-vue": cle }, icone(cle), VUES[cle][0], extra);
   nav.append(el("span", { class: "groupe", text: "Piloter" }), lien("accueil"), lien("calendrier", ATTENTE.length ? el("span", { class: "compteur", text: String(ATTENTE.length) }) : null),
-    lien("publications"), el("span", { class: "groupe", text: "Créer" }), lien("idees"), lien("medias"),
+    lien("publications"), el("span", { class: "groupe", text: "Créer" }), lien("idees"), lien("demandes", DEMANDES.some(d => d.statut === "a_faire" || d.statut === "transmise") ? el("span", { class: "compteur", text: String(DEMANDES.filter(d => d.statut === "a_faire" || d.statut === "transmise").length) }) : null), lien("medias"),
     el("span", { class: "groupe", text: "Suivre" }), lien("stats", el("span", { class: "bientot", text: "bientôt" })), lien("reglages"));
 }
 function navBas() {
@@ -869,7 +1088,7 @@ function navBas() {
 function afficher() {
   const cle = VUES[location.hash.slice(1)] ? location.hash.slice(1) : "accueil";
   document.getElementById("titre-vue").textContent = VUES[cle][0];
-  const plus = ["medias", "stats", "reglages"].includes(cle);
+  const plus = ["demandes", "medias", "stats", "reglages"].includes(cle);
   document.querySelectorAll(".nav a, .nav-bas [data-vue]").forEach(a =>
     (a.dataset.vue === cle || (plus && a.dataset.vue === "plus")) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const zone = document.getElementById("vue");
@@ -909,4 +1128,5 @@ document.getElementById("recherche").addEventListener("input", e => {
 });
 window.addEventListener("hashchange", afficher);
 afficher();
+chargerDirect();
 </script>
