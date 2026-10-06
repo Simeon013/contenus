@@ -112,7 +112,11 @@ a.lien-kpi.alerte .detail { color: var(--ambre); }
 .etat.retard { color: var(--rouge); }
 .pilier { font: 11px var(--mono); padding: 1px 7px; border: 1px solid; white-space: nowrap; }
 .reseaux { display: inline-flex; gap: 4px; }
-.reseaux b { font: 600 10px var(--mono); width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid var(--ligne-forte); color: var(--texte); }
+.logo-reseau { display: inline-grid; line-height: 0; flex: none; }
+.logo-reseau svg { display: block; }
+.legende-reseaux { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--texte); }
+.legende-reseaux > span { display: inline-flex; align-items: center; gap: 6px; }
+.reseaux-jour { display: none; }
 
 /* semaine de l'accueil */
 .bande { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
@@ -122,7 +126,8 @@ a.lien-kpi.alerte .detail { color: var(--ambre); }
 .bande .j header b { font: 700 15px var(--titre); color: var(--blanc); }
 .puce-post { display: grid; gap: 2px; text-align: left; background: var(--surface-2); border: 0; border-left: 3px solid var(--violet); padding: 5px 7px; cursor: pointer; min-width: 0; width: 100%; }
 .puce-post:hover { background: #0e2a1d; }
-.puce-post .h { font: 11px var(--mono); color: var(--gris); }
+.puce-post .h { font: 11px var(--mono); color: var(--gris); display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+.puce-post .h .reseaux { gap: 2px; }
 .puce-post .t { font: 500 12px/1.3 var(--sans); overflow-wrap: anywhere; hyphens: auto; color: var(--blanc); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .puce-post.attente { border-left-color: var(--ambre); }
 .puce-post.publie { border-left-color: var(--vert); }
@@ -357,6 +362,7 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
   .mois .puce-post.publie { background: var(--vert); }
   .mois .puce-post.retard { background: var(--rouge); }
   .mois .puce-post .h, .mois .puce-post .t { display: none; }
+  .mois .reseaux-jour { display: flex; gap: 2px; justify-content: center; }
   .semaine-cal { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .semaine-cal .col { min-height: 0; grid-template-columns: 64px minmax(0, 1fr); align-items: start; }
   .semaine-cal .col > .carte-post { grid-column: 2; grid-template-columns: 64px minmax(0, 1fr); padding: 0; border-top-width: 1px; border-left: 3px solid var(--violet); }
@@ -364,6 +370,7 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
   .semaine-cal .col > .carte-post.publie { border-left-color: var(--vert); }
   .semaine-cal .col > .carte-post img { grid-row: 1 / span 3; height: 100%; aspect-ratio: auto; }
   .semaine-cal .col > .carte-post .h { padding-top: 6px; }
+  .semaine-cal .col > .carte-post.sans-image { grid-template-columns: minmax(0, 1fr); padding: 0 0 8px 2px; }
   .semaine-cal .col.vide-jour { display: none; }
   /* idées : les catégories les unes sous les autres, sans défilement de côté */
   .tableau-idees { grid-template-columns: minmax(0, 1fr); }
@@ -486,7 +493,15 @@ function etatDe(p) {
 }
 const badgeEtat = p => { const [c, l] = etatDe(p); return el("span", { class: `etat ${c}`, text: l }); };
 const badgePilier = p => { const [l, c] = PILIERS[p.pilier] || [p.pilier, "#8fb3a2"]; return el("span", { class: "pilier", style: `color:${c};border-color:${c}55`, text: l }); };
-const badgeReseaux = p => el("span", { class: "reseaux", title: Object.keys(p.reseaux).map(r => RESEAUX[r][0]).join(", ") }, Object.keys(p.reseaux).map(r => el("b", { text: RESEAUX[r][1] })));
+const LOGOS = {
+  linkedin: '<rect x="1" y="1" width="22" height="22" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.2 9.4h2.6V18H6.2zM7.5 5.3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.4 9.4h2.5v1.2c.4-.7 1.3-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-4.2c0-1 0-2.3-1.4-2.3s-1.7 1.1-1.7 2.2V18h-2.6z"/>',
+  instagram: '<rect x="1" y="1" width="22" height="22" rx="6" fill="#E1306C"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/>',
+  threads: '<rect x="1" y="1" width="22" height="22" rx="6" fill="#000" stroke="#555" stroke-width="1"/><path fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" d="M15.6 10.6c-.4-2-1.8-3-3.7-3-2.4 0-3.9 1.8-3.9 4.4s1.5 4.4 3.9 4.4c1.9 0 3.3-1 3.3-2.6 0-1.4-1.2-2.1-2.7-2.1-1.3 0-2.1.6-2.1 1.5 0 .8.7 1.3 1.6 1.3 1.6 0 2.4-1.2 2.4-3.4"/>',
+};
+const logo = (r, taille = 18) => el("span", { class: "logo-reseau", title: RESEAUX[r][0], "aria-label": RESEAUX[r][0],
+  html: `<svg viewBox="0 0 24 24" width="${taille}" height="${taille}">${LOGOS[r]}</svg>` });
+const nomsReseaux = p => Object.keys(RESEAUX).filter(r => p.reseaux[r]);
+const badgeReseaux = (p, taille) => el("span", { class: "reseaux", title: nomsReseaux(p).map(r => RESEAUX[r][0]).join(", ") }, nomsReseaux(p).map(r => logo(r, taille)));
 const vignette = p => p.vignette ? el("img", { class: "vignette", src: p.vignette, alt: "", loading: "lazy" }) : el("span", { class: "vignette vide", text: "Aa" });
 const lienPR = p => `${D.depot}/pulls?q=is%3Apr+is%3Aopen+head%3A${encodeURIComponent(p.branche)}`;
 
@@ -873,7 +888,7 @@ function vueAccueil(zone) {
 function puce(p) {
   const [c] = etatDe(p);
   return el("button", { class: `puce-post ${c}`, type: "button", title: court(p.titre), onclick: e => { e.stopPropagation(); ouvrirPost(p); } },
-    el("span", { class: "h", text: `${heure(p.d)} · ${Object.keys(p.reseaux).map(r => RESEAUX[r][1]).join(" ")}` }),
+    el("span", { class: "h" }, el("span", { text: heure(p.d) }), badgeReseaux(p, 14)),
     el("span", { class: "t", text: court(p.titre) }));
 }
 function lignePost(p) {
@@ -897,7 +912,8 @@ function vueCalendrier(zone) {
     el("button", { class: "icone-btn", type: "button", "aria-label": "Suivant", onclick: () => aller(1) }, icone("droite")),
     el("button", { class: "bouton", type: "button", text: "Aujourd'hui", onclick: () => { calRef = maintenantB(); rendre(); } }),
     libelle, modes,
-    el("div", { class: "legende-etats" }, [["attente", "À valider"], ["valide", "Programmé"], ["publie", "Publié"]].map(([c, t]) => el("span", { class: `etat ${c}`, text: t })))), corps);
+    el("div", { class: "legende-etats" }, [["attente", "À valider"], ["valide", "Programmé"], ["publie", "Publié"]].map(([c, t]) => el("span", { class: `etat ${c}`, text: t }))),
+    el("div", { class: "legende-reseaux" }, Object.keys(RESEAUX).map(r => el("span", {}, logo(r, 16), RESEAUX[r][0])))), corps);
   const auj = cleJour(maintenantB());
   function rendre() {
     corps.replaceChildren();
@@ -919,7 +935,8 @@ function vueCalendrier(zone) {
           // un clic sur le jour (hors post) ouvre sa semaine : utile sur téléphone, où les posts sont des traits
           // sur téléphone, toucher un jour affiche ses posts sous la grille
           onclick: () => { if (estMobile()) { calJour = new Date(j); rendre(); } } },
-          el("div", { class: "num" }, el("b", { text: String(j.getDate()) })), el("div", { class: "puces-jour" }, posts.map(puce))));
+          el("div", { class: "num" }, el("b", { text: String(j.getDate()) })), el("div", { class: "puces-jour" }, posts.map(puce)),
+          posts.length ? el("div", { class: "reseaux-jour" }, Object.keys(RESEAUX).filter(r => posts.some(p => p.reseaux[r])).map(r => logo(r, 11))) : null));
         if (calJour && cleJour(j) === cleJour(calJour)) grille.lastChild.classList.add("choisie");
       }
       corps.append(grille);
@@ -936,7 +953,7 @@ function vueCalendrier(zone) {
         const posts = POSTS.filter(p => cleJour(p.d) === cleJour(j));
         sem.append(el("div", { class: "col" + (cleJour(j) === auj ? " aujourdhui" : "") + (posts.length ? "" : " vide-jour") },
           el("header", {}, el("span", { text: JOURS_L[j.getDay()] }), el("b", { text: String(j.getDate()) })),
-          posts.map(p => { const [c] = etatDe(p); return el("button", { class: `carte-post ${c}`, type: "button", onclick: () => ouvrirPost(p) },
+          posts.map(p => { const [c] = etatDe(p); return el("button", { class: `carte-post ${c}${p.vignette ? "" : " sans-image"}`, type: "button", onclick: () => ouvrirPost(p) },
             p.vignette ? el("img", { src: p.vignette, alt: "", loading: "lazy" }) : null,
             el("span", { class: "h", text: heure(p.d) }), el("span", { class: "t", text: court(p.titre) }), badgeReseaux(p)); })));
       }
