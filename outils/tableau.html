@@ -112,8 +112,7 @@ a.lien-kpi.alerte .detail { color: var(--ambre); }
 .etat.retard { color: var(--rouge); }
 .pilier { font: 11px var(--mono); padding: 1px 7px; border: 1px solid; white-space: nowrap; }
 .reseaux { display: inline-flex; gap: 4px; }
-.logo-reseau { display: inline-grid; line-height: 0; flex: none; }
-.logo-reseau svg { display: block; }
+.sigle { font: 600 10px var(--mono); width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid var(--ligne-forte); color: var(--texte); flex: none; line-height: 1; }
 .legende-reseaux { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--texte); }
 .legende-reseaux > span { display: inline-flex; align-items: center; gap: 6px; }
 .reseaux-jour { display: none; }
@@ -493,13 +492,8 @@ function etatDe(p) {
 }
 const badgeEtat = p => { const [c, l] = etatDe(p); return el("span", { class: `etat ${c}`, text: l }); };
 const badgePilier = p => { const [l, c] = PILIERS[p.pilier] || [p.pilier, "#8fb3a2"]; return el("span", { class: "pilier", style: `color:${c};border-color:${c}55`, text: l }); };
-const LOGOS = {
-  linkedin: '<rect x="1" y="1" width="22" height="22" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.2 9.4h2.6V18H6.2zM7.5 5.3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.4 9.4h2.5v1.2c.4-.7 1.3-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-4.2c0-1 0-2.3-1.4-2.3s-1.7 1.1-1.7 2.2V18h-2.6z"/>',
-  instagram: '<rect x="1" y="1" width="22" height="22" rx="6" fill="#E1306C"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/>',
-  threads: '<rect x="1" y="1" width="22" height="22" rx="6" fill="#000" stroke="#555" stroke-width="1"/><path fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" d="M15.6 10.6c-.4-2-1.8-3-3.7-3-2.4 0-3.9 1.8-3.9 4.4s1.5 4.4 3.9 4.4c1.9 0 3.3-1 3.3-2.6 0-1.4-1.2-2.1-2.7-2.1-1.3 0-2.1.6-2.1 1.5 0 .8.7 1.3 1.6 1.3 1.6 0 2.4-1.2 2.4-3.4"/>',
-};
-const logo = (r, taille = 18) => el("span", { class: "logo-reseau", title: RESEAUX[r][0], "aria-label": RESEAUX[r][0],
-  html: `<svg viewBox="0 0 24 24" width="${taille}" height="${taille}">${LOGOS[r]}</svg>` });
+const logo = (r, taille = 20) => el("b", { class: "sigle", title: RESEAUX[r][0], "aria-label": RESEAUX[r][0], text: RESEAUX[r][1],
+  style: taille === 20 ? null : `width:${taille}px;height:${taille}px;font-size:${Math.round(taille * 0.5)}px` });
 const nomsReseaux = p => Object.keys(RESEAUX).filter(r => p.reseaux[r]);
 const badgeReseaux = (p, taille) => el("span", { class: "reseaux", title: nomsReseaux(p).map(r => RESEAUX[r][0]).join(", ") }, nomsReseaux(p).map(r => logo(r, taille)));
 const vignette = p => p.vignette ? el("img", { class: "vignette", src: p.vignette, alt: "", loading: "lazy" }) : el("span", { class: "vignette vide", text: "Aa" });
@@ -888,7 +882,7 @@ function vueAccueil(zone) {
 function puce(p) {
   const [c] = etatDe(p);
   return el("button", { class: `puce-post ${c}`, type: "button", title: court(p.titre), onclick: e => { e.stopPropagation(); ouvrirPost(p); } },
-    el("span", { class: "h" }, el("span", { text: heure(p.d) }), badgeReseaux(p, 14)),
+    el("span", { class: "h" }, el("span", { text: heure(p.d) }), badgeReseaux(p, 17)),
     el("span", { class: "t", text: court(p.titre) }));
 }
 function lignePost(p) {
@@ -913,7 +907,7 @@ function vueCalendrier(zone) {
     el("button", { class: "bouton", type: "button", text: "Aujourd'hui", onclick: () => { calRef = maintenantB(); rendre(); } }),
     libelle, modes,
     el("div", { class: "legende-etats" }, [["attente", "À valider"], ["valide", "Programmé"], ["publie", "Publié"]].map(([c, t]) => el("span", { class: `etat ${c}`, text: t }))),
-    el("div", { class: "legende-reseaux" }, Object.keys(RESEAUX).map(r => el("span", {}, logo(r, 16), RESEAUX[r][0])))), corps);
+    el("div", { class: "legende-reseaux" }, Object.keys(RESEAUX).map(r => el("span", {}, logo(r), RESEAUX[r][0])))), corps);
   const auj = cleJour(maintenantB());
   function rendre() {
     corps.replaceChildren();
@@ -936,7 +930,7 @@ function vueCalendrier(zone) {
           // sur téléphone, toucher un jour affiche ses posts sous la grille
           onclick: () => { if (estMobile()) { calJour = new Date(j); rendre(); } } },
           el("div", { class: "num" }, el("b", { text: String(j.getDate()) })), el("div", { class: "puces-jour" }, posts.map(puce)),
-          posts.length ? el("div", { class: "reseaux-jour" }, Object.keys(RESEAUX).filter(r => posts.some(p => p.reseaux[r])).map(r => logo(r, 11))) : null));
+          posts.length ? el("div", { class: "reseaux-jour" }, Object.keys(RESEAUX).filter(r => posts.some(p => p.reseaux[r])).map(r => logo(r, 15))) : null));
         if (calJour && cleJour(j) === cleJour(calJour)) grille.lastChild.classList.add("choisie");
       }
       corps.append(grille);
