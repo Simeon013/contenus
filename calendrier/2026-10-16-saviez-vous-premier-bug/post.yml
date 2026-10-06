@@ -1,0 +1,52 @@
+date: 2026-10-16 08:27
+titre: Le saviez-vous — le premier bug était un vrai insecte
+pilier: saviez-vous
+sources:
+  - https://www.si.edu/object/log-book-computer-bug:nmah_334663
+  - https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-96000/NH-96566-KN.html
+
+linkedin:
+  titre_document: Le premier bug était un vrai insecte
+  medias: [carrousel.pdf]
+  texte: |
+    Le premier « bug » informatique était… un vrai insecte.
+
+    9 septembre 1947, université Harvard. Le Mark II, un calculateur géant fait de milliers de relais (de petits interrupteurs), donne de mauvais résultats. Les opérateurs ouvrent les panneaux un par un.
+
+    Relais n° 70, panneau F : un papillon de nuit, coincé entre les contacts. Ils le retirent et le scotchent dans le journal de bord, avec cette note : « First actual case of bug being found. » Premier cas réel de bug trouvé.
+
+    Le plus drôle : le mot existait déjà. Thomas Edison parlait de « bugs » dans ses machines dès les années 1870. Pour une fois, le bug était littéral. L'équipe du Mark II, dont Grace Hopper, a ensuite popularisé « bug » et « debug » en informatique.
+
+    La page existe toujours, papillon compris, au musée national d'histoire américaine (Smithsonian).
+
+    La prochaine fois que ton code plante, tu sais quoi vérifier.
+
+    Sources : Smithsonian (National Museum of American History), U.S. Naval History and Heritage Command.
+
+    #LeSaviezVous #Informatique #Histoire #Tech
+
+instagram:
+  type: carrousel
+  medias: [01-accroche.png, 02-machine.png, 03-journal.png, 04-blague.png, 05-fin.png]
+  legende: |
+    Le premier « bug » informatique était un vrai insecte 🦋
+
+    1947, Harvard : un papillon de nuit coincé dans un relais du calculateur Mark II. Les opérateurs l'ont scotché dans le journal de bord : « First actual case of bug being found. »
+
+    Glisse pour l'histoire complète. La page existe toujours, papillon compris 👀
+
+    Sources : Smithsonian, U.S. Naval History and Heritage Command.
+
+    #lesaviezvous #bug #histoire #informatique #developpeur #tech #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Le premier « bug » informatique était… un vrai insecte 🦋 L'histoire tient en 3 posts.
+  medias: [01-accroche.png]
+  suite:
+    - |
+      9 septembre 1947, Harvard. Le Mark II, un calculateur fait de milliers de relais, se trompe. Relais n° 70, panneau F : un papillon de nuit coincé entre les contacts.
+    - |
+      Les opérateurs le scotchent dans le journal de bord : « First actual case of bug being found. » Le mot « bug » existait déjà (Edison l'utilisait dès les années 1870) : pour une fois, il était littéral.
+    - |
+      La page existe toujours, papillon compris, au musée national d'histoire américaine. Sources : Smithsonian, U.S. Naval History and Heritage Command.
