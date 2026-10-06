@@ -184,7 +184,10 @@ def posts_en_attente(deja, publies=frozenset()):
                 return git("show", f"{r}:calendrier/{l}/{m}", ok=True) or None
 
             noms = git("ls-tree", "--name-only", f"{ref}:calendrier/{ligne}", ok=True).decode().splitlines()
-            sortie.append(lire_post(ligne, donnees, lire, noms, "attente", branche=branche))
+            p = lire_post(ligne, donnees, lire, noms, "attente", branche=branche)
+            if ligne in remplaces:
+                p["modifie"] = True  # nouvelle version d'un post déjà programmé
+            sortie.append(p)
             deja.add(ligne)
     return sortie, remplaces
 
