@@ -1,0 +1,11 @@
+date: 2026-10-13 12:38
+titre: Threads — tester en navigation privée
+pilier: conseil
+
+threads:
+  texte: |
+    Avant d'envoyer un lien à un client, ouvre-le en navigation privée.
+
+    Ton navigateur, lui, est connecté partout, a tout gardé en cache et connaît déjà tes mots de passe. Ton client arrive les mains vides.
+
+    10 secondes de test, et tu vois le site comme lui : page de connexion oubliée, image qui ne charge pas, vieille version en cache.
