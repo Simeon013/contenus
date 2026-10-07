@@ -160,13 +160,21 @@ def posts_de_main():
     return sortie
 
 
-def posts_en_attente(deja):
-    sortie = []
+def posts_en_attente(deja, publies=frozenset()):
+    """Posts nouveaux d'une branche non fusionnée, et posts de main qu'une branche modifie
+    (pas encore publiés) : ceux-là remplacent la version de main, « À valider »."""
+    sortie, remplaces = [], set()
     for branche in branches_en_attente():
         ref = f"refs/tableau/{branche}"
         for ligne in git("ls-tree", "--name-only", f"{ref}:calendrier", ok=True).decode().splitlines():
-            if ligne in deja or ligne.startswith("."):
+            if ligne.startswith(".") or ligne in remplaces:
                 continue
+            if ligne in deja:
+                # modifié sur la branche depuis qu'elle est partie de main ?
+                change = git("diff", "--name-only", f"HEAD...{ref}", "--", f"calendrier/{ligne}", ok=True)
+                if ligne in publies or not change.strip():
+                    continue
+                remplaces.add(ligne)
             brut = git("show", f"{ref}:calendrier/{ligne}/post.yml", ok=True)
             if not brut:
                 continue
@@ -178,7 +186,7 @@ def posts_en_attente(deja):
             noms = git("ls-tree", "--name-only", f"{ref}:calendrier/{ligne}", ok=True).decode().splitlines()
             sortie.append(lire_post(ligne, donnees, lire, noms, "attente", branche=branche))
             deja.add(ligne)
-    return sortie
+    return sortie, remplaces
 
 
 def idees():
@@ -218,7 +226,8 @@ def construire():
         shutil.rmtree(SORTIE)
     SORTIE.mkdir()
     principaux = posts_de_main()
-    attente = posts_en_attente({p["nom"] for p in principaux})
+    attente, remplaces = posts_en_attente({p["nom"] for p in principaux}, {p["nom"] for p in principaux if p["etat"] == "publie"})
+    principaux = [p for p in principaux if p["nom"] not in remplaces]
     tous = sorted(principaux + attente, key=lambda p: p["date"])
     donnees = {"posts": tous, "idees": idees(), "genere": datetime.now(posts.FUSEAU).isoformat(),
                "depot": DEPOT}
