@@ -76,6 +76,10 @@ def main():
                 echecs += 1
                 lignes.append(f"- {post.nom} → {reseau} : pas de chiffres ({str(e)[:160]})")
                 continue
+            if reseau == "threads" and mesures.get("commentaires"):
+                # les réponses de notre propre mini-fil (suite) ne sont pas des commentaires du public
+                propres = len(post.donnees.get("threads", {}).get("suite", []))
+                mesures["commentaires"] = max(0, mesures["commentaires"] - propres)
             lignes.append(f"- {post.nom} → {reseau} : " + ", ".join(f"{k} {v}" for k, v in mesures.items()))
             if not args.essai:
                 medias.rpc("noter_stats", p_dossier=post.nom, p_reseau=reseau, p_mesures=mesures)
