@@ -30,15 +30,18 @@ Certaines idées ne vont que sur un seul (une blague va sur Threads, pas sur Lin
 | Instagram | être vu, donner envie | détente, visuel | carrousels d'astuces, reels, mèmes de dev |
 | Threads | être dans la conversation | spontané, news, avis | texte court (500 caractères), mini-fil, avis tranché, lien vers un outil |
 
-## Le mélange (sur 10 posts)
+## Le mélange (sur une semaine de 7 posts)
 
-| Type | Part |
+Revu avec Siméon le 13 octobre 2026 : trop de conseils, pas assez d'actualité.
+
+| Type | Par semaine |
 |---|---|
-| Conseils, astuces, bonnes pratiques, manières de faire | 3 à 4 |
-| Actu tech, outils, liens utiles | 2 à 3 |
-| « Le saviez-vous » : histoires d'inventions et d'anecdotes techniques | 2 |
-| Humour | 1 à 2 |
-| Projets de Siméon (études de cas, coulisses d'un projet) | **1 au maximum** |
+| Conseils, astuces, bonnes pratiques | **3 au plus** |
+| Actu tech, outils, liens utiles | **au moins 1** (le jeudi), idéalement 2 |
+| « Le saviez-vous » : histoires d'inventions et d'anecdotes techniques | 1 |
+| Humour, post léger | 1 (le samedi) |
+| Projets de Siméon (QuickEat, Layers-Tec…) ou coulisses de son travail | 1 toutes les deux semaines (un projet), les coulisses en plus |
+| Énigme (à partir de mi-novembre, voir plus bas) | 1 toutes les deux semaines |
 
 **« Le saviez-vous »** : des histoires vraies, surprenantes, pas forcément liées à
 l'informatique ni à Siméon. Une invention inattendue (le four à micro-ondes, le QR code
@@ -53,6 +56,53 @@ personne dans le jargon).
 
 Les projets ne sont jamais le sujet principal. Un post d'astuce peut s'appuyer sur un
 exemple tiré d'un projet, mais le sujet reste l'astuce.
+
+## Varier la forme : le catalogue
+
+Même DA (noir, vert, violet, typo titre et mono, glitch aux bons endroits), mais **pas
+toujours la même mise en page** : on doit reconnaître Siméon sans que tous les posts se
+ressemblent. Deux posts qui se suivent n'utilisent jamais la même mise en page, ni deux
+vidéos qui se suivent le même style. Chaque proposition indique la mise en page choisie.
+
+**Mises en page (visuels et carrousels)**
+
+| Nom | Ce que c'est |
+|---|---|
+| balise et titre | la mise en page de base : `<balise>`, grand titre, texte mono (à ne plus utiliser deux fois de suite) |
+| grand chiffre | un seul nombre énorme qui occupe l'image, une ligne d'explication |
+| avant / après | l'écran coupé en deux colonnes, l'erreur à gauche, la bonne pratique à droite |
+| code | une capture de code (éditeur ou terminal) avec la ligne importante surlignée |
+| schéma | un dessin qui explique : flèches, boîtes, étapes |
+| citation | une phrase forte en très grand, signée, rien d'autre |
+| BD en 3 cases | une petite scène de la vie de dev ou de client, en trois cases |
+| archive | une photo ou un document d'époque (libre de droits) teinté dans la DA |
+| liste à cocher | une checklist qu'on a envie d'enregistrer |
+| fausse interface | une notification, un message WhatsApp, une page d'erreur, recréés dans la DA |
+| comparatif | un tableau à 2 ou 3 colonnes (outils, choix techniques) |
+| question-réponse | une énigme : la question d'abord, la réponse sur la dernière slide |
+
+**Styles d'animation (vidéos)**
+
+| Nom | Ce que c'est |
+|---|---|
+| schéma qui se construit | les éléments d'une explication apparaissent un par un (ex. le QR code) |
+| terminal | le texte se tape comme dans un terminal, curseur compris |
+| écran partagé | avant / après côte à côte, qui se répondent |
+| compteur | un chiffre qui défile jusqu'à sa valeur, puis l'explication |
+| plan-séquence | une seule scène qui défile ou zoome (ex. le trajet d'une adresse web) |
+| texte révélé | le titre se révèle en brouillage, comme sur le site (à ne plus utiliser deux fois de suite) |
+
+## Le contenu interactif
+
+Énigmes, petits jeux, dilemmes. Siméon aime ces formats ; on les introduit **à partir de
+mi-novembre 2026**, une fois que les comptes ont un peu d'audience :
+
+- **les énigmes d'abord** (une toutes les deux semaines) : elles marchent même sans réponse
+  du public, parce que la solution est donnée de toute façon (dernière slide du carrousel,
+  ou réponse Threads publiée le lendemain). Ex. « Ce code affiche quoi ? », « Trouve le bug »,
+  « Quelle invention se cache derrière ces 3 indices ? » ;
+- **les dilemmes** (« tu choisis quoi ? ») attendent des réponses : on les garde pour quand
+  les statistiques montreront des commentaires réguliers.
 
 ## Pas de questions qui attendent des réponses
 
