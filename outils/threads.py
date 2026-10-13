@@ -58,9 +58,17 @@ def _media(uid, url, **params):
     return _appel("POST", f"{uid}/threads", "création du média", **params)["id"]
 
 
-def _publier(uid, conteneur) -> str:
+def _publier(uid, conteneur, essais=4) -> str:
     _attendre(conteneur)
-    return _appel("POST", f"{uid}/threads_publish", "publication", creation_id=conteneur)["id"]
+    # Juste après « FINISHED », Threads répond parfois « Media Not Found » (sous-code 4279009)
+    # le temps que le média soit vraiment prêt (échec du 7 octobre 2026) : on réessaie.
+    for essai in range(essais):
+        try:
+            return _appel("POST", f"{uid}/threads_publish", "publication", creation_id=conteneur)["id"]
+        except ErreurThreads as e:
+            if "4279009" not in str(e) or essai == essais - 1:
+                raise
+            time.sleep(15 * (essai + 1))
 
 
 def publier(post, urls: list[str]) -> dict:

@@ -1,64 +1,90 @@
-# Routine du dimanche : préparer la semaine
+# Routines : proposer, puis créer
 
-Consignes suivies par Claude chaque dimanche. Siméon peut les modifier : la
-routine relit ce fichier à chaque fois.
+Consignes suivies par Claude. Siméon peut les modifier : elles sont relues à chaque passage.
 
-## Objectif
+## Le principe : rien n'est créé sans l'accord de Siméon
 
-Une pull request « Semaine du JJ/MM » avec **3 posts principaux** (lundi, mercredi,
-vendredi, à une heure tirée au hasard entre 7 h 30 et 9 h 45, heure du Bénin) sur les trois
-réseaux, et **2 posts propres à Threads** (mardi et jeudi, entre 12 h et 13 h 45 : section
-`threads` seulement, texte court sans visuel). Le week-end, plus léger : **samedi**, un post
-Instagram + Threads entre 10 h et 11 h 40 (humour, « saviez-vous » express, coulisses) et
-**dimanche**, un post Threads seul entre 17 h et 18 h 40 (une question, un avis, le récap de
-la semaine) ; jamais LinkedIn le week-end. L'heure change chaque jour, jamais une heure
-ronde (:00, :30) : la publication doit avoir l'air faite à la main. Hors de ces créneaux,
-rien ne part à l'heure : Supabase ne lance la publication que dans ces créneaux, toutes les
-10 minutes. Le tout prêt à publier, que Siméon valide en fusionnant.
+Décidé avec Siméon le 13 octobre 2026 : créer des visuels ou des vidéos qu'il n'a pas
+choisis lui coûte des crédits pour rien, et les refaire en coûte encore. Donc trois temps :
 
-**Trois semaines d'avance.** Chaque dimanche, la semaine préparée est celle qui commence
-**dans 15 jours** (le 3e lundi à venir) : Siméon a largement le temps de valider. Si une
-semaine plus proche manque encore (au démarrage ou après une pause), la rattraper d'abord,
-**au plus deux semaines par passage**, une PR par semaine. Si des posts sont déjà prévus une
-semaine (dans `main` ou dans une PR ouverte), les garder et **compléter seulement ce qui
-manque** ; si tout y est, ne rien produire et le dire.
+1. **Proposer** (dimanche, 17 h 47) : des sujets, rien d'autre. Aucun visuel, aucune vidéo,
+   aucun `post.yml`.
+2. **Choisir** (Siméon, dans l'app, écran « Propositions ») : pour chaque sujet, accepter,
+   refuser, ou le remplacer par sa propre idée ; il peut prendre un sujet de rechange.
+3. **Créer** (mercredi, 17 h 47) : seulement les sujets acceptés. Les posts arrivent
+   « À valider » comme avant ; Siméon les valide pour qu'ils soient programmés.
 
-**L'actualité ne se prépare pas trois semaines à l'avance.** Les posts préparés loin restent
-intemporels (aucun « cette semaine », aucune nouveauté datée). L'actu se fait à part : chaque
-dimanche, au plus **un** post d'actualité pour la semaine qui commence le lendemain, sur un
-créneau Threads seul (mardi ou jeudi) ou en remplacement d'un post de cette semaine, dans une
-petite PR « Actu de la semaine du JJ/MM » à valider vite.
+Pour une vidéo, la proposition donne un synopsis (les étapes, le style d'animation) : on ne
+fabrique la vidéo qu'une fois le sujet **et** le synopsis acceptés.
 
-## Créneaux réservés
+## Le rythme d'une semaine
 
-Ne jamais produire sur ces créneaux : ils sont préparés avec Siméon.
+**3 posts principaux** (lundi, mercredi, vendredi, à une heure tirée au hasard entre 7 h 30
+et 9 h 45, heure du Bénin) sur les trois réseaux ; **2 posts propres à Threads** (mardi et
+jeudi, entre 12 h et 13 h 45) ; **samedi**, un post léger Instagram + Threads (10 h – 11 h 40) ;
+**dimanche**, un post Threads seul (17 h – 18 h 40) ; jamais LinkedIn le week-end. Jamais
+d'heure ronde (:00, :30). Supabase ne lance la publication que dans ces créneaux.
 
-| Date | Contenu |
-|---|---|
-| mer. 14 octobre 2026 | Étude de cas : la refonte du site de Layers-Tec (préparée dans la PR « Étude de cas Layers-Tec ») |
-| lun. 19 octobre 2026 | Illustration animée : comment ton téléphone lit un QR code (déjà prête dans `calendrier/`) |
+**Trois semaines d'avance** : chaque dimanche, on propose la semaine qui commence **dans
+15 jours**. **L'actu, elle, reste fraîche** : chaque dimanche, 1 ou 2 sujets d'actu
+candidats pour le **jeudi qui vient** (créneau Threads), écrits le mercredi une fois choisis.
 
-## Étapes
+## 1. Proposer (dimanche)
 
-1. **Lire** `docs/ton.md` (ton, rôle de chaque réseau, mélange de contenus : **il prime
-   sur tout le reste**), `idees.md` (idées, règles) et `calendrier/` (ce qui est déjà
-   parti ou prévu : ne pas répéter un sujet des 6 dernières semaines, et respecter
-   le mélange, notamment **un post sur un projet au plus toutes les deux semaines**).
-   Lire aussi **`boite/demandes.md`** : ce que Siméon a demandé depuis l'app (modifier
-   un post, programmer une idée). Chaque demande non cochée passe **avant** les sujets
-   de la semaine : l'appliquer (sur la branche du post s'il n'est pas encore fusionné,
-   sinon dans la PR de la semaine), puis la cocher et écrire en dessous, en retrait,
-   une ligne `→ ce qui a été fait` (Siméon la lit dans l'app). `- [x]` = faite,
-   `- [-]` = pas faite (dire pourquoi sur la ligne `→`). Une idée « à programmer »
-   devient un post à la date demandée, qui arrive « À valider ».
-   Les nouvelles idées envoyées depuis l'app sont déjà rangées dans `idees.md`.
-2. **Veille** (voir plus bas) : retenir au plus **un** sujet d'actualité, et seulement
-   s'il vaut vraiment un post ; il va dans la semaine qui commence le lendemain (PR « Actu »).
-3. **Choisir** 3 sujets de types différents, selon le mélange de `docs/ton.md`
-   (conseil, actu ou outil, histoire, humour, projet). Varier les formats sur la
-   semaine : un carrousel, un visuel ou une astuce de code, un reel ou un texte.
-   Un sujet d'actualité remplace le post du jour qui lui ressemble le plus.
-4. **Produire** chaque post dans `calendrier/AAAA-MM-JJ-sujet/` :
+1. Mettre le clone à jour (`main`), lire `docs/ton.md` (il prime sur tout), `idees.md`,
+   `boite/demandes.md`, `calendrier/` et les PR ouvertes (ne pas répéter un sujet des
+   6 dernières semaines ; un projet au plus toutes les deux semaines).
+2. Lire les **statistiques** (table `app.stats` dans Supabase, voir « Résultats » plus bas)
+   et en tirer 2 ou 3 constats concrets, qui orientent la proposition.
+3. Faire la **veille** (plus bas) : 1 ou 2 sujets d'actu pour le jeudi qui vient.
+4. Écrire `propositions/semaine-AAAA-MM-JJ.yml` (date du lundi de la semaine proposée),
+   au format :
+
+   ```yaml
+   semaine: 2026-11-02
+   constats: |            # ce que disent les statistiques, en 2 ou 3 lignes
+     …
+   sujets:
+     - id: lun            # lun, mar, mer, jeu, ven, sam, dim
+       date: 2026-11-02
+       reseaux: [linkedin, instagram, threads]
+       type: saviez-vous  # conseil, actu, outil, saviez-vous, humour, projet, coulisses, enigme
+       sujet: Une phrase qui dit de quoi parle le post
+       format: carrousel 5 slides
+       mise_en_page: grand chiffre   # une entrée du catalogue de docs/ton.md
+       synopsis: |        # seulement pour une vidéo : étapes et style d'animation
+         …
+       sources: [https://…]
+   rechange:              # 2 sujets de secours, même format, sans date
+     - id: r1
+       …
+   actus:                 # pour le jeudi qui vient, même format
+     - id: a1
+       date: 2026-10-22
+       …
+   ```
+
+   Mélange de la semaine : **3 conseils au plus**, au moins **une actu** (le jeudi), un
+   « saviez-vous », un post léger le samedi ; jamais deux fois de suite la même mise en page
+   ni le même style d'animation (voir le catalogue dans `docs/ton.md`).
+5. Pousser ce seul fichier sur `main` (commit « Propositions de la semaine du JJ/MM »),
+   régénérer et republier le tableau de bord (étape « Tableau de bord » plus bas), puis
+   prévenir Siméon en une phrase : les propositions l'attendent dans l'app.
+
+## 2. Choisir (Siméon, dans l'app)
+
+L'écran « Propositions » enregistre chaque choix dans Supabase (`app.decisions` :
+semaine, id du sujet, `accepte` / `refuse` / `remplace`, et sa note ou son idée de remplacement).
+
+## 3. Créer (mercredi)
+
+1. Lire les décisions de la semaine proposée et des actus du lendemain :
+   `select * from app.decisions where semaine = 'AAAA-MM-JJ'`. Aucune décision ? Ne rien
+   créer, rappeler simplement à Siméon que ses propositions l'attendent.
+2. Créer **seulement** les sujets acceptés, et les remplacements (l'idée de Siméon prend la
+   place du sujet, sur le même créneau) ; un sujet de rechange accepté va sur le créneau
+   qu'il indique, ou sur un créneau refusé.
+3. **Produire** chaque sujet accepté dans `calendrier/AAAA-MM-JJ-sujet/` :
    - les visuels avec `outils/content_kit.py`, dans un modèle de `modeles/`
      (en créer un nouveau si besoin, sur le modèle des existants) ;
    - respecter les règles du glitch (docstring de `content_kit.py`) ;
@@ -76,18 +102,29 @@ Ne jamais produire sur ces créneaux : ils sont préparés avec Siméon.
      LinkedIn (développé, professionnel), Instagram (légende courte + hashtags),
      Threads (500 caractères au plus, ton de conversation : une idée forte, une
      question ou un avis ; un mini-fil avec `suite` quand l'idée mérite 2 à 4 posts).
-5. **Vérifier** : `python outils/publier.py verifier` doit passer. Regarder chaque
-   visuel produit : lisible sur téléphone, rien de coupé, captures nettes.
-6. **Ouvrir la PR** sur une branche `semaine-AAAA-MM-JJ` (date du lundi), avec dans
-   la description : un tableau jour / réseau / format / sujet, les sources des posts
-   d'actualité, et ce que Siméon doit vérifier en priorité.
-7. **Mettre à jour le tableau de bord** (la page privée de Siméon) une fois la PR ouverte :
-   - `python outils/tableau.py` (lit main et les branches non fusionnées : les posts de
-     la PR apparaissent « À valider ») ;
-   - lire la page avec l'outil Artifact (`action: "read"`, `url` ci-dessous), puis la
-     republier au même `url` avec `file_path: tableau/index.html`, `root: tableau` et dans
-     `files` chaque fichier de `tableau/m/` (chemins relatifs à `tableau/`) ;
-   - URL du tableau de bord : https://claude.ai/artifact/Aj3nyA8sPpWkxcDjMqyVxi
+4. **Vérifier** : `python -m unittest discover tests` et `python outils/publier.py verifier`
+   passent ; regarder chaque visuel produit (lisible sur téléphone, rien de coupé).
+5. **Ouvrir la PR** sur une branche `semaine-AAAA-MM-JJ` (et une petite PR « Actu du JJ/MM »
+   pour l'actu du jeudi, à valider vite) : tableau jour / réseau / format / sujet, sources,
+   et ce que Siméon doit vérifier en priorité.
+6. **Demandes de l'app** : traiter aussi `boite/demandes.md` (chaque demande non cochée :
+   l'appliquer, la cocher `- [x]` ou `- [-]` et écrire en dessous, en retrait, `→ ce qui a
+   été fait`).
+7. **Tableau de bord** (ci-dessous).
+
+## Tableau de bord
+
+- `python outils/tableau.py` (lit `main`, les propositions et les branches non fusionnées) ;
+- republier la page au même `url` avec `file_path: tableau/index.html`, `root: tableau` et
+  dans `files` chaque fichier de `tableau/m/` (chemins relatifs à `tableau/`) ;
+- URL du tableau de bord : https://claude.ai/artifact/Aj3nyA8sPpWkxcDjMqyVxi
+
+## Résultats
+
+Chaque lundi, le workflow « Statistiques » relève les chiffres de chaque post publié
+(Instagram et Threads par leur API ; LinkedIn ne les donne pas pour un profil personnel :
+Siméon les ajoute à la main) dans `app.stats`. La proposition du dimanche s'en sert : quels
+types, formats, heures et réseaux marchent, et ce qu'on en change.
 
 ## Veille de l'actualité
 
