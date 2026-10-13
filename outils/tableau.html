@@ -130,6 +130,13 @@ a.lien-kpi.alerte .detail { color: var(--ambre); }
 .chiffres { color: var(--vert); }
 .chiffres-post { display: grid; gap: 6px; border-top: 1px solid var(--ligne); padding-top: 10px; }
 .chiffres-post > span { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--texte); }
+.modifie.deplace { background: var(--violet); color: #fff; }
+.puce-actu { display: grid; gap: 2px; padding: 5px 7px; border: 1px dashed var(--ligne-forte); text-decoration: none; min-width: 0; }
+.puce-actu .h { font: 11px var(--mono); color: var(--gris); }
+.puce-actu .t { font: 500 12px var(--sans); color: var(--gris); }
+.puce-actu:hover { border-color: var(--vert); }
+.carte-actu { display: grid; gap: 4px; padding: 10px; border: 1px dashed var(--ligne-forte); text-decoration: none; color: var(--gris); font-size: 12.5px; }
+.carte-actu b { color: var(--texte); font: 600 13px var(--sans); }
 .modifie { font: 600 10px var(--mono); color: #000; background: var(--ambre); padding: 1px 6px; text-transform: uppercase; letter-spacing: .04em; }
 .kpi.alerte .valeur { color: var(--ambre); }
 .kpi.vert .valeur { color: var(--vert); }
@@ -393,6 +400,8 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
   .mois .puce-post.publie { background: var(--vert); }
   .mois .puce-post.retard { background: var(--rouge); }
   .mois .puce-post .h, .mois .puce-post .t { display: none; }
+  .mois .puce-actu { width: 7px; height: 7px; padding: 0; border-radius: 50%; border: 1px dashed var(--gris); }
+  .mois .puce-actu .h, .mois .puce-actu .t { display: none; }
   .mois .reseaux-jour { display: flex; gap: 2px; justify-content: center; }
   .semaine-cal { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .semaine-cal .col { min-height: 0; grid-template-columns: 64px minmax(0, 1fr); align-items: start; }
@@ -713,7 +722,8 @@ function ouvrirPost(p, reseau) {
       el("div", { class: "haut" }, el("div", { class: "meta" }, badgeEtat(p), badgePilier(p), badgeReseaux(p)),
         el("button", { class: "icone-btn", type: "button", "aria-label": "Fermer", onclick: fermerPanneau }, icone("fermer"))),
       el("h2", { text: court(p.titre) }),
-      el("div", { class: "meta", text: `${JOURS_L[p.d.getDay()]} ${p.d.getDate()} ${MOIS[p.d.getMonth()]} ${p.d.getFullYear()} · ${heure(p.d)} (heure du Bénin)` }),
+      el("div", { class: "meta", text: `${JOURS_L[p.d.getDay()]} ${p.d.getDate()} ${MOIS[p.d.getMonth()]} ${p.d.getFullYear()} · ${heure(p.d)} (heure du Bénin)` +
+        (p.deplace_de ? ` · déplacé du ${JOURS_L[benin(p.deplace_de).getDay()].toLowerCase()} ${benin(p.deplace_de).getDate()}, une fois validé` : "") }),
       actions),
     onglets, contenu);
   document.body.append(el("div", { class: "voile", onclick: fermerPanneau }), panneau);
@@ -934,10 +944,24 @@ function puce(p) {
     el("span", { class: "h" }, el("span", { text: heure(p.d) }), badgeReseaux(p, 17)),
     el("span", { class: "t", text: court(p.titre) }));
 }
+function etiquettesChangement(p) {
+  const out = [];
+  if (p.modifie) out.push(el("span", { class: "modifie", text: "nouvelle version" }));
+  if (p.deplace_de) { const a = benin(p.deplace_de); out.push(el("span", { class: "modifie deplace", text: `déplacé du ${JOURS[a.getDay()]} ${a.getDate()}` })); }
+  return out;
+}
+// Un jeudi encore vide dans une semaine préparée : l'actu se choisit le dimanche d'avant (écran Propositions).
+function jeudiActu(j) {
+  const aujourdhui = maintenantB(); aujourdhui.setHours(0, 0, 0, 0);
+  if (j.getDay() !== 4 || j < aujourdhui) return false;
+  const l = lundiDe(j), f = new Date(l); f.setDate(l.getDate() + 7);
+  return POSTS.some(p => p.d >= l && p.d < f);
+}
+const puceActu = () => el("a", { class: "puce-actu", href: "#propositions", title: "L'actu de ce jeudi se choisit le dimanche d'avant, dans Propositions" }, el("span", { class: "h", text: "actu" }), el("span", { class: "t", text: "à choisir" }));
 function lignePost(p) {
   return el("button", { class: "ligne-post", type: "button", onclick: () => ouvrirPost(p) }, vignette(p),
     el("span", { style: "min-width:0" }, el("span", { class: "t", text: court(p.titre) }),
-      el("span", { class: "m" }, `${JOURS[p.d.getDay()]} ${p.d.getDate()} ${MOIS[p.d.getMonth()].slice(0, 4)}. · ${heure(p.d)}`, badgePilier(p), badgeReseaux(p))),
+      el("span", { class: "m" }, etiquettesChangement(p), `${JOURS[p.d.getDay()]} ${p.d.getDate()} ${MOIS[p.d.getMonth()].slice(0, 4)}. · ${heure(p.d)}`, badgePilier(p), badgeReseaux(p))),
     badgeEtat(p));
 }
 
@@ -974,11 +998,12 @@ function vueCalendrier(zone) {
       for (let i = 0; i < nbCases; i++) {
         const j = new Date(debut); j.setDate(debut.getDate() + i);
         const posts = POSTS.filter(p => cleJour(p.d) === cleJour(j));
+        const actu = !posts.length && jeudiActu(j);
         grille.append(el("div", { class: "case" + (j.getMonth() !== calRef.getMonth() ? " hors" : "") + (cleJour(j) === auj ? " aujourdhui" : ""),
           // un clic sur le jour (hors post) ouvre sa semaine : utile sur téléphone, où les posts sont des traits
           // sur téléphone, toucher un jour affiche ses posts sous la grille
           onclick: () => { if (estMobile()) { calJour = new Date(j); rendre(); } } },
-          el("div", { class: "num" }, el("b", { text: String(j.getDate()) })), el("div", { class: "puces-jour" }, posts.map(puce)),
+          el("div", { class: "num" }, el("b", { text: String(j.getDate()) })), el("div", { class: "puces-jour" }, posts.map(puce), actu ? puceActu() : null),
           posts.length ? el("div", { class: "reseaux-jour" }, Object.keys(RESEAUX).filter(r => posts.some(p => p.reseaux[r])).map(r => logo(r, 15))) : null));
         if (calJour && cleJour(j) === cleJour(calJour)) grille.lastChild.classList.add("choisie");
       }
@@ -986,7 +1011,9 @@ function vueCalendrier(zone) {
       const choisis = POSTS.filter(p => calJour && cleJour(p.d) === cleJour(calJour));
       corps.append(el("section", { class: "carte seulement-mobile", style: "margin-top:14px" },
         el("header", {}, el("h2", { text: calJour ? `${JOURS_L[calJour.getDay()]} ${calJour.getDate()} ${MOIS[calJour.getMonth()]}` : "" })),
-        choisis.length ? el("div", { class: "liste-posts" }, choisis.map(lignePost)) : el("p", { class: "legende", style: "margin:0", text: "Rien de prévu ce jour-là." })));
+        choisis.length ? el("div", { class: "liste-posts" }, choisis.map(lignePost))
+          : calJour && jeudiActu(calJour) ? el("p", { class: "legende", style: "margin:0" }, "Le créneau de l'actu. Elle se choisit le dimanche d'avant, dans ", el("a", { href: "#propositions", text: "Propositions" }), ".")
+          : el("p", { class: "legende", style: "margin:0", text: "Rien de prévu ce jour-là." })));
     } else {
       const l = lundiDe(calRef), f = new Date(l); f.setDate(l.getDate() + 6);
       libelle.textContent = `Du ${l.getDate()} ${MOIS[l.getMonth()]} au ${f.getDate()} ${MOIS[f.getMonth()]}`;
@@ -994,11 +1021,13 @@ function vueCalendrier(zone) {
       for (let i = 0; i < 7; i++) {
         const j = new Date(l); j.setDate(l.getDate() + i);
         const posts = POSTS.filter(p => cleJour(p.d) === cleJour(j));
-        sem.append(el("div", { class: "col" + (cleJour(j) === auj ? " aujourdhui" : "") + (posts.length ? "" : " vide-jour") },
+        const actu = !posts.length && jeudiActu(j);
+        sem.append(el("div", { class: "col" + (cleJour(j) === auj ? " aujourdhui" : "") + (posts.length || actu ? "" : " vide-jour") },
           el("header", {}, el("span", { text: JOURS_L[j.getDay()] }), el("b", { text: String(j.getDate()) })),
           posts.map(p => { const [c] = etatDe(p); return el("button", { class: `carte-post ${c}${p.vignette ? "" : " sans-image"}`, type: "button", onclick: () => ouvrirPost(p) },
             p.vignette ? el("img", { src: p.vignette, alt: "", loading: "lazy" }) : null,
-            el("span", { class: "h", text: heure(p.d) }), el("span", { class: "t", text: court(p.titre) }), badgeReseaux(p)); })));
+            el("span", { class: "h", text: heure(p.d) }), el("span", { class: "t", text: court(p.titre) }), badgeReseaux(p)); }),
+          actu ? el("a", { class: "carte-actu", href: "#propositions" }, el("b", { text: "Actu à choisir" }), el("span", { text: "Proposée le dimanche d'avant, dans Propositions" })) : null));
       }
       corps.append(sem);
     }
@@ -1082,6 +1111,7 @@ function vueMedias(zone) {
 function nomLot(branche, posts) {
   const m = /^semaine-(\d{4})-(\d{2})-(\d{2})/.exec(branche);
   if (m) return `Semaine du ${Number(m[3])} ${MOIS[Number(m[2]) - 1]}`;
+  if (posts.every(p => p.deplace_de) && posts.length === 1) return `Déplacé : ${court(posts[0].titre)}`;
   if (posts.every(p => p.modifie)) return posts.length > 1 ? "Posts modifiés" : `Nouvelle version : ${court(posts[0].titre)}`;
   return posts.length > 1 ? "Nouveaux posts" : court(posts[0].titre);
 }
@@ -1110,9 +1140,7 @@ function vueAValider(zone) {
         el("span", { class: "legende", text: `${posts.length} post${posts.length > 1 ? "s" : ""} · ${periode}` })),
         el("a", { href: lienPR({ branche }), target: "_blank", rel: "noopener", text: "GitHub ↗" })),
       el("div", { class: "liste-lot" }, posts.map(p => {
-        const ligne = lignePost(p);
-        if (p.modifie) ligne.querySelector(".m").prepend(el("span", { class: "modifie", text: "nouvelle version" }));
-        return ligne;
+        return lignePost(p);
       })),
       el("button", { class: "bouton principal-btn", type: "button", text: posts.length > 1 ? `Valider ces ${posts.length} posts` : "Valider ce post",
         onclick: e => { e.currentTarget.disabled = true; validerBranche(branche); } })));

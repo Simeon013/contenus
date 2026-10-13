@@ -166,6 +166,14 @@ def posts_en_attente(deja, publies=frozenset()):
     sortie, remplaces = [], set()
     for branche in branches_en_attente():
         ref = f"refs/tableau/{branche}"
+        # dossiers renommés sur la branche (un post déplacé à une autre date) : nouveau → ancien
+        deplaces = {}
+        for l in git("diff", "--name-status", "-M", f"HEAD...{ref}", "--", "calendrier", ok=True).decode().splitlines():
+            parts = l.split("\t")
+            if parts[0].startswith("R") and len(parts) == 3 and parts[1].endswith("/post.yml"):
+                ancien, nouveau = parts[1].split("/")[1], parts[2].split("/")[1]
+                if ancien != nouveau and ancien in deja and ancien not in publies:
+                    deplaces[nouveau] = ancien
         for ligne in git("ls-tree", "--name-only", f"{ref}:calendrier", ok=True).decode().splitlines():
             if ligne.startswith(".") or ligne in remplaces:
                 continue
@@ -187,6 +195,11 @@ def posts_en_attente(deja, publies=frozenset()):
             p = lire_post(ligne, donnees, lire, noms, "attente", branche=branche)
             if ligne in remplaces:
                 p["modifie"] = True  # nouvelle version d'un post déjà programmé
+            if ligne in deplaces:
+                # même post, à une autre date : on n'affiche que la nouvelle place
+                p["deplace_de"] = posts.lire_date(yaml.safe_load(
+                    (ROOT / "calendrier" / deplaces[ligne] / "post.yml").read_text(encoding="utf-8")).get("date")).isoformat()
+                remplaces.add(deplaces[ligne])
             sortie.append(p)
             deja.add(ligne)
     return sortie, remplaces
