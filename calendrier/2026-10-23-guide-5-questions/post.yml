@@ -1,0 +1,57 @@
+date: 2026-10-23 09:08
+titre: 5 questions à te poser avant de faire développer ton appli
+pilier: guide-client
+
+linkedin:
+  titre_document: 5 questions avant de faire développer ton appli
+  medias: [carrousel.pdf]
+  texte: |
+    Avant de demander « combien coûte une appli ? », pose-toi ces 5 questions. Elles t'éviteront de payer deux fois le même projet.
+
+    1. Qui va l'utiliser, et sur quel téléphone ?
+    Un serveur pressé sur une tablette et un client sur un petit Android en 3G n'ont pas besoin du même écran.
+
+    2. Quel problème précis ça règle ?
+    « Avoir une appli » n'est pas un problème. « Mes clients attendent trop longtemps pour commander » en est un.
+
+    3. Qu'est-ce qui doit marcher le jour 1 ?
+    Les 2 ou 3 choses sans lesquelles l'appli ne sert à rien. Le reste viendra après, guidé par de vrais utilisateurs.
+
+    4. Qui la fera vivre après la livraison ?
+    Changer un prix, ajouter une photo, répondre aux messages : quelqu'un doit s'en charger, chaque semaine.
+
+    5. Comment saura-t-on que ça marche ?
+    Plus de commandes, moins d'appels, moins d'erreurs en caisse : choisis un signe simple avant de commencer.
+
+    Avec ces réponses, n'importe quel développeur te fera un devis plus juste, et plus vite.
+
+    Partage-le à quelqu'un qui pense à lancer son appli. Et si tu as déjà tes réponses, mes contacts sont sur simeon013.github.io
+
+    #Entrepreneuriat #ApplicationMobile #DéveloppementWeb #PME #Cotonou
+
+instagram:
+  type: carrousel
+  medias: [01-couverture.png, 02-question-1.png, 03-question-2.png, 04-question-3.png, 05-question-4.png, 06-question-5.png, 07-recap.png]
+  legende: |
+    5 questions à te poser avant de faire développer ton appli 📱
+
+    Qui va l'utiliser ? Quel problème ça règle ? Qu'est-ce qui doit marcher le jour 1 ? Qui la fera vivre ? Comment saura-t-on que ça marche ?
+
+    Glisse pour le détail, et enregistre-le pour le jour où tu te lances.
+
+    #entrepreneur #applicationmobile #startup #business #developpeur #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Avant de demander « combien coûte une appli ? », 5 questions à se poser 🧵
+  medias: [01-couverture.png]
+  suite:
+    - |
+      1. Qui va l'utiliser, et sur quel téléphone ?
+      2. Quel problème précis ça règle ? (« Avoir une appli » n'en est pas un.)
+    - |
+      3. Qu'est-ce qui doit marcher le jour 1 ?
+      4. Qui la fera vivre après la livraison ?
+      5. Comment saura-t-on que ça marche ?
+    - |
+      Avec ces réponses, le devis est plus juste et le projet plus court. Sans elles, on paie souvent deux fois.

@@ -1,0 +1,13 @@
+date: 2026-10-22 12:26
+titre: Threads — un message d'erreur, c'est pour l'utilisateur
+pilier: conseil
+
+threads:
+  texte: |
+    « Erreur 500. » Super. Et maintenant, je fais quoi ?
+
+    Un message d'erreur est écrit pour l'utilisateur, pas pour le développeur. Il doit dire trois choses : ce qui s'est passé, si ses données sont perdues, et quoi faire.
+
+    « Pas de connexion. Ta commande est gardée, elle partira dès que le réseau revient. »
+
+    Le code d'erreur, lui, va dans les logs.
