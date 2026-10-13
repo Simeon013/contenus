@@ -1,0 +1,13 @@
+date: 2026-10-15 13:21
+titre: Threads — simuler une connexion lente
+pilier: outil
+sources:
+  - https://www.debugbear.com/blog/chrome-devtools-network-throttling
+
+threads:
+  texte: |
+    Ton site est rapide chez toi, en wifi. Et en 3G, au marché de Dantokpa ?
+
+    Pas besoin de sortir pour le savoir : F12 dans Chrome, onglet Network, puis le menu « No throttling ». Choisis une connexion lente (3G, Slow 4G), ou même « Offline », et recharge la page.
+
+    Ce que tes utilisateurs vivent, en un clic. Ça calme vite sur le poids des images.

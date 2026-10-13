@@ -1,0 +1,32 @@
+date: 2026-10-17 10:52
+titre: Les 6 étapes du débogage
+pilier: humour
+
+instagram:
+  type: image
+  medias: [visuel.png]
+  legende: |
+    Les 6 étapes du débogage 🐛
+
+    01 « Ça ne peut pas arriver. »
+    02 « Ça n'arrive pas chez moi. »
+    03 « Ça ne devrait pas arriver. »
+    04 « Pourquoi ça arrive ? »
+    05 « Ah. »
+    06 « Mais comment ça marchait avant ? »
+
+    Enregistre-le pour ton prochain bug 😉
+
+    #viededev #developpeur #humourdev #debug #webdev #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Les 6 étapes du débogage :
+
+    1. Ça ne peut pas arriver.
+    2. Ça n'arrive pas chez moi.
+    3. Ça ne devrait pas arriver.
+    4. Pourquoi ça arrive ?
+    5. Ah.
+    6. Mais comment ça marchait avant ?
+  medias: [visuel.png]

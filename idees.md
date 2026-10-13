@@ -12,7 +12,7 @@ Des histoires vraies et surprenantes : inventions inattendues, origines d'outils
 
 - [x] Le QR code, inventé en 1994 chez Denso pour suivre des pièces de voiture, l'idée venue d'une partie de go, et un brevet volontairement laissé libre *(5 oct. 2026)*
 - [ ] Le four à micro-ondes, né d'une barre chocolatée qui a fondu dans la poche d'un ingénieur radar (Percy Spencer, Raytheon)
-- [ ] Le « premier bug » informatique : un vrai papillon de nuit coincé dans un ordinateur en 1947 (le carnet de bord est conservé au Smithsonian)
+- [x] Le « premier bug » informatique : un vrai papillon de nuit coincé dans un ordinateur en 1947 (le carnet de bord est conservé au Smithsonian) *(16/10/2026)*
 - [ ] Le Post-it : une colle ratée, trop faible, devenue un produit culte (3M)
 - [ ] Le Velcro, inspiré des fleurs de bardane accrochées aux poils d'un chien (George de Mestral)
 - [ ] Le Wi-Fi et la radioastronomie : une technique pensée pour détecter des trous noirs (CSIRO, Australie)
