@@ -1,0 +1,19 @@
+date: 2026-10-15 12:47
+titre: Actu — Next.js, deux dates à noter (sécurité 14/10, fin de Next.js 15 le 21/10)
+pilier: actu
+sources:
+  - https://nextjs.org/blog/upcoming-nextjs-security-update-october-2026
+  - https://nextjs.org/support-policy
+
+threads:
+  texte: |
+    Ton site tourne sur Next.js ? Deux dates à noter.
+
+    Le 8 octobre, l'équipe Next.js a annoncé une mise à jour de sécurité pour le mercredi 14 octobre : 3 failles dans des dépendances, dont 2 critiques. Installe la version corrigée dès qu'elle est disponible.
+
+    Et le 21 octobre, Next.js 15 aura deux ans. Leur politique de support : deux ans de correctifs après la sortie d'une version majeure. Ensuite, plus de garantie.
+  suite:
+    - |
+      Ce que ça change pour toi : si un site client est encore en Next.js 15 (ou plus ancien), c'est le moment de prévoir le passage à la 16. Pas un vendredi soir.
+
+      Sources : nextjs.org/blog (annonce du 8 octobre) et nextjs.org/support-policy.
