@@ -16,7 +16,7 @@ import json
 import re
 import shutil
 import subprocess
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import yaml
@@ -184,9 +184,35 @@ def posts_en_attente(deja, publies=frozenset()):
                 return git("show", f"{r}:calendrier/{l}/{m}", ok=True) or None
 
             noms = git("ls-tree", "--name-only", f"{ref}:calendrier/{ligne}", ok=True).decode().splitlines()
-            sortie.append(lire_post(ligne, donnees, lire, noms, "attente", branche=branche))
+            p = lire_post(ligne, donnees, lire, noms, "attente", branche=branche)
+            if ligne in remplaces:
+                p["modifie"] = True  # nouvelle version d'un post déjà programmé
+            sortie.append(p)
             deja.add(ligne)
     return sortie, remplaces
+
+
+def propositions():
+    """propositions/semaine-*.yml (main) : les sujets proposés pour les semaines à venir."""
+    sortie = []
+    dossier = ROOT / "propositions"
+    if not dossier.exists():
+        return sortie
+    lundi = (datetime.now(posts.FUSEAU) - timedelta(days=datetime.now(posts.FUSEAU).weekday())).date()
+    for f in sorted(dossier.glob("semaine-*.yml")):
+        try:
+            p = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+        except yaml.YAMLError as e:
+            print(f"{f.name} illisible : {e}")
+            continue
+        semaine = p.get("semaine")
+        if not semaine or str(semaine) < lundi.isoformat():
+            continue
+        def propre(liste):
+            return [{k: (str(v) if k == "date" else v) for k, v in (s or {}).items()} for s in (liste or [])]
+        sortie.append({"semaine": str(semaine), "constats": p.get("constats", ""), "sujets": propre(p.get("sujets")),
+                       "rechange": propre(p.get("rechange")), "actus": propre(p.get("actus"))})
+    return sortie
 
 
 def idees():
@@ -229,7 +255,7 @@ def construire():
     attente, remplaces = posts_en_attente({p["nom"] for p in principaux}, {p["nom"] for p in principaux if p["etat"] == "publie"})
     principaux = [p for p in principaux if p["nom"] not in remplaces]
     tous = sorted(principaux + attente, key=lambda p: p["date"])
-    donnees = {"posts": tous, "idees": idees(), "genere": datetime.now(posts.FUSEAU).isoformat(),
+    donnees = {"posts": tous, "idees": idees(), "propositions": propositions(), "genere": datetime.now(posts.FUSEAU).isoformat(),
                "depot": DEPOT}
     gabarit = (ROOT / "outils" / "tableau.html").read_text(encoding="utf-8")
     js = json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/")

@@ -86,6 +86,51 @@ button { font: inherit; color: inherit; }
 .kpi .valeur { font: 700 26px/1.15 var(--titre); color: var(--blanc); font-variant-numeric: tabular-nums; }
 .kpi .detail { font-size: 13px; color: var(--texte); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kpi.alerte { border-color: var(--ambre); }
+a.lien-kpi { text-decoration: none; color: inherit; cursor: pointer; }
+a.lien-kpi:hover { border-color: var(--vert); }
+a.lien-kpi.alerte:hover { border-color: var(--ambre); background: var(--surface-2); }
+a.lien-kpi .detail { color: var(--vert); }
+a.lien-kpi.alerte .detail { color: var(--ambre); }
+.entete-valider { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.entete-valider .legende { margin: 0; max-width: 60ch; }
+.carte.lot { max-width: 860px; margin-bottom: 14px; }
+.carte.lot > header { align-items: flex-start; }
+.carte.lot > header > div { display: grid; gap: 2px; min-width: 0; }
+.carte.lot > .bouton { justify-self: start; }
+.liste-lot { display: grid; }
+.bandeau-propositions { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; text-decoration: none; color: var(--texte); background: var(--surface); border: 1px solid var(--vert); border-left-width: 4px; padding: 12px 16px; margin-bottom: 14px; }
+.bandeau-propositions b { color: var(--vert); font: 700 16px var(--titre); }
+.bandeau-propositions .fleche { margin-left: auto; color: var(--vert); font-weight: 700; }
+.bloc-propositions { display: grid; gap: 12px; max-width: 860px; margin-bottom: 30px; }
+.entete-propositions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.entete-propositions h2 { font-size: 22px; }
+.bloc-propositions > .legende { margin: 0; }
+.constats { border-left: 3px solid var(--violet); background: var(--surface-2); padding: 12px 14px; display: grid; gap: 4px; }
+.constats p { margin: 0; white-space: pre-wrap; color: var(--texte); font-size: 14px; }
+.titre-groupe { font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--gris); margin-top: 6px; }
+.liste-sujets { display: grid; gap: 10px; }
+.carte.sujet > header { justify-content: flex-start; flex-wrap: wrap; align-items: center; gap: 8px; }
+.carte.sujet .quand { font: 600 13px var(--titre); color: var(--blanc); margin-right: 4px; }
+.carte.sujet .sujet-texte { margin: 0; font: 600 16px/1.4 var(--sans); color: var(--blanc); overflow-wrap: anywhere; }
+.carte.sujet .legende { margin: 0; overflow-wrap: anywhere; }
+.carte.sujet.decide.refuse { opacity: .6; }
+.carte.sujet.decide.accepte { border-color: color-mix(in srgb, var(--vert) 45%, transparent); }
+.synopsis { background: var(--fond); border: 1px dashed var(--ligne-forte); padding: 10px 12px; display: grid; gap: 4px; }
+.synopsis b { font: 500 12px var(--mono); color: var(--gris); }
+.synopsis p { margin: 0; white-space: pre-wrap; font-size: 14px; color: var(--texte); }
+.boutons-sujet { display: flex; flex-wrap: wrap; gap: 8px; }
+.decision { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.decision .lien, .chiffres-post .lien { background: none; border: 0; padding: 0; color: var(--vert); font: 12px var(--mono); cursor: pointer; }
+.grille-stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 14px; margin-top: 14px; align-items: start; }
+.barres { display: grid; gap: 10px; }
+.barre-stat { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13px; }
+.barre-stat .piste { height: 10px; background: var(--surface-2); }
+.barre-stat .piste i { display: block; height: 100%; }
+.barre-stat b { font: 600 13px var(--mono); color: var(--blanc); }
+.chiffres { color: var(--vert); }
+.chiffres-post { display: grid; gap: 6px; border-top: 1px solid var(--ligne); padding-top: 10px; }
+.chiffres-post > span { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--texte); }
+.modifie { font: 600 10px var(--mono); color: #000; background: var(--ambre); padding: 1px 6px; text-transform: uppercase; letter-spacing: .04em; }
 .kpi.alerte .valeur { color: var(--ambre); }
 .kpi.vert .valeur { color: var(--vert); }
 .grille-accueil { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
@@ -99,7 +144,10 @@ button { font: inherit; color: inherit; }
 .etat.retard { color: var(--rouge); }
 .pilier { font: 11px var(--mono); padding: 1px 7px; border: 1px solid; white-space: nowrap; }
 .reseaux { display: inline-flex; gap: 4px; }
-.reseaux b { font: 600 10px var(--mono); width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid var(--ligne-forte); color: var(--texte); }
+.sigle { font: 600 10px var(--mono); width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid var(--ligne-forte); color: var(--texte); flex: none; line-height: 1; }
+.legende-reseaux { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--texte); }
+.legende-reseaux > span { display: inline-flex; align-items: center; gap: 6px; }
+.reseaux-jour { display: none; }
 
 /* semaine de l'accueil */
 .bande { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
@@ -109,7 +157,8 @@ button { font: inherit; color: inherit; }
 .bande .j header b { font: 700 15px var(--titre); color: var(--blanc); }
 .puce-post { display: grid; gap: 2px; text-align: left; background: var(--surface-2); border: 0; border-left: 3px solid var(--violet); padding: 5px 7px; cursor: pointer; min-width: 0; width: 100%; }
 .puce-post:hover { background: #0e2a1d; }
-.puce-post .h { font: 11px var(--mono); color: var(--gris); }
+.puce-post .h { font: 11px var(--mono); color: var(--gris); display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+.puce-post .h .reseaux { gap: 2px; }
 .puce-post .t { font: 500 12px/1.3 var(--sans); overflow-wrap: anywhere; hyphens: auto; color: var(--blanc); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .puce-post.attente { border-left-color: var(--ambre); }
 .puce-post.publie { border-left-color: var(--vert); }
@@ -344,6 +393,7 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
   .mois .puce-post.publie { background: var(--vert); }
   .mois .puce-post.retard { background: var(--rouge); }
   .mois .puce-post .h, .mois .puce-post .t { display: none; }
+  .mois .reseaux-jour { display: flex; gap: 2px; justify-content: center; }
   .semaine-cal { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .semaine-cal .col { min-height: 0; grid-template-columns: 64px minmax(0, 1fr); align-items: start; }
   .semaine-cal .col > .carte-post { grid-column: 2; grid-template-columns: 64px minmax(0, 1fr); padding: 0; border-top-width: 1px; border-left: 3px solid var(--violet); }
@@ -351,6 +401,7 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
   .semaine-cal .col > .carte-post.publie { border-left-color: var(--vert); }
   .semaine-cal .col > .carte-post img { grid-row: 1 / span 3; height: 100%; aspect-ratio: auto; }
   .semaine-cal .col > .carte-post .h { padding-top: 6px; }
+  .semaine-cal .col > .carte-post.sans-image { grid-template-columns: minmax(0, 1fr); padding: 0 0 8px 2px; }
   .semaine-cal .col.vide-jour { display: none; }
   /* idées : les catégories les unes sous les autres, sans défilement de côté */
   .tableau-idees { grid-template-columns: minmax(0, 1fr); }
@@ -369,6 +420,10 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
   .onglets-reseaux { padding: 0 8px; overflow-x: auto; }
   .actions .bouton { flex: 1 1 auto; justify-content: center; }
   .toast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .entete-valider > .bouton, .carte.lot > .bouton { width: 100%; justify-content: center; min-height: 46px; }
+  .boutons-sujet .bouton { flex: 1 1 calc(50% - 8px); justify-content: center; min-height: 44px; white-space: normal; text-align: center; }
+  .grille-stats { grid-template-columns: minmax(0, 1fr); }
+  .barre-stat { grid-template-columns: minmax(0, 7em) minmax(0, 1fr) auto; }
   .modale { place-items: end stretch; padding: 0; }
   .modale form { width: 100%; max-height: 92dvh; padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); border-left: 0; border-right: 0; border-bottom: 0; }
   .modale input, .modale select, .modale textarea, .champ-texte textarea { font-size: 16px; }
@@ -441,6 +496,8 @@ function el(tag, attrs = {}, ...enfants) {
   return e;
 }
 const ICONES = {
+  propositions: '<path d="M4 6h11M4 12h11M4 18h7"/><path d="m14 17 2.5 2.5L21 15"/>',
+  valider: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/>',
   demandes: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
   accueil: '<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
   calendrier: '<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -471,7 +528,10 @@ function etatDe(p) {
 }
 const badgeEtat = p => { const [c, l] = etatDe(p); return el("span", { class: `etat ${c}`, text: l }); };
 const badgePilier = p => { const [l, c] = PILIERS[p.pilier] || [p.pilier, "#8fb3a2"]; return el("span", { class: "pilier", style: `color:${c};border-color:${c}55`, text: l }); };
-const badgeReseaux = p => el("span", { class: "reseaux", title: Object.keys(p.reseaux).map(r => RESEAUX[r][0]).join(", ") }, Object.keys(p.reseaux).map(r => el("b", { text: RESEAUX[r][1] })));
+const logo = (r, taille = 20) => el("b", { class: "sigle", title: RESEAUX[r][0], "aria-label": RESEAUX[r][0], text: RESEAUX[r][1],
+  style: taille === 20 ? null : `width:${taille}px;height:${taille}px;font-size:${Math.round(taille * 0.5)}px` });
+const nomsReseaux = p => Object.keys(RESEAUX).filter(r => p.reseaux[r]);
+const badgeReseaux = (p, taille) => el("span", { class: "reseaux", title: nomsReseaux(p).map(r => RESEAUX[r][0]).join(", ") }, nomsReseaux(p).map(r => logo(r, taille)));
 const vignette = p => p.vignette ? el("img", { class: "vignette", src: p.vignette, alt: "", loading: "lazy" }) : el("span", { class: "vignette vide", text: "Aa" });
 const lienPR = p => `${D.depot}/pulls?q=is%3Apr+is%3Aopen+head%3A${encodeURIComponent(p.branche)}`;
 
@@ -556,27 +616,16 @@ async function validerBranche(branche) {
     rafraichir();
   }
 }
-function fenetreValider() {
-  const parBranche = new Map();
-  ATTENTE.forEach(p => { if (!parBranche.has(p.branche)) parBranche.set(p.branche, []); parBranche.get(p.branche).push(p); });
-  if (!parBranche.size) return toast("Rien à valider : tout ce qui est prévu est déjà validé.");
-  const fermer = () => modale.remove();
-  const modale = el("div", { class: "modale", onclick: e => { if (e.target === modale) fermer(); } },
-    el("form", { onsubmit: e => e.preventDefault() },
-      el("h2", { text: "Valider" }),
-      el("p", { class: "note", text: "Une fois validés, les posts partiront tout seuls aux heures prévues." }),
-      [...parBranche].map(([b, posts]) => el("section", { class: "carte" },
-        el("header", {}, el("h2", { text: `${posts.length} post${posts.length > 1 ? "s" : ""} à valider` }), el("a", { href: lienPR({ branche: b }), target: "_blank", rel: "noopener", text: "Voir sur GitHub ↗" })),
-        el("div", { class: "liste-posts" }, posts.map(p => el("span", { class: "legende", text: `${JOURS[p.d.getDay()]} ${p.d.getDate()} · ${heure(p.d)} · ${court(p.titre)}` }))),
-        el("button", { class: "bouton principal-btn", type: "button", text: "Valider ces posts", onclick: e => { e.currentTarget.disabled = true; validerBranche(b); } }))),
-      el("div", { class: "boutons" }, el("button", { class: "bouton", type: "button", onclick: fermer, text: "Fermer" }))));
-  document.body.append(modale);
-}
 
 const POSTS = D.posts.map(p => ({ ...p, d: benin(p.date) })).sort((a, b) => a.d - b.d);
 const ATTENTE = POSTS.filter(p => p.etat === "attente");
 // Demandes envoyées depuis l'app (Supabase, chargées en direct ; celles déjà traitées viennent aussi du dépôt)
 const DEMANDES = [];
+const PROPOSITIONS = D.propositions || [];
+const DECISIONS = new Map();   // "semaine|id" → { choix, note }
+const STATS = new Map();       // dossier → { reseau → mesures }
+const tousSujets = p => [...(p.sujets || []), ...(p.actus || []), ...(p.rechange || [])];
+const aChoisir = () => PROPOSITIONS.reduce((n, p) => n + [...(p.sujets || []), ...(p.actus || [])].filter(x => !DECISIONS.has(`${p.semaine}|${x.id}`)).length, 0);
 const STATUTS = { a_faire: ["attente", "Envoyée"], transmise: ["valide", "Transmise à Claude"], faite: ["publie", "Faite"], refusee: ["retard", "Pas faite"] };
 function rafraichir() {
   document.getElementById("nav").replaceChildren(); menu();
@@ -589,7 +638,9 @@ async function chargerDirect() {
   const r = await appeler(`select jsonb_build_object(
       'publications', (select coalesce(jsonb_agg(to_jsonb(p)), '[]') from app.publications p),
       'idees', (select coalesce(jsonb_agg(to_jsonb(i) order by i.id desc), '[]') from app.idees i where i.cree > ${lit(D.genere)}::timestamptz),
-      'demandes', (select coalesce(jsonb_agg(to_jsonb(d) order by d.id desc), '[]') from (select * from app.demandes order by id desc limit 50) d)
+      'demandes', (select coalesce(jsonb_agg(to_jsonb(d) order by d.id desc), '[]') from (select * from app.demandes order by id desc limit 50) d),
+      'decisions', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from app.decisions x where x.semaine >= current_date - 7),
+      'stats', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from (select distinct on (dossier, reseau) * from app.stats order by dossier, reseau, releve desc) x)
     ) as direct`, { silencieux: true });
   const x = r?.[0]?.direct;
   if (!x) return;
@@ -605,6 +656,8 @@ async function chargerDirect() {
       s.items.unshift({ texte: i.texte.trim() + (i.note ? ` — ${i.note.trim()}` : ""), fait: false, date: "", nouvelle: true });
   }
   DEMANDES.splice(0, DEMANDES.length, ...(x.demandes || []));
+  for (const d of x.decisions || []) DECISIONS.set(`${d.semaine}|${d.sujet}`, { choix: d.choix, note: d.note });
+  for (const st of x.stats || []) { if (!STATS.has(st.dossier)) STATS.set(st.dossier, {}); STATS.get(st.dossier)[st.reseau] = st; }
   rafraichir();
 }
 
@@ -642,8 +695,9 @@ function ouvrirPost(p, reseau) {
     const lien = p.publie?.[actif]?.url;
     const infos = el("div", { class: "infos-post" });
     if (lien) infos.append(el("span", {}, "En ligne : ", el("a", { href: lien, target: "_blank", rel: "noopener", text: lien })));
-    if (p.sources?.length) infos.append(el("span", {}, "Sources : ", p.sources.map((u, i) => [i ? " · " : "", /^https?:/.test(u) ? el("a", { href: u, target: "_blank", rel: "noopener", text: new URL(u).hostname }) : u])));
+    if (p.sources?.length) infos.append(el("span", {}, "Sources : ", p.sources.flatMap((u, i) => [i ? " · " : "", /^https?:/.test(u) ? el("a", { href: u, target: "_blank", rel: "noopener", text: new URL(u).hostname }) : u])));
     infos.append(el("span", { class: "mono", text: `Dossier : calendrier/${p.nom}` }));
+    if (p.etat === "publie") infos.append(blocChiffres(p));
     contenu.append(infos);
   };
   noms.forEach(n => onglets.append(el("button", { type: "button", role: "tab", "data-r": n, text: RESEAUX[n][0], onclick: () => { actif = n; rendre(); } })));
@@ -792,7 +846,7 @@ function programmerIdee(idee, categorie) {
 
 // ---------- vues ----------
 const VUES = {
-  accueil: ["Accueil", vueAccueil], calendrier: ["Calendrier", vueCalendrier], publications: ["Publications", vuePublications],
+  accueil: ["Accueil", vueAccueil], valider: ["À valider", vueAValider], propositions: ["Propositions", vuePropositions], calendrier: ["Calendrier", vueCalendrier], publications: ["Publications", vuePublications],
   idees: ["Idées", vueIdees], demandes: ["Demandes", vueDemandes], medias: ["Médias", vueMedias], stats: ["Statistiques", vueStats], reglages: ["Réglages", vueReglages],
 };
 
@@ -810,11 +864,14 @@ function vueAccueil(zone) {
     compte.textContent = ms > 0 ? `dans ${j ? j + " j " : ""}${h} h ${String(m).padStart(2, "0")} · ${court(prochain.titre)}` : court(prochain.titre);
   };
   majCompte(); setInterval(majCompte, 30000);
+  if (aChoisir()) zone.append(el("a", { class: "bandeau-propositions", href: "#propositions" },
+    el("b", { text: `${aChoisir()} sujet${aChoisir() > 1 ? "s" : ""} à choisir` }),
+    el("span", { text: "Mes propositions t'attendent : rien n'est créé avant ton choix." }), el("span", { class: "fleche", text: "→" })));
   zone.append(el("section", { class: "kpis" },
     el("div", { class: "kpi" }, el("span", { class: "etiquette", text: "Prochain post" }),
       el("span", { class: "valeur", text: prochain ? `${JOURS[prochain.d.getDay()]} ${prochain.d.getDate()} · ${heure(prochain.d)}` : "—" }), compte),
-    el("div", { class: "kpi" + (ATTENTE.length ? " alerte" : "") }, el("span", { class: "etiquette", text: "À valider" }),
-      el("span", { class: "valeur", text: String(ATTENTE.length) }), el("span", { class: "detail", text: ATTENTE.length ? "dans une pull request ouverte" : "tout est validé" })),
+    el("a", { class: "kpi lien-kpi" + (ATTENTE.length ? " alerte" : ""), href: "#valider" }, el("span", { class: "etiquette", text: "À valider" }),
+      el("span", { class: "valeur", text: String(ATTENTE.length) }), el("span", { class: "detail", text: ATTENTE.length ? "voir et valider →" : "tout est validé" })),
     el("div", { class: "kpi" }, el("span", { class: "etiquette", text: "Programmés" }),
       el("span", { class: "valeur", text: String(futurs.length) }), el("span", { class: "detail", text: `${publies.length} publié${publies.length > 1 ? "s" : ""} au total` })),
     el("div", { class: "kpi vert" }, el("span", { class: "etiquette", text: "Idées en réserve" }),
@@ -874,7 +931,7 @@ function vueAccueil(zone) {
 function puce(p) {
   const [c] = etatDe(p);
   return el("button", { class: `puce-post ${c}`, type: "button", title: court(p.titre), onclick: e => { e.stopPropagation(); ouvrirPost(p); } },
-    el("span", { class: "h", text: `${heure(p.d)} · ${Object.keys(p.reseaux).map(r => RESEAUX[r][1]).join(" ")}` }),
+    el("span", { class: "h" }, el("span", { text: heure(p.d) }), badgeReseaux(p, 17)),
     el("span", { class: "t", text: court(p.titre) }));
 }
 function lignePost(p) {
@@ -898,7 +955,8 @@ function vueCalendrier(zone) {
     el("button", { class: "icone-btn", type: "button", "aria-label": "Suivant", onclick: () => aller(1) }, icone("droite")),
     el("button", { class: "bouton", type: "button", text: "Aujourd'hui", onclick: () => { calRef = maintenantB(); rendre(); } }),
     libelle, modes,
-    el("div", { class: "legende-etats" }, [["attente", "À valider"], ["valide", "Programmé"], ["publie", "Publié"]].map(([c, t]) => el("span", { class: `etat ${c}`, text: t })))), corps);
+    el("div", { class: "legende-etats" }, [["attente", "À valider"], ["valide", "Programmé"], ["publie", "Publié"]].map(([c, t]) => el("span", { class: `etat ${c}`, text: t }))),
+    el("div", { class: "legende-reseaux" }, Object.keys(RESEAUX).map(r => el("span", {}, logo(r), RESEAUX[r][0])))), corps);
   const auj = cleJour(maintenantB());
   function rendre() {
     corps.replaceChildren();
@@ -920,7 +978,8 @@ function vueCalendrier(zone) {
           // un clic sur le jour (hors post) ouvre sa semaine : utile sur téléphone, où les posts sont des traits
           // sur téléphone, toucher un jour affiche ses posts sous la grille
           onclick: () => { if (estMobile()) { calJour = new Date(j); rendre(); } } },
-          el("div", { class: "num" }, el("b", { text: String(j.getDate()) })), el("div", { class: "puces-jour" }, posts.map(puce))));
+          el("div", { class: "num" }, el("b", { text: String(j.getDate()) })), el("div", { class: "puces-jour" }, posts.map(puce)),
+          posts.length ? el("div", { class: "reseaux-jour" }, Object.keys(RESEAUX).filter(r => posts.some(p => p.reseaux[r])).map(r => logo(r, 15))) : null));
         if (calJour && cleJour(j) === cleJour(calJour)) grille.lastChild.classList.add("choisie");
       }
       corps.append(grille);
@@ -937,7 +996,7 @@ function vueCalendrier(zone) {
         const posts = POSTS.filter(p => cleJour(p.d) === cleJour(j));
         sem.append(el("div", { class: "col" + (cleJour(j) === auj ? " aujourdhui" : "") + (posts.length ? "" : " vide-jour") },
           el("header", {}, el("span", { text: JOURS_L[j.getDay()] }), el("b", { text: String(j.getDate()) })),
-          posts.map(p => { const [c] = etatDe(p); return el("button", { class: `carte-post ${c}`, type: "button", onclick: () => ouvrirPost(p) },
+          posts.map(p => { const [c] = etatDe(p); return el("button", { class: `carte-post ${c}${p.vignette ? "" : " sans-image"}`, type: "button", onclick: () => ouvrirPost(p) },
             p.vignette ? el("img", { src: p.vignette, alt: "", loading: "lazy" }) : null,
             el("span", { class: "h", text: heure(p.d) }), el("span", { class: "t", text: court(p.titre) }), badgeReseaux(p)); })));
       }
@@ -1019,6 +1078,47 @@ function vueMedias(zone) {
 ), g);
 }
 
+// ---------- à valider ----------
+function nomLot(branche, posts) {
+  const m = /^semaine-(\d{4})-(\d{2})-(\d{2})/.exec(branche);
+  if (m) return `Semaine du ${Number(m[3])} ${MOIS[Number(m[2]) - 1]}`;
+  if (posts.every(p => p.modifie)) return posts.length > 1 ? "Posts modifiés" : `Nouvelle version : ${court(posts[0].titre)}`;
+  return posts.length > 1 ? "Nouveaux posts" : court(posts[0].titre);
+}
+function vueAValider(zone) {
+  const lots = new Map();
+  ATTENTE.forEach(p => { if (!lots.has(p.branche)) lots.set(p.branche, []); lots.get(p.branche).push(p); });
+  if (!lots.size) {
+    zone.append(el("section", { class: "a-venir" }, el("h2", { text: "Tout est validé" }),
+      el("p", { text: "Rien n'attend ta validation. Les posts préparés le dimanche arrivent ici ; tu peux les regarder un par un, puis les valider d'un clic." })));
+    return;
+  }
+  const tous = el("button", { class: "bouton principal-btn", type: "button", text: lots.size > 1 ? `Tout valider (${ATTENTE.length} posts)` : `Valider les ${ATTENTE.length} posts`,
+    onclick: async e => {
+      e.currentTarget.disabled = true;
+      for (const b of [...lots.keys()]) await validerBranche(b);
+    } });
+  zone.append(el("div", { class: "entete-valider" },
+    el("p", { class: "legende", text: "Touche un post pour le voir en entier sur chaque réseau. Une fois validés, ils partent tout seuls aux heures prévues." }),
+    ATTENTE.length > 1 ? tous : null));
+  for (const [branche, posts] of lots) {
+    posts.sort((a, b) => a.d - b.d);
+    const premier = posts[0].d, dernier = posts.at(-1).d;
+    const periode = posts.length > 1 ? `du ${premier.getDate()} ${MOIS[premier.getMonth()].slice(0, 4)}. au ${dernier.getDate()} ${MOIS[dernier.getMonth()].slice(0, 4)}.` : `${JOURS[premier.getDay()]} ${premier.getDate()} ${MOIS[premier.getMonth()].slice(0, 4)}.`;
+    zone.append(el("section", { class: "carte lot" },
+      el("header", {}, el("div", {}, el("h2", { text: nomLot(branche, posts) }),
+        el("span", { class: "legende", text: `${posts.length} post${posts.length > 1 ? "s" : ""} · ${periode}` })),
+        el("a", { href: lienPR({ branche }), target: "_blank", rel: "noopener", text: "GitHub ↗" })),
+      el("div", { class: "liste-lot" }, posts.map(p => {
+        const ligne = lignePost(p);
+        if (p.modifie) ligne.querySelector(".m").prepend(el("span", { class: "modifie", text: "nouvelle version" }));
+        return ligne;
+      })),
+      el("button", { class: "bouton principal-btn", type: "button", text: posts.length > 1 ? `Valider ces ${posts.length} posts` : "Valider ce post",
+        onclick: e => { e.currentTarget.disabled = true; validerBranche(branche); } })));
+  }
+}
+
 function vueDemandes(zone) {
   zone.append(el("div", { class: "filtres" }, el("span", { class: "legende", text: "Ce que tu m'as demandé depuis l'app. Je le traite au prochain passage, au plus tard le dimanche." })));
   if (!DEMANDES.length) {
@@ -1039,13 +1139,130 @@ function vueDemandes(zone) {
   })));
 }
 
+// ---------- propositions ----------
+const JOUR_ID = { lun: 1, mar: 2, mer: 3, jeu: 4, ven: 5, sam: 6, dim: 0 };
+const CHOIX = { accepte: ["publie", "Accepté"], refuse: ["retard", "Refusé"], remplace: ["attente", "Remplacé par ton idée"] };
+function dateCourte(iso) { if (!iso) return ""; const d = new Date(iso + "T12:00"); return `${JOURS_L[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}`; }
+async function decider(semaine, sujet, choix, note = "") {
+  const r = await appeler(`select prive.decider(${lit(semaine)}::date, ${lit(sujet.id)}, ${lit(choix)}, ${lit(note)}) as ok`);
+  if (!r) return false;
+  if (choix === "annule") DECISIONS.delete(`${semaine}|${sujet.id}`); else DECISIONS.set(`${semaine}|${sujet.id}`, { choix, note });
+  rafraichir();
+  return true;
+}
+function carteSujet(p, x, rechange) {
+  const cle = `${p.semaine}|${x.id}`;
+  const dec = DECISIONS.get(cle);
+  const [pc, pl] = PILIERS[x.type] || [x.type, "#8fb3a2"];
+  const remplacer = () => {
+    const t = el("textarea", { id: "remplacement", required: true, rows: "4", placeholder: "Ton sujet à la place : de quoi parler, et sous quelle forme si tu as une idée." });
+    t.value = dec?.choix === "remplace" ? dec.note || "" : "";
+    fenetre("Remplacer ce sujet", [el("p", { class: "legende", style: "margin:0", text: x.sujet }), el("label", {}, "Ton idée", t)], "Enregistrer",
+      () => decider(p.semaine, x, "remplace", t.value), "Ton idée prend la place de ce sujet, sur le même créneau.");
+  };
+  const noter = () => {
+    const t = el("textarea", { id: "note-sujet", rows: "3", placeholder: "Facultatif : un angle, un exemple, une précision pour la création." });
+    t.value = dec?.note || "";
+    fenetre("Accepter avec une précision", [el("p", { class: "legende", style: "margin:0", text: x.sujet }), el("label", {}, "Précision", t)], "Accepter",
+      () => decider(p.semaine, x, "accepte", t.value));
+  };
+  return el("article", { class: "carte sujet" + (dec ? ` decide ${dec.choix}` : "") },
+    el("header", {},
+      el("span", { class: "quand", text: rechange ? "Sujet de rechange" : dateCourte(x.date) }),
+      el("span", { class: "pilier", style: `color:${pl};border-color:${pl}55`, text: pc }),
+      (x.reseaux || []).length ? el("span", { class: "reseaux" }, x.reseaux.filter(r => RESEAUX[r]).map(r => logo(r))) : null),
+    el("p", { class: "sujet-texte", text: x.sujet }),
+    x.format || x.mise_en_page ? el("p", { class: "legende", text: [x.format, x.mise_en_page && `mise en page : ${x.mise_en_page}`].filter(Boolean).join(" · ") }) : null,
+    x.synopsis ? el("div", { class: "synopsis" }, el("b", { text: "La vidéo, étape par étape" }), el("p", { text: x.synopsis.trim() })) : null,
+    (x.sources || []).length ? el("p", { class: "legende" }, "Sources : ", x.sources.flatMap((u, i) => [i ? " · " : "", /^https?:/.test(u) ? el("a", { href: u, target: "_blank", rel: "noopener", text: new URL(u).hostname }) : u])) : null,
+    dec ? el("div", { class: "decision" }, el("span", { class: `etat ${CHOIX[dec.choix][0]}`, text: CHOIX[dec.choix][1] }),
+      dec.note ? el("span", { class: "legende", text: `« ${dec.note} »` }) : null,
+      el("button", { class: "lien", type: "button", text: "changer d'avis", onclick: () => decider(p.semaine, x, "annule") })) :
+    el("div", { class: "boutons-sujet" },
+      el("button", { class: "bouton principal-btn", type: "button", text: rechange ? "Prendre ce sujet" : "Accepter", onclick: e => { e.currentTarget.disabled = true; decider(p.semaine, x, "accepte").then(ok => ok || (e.target.disabled = false)); } }),
+      el("button", { class: "bouton", type: "button", text: "Accepter avec une précision", onclick: noter }),
+      rechange ? null : el("button", { class: "bouton", type: "button", text: "Remplacer par mon idée", onclick: remplacer }),
+      el("button", { class: "bouton danger", type: "button", text: "Refuser", onclick: e => { e.currentTarget.disabled = true; decider(p.semaine, x, "refuse"); } })));
+}
+function vuePropositions(zone) {
+  if (!PROPOSITIONS.length) {
+    zone.append(el("section", { class: "a-venir" }, el("h2", { text: "Pas de proposition en attente" }),
+      el("p", { text: "Chaque dimanche soir, je te propose ici les sujets de la semaine dans trois semaines, et l'actu du jeudi qui vient. Rien n'est créé avant que tu aies choisi : le mercredi, je fabrique seulement les sujets acceptés, puis ils arrivent « À valider »." })));
+    return;
+  }
+  for (const p of PROPOSITIONS) {
+    const principaux = [...(p.sujets || []), ...(p.actus || [])];
+    const faits = principaux.filter(x => DECISIONS.has(`${p.semaine}|${x.id}`)).length;
+    const lundi = new Date(p.semaine + "T12:00");
+    zone.append(el("section", { class: "bloc-propositions" },
+      el("header", { class: "entete-propositions" },
+        el("h2", { text: `Semaine du ${lundi.getDate()} ${MOIS[lundi.getMonth()]}` }),
+        el("span", { class: faits === principaux.length ? "etat publie" : "etat attente", text: `${faits} / ${principaux.length} choisis` })),
+      el("p", { class: "legende", text: "Rien n'est créé avant ton choix. Mercredi soir, je fabrique seulement les sujets acceptés (et tes idées de remplacement) ; ils arrivent ensuite « À valider »." }),
+      p.constats ? el("div", { class: "constats" }, el("b", { text: "Ce que disent les chiffres" }), el("p", { text: p.constats.trim() })) : null,
+      (p.actus || []).length ? [el("h3", { class: "titre-groupe", text: "L'actu du jeudi" }), el("div", { class: "liste-sujets" }, p.actus.map(x => carteSujet(p, x)))] : null,
+      el("h3", { class: "titre-groupe", text: "Les sujets de la semaine" }),
+      el("div", { class: "liste-sujets" }, (p.sujets || []).slice().sort((a, b) => (a.date || "").localeCompare(b.date || "")).map(x => carteSujet(p, x))),
+      (p.rechange || []).length ? [el("h3", { class: "titre-groupe", text: "Sujets de rechange" }),
+        el("p", { class: "legende", text: "Un sujet de rechange pris va sur un créneau que tu as refusé." }),
+        el("div", { class: "liste-sujets" }, p.rechange.map(x => carteSujet(p, x, true)))] : null));
+  }
+}
+
+// ---------- statistiques ----------
+const MESURE = { vues: "vues", likes: "likes", commentaires: "commentaires", partages: "partages", enregistrements: "enregistrements", reposts: "reposts" };
+const somme = (st, k) => Object.values(st || {}).reduce((n, m) => n + (m[k] || 0), 0);
 function vueStats(zone) {
-  zone.append(el("section", { class: "a-venir" }, el("h2", { text: "Les statistiques arrivent après les premières publications" }),
-    el("p", { text: "Pour chaque post : vues, réactions, commentaires, enregistrements et visites de profil, récupérés auprès de LinkedIn, Instagram et Threads. Puis ce qui marche le mieux, par type de contenu, par réseau et par heure de publication." })),
-    el("div", { class: "squelette" }, ["Vues par semaine", "Visites de profil", "Meilleurs posts", "Par type de contenu"].map((t, i) =>
-      el("section", { class: "carte" }, el("header", {}, el("h2", { text: t }), el("span", { class: "bientot", text: "bientôt" })),
-        i % 2 ? el("div", { style: "display:grid;gap:10px" }, [80, 55, 35].map(w => el("div", { class: "os", style: `width:${w}%` })))
-          : el("div", { class: "histogramme" }, [30, 55, 40, 70, 50, 85, 60].map(h => el("i", { style: `height:${h}%` })))))));
+  const publies = POSTS.filter(p => p.etat === "publie");
+  const avecChiffres = publies.filter(p => STATS.has(p.nom));
+  if (!avecChiffres.length) {
+    zone.append(el("section", { class: "a-venir" }, el("h2", { text: "Les premiers chiffres arrivent lundi" }),
+      el("p", { text: "Chaque lundi matin, je relève les chiffres de chaque post publié sur Instagram et Threads (vues, likes, commentaires, partages, enregistrements). LinkedIn ne les donne pas pour un profil personnel : ouvre un post publié et touche « Saisir les chiffres LinkedIn ». Ces chiffres servent à mes propositions du dimanche." })));
+    return;
+  }
+  const total = k => avecChiffres.reduce((n, p) => n + somme(STATS.get(p.nom), k), 0);
+  zone.append(el("section", { class: "kpis" }, [["Vues", "vues"], ["Likes", "likes"], ["Partages", "partages"], ["Enregistrements", "enregistrements"]].map(([t, k]) =>
+    el("div", { class: "kpi" }, el("span", { class: "etiquette", text: t }), el("span", { class: "valeur", text: total(k).toLocaleString("fr-FR") }),
+      el("span", { class: "detail", text: `sur ${avecChiffres.length} posts` })))));
+  // par type de contenu : vues moyennes
+  const parType = new Map();
+  avecChiffres.forEach(p => { const v = somme(STATS.get(p.nom), "vues"); const t = parType.get(p.pilier) || [0, 0]; parType.set(p.pilier, [t[0] + v, t[1] + 1]); });
+  const lignesType = [...parType].map(([k, [v, n]]) => [k, Math.round(v / n), n]).sort((a, b) => b[1] - a[1]);
+  const max = Math.max(1, ...lignesType.map(l => l[1]));
+  zone.append(el("div", { class: "grille-stats" },
+    el("section", { class: "carte" }, el("header", {}, el("h2", { text: "Vues moyennes par type" })),
+      el("div", { class: "barres" }, lignesType.map(([k, v, n]) => { const [l, c] = PILIERS[k] || [k, "#8fb3a2"];
+        return el("div", { class: "barre-stat" }, el("span", { class: "nom", text: `${l} (${n})` }), el("span", { class: "piste" }, el("i", { style: `width:${Math.max(3, v / max * 100)}%;background:${c}` })), el("b", { text: v.toLocaleString("fr-FR") })); }))),
+    el("section", { class: "carte" }, el("header", {}, el("h2", { text: "Les posts, du plus vu au moins vu" })),
+      el("div", { class: "liste-posts" }, avecChiffres.slice().sort((a, b) => somme(STATS.get(b.nom), "vues") - somme(STATS.get(a.nom), "vues")).map(p => {
+        const ligne = lignePost(p);
+        const st = STATS.get(p.nom);
+        ligne.querySelector(".m").append(el("span", { class: "chiffres", text: Object.keys(RESEAUX).filter(r => st[r]).map(r => `${RESEAUX[r][1]} ${st[r].vues ?? "–"} vues · ${st[r].likes ?? 0} ♥`).join("  ·  ") }));
+        return ligne;
+      })))));
+}
+function blocChiffres(p) {
+  const st = STATS.get(p.nom) || {};
+  const lignes = Object.keys(RESEAUX).filter(r => st[r]).map(r => el("span", {}, logo(r), " ",
+    ["vues", "likes", "commentaires", "partages", "enregistrements", "reposts"].filter(k => st[r][k] != null).map(k => `${st[r][k]} ${k}`).join(" · "),
+    st[r].source === "manuel" ? " (saisi)" : ""));
+  const bloc = el("div", { class: "chiffres-post" }, el("b", { text: "Chiffres" }), lignes.length ? lignes : el("span", { class: "legende", text: "Relevés chaque lundi pour Instagram et Threads." }));
+  if (p.reseaux.linkedin) bloc.append(el("button", { class: "lien", type: "button", text: "Saisir les chiffres LinkedIn", onclick: () => saisirLinkedin(p) }));
+  return bloc;
+}
+function saisirLinkedin(p) {
+  const st = STATS.get(p.nom)?.linkedin || {};
+  const champ = (k, t) => { const i = el("input", { id: `li-${k}`, type: "number", min: "0", inputmode: "numeric", value: st[k] ?? "" }); return [k, i, el("label", {}, t, i)]; };
+  const champs = [champ("vues", "Impressions"), champ("likes", "Réactions"), champ("commentaires", "Commentaires"), champ("partages", "Republications")];
+  fenetre("Chiffres LinkedIn", [el("div", { class: "ligne-champs" }, champs.map(c => c[2]))], "Enregistrer", async () => {
+    const mesures = Object.fromEntries(champs.filter(([, i]) => i.value !== "").map(([k, i]) => [k, Number(i.value)]));
+    const r = await appeler(`select prive.stats_manuelles(${lit(p.nom)}, 'linkedin', ${lit(JSON.stringify(mesures))}::jsonb) as ok`);
+    if (!r) return false;
+    if (!STATS.has(p.nom)) STATS.set(p.nom, {});
+    STATS.get(p.nom).linkedin = { ...mesures, source: "manuel" };
+    toast("Chiffres enregistrés ✓");
+    fermerPanneau(); rafraichir(); return true;
+  }, "Tu les trouves sous ton post LinkedIn, dans « Statistiques ».");
 }
 
 function vueReglages(zone) {
@@ -1072,23 +1289,26 @@ function vueReglages(zone) {
 function menu() {
   const nav = document.getElementById("nav");
   const lien = (cle, extra) => el("a", { href: `#${cle}`, "data-vue": cle }, icone(cle), VUES[cle][0], extra);
-  nav.append(el("span", { class: "groupe", text: "Piloter" }), lien("accueil"), lien("calendrier", ATTENTE.length ? el("span", { class: "compteur", text: String(ATTENTE.length) }) : null),
+  nav.append(el("span", { class: "groupe", text: "Piloter" }), lien("accueil"),
+    lien("valider", ATTENTE.length ? el("span", { class: "compteur", text: String(ATTENTE.length) }) : null),
+    lien("propositions", aChoisir() ? el("span", { class: "compteur", text: String(aChoisir()) }) : null), lien("calendrier"),
     lien("publications"), el("span", { class: "groupe", text: "Créer" }), lien("idees"), lien("demandes", DEMANDES.some(d => d.statut === "a_faire" || d.statut === "transmise") ? el("span", { class: "compteur", text: String(DEMANDES.filter(d => d.statut === "a_faire" || d.statut === "transmise").length) }) : null), lien("medias"),
-    el("span", { class: "groupe", text: "Suivre" }), lien("stats", el("span", { class: "bientot", text: "bientôt" })), lien("reglages"));
+    el("span", { class: "groupe", text: "Suivre" }), lien("stats"), lien("reglages"));
 }
 function navBas() {
   const zone = document.getElementById("nav-bas");
   const lien = (cle, libelle) => el("a", { href: `#${cle}`, "data-vue": cle },
-    el("span", { class: "pastille" }, icone(cle), cle === "calendrier" && ATTENTE.length ? el("b", { text: String(ATTENTE.length) }) : null), libelle);
+    el("span", { class: "pastille" }, icone(cle)), libelle);
   zone.append(lien("accueil", "Accueil"), lien("calendrier", "Calendrier"), lien("publications", "Posts"), lien("idees", "Idées"),
     el("button", { type: "button", id: "plus", "data-vue": "plus", "aria-label": "Plus de menus",
       onclick: e => { e.stopPropagation(); document.getElementById("app").classList.toggle("menu-ouvert"); } },
-      el("span", { html: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>' }).firstChild, "Plus"));
+      el("span", { class: "pastille" }, el("span", { html: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>' }).firstChild,
+        ATTENTE.length + aChoisir() ? el("b", { text: String(ATTENTE.length + aChoisir()) }) : null), "Plus"));
 }
 function afficher() {
   const cle = VUES[location.hash.slice(1)] ? location.hash.slice(1) : "accueil";
   document.getElementById("titre-vue").textContent = VUES[cle][0];
-  const plus = ["demandes", "medias", "stats", "reglages"].includes(cle);
+  const plus = ["valider", "propositions", "demandes", "medias", "stats", "reglages"].includes(cle);
   document.querySelectorAll(".nav a, .nav-bas [data-vue]").forEach(a =>
     (a.dataset.vue === cle || (plus && a.dataset.vue === "plus")) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const zone = document.getElementById("vue");
@@ -1107,7 +1327,7 @@ function boutonValider() {
   b.setAttribute("aria-disabled", ATTENTE.length ? "false" : "true");
   b.title = ATTENTE.length ? `${ATTENTE.length} post(s) à valider` : "Rien à valider";
 }
-document.getElementById("btn-valider").addEventListener("click", fenetreValider);
+document.getElementById("btn-valider").addEventListener("click", () => { location.hash = "valider"; });
 boutonValider();
 document.getElementById("btn-idee").addEventListener("click", () => nouvelleIdee());
 document.getElementById("loupe").addEventListener("click", () => {
