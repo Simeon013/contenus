@@ -1,0 +1,49 @@
+date: 2026-10-30 08:34
+titre: Le saviez-vous — Bluetooth, un roi viking et ses initiales en runes
+pilier: saviez-vous
+sources:
+  - https://www.bluetooth.com/about-us/bluetooth-origin/
+
+linkedin:
+  titre_document: Bluetooth porte le nom d'un roi viking
+  medias: [carrousel.pdf]
+  texte: |
+    Bluetooth porte le nom d'un roi viking. Et son logo, ce sont ses initiales, en runes.
+
+    Harald Gormsson, roi du Danemark au Xe siècle, surnommé « Bluetooth » (dent bleue). Vers 958, il réunit le Danemark et la Norvège.
+
+    En 1996, plusieurs entreprises travaillent ensemble sur une liaison sans fil à courte portée, pour relier ordinateurs et téléphones. Il faut un nom de code. Jim Kardach, ingénieur chez Intel, propose « Bluetooth » : un roi qui a uni deux pays, pour une technologie qui veut unir deux mondes.
+
+    Ça ne devait être que provisoire. Mais les autres idées sont tombées : « PAN » donnait trop de résultats existants sur le web, « RadioWire » n'a pas pu être vérifié comme marque à temps. Le nom de code est resté.
+
+    Le logo réunit deux runes nordiques : Hagall (H) et Bjarkan (B). Harald Bluetooth.
+
+    La prochaine fois que tu connectes tes écouteurs, salue le roi.
+
+    Source : Bluetooth SIG, bluetooth.com (Origin of the name).
+
+    #LeSaviezVous #Bluetooth #Histoire #Tech
+
+instagram:
+  type: carrousel
+  medias: [01-accroche.png, 02-roi.png, 03-idee.png, 04-provisoire.png, 05-fin.png]
+  legende: |
+    Bluetooth porte le nom d'un roi viking 👑
+
+    Harald « Dent bleue », qui a réuni le Danemark et la Norvège. Le nom devait être provisoire… il est resté. Et le logo ? Ses initiales, en runes.
+
+    Glisse pour l'histoire complète.
+
+    Source : Bluetooth SIG (bluetooth.com).
+
+    #lesaviezvous #bluetooth #histoire #tech #developpeur #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Bluetooth porte le nom d'un roi viking. Et son logo, ce sont ses initiales en runes 🧵
+  medias: [01-accroche.png]
+  suite:
+    - |
+      Harald « Bluetooth » Gormsson, roi du Danemark, a réuni le Danemark et la Norvège vers 958. En 1996, Jim Kardach (Intel) propose son nom pour une technologie qui veut réunir ordinateurs et téléphones.
+    - |
+      Ça devait être un nom provisoire. Il est resté. Et le logo réunit deux runes : H et B. Source : bluetooth.com.

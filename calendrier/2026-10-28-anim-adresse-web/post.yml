@@ -1,0 +1,50 @@
+date: 2026-10-28 09:23
+titre: Ce qui se passe quand tu tapes une adresse web (illustration animée)
+pilier: guide-client
+sources:
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works
+  - https://developer.mozilla.org/en-US/docs/Glossary/DNS
+
+linkedin:
+  medias: [adresse-web-4x5.mp4]
+  titre_video: Ce qui se passe quand tu tapes une adresse web
+  texte: |
+    Tu tapes une adresse, tu valides, la page s'affiche. Entre les deux, 5 étapes :
+
+    1. Demander le chemin. Ton navigateur ne sait pas où se trouve « simeon013.github.io ». Les ordinateurs se repèrent avec des numéros (des adresses IP). Il demande donc à l'annuaire du web, le DNS.
+    2. L'annuaire répond. Le DNS renvoie le numéro du serveur qui garde le site.
+    3. Frapper à la porte. Le navigateur envoie sa demande à ce serveur : « La page d'accueil, s'il te plaît. »
+    4. Recevoir en morceaux. Le serveur répond en petits paquets, qui voyagent chacun de leur côté et peuvent arriver dans le désordre.
+    5. Assembler et afficher. Le navigateur les remet dans l'ordre et dessine la page. Le numéro est gardé en mémoire : la prochaine fois, il saute l'étape 1.
+
+    Et tout ça recommence pour chaque image, chaque police, chaque script de la page. C'est pour ça qu'un site léger, avec peu de fichiers, s'ouvre plus vite, surtout en 3G.
+
+    Enregistre-le pour l'expliquer à quelqu'un.
+
+    Source : MDN Web Docs (Mozilla), « How the web works ».
+
+    #CommentÇaMarche #Internet #DéveloppementWeb #Tech
+
+instagram:
+  type: reel
+  medias: [adresse-web-9x16.mp4]
+  legende: |
+    Ce qui se passe quand tu tapes une adresse web, en 5 étapes 🌐
+
+    Demander le chemin, l'annuaire répond, frapper à la porte, recevoir en morceaux, assembler et afficher.
+
+    Enregistre pour l'expliquer à quelqu'un 😉
+
+    Source : MDN Web Docs (Mozilla).
+
+    #internet #commentcamarche #tech #webdev #developpeur #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Ce qui se passe entre le moment où tu tapes une adresse web et celui où la page s'affiche, en 5 étapes 🧵
+  medias: [adresse-web-9x16.mp4]
+  suite:
+    - |
+      Ton navigateur ne connaît que des numéros. Il demande d'abord à l'annuaire du web (le DNS) le numéro du serveur, puis frappe à sa porte.
+    - |
+      Le serveur répond en petits paquets qui arrivent dans le désordre. Le navigateur les remet dans l'ordre et dessine la page. Source : MDN Web Docs.

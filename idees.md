@@ -19,7 +19,7 @@ Des histoires vraies et surprenantes : inventions inattendues, origines d'outils
 - [ ] Pourquoi le symbole @ dans les adresses e-mail (Ray Tomlinson, 1971)
 - [ ] JavaScript, créé en une dizaine de jours en 1995
 - [ ] Python ne doit pas son nom au serpent, mais aux Monty Python
-- [ ] Bluetooth : le nom d'un roi viking, et son logo, ses initiales en runes
+- [x] Bluetooth : le nom d'un roi viking, et son logo, ses initiales en runes *(30/10/2026)*
 - [ ] Le premier SMS : « Merry Christmas », en 1992
 - [ ] Le mot « robot » vient d'une pièce de théâtre tchèque de 1920
 - [ ] Le premier appareil photo numérique (Kodak, 1975) : 0,01 mégapixel et 23 secondes par photo
@@ -109,7 +109,7 @@ Un schéma dans la DA qui s'anime, étape par étape. Marche seul (reel) ou en o
 
 - [x] Comment ton téléphone lit un QR code : les 3 carrés repères, puis la lecture case par case *(19 oct. 2026)*
 - [ ] Pourquoi un site est lent : les fichiers qui voyagent un par un jusqu'au téléphone, en 3G (avant / après Layers-Tec)
-- [ ] Ce qui se passe quand tu tapes une adresse web : le nom, l'annuaire (DNS), le serveur, la page
+- [x] Ce qui se passe quand tu tapes une adresse web : le nom, l'annuaire (DNS), le serveur, la page *(28/10/2026)*
 - [ ] Pourquoi on ne garde jamais ton mot de passe en clair : le hachoir (hachage)
 - [ ] Une commande QuickEat : de la table à la cuisine, puis au serveur, en temps réel
 - [ ] Le Wi-Fi expliqué avec des vagues : pourquoi les murs et le micro-ondes le gênent
