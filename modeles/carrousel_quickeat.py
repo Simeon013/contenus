@@ -2,7 +2,7 @@
 
     python modeles/carrousel_quickeat.py
 
-Sortie dans reserve/quickeat-etude-de-cas/ : une image PNG par slide (1080 × 1350,
+Sortie dans calendrier/2026-10-30-etude-de-cas-quickeat/ : une image PNG par slide (1080 × 1350,
 format 4:5 accepté par LinkedIn et Instagram) et un PDF qui les assemble, à
 publier comme « document » sur LinkedIn.
 
@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 from content_kit import ASSETS, BLACK, FAINT, GREEN, LINE, MUTED, ROOT, SURFACE, TEXT, VIOLET, WHITE, Canvas
 
 SHOTS = ASSETS / "quickeat"
-OUT = ROOT / "reserve" / "quickeat-etude-de-cas"
+OUT = ROOT / "calendrier" / "2026-10-30-etude-de-cas-quickeat"
 W, H = 1080, 1350
 
 

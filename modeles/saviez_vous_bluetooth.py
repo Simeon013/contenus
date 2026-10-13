@@ -2,7 +2,7 @@
 
     python modeles/saviez_vous_bluetooth.py
 
-Sortie : 5 slides 1080 × 1350 et un PDF, dans calendrier/2026-10-30-saviez-vous-bluetooth/.
+Sortie : 5 slides 1080 × 1350 et un PDF, dans calendrier/2026-10-26-saviez-vous-bluetooth/.
 Faits vérifiés sur le site officiel du Bluetooth SIG (bluetooth.com, « Origin of the name ») :
 Harald « Bluetooth » Gormsson, roi danois du Xe siècle, a uni le Danemark et la Norvège
 vers 958 ; le nom proposé en 1996 par Jim Kardach (Intel) devait être provisoire ; les
@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 from content_kit import FAINT, GREEN, LINE, MUTED, ROOT, SURFACE, TEXT, VIOLET, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
 
-OUT = ROOT / "calendrier" / "2026-10-30-saviez-vous-bluetooth"
+OUT = ROOT / "calendrier" / "2026-10-26-saviez-vous-bluetooth"
 W, H = 1080, 1350
 TOTAL = 5
 
