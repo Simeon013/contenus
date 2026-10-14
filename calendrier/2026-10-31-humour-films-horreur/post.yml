@@ -1,0 +1,26 @@
+date: 2026-10-31 10:18
+titre: Halloween — les vrais films d'horreur du développeur
+pilier: humour
+
+instagram:
+  type: image
+  medias: [visuel.png]
+  legende: |
+    Les vrais films d'horreur du développeur 🎃
+
+    Mise en ligne un vendredi à 18 h. git push --force. Le délestage pendant la migration. « Ça marchait hier. » Et node_modules, qui grossit sans qu'on sache ce qu'il mange.
+
+    Partage-le à ton équipe (âmes sensibles, Ctrl+S avant).
+
+    #halloween #viededev #developpeur #humourdev #webdev #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Les vrais films d'horreur du développeur 🎃
+
+    1. Mise en ligne, vendredi, 18 h
+    2. git push --force
+    3. Délestage pendant la migration
+    4. « Ça marchait hier »
+    5. node_modules : il grossit, personne ne sait ce qu'il mange
+  medias: [visuel.png]

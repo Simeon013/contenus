@@ -1,0 +1,15 @@
+date: 2026-10-27 12:14
+titre: Threads — un lien WhatsApp cliquable (wa.me)
+pilier: outil
+sources:
+  - https://www.whatsapp.com/faq/en/general/26000030
+
+threads:
+  texte: |
+    Ton numéro WhatsApp sur ton site, c'est bien. Cliquable, c'est mieux.
+
+    wa.me/ suivi de ton numéro : un clic, et la conversation s'ouvre. Le numéro complet, au format international (229 pour le Bénin), sans le +, sans espaces ni tirets.
+
+    Bonus : ajoute ?text= et un message, il sera déjà écrit pour ton client.
+
+    C'est gratuit et c'est dans l'aide officielle de WhatsApp (« Click to Chat »).

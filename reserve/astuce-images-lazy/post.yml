@@ -1,0 +1,49 @@
+date: 2026-12-31 08:30  # en réserve : à replanifier
+titre: Charger les images seulement quand on les voit (loading="lazy")
+pilier: conseil
+sources:
+  - https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/loading
+  - https://web.dev/learn/images/performance-issues
+
+linkedin:
+  medias: [visuel.png]
+  textes_alternatifs:
+    - "Avant : une balise img simple. Après : la même balise avec loading=\"lazy\", width, height et alt."
+  texte: |
+    Par défaut, ta page charge toutes ses images d'un coup. Même celles tout en bas, que personne ne verra peut-être jamais.
+
+    Sur une connexion lente, c'est autant de données qui passent avant le reste.
+
+    La correction tient en un attribut :
+    <img src="plat-du-jour.jpg" loading="lazy" width="800" height="600" alt="Le plat du jour">
+
+    → loading="lazy" : le navigateur attend que l'image approche de l'écran pour la charger.
+    → width et height : il connaît sa taille à l'avance et lui garde sa place. Le texte ne saute plus quand l'image arrive.
+
+    Une exception : l'image en haut de la page, celle qu'on voit tout de suite. Elle, on la laisse se charger normalement, sinon elle arrive en retard.
+
+    Enregistre ce post pour ta prochaine intégration.
+
+    #DéveloppementWeb #HTML #Performance #WebDev
+
+instagram:
+  type: image
+  medias: [visuel.png]
+  legende: |
+    Tes images se chargent avant même qu'on les voie 🐢
+
+    Un attribut suffit : loading="lazy". Ajoute width et height pour que la page ne saute pas quand l'image arrive.
+    Sauf pour l'image du haut de la page : elle doit venir tout de suite.
+
+    Enregistre ce post pour ta prochaine intégration.
+
+    #webdev #html #performance #frontend #developpeur #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Une ligne pour un site plus léger en 3G : loading="lazy" sur tes images.
+
+    Le navigateur ne les charge que quand elles approchent de l'écran. Ajoute width et height pour que la page ne saute pas.
+
+    Seule exception : l'image en haut de page. Elle doit venir tout de suite.
+  medias: [visuel.png]
