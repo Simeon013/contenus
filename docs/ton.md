@@ -57,6 +57,23 @@ personne dans le jargon).
 Les projets ne sont jamais le sujet principal. Un post d'astuce peut s'appuyer sur un
 exemple tiré d'un projet, mais le sujet reste l'astuce.
 
+## L'actualité : sur quels réseaux
+
+Décidé avec Siméon le 14 octobre 2026.
+
+- **Chaque jeudi, sur Threads** : une actu courte, avec l'avis de Siméon. C'est le réseau de
+  la conversation et des news ; un texte écrit pour Threads y marche bien mieux qu'un visuel
+  repris d'ailleurs (premiers chiffres : 20 à 30 vues contre 1 à 3).
+- **« Actu forte »** quand la nouvelle compte pour les clients ou les recruteurs (une décision
+  de Google, Meta ou WhatsApp, une loi numérique, un événement tech au Bénin, une faille qui
+  touche leurs sites) : elle part **aussi sur LinkedIn le même jeudi**, en texte développé
+  (« ce que ça change pour toi »), avec au besoin un visuel simple (grand chiffre, citation).
+  Ce jour-là, LinkedIn a 4 posts dans la semaine au lieu de 3 : c'est l'exception, pas la règle.
+- **Instagram** : pas de post d'actu dans le fil (il vit de visuels intemporels) ; une
+  **story** que Siméon fait à la main, suggérée dans la proposition quand l'actu s'y prête.
+- La proposition du dimanche dit pour chaque actu candidate si elle est « courte »
+  (Threads) ou « forte » (Threads + LinkedIn), et Siméon choisit.
+
 ## Varier la forme : le catalogue
 
 Même DA (noir, vert, violet, typo titre et mono, glitch aux bons endroits), mais **pas

@@ -205,6 +205,27 @@ def posts_en_attente(deja, publies=frozenset()):
     return sortie, remplaces
 
 
+def posts_en_reserve():
+    """reserve/ : posts déjà créés, sans date ; Siméon les programme depuis l'app."""
+    sortie = []
+    dossier_reserve = ROOT / "reserve"
+    if not dossier_reserve.exists():
+        return sortie
+    for dossier in sorted(dossier_reserve.iterdir()):
+        f = dossier / "post.yml"
+        if not f.exists():
+            continue
+        donnees = yaml.safe_load(f.read_text(encoding="utf-8"))
+
+        def lire(m, d=dossier):
+            chemin = d / m
+            return chemin.read_bytes() if chemin.exists() else None
+
+        noms = [x.name for x in dossier.iterdir()]
+        sortie.append(lire_post(dossier.name, donnees, lire, noms, "reserve"))
+    return sortie
+
+
 def propositions():
     """propositions/semaine-*.yml (main) : les sujets proposés pour les semaines à venir."""
     sortie = []
@@ -268,7 +289,7 @@ def construire():
     attente, remplaces = posts_en_attente({p["nom"] for p in principaux}, {p["nom"] for p in principaux if p["etat"] == "publie"})
     principaux = [p for p in principaux if p["nom"] not in remplaces]
     tous = sorted(principaux + attente, key=lambda p: p["date"])
-    donnees = {"posts": tous, "idees": idees(), "propositions": propositions(), "genere": datetime.now(posts.FUSEAU).isoformat(),
+    donnees = {"posts": tous, "idees": idees(), "propositions": propositions(), "reserve": posts_en_reserve(), "genere": datetime.now(posts.FUSEAU).isoformat(),
                "depot": DEPOT}
     gabarit = (ROOT / "outils" / "tableau.html").read_text(encoding="utf-8")
     js = json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/")
