@@ -153,6 +153,51 @@ button.kpi { text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .graphe-colonnes .colonne:hover rect:not([fill="transparent"]), .graphe-colonnes .colonne:focus rect:not([fill="transparent"]) { filter: brightness(1.25); }
 .graphe-colonnes .colonne:focus-visible rect[fill="transparent"] { stroke: var(--vert); stroke-width: 1; }
 .barres-h { display: grid; gap: 4px; }
+.grille-stats.seule { grid-template-columns: minmax(0, 1fr); }
+.graphe-colonnes .coupure { stroke: var(--surface); stroke-width: 3; fill: none; }
+.graphe-colonnes .valeur-hors { font: 600 11px var(--mono); fill: var(--blanc); }
+.exception { border-left: 3px solid var(--ambre); }
+.exception > p { margin: 0; color: var(--gris); font-size: 13.5px; max-width: 75ch; }
+.exception > p.conseil-exception { color: var(--texte); }
+.exception-corps { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.exception-titre { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; display: grid; gap: 4px; min-width: 0; flex: 1 1 240px; color: inherit; font: inherit; }
+.exception-titre > b { font: 600 16px/1.35 var(--titre); color: var(--blanc); }
+.exception-titre:hover > b { color: var(--vert); }
+.exception-titre .m { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 12px var(--mono); color: var(--pale); }
+.exception-chiffre { display: grid; gap: 2px; }
+.exception-chiffre .gros { font: 700 30px/1 var(--titre); color: var(--blanc); font-variant-numeric: tabular-nums; }
+.exception-chiffre span:last-child { font-size: 12.5px; color: var(--gris); }
+.exception-reseaux { display: grid; gap: 4px; font: 12.5px var(--mono); color: var(--gris); }
+.exception-reseaux span { display: flex; align-items: center; gap: 6px; }
+.exception-reseaux i { width: 10px; height: 10px; border-radius: 2px; }
+.exception-reseaux span > b { color: var(--blanc); margin-left: auto; padding-left: 10px; }
+.etiquette-exception { font: 600 10px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ambre); border: 1px solid currentColor; padding: 0 4px; }
+.bloc-anneau { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; }
+.anneau { flex: none; }
+.anneau .anneau-fond { stroke: var(--surface-2); }
+.anneau .part { cursor: pointer; outline: none; transition: stroke-width .15s; }
+.anneau .part:hover, .anneau .part:focus-visible { stroke-width: 28; }
+.anneau .centre { font: 700 26px var(--titre); fill: var(--blanc); }
+.anneau .sous { font: 11px var(--mono); fill: var(--gris); }
+.legende-anneau { display: grid; gap: 4px; min-width: 190px; flex: 1 1 190px; max-width: 280px; }
+.ligne-anneau { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 6px; cursor: pointer; outline: none; }
+.ligne-anneau:hover, .ligne-anneau:focus-visible { background: var(--surface-2); }
+.ligne-anneau i { width: 10px; height: 10px; border-radius: 2px; }
+.ligne-anneau span { color: var(--texte); font-size: 13.5px; }
+.ligne-anneau b { font: 600 14px var(--mono); color: var(--blanc); }
+.ligne-anneau small { grid-column: 2 / 4; font: 11px var(--mono); color: var(--pale); }
+.graphe-courbe { display: block; }
+.graphe-courbe text.axe { font: 10.5px var(--mono); fill: var(--pale); }
+.graphe-courbe line.repere { stroke: var(--ligne); stroke-dasharray: 2 4; }
+.graphe-courbe line.base { stroke: var(--ligne-forte); }
+.graphe-courbe .aire { opacity: .12; }
+.graphe-courbe .trait { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.graphe-courbe .trait.en-cours { stroke-dasharray: 5 5; }
+.graphe-courbe .marque { stroke: var(--surface); stroke-width: 2; }
+.graphe-courbe .viseur { stroke: var(--ligne-forte); stroke-dasharray: 3 3; opacity: 0; }
+.graphe-courbe .point { cursor: pointer; outline: none; }
+.graphe-courbe .point:hover .viseur, .graphe-courbe .point:focus .viseur { opacity: 1; }
+.graphe-courbe .point:hover .marque, .graphe-courbe .point:focus .marque { r: 6; }
 .barre-h { display: grid; grid-template-columns: minmax(0, 14em) minmax(0, 1fr) 3.2em; gap: 10px; align-items: center; font-size: 13px; padding: 5px 4px; cursor: pointer; outline: none; }
 .barre-h:hover, .barre-h:focus-visible { background: var(--surface-2); }
 .barre-h .nom { color: var(--texte); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1355,7 +1400,81 @@ const INTERACTIONS = ["likes", "commentaires", "partages", "enregistrements", "r
 const somme = (st, k) => Object.values(st || {}).reduce((n, m) => n + (m[k] || 0), 0);
 const fmt = n => Math.round(n).toLocaleString("fr-FR");
 const pct = x => `${(x * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
-let statsPeriode = "tout", statsReseau = "tous";
+let statsPeriode = "tout", statsReseau = "tous", statsExceptions = false;
+
+// Un post « exceptionnel » : au moins 8 fois la médiane (et 200 vues), rare (un quart des posts au plus).
+// Il est mis à part des moyennes et des échelles, pour que le reste reste lisible.
+function exceptionnels(posts, totalDe) {
+  const v = posts.map(totalDe).filter(x => x > 0).sort((a, b) => a - b);
+  if (v.length < 4) return new Set();
+  const med = v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
+  const hors = posts.filter(p => totalDe(p) >= Math.max(200, 8 * med));
+  return hors.length && hors.length <= posts.length / 4 ? new Set(hors.map(p => p.nom)) : new Set();
+}
+const mediane = v => { const t = v.slice().sort((a, b) => a - b); return t.length ? (t.length % 2 ? t[(t.length - 1) / 2] : (t[t.length / 2 - 1] + t[t.length / 2]) / 2) : 0; };
+
+// Anneau (camembert évidé) : [{ nom, valeur, couleur }]
+function donut(parts, unite = "vues") {
+  const total = parts.reduce((n, d) => n + d.valeur, 0) || 1;
+  const T = 180, r = 66, ep = 24, C = 2 * Math.PI * r, ecart = parts.length > 1 ? 2 : 0;
+  const svg = svgEl("svg", { viewBox: `0 0 ${T} ${T}`, width: T, height: T, class: "anneau", role: "img", "aria-label": `Répartition des ${unite}` });
+  svg.append(svgEl("circle", { cx: T / 2, cy: T / 2, r, fill: "none", class: "anneau-fond", "stroke-width": ep }));
+  let deja = 0;
+  const lignes = [];
+  parts.forEach(d => {
+    const long = d.valeur / total * C;
+    const c = svgEl("circle", { cx: T / 2, cy: T / 2, r, fill: "none", stroke: d.couleur, "stroke-width": ep,
+      "stroke-dasharray": `${Math.max(0.5, long - ecart)} ${C}`, "stroke-dashoffset": -deja, transform: `rotate(-90 ${T / 2} ${T / 2})`, class: "part" });
+    deja += long;
+    const info = [[d.nom, null, d.couleur], [unite, fmt(d.valeur)], ["part", pct(d.valeur / total)]];
+    survol(c, info);
+    svg.append(c);
+    const ligne = el("div", { class: "ligne-anneau" }, el("i", { style: `background:${d.couleur}` }), el("span", { text: d.nom }),
+      el("b", { text: pct(d.valeur / total) }), el("small", { text: `${fmt(d.valeur)} ${unite}` }));
+    survol(ligne, info);
+    lignes.push(ligne);
+  });
+  const t1 = svgEl("text", { x: T / 2, y: T / 2 + 4, class: "centre", "text-anchor": "middle" }); t1.textContent = fmt(total);
+  const t2 = svgEl("text", { x: T / 2, y: T / 2 + 24, class: "sous", "text-anchor": "middle" }); t2.textContent = unite;
+  svg.append(t1, t2);
+  return el("div", { class: "bloc-anneau" }, svg, el("div", { class: "legende-anneau" }, lignes));
+}
+
+// Courbe semaine par semaine : [{ debut: Date, valeur, n }]
+function courbeSemaines(points, dispo = 320) {
+  const H = 190, bas = 26, haut = 16, g = 34, dr = 16;
+  const W = Math.max(dispo, points.length * 56 + g + dr);
+  const max = Math.max(1, ...points.map(p => p.valeur));
+  const X = i => g + (points.length === 1 ? (W - g - dr) / 2 : i * (W - g - dr) / (points.length - 1));
+  const Y = v => H - bas - v / max * (H - bas - haut);
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: "graphe-courbe", role: "img", "aria-label": "Vues par semaine de publication" });
+  for (const f of [0.5, 1]) {
+    svg.append(svgEl("line", { x1: g, x2: W - 4, y1: Y(max * f), y2: Y(max * f), class: "repere" }));
+    const t = svgEl("text", { x: g - 6, y: Y(max * f) + 4, class: "axe", "text-anchor": "end" }); t.textContent = fmt(max * f); svg.append(t);
+  }
+  svg.append(svgEl("line", { x1: g, x2: W - 4, y1: H - bas, y2: H - bas, class: "base" }));
+  const trace = points.map((p, i) => `${X(i)},${Y(p.valeur)}`).join(" L");
+  svg.append(svgEl("path", { d: `M${X(0)},${H - bas} L${trace} L${X(points.length - 1)},${H - bas} Z`, class: "aire", fill: UNE_SERIE }));
+  // la semaine en cours n'est pas finie (et ses posts sont tout jeunes) : dernier tronçon en pointillé
+  const enCours = p => p.debut.getTime() + 7 * 864e5 > Date.now();
+  const n = points.length, dernierEnCours = n > 1 && enCours(points[n - 1]);
+  const solide = dernierEnCours ? points.slice(0, -1) : points;
+  svg.append(svgEl("path", { d: `M${solide.map((p, i) => `${X(i)},${Y(p.valeur)}`).join(" L")}`, class: "trait", stroke: UNE_SERIE }));
+  if (dernierEnCours) svg.append(svgEl("path", { d: `M${X(n - 2)},${Y(points[n - 2].valeur)} L${X(n - 1)},${Y(points[n - 1].valeur)}`, class: "trait en-cours", stroke: UNE_SERIE }));
+  const pas = points.length > 1 ? (W - g - dr) / (points.length - 1) : W - g - dr;
+  points.forEach((p, i) => {
+    const grp = svgEl("g", { class: "point" });
+    grp.append(svgEl("line", { x1: X(i), x2: X(i), y1: haut, y2: H - bas, class: "viseur" }));
+    grp.append(svgEl("circle", { cx: X(i), cy: Y(p.valeur), r: 4.5, fill: UNE_SERIE, class: "marque" }));
+    grp.append(svgEl("rect", { x: X(i) - pas / 2, y: 0, width: pas, height: H - bas, fill: "transparent" }));
+    const t = svgEl("text", { x: X(i), y: H - 8, class: "axe", "text-anchor": i === 0 && points.length > 1 ? "start" : i === points.length - 1 && points.length > 1 ? "end" : "middle" });
+    t.textContent = `${p.debut.getDate()} ${MOIS[p.debut.getMonth()].slice(0, 4)}.${enCours(p) ? " (en cours)" : ""}`;
+    grp.append(t);
+    survol(grp, [[`Semaine du ${p.debut.getDate()} ${MOIS[p.debut.getMonth()]}${enCours(p) ? " · en cours" : ""}`], ["vues", fmt(p.valeur)], ["posts publiés", String(p.n)], ["par post", fmt(p.valeur / Math.max(1, p.n))]]);
+    svg.append(grp);
+  });
+  return el("div", { class: "defile-graphe" }, svg);
+}
 
 function infobulle() {
   let b = document.querySelector(".infobulle");
@@ -1399,12 +1518,13 @@ function barresH(donnees, { unite = "vues", couleur = UNE_SERIE } = {}) {
 }
 
 // Colonnes empilées par réseau, une par post, dans l'ordre de publication
-function colonnesPosts(posts, reseaux, dispo = 320) {
-  const H = 220, bas = 26, haut = 12;
+function colonnesPosts(posts, reseaux, dispo = 320, exc = new Set()) {
+  const H = 220, bas = 26, haut = 24;
   const pas = Math.max(28, Math.min(90, (dispo - 44) / Math.max(1, posts.length))), larg = Math.round(Math.min(40, pas * 0.62));
   const W = Math.max(dispo, posts.length * pas + 44);
   const total = p => reseaux.reduce((n, r) => n + (STATS.get(p.nom)?.[r]?.vues || 0), 0);
-  const max = Math.max(1, ...posts.map(total));
+  const normaux = posts.filter(p => !exc.has(p.nom));
+  const max = Math.max(1, ...(normaux.length ? normaux : posts).map(total));
   const echelle = v => v / max * (H - bas - haut);
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: "graphe-colonnes", role: "img",
     "aria-label": "Vues de chaque post, par réseau" });
@@ -1419,20 +1539,26 @@ function colonnesPosts(posts, reseaux, dispo = 320) {
     let y = H - bas;
     const g = svgEl("g", { class: "colonne" });
     const segs = reseaux.filter(r => STATS.get(p.nom)?.[r]?.vues);
+    const hors = exc.has(p.nom), plein = H - bas - haut + 8;  // hors échelle : la colonne monte jusqu'en haut
     segs.forEach((r, k) => {
-      const h = echelle(STATS.get(p.nom)[r].vues);
+      const h = hors ? STATS.get(p.nom)[r].vues / total(p) * plein : echelle(STATS.get(p.nom)[r].vues);
       const dessus = k === segs.length - 1;
       const hh = Math.max(1, h - (dessus ? 0 : 2));  // 2 px de vide entre deux segments
       g.append(svgEl("rect", { x, y: y - hh, width: larg, height: hh, rx: dessus ? 3 : 0, fill: COULEUR_RESEAU[r] }));
       y -= h;
     });
-    g.append(svgEl("rect", { x: x - 6, y: haut, width: larg + 12, height: H - bas - haut, fill: "transparent" }));
+    if (hors) {  // coupure : deux traits obliques couleur du fond, et la vraie valeur au-dessus
+      const yc = H - bas - plein * 0.55;
+      g.append(svgEl("path", { d: `M${x - 3},${yc + 4} L${x + larg + 3},${yc - 4} M${x - 3},${yc + 11} L${x + larg + 3},${yc + 3}`, class: "coupure" }));
+      const v = svgEl("text", { x: x + larg / 2, y: H - bas - plein - 5, class: "valeur-hors", "text-anchor": "middle" }); v.textContent = fmt(total(p)); g.append(v);
+    }
+    g.append(svgEl("rect", { x: x - 6, y: 0, width: larg + 12, height: H - bas, fill: "transparent" }));
     const t = svgEl("text", { x: x + larg / 2, y: H - 8, class: "axe", "text-anchor": "middle" });
     t.textContent = pas >= 44 ? `${p.d.getDate()}/${p.d.getMonth() + 1}` : String(p.d.getDate());
     g.append(t);
     svg.append(g);
     survol(g, [[court(p.titre)], ...segs.map(r => [RESEAUX[r][0], `${fmt(STATS.get(p.nom)[r].vues)} vues`, COULEUR_RESEAU[r]]),
-      ["Total", `${fmt(total(p))} vues`]]);
+      ["Total", `${fmt(total(p))} vues`], ...(exc.has(p.nom) ? [["hors échelle, coupée pour garder le reste lisible"]] : [])]);
   });
   return el("div", { class: "defile-graphe" }, svg);
 }
@@ -1509,14 +1635,19 @@ function vueStats(zone) {
     return;
   }
 
+  // le post exceptionnel est mis à part des calculs (sauf si on le demande)
+  const totalDe = p => reseaux.reduce((n, r) => n + (STATS.get(p.nom)?.[r]?.vues || 0), 0);
+  const exc = exceptionnels(mesures, totalDe);
+  const calc = statsExceptions ? mesures : mesures.filter(p => !exc.has(p.nom));
+
   // chiffres clés
-  const tot = k => mesures.reduce((n, p) => n + reseaux.reduce((m, r) => m + (STATS.get(p.nom)?.[r]?.[k] || 0), 0), 0);
+  const tot = k => calc.reduce((n, p) => n + reseaux.reduce((m, r) => m + (STATS.get(p.nom)?.[r]?.[k] || 0), 0), 0);
   const vues = tot("vues"), inter = INTERACTIONS.reduce((n, k) => n + tot(k), 0);
   const parVues = mesures.slice().sort((a, b) => reseaux.reduce((n, r) => n + (STATS.get(b.nom)?.[r]?.vues || 0), 0) - reseaux.reduce((n, r) => n + (STATS.get(a.nom)?.[r]?.vues || 0), 0));
-  const meilleur = parVues[0];
+  const meilleur = parVues.find(p => calc.includes(p));
   zone.append(el("section", { class: "kpis" },
     el("div", { class: "kpi" }, el("span", { class: "etiquette", text: "Vues" }), el("span", { class: "valeur", text: fmt(vues) }),
-      el("span", { class: "detail", text: `${fmt(vues / mesures.length)} par post en moyenne` })),
+      el("span", { class: "detail", text: `${fmt(vues / calc.length)} par post en moyenne${exc.size && !statsExceptions ? " (hors exception)" : ""}` })),
     el("div", { class: "kpi" }, el("span", { class: "etiquette", text: "Interactions" }), el("span", { class: "valeur", text: fmt(inter) }),
       el("span", { class: "detail", text: "likes, partages, commentaires…" })),
     el("div", { class: "kpi" }, el("span", { class: "etiquette", text: "Taux d'engagement" }), el("span", { class: "valeur", text: vues ? pct(inter / vues) : "–" }),
@@ -1525,26 +1656,67 @@ function vueStats(zone) {
       el("span", { class: "valeur petit", text: court(meilleur.titre) }),
       el("span", { class: "detail", text: `${fmt(reseaux.reduce((n, r) => n + (STATS.get(meilleur.nom)?.[r]?.vues || 0), 0))} vues · ${meilleur.d.getDate()} ${MOIS[meilleur.d.getMonth()].slice(0, 4)}.` }))));
 
+  // le post qui a décollé
+  for (const nom of exc) {
+    const p = mesures.find(x => x.nom === nom), st = STATS.get(nom);
+    const autres = mesures.filter(x => !exc.has(x.nom)).map(totalDe);
+    const fois = totalDe(p) / Math.max(1, mediane(autres));
+    const parts = reseaux.filter(r => st[r]?.vues).sort((a, b) => st[b].vues - st[a].vues);
+    zone.append(el("section", { class: "carte bloc-stats exception" },
+      el("header", {}, el("h2", { text: "Un post a décollé" }), el("span", { class: "legende", text: statsExceptions ? "compté dans les calculs" : "mis à part des calculs" })),
+      el("div", { class: "exception-corps" },
+        el("button", { class: "exception-titre", type: "button", onclick: () => ouvrirPost(p) }, el("b", { text: p.titre }),
+          el("span", { class: "m" }, `${p.d.getDate()} ${MOIS[p.d.getMonth()]} · `, badgeReseaux(p))),
+        el("div", { class: "exception-chiffre" }, el("span", { class: "gros", text: fmt(totalDe(p)) }), el("span", { text: `vues, ${fmt(fois)} fois plus que d'habitude` })),
+        el("div", { class: "exception-reseaux" }, parts.map(r => el("span", {}, el("i", { style: `background:${COULEUR_RESEAU[r]}` }), `${RESEAUX[r][0]} `, el("b", { text: fmt(st[r].vues) })))),
+      ),
+      el("p", { text: statsExceptions
+        ? "Il est compté dans les moyennes : elles en sont tirées vers le haut."
+        : "Il est mis à part pour que les moyennes et les graphiques reflètent ton rythme habituel. Il reste dans le tableau des posts, et sa colonne est coupée dans le graphique." }),
+      el("p", { class: "conseil-exception", text: "À creuser : qu'est-ce qui l'a fait partir (le sujet, l'accroche, un partage) ? Je proposerai dimanche un post dans la même veine, pour voir si ça se reproduit." }),
+      el("div", {}, el("button", { class: "bouton", type: "button", text: statsExceptions ? "Le remettre à part" : "L'inclure dans les calculs",
+        onclick: () => { statsExceptions = !statsExceptions; zone.replaceChildren(); vueStats(zone); } }))));
+  }
+
   // ce qu'on en tire
-  const c = constats(mesures, reseaux);
+  const c = constats(calc, reseaux);
   if (c.length) zone.append(el("section", { class: "carte bloc-stats constats-stats" }, el("header", {}, el("h2", { text: "Ce qu'on en tire" }),
     el("span", { class: "legende", text: "repris dans mes propositions du dimanche" })),
     el("div", { class: "liste-constats" }, c.map(x => el("article", { class: `constat ${x.ton}` },
       el("b", { text: x.titre }), el("p", { text: x.conseil }))))));
 
   // vues par post, par réseau
-  const chrono = mesures.slice().sort((a, b) => a.d - b.d);
+  const chrono = mesures.slice().sort((a, b) => a.d - b.d);  // toutes les colonnes, l'exceptionnelle coupée
   const legende = el("div", { class: "legende-series" }, reseaux.filter(r => mesures.some(p => STATS.get(p.nom)?.[r])).map(r =>
     el("span", {}, el("i", { style: `background:${COULEUR_RESEAU[r]}` }), RESEAUX[r][0])));
   const noteGraphe = el("p", { class: "legende", style: "margin:0", text: "Touche une colonne pour le détail. Les chiffres d'un post continuent de monter quelques jours après sa publication." });
   const carteGraphe = el("section", { class: "carte bloc-stats" }, el("header", {}, el("h2", { text: "Vues de chaque post" }), legende), noteGraphe);
   zone.append(carteGraphe);  // posé d'abord, pour mesurer la place disponible
-  carteGraphe.insertBefore(colonnesPosts(chrono, reseaux, Math.floor(carteGraphe.clientWidth - 34)), noteGraphe);
+  carteGraphe.insertBefore(colonnesPosts(chrono, reseaux, Math.floor(carteGraphe.clientWidth - 34), exc), noteGraphe);
+
+  // répartition par réseau (anneau) et semaine par semaine (courbe)
+  const partsReseaux = reseaux.map(r => ({ nom: RESEAUX[r][0], couleur: COULEUR_RESEAU[r], valeur: calc.reduce((n, p) => n + (STATS.get(p.nom)?.[r]?.vues || 0), 0) }))
+    .filter(d => d.valeur).sort((a, b) => b.valeur - a.valeur);
+  const lundi = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
+  const semaines = new Map();
+  calc.forEach(p => { const k = lundi(p.d).getTime(); const s = semaines.get(k) || { debut: new Date(k), valeur: 0, n: 0 }; s.valeur += totalDe(p); s.n++; semaines.set(k, s); });
+  const points = [...semaines.values()].sort((a, b) => a.debut - b.debut);
+  const duo = el("div", { class: "grille-stats" });
+  if (partsReseaux.length >= 2) duo.append(el("section", { class: "carte bloc-stats" }, el("header", {}, el("h2", { text: "Où se font tes vues" })),
+    el("p", { class: "legende", style: "margin:0", text: "Part de chaque réseau dans les vues" + (exc.size && !statsExceptions ? ", hors post exceptionnel." : ".") }), donut(partsReseaux)));
+  const carteCourbe = points.length >= 2 ? el("section", { class: "carte bloc-stats" }, el("header", {}, el("h2", { text: "Semaine après semaine" })),
+    el("p", { class: "legende", style: "margin:0", text: "Vues des posts publiés chaque semaine. La semaine en cours (pointillé) n'est pas finie : ses posts sont encore jeunes." })) : null;
+  if (carteCourbe) duo.append(carteCourbe);
+  if (duo.childNodes.length) {
+    if (duo.childNodes.length === 1) duo.classList.add("seule");
+    zone.append(duo);
+    if (carteCourbe) carteCourbe.append(courbeSemaines(points, Math.floor(carteCourbe.clientWidth - 34)));
+  }
 
   // comparaisons
   const moyennePar = (cle, r = reseaux) => {
     const g = new Map();
-    mesures.forEach(p => {
+    calc.forEach(p => {
       const k = cle(p); if (k == null) return;
       const v = r.reduce((n, x) => n + (STATS.get(p.nom)?.[x]?.vues || 0), 0);
       if (!g.has(k)) g.set(k, []); g.get(k).push(v);
@@ -1553,7 +1725,7 @@ function vueStats(zone) {
       detail: [] })).sort((a, b) => b.valeur - a.valeur);
   };
   const parReseau = reseaux.map(r => {
-    const l = mesures.map(p => STATS.get(p.nom)?.[r]?.vues).filter(v => v != null);
+    const l = calc.map(p => STATS.get(p.nom)?.[r]?.vues).filter(v => v != null);
     return { nom: RESEAUX[r][0], valeur: l.length ? l.reduce((a, b) => a + b, 0) / l.length : 0, couleur: COULEUR_RESEAU[r], n: l.length, detail: [] };
   }).filter(d => d.valeur);
   const parType = moyennePar(p => (PILIERS[p.pilier] || [p.pilier])[0]);
@@ -1579,7 +1751,8 @@ function vueStats(zone) {
     const i = INTERACTIONS.reduce((n, k) => n + reseaux.reduce((m, r) => m + (st[r]?.[k] || 0), 0), 0);
     const s = k => reseaux.reduce((n, r) => n + (st[r]?.[k] || 0), 0);
     return el("tr", { onclick: () => ouvrirPost(p) },
-      el("td", {}, el("span", { class: "t", text: court(p.titre) }), el("span", { class: "m" }, `${p.d.getDate()}/${p.d.getMonth() + 1} · `, badgeReseaux(p))),
+      el("td", {}, el("span", { class: "t", text: court(p.titre) }), el("span", { class: "m" }, `${p.d.getDate()}/${p.d.getMonth() + 1} · `, badgeReseaux(p),
+        exc.has(p.nom) ? el("span", { class: "etiquette-exception", text: "exceptionnel" }) : null)),
       el("td", { text: fmt(v) }), el("td", { text: fmt(s("likes")) }), el("td", { text: fmt(s("partages") + s("reposts")) }),
       el("td", { text: fmt(s("enregistrements")) }), el("td", { text: v ? pct(i / v) : "–" }));
   });
