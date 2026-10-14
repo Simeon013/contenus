@@ -60,8 +60,15 @@ def carre_doux(f, duree, cycle=0.25):
     return np.where((t * f) % 1 < cycle, 1.0, -1.0) * 0.5 + np.sin(2 * np.pi * f * t) * 0.5
 
 
-def musique(duree, tempo=84):
-    """Boucle la-mineur / fa / do / sol : nappe, arpège et basse, mixées à faible niveau."""
+# Ambiances : une par vidéo, pour qu'elles ne se ressemblent pas (docs/ton.md, « Animations »).
+AMBIANCES = ("jeu", "reseau")
+
+
+def musique(duree, tempo=84, ambiance="jeu"):
+    """Musique de fond. « jeu » : boucle la-mineur / fa / do / sol, nappe, arpège carré et basse
+    (petit jeu vidéo). « reseau » : voir musique_reseau."""
+    if ambiance == "reseau":
+        return musique_reseau(duree)
     temps = 60 / tempo
     mesure = 4 * temps
     accords = [(57, [69, 72, 76]), (53, [65, 69, 72]), (48, [64, 67, 72]), (55, [62, 67, 71])]
@@ -92,6 +99,72 @@ def musique(duree, tempo=84):
     piste[:fondu] *= np.linspace(0, 1, fondu)
     piste[-fondu:] *= np.linspace(1, 0, fondu)
     return piste
+
+
+def musique_reseau(duree, tempo=100):
+    """Ambiance « réseau » : ré mineur dorien, pulsations douces (sinus pincés en croches, avec
+    écho), nappe très lente, basse ronde sur les temps. Plus calme et plus « électronique »
+    que l'ambiance « jeu », sans onde carrée."""
+    temps = 60 / tempo
+    mesure = 4 * temps
+    accords = [(50, [62, 65, 69, 72]), (46, [62, 65, 70, 74]), (48, [64, 67, 72, 76]), (45, [61, 64, 69, 73])]
+    piste = np.zeros(int((duree + 2 * mesure) * TAUX))
+    debut, k = 0.0, 0
+    while debut < duree:
+        basse, notes = accords[(k // 2) % 4]  # chaque accord dure deux mesures : plus posé
+        i0 = int(debut * TAUX)
+        nappe = sum(np.sin(2 * np.pi * note(n - 12) * _t(mesure)) for n in notes[:3]) / 3
+        nappe *= enveloppe(len(nappe), attaque=1.2, relache=1.0) * 0.22
+        piste[i0:i0 + len(nappe)] += nappe
+        for j in range(4):  # basse : une note ronde par temps
+            b = np.sin(2 * np.pi * note(basse - 12) * _t(temps)) * enveloppe(int(temps * TAUX), 0.01, 0.4) * 0.30
+            j0 = i0 + int(j * temps * TAUX)
+            piste[j0:j0 + len(b)] += b
+        motif = [0, 2, 1, 3, 2, 1, 3, 0] if k % 2 == 0 else [3, 1, 2, 0, 1, 2, 0, 3]
+        for j, m in enumerate(motif):  # pulsations : sinus pincés, avec un écho à 3/8 de temps
+            p = np.sin(2 * np.pi * note(notes[m]) * _t(temps / 2)) * np.exp(-_t(temps / 2) * 9) * 0.13
+            j0 = i0 + int(j * temps / 2 * TAUX)
+            piste[j0:j0 + len(p)] += p
+            e0 = j0 + int(0.375 * temps * TAUX)
+            piste[e0:e0 + len(p)] += p * 0.35
+        debut += mesure
+        k += 1
+    piste = adoucir(piste[:int(duree * TAUX)], 2200)
+    fondu = int(2.0 * TAUX)
+    piste[:fondu] *= np.linspace(0, 1, fondu)
+    piste[-fondu:] *= np.linspace(1, 0, fondu)
+    return piste
+
+
+def souffle(duree=0.7, graine=0, monte=True):
+    """Passage de caméra : bruit filtré dont la brillance monte (ou descend)."""
+    rnd = np.random.default_rng(graine)
+    n = int(duree * TAUX)
+    bruit = rnd.uniform(-1, 1, n)
+    a = np.linspace(0.97, 0.80, n) if monte else np.linspace(0.80, 0.97, n)
+    sortie, y = np.empty(n), 0.0
+    for i in range(n):
+        y = (1 - a[i]) * bruit[i] + a[i] * y
+        sortie[i] = y
+    forme = np.sin(np.linspace(0, np.pi, n)) ** 1.5
+    return sortie * forme * 0.55
+
+
+def ping(n=88, duree=0.5):
+    """Petite cloche claire : un message arrive."""
+    t = _t(duree)
+    s = (np.sin(2 * np.pi * note(n) * t) + 0.4 * np.sin(2 * np.pi * note(n) * 2.01 * t)) * np.exp(-t * 7)
+    return s * enveloppe(len(t), 0.002, 0.05) * 0.22
+
+
+def touche(graine=0):
+    """Frappe de clavier, plus grave et plus « mécanique » que tic."""
+    rnd = np.random.default_rng(graine)
+    n = int(0.03 * TAUX)
+    t = np.arange(n) / TAUX
+    clic = rnd.uniform(-1, 1, n) * np.exp(-t * 400) * 0.25
+    corps = np.sin(2 * np.pi * (180 + rnd.integers(0, 60)) * t) * np.exp(-t * 120) * 0.2
+    return clic + corps
 
 
 def glitch(duree=0.16, graine=0):
