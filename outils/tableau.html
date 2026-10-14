@@ -177,6 +177,8 @@ button.kpi { text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .chiffres { color: var(--vert); }
 .chiffres-post { display: grid; gap: 6px; border-top: 1px solid var(--ligne); padding-top: 10px; }
 .chiffres-post > span { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--texte); }
+.saisie-li { display: grid; justify-items: end; gap: 4px; }
+.legende.a-saisir { color: var(--ambre); }
 .ligne-reserve { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; border-bottom: 1px solid var(--ligne); }
 .ligne-reserve .ligne-post { border-bottom: 0; }
 .reserve-liste { max-width: 860px; }
@@ -1585,12 +1587,18 @@ function vueStats(zone) {
     el("span", { class: "legende", text: "du plus vu au moins vu · touche une ligne pour ouvrir le post" })),
     el("div", { class: "tableau-defile" }, el("table", { class: "table-stats" }, el("thead", {}, el("tr", {}, tete.map(t => el("th", { text: t })))), el("tbody", {}, lignesT)))));
 
-  // LinkedIn à saisir
-  const sansLi = POSTS.filter(p => p.etat === "publie" && p.reseaux.linkedin && !STATS.get(p.nom)?.linkedin);
-  if (sansLi.length && reseaux.includes("linkedin")) zone.append(el("section", { class: "carte bloc-stats" },
-    el("header", {}, el("h2", { text: "Chiffres LinkedIn à saisir" }), el("span", { class: "legende", text: "Sous ton post LinkedIn : « Statistiques »" })),
-    el("div", { class: "liste-posts" }, sansLi.map(p => el("div", { class: "ligne-reserve" }, lignePost(p),
-      el("button", { class: "bouton", type: "button", text: "Saisir", onclick: () => saisirLinkedin(p) }))))));
+  // LinkedIn : saisis à la main, et à mettre à jour (les chiffres montent encore après quelques jours)
+  const postsLi = POSTS.filter(p => p.etat === "publie" && p.reseaux.linkedin)
+    .sort((x, y) => !!STATS.get(x.nom)?.linkedin - !!STATS.get(y.nom)?.linkedin || y.d - x.d);
+  if (postsLi.length && reseaux.includes("linkedin")) zone.append(el("section", { class: "carte bloc-stats" },
+    el("header", {}, el("h2", { text: "Chiffres LinkedIn" }), el("span", { class: "legende", text: "Sous ton post LinkedIn : « Statistiques »" })),
+    el("div", { class: "liste-posts" }, postsLi.map(p => {
+      const li = STATS.get(p.nom)?.linkedin;
+      const etat = li ? `saisis le ${new Date(li.releve + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}` : "à saisir";
+      return el("div", { class: "ligne-reserve" }, lignePost(p),
+        el("div", { class: "saisie-li" }, el("span", { class: li ? "legende" : "legende a-saisir", text: etat }),
+          el("button", { class: "bouton", type: "button", text: li ? "Modifier" : "Saisir", onclick: () => saisirLinkedin(p) })));
+    }))));
 }
 
 function blocChiffres(p) {
@@ -1599,7 +1607,7 @@ function blocChiffres(p) {
     ["vues", "likes", "commentaires", "partages", "enregistrements", "reposts"].filter(k => st[r][k] != null).map(k => `${st[r][k]} ${k}`).join(" · "),
     st[r].source === "manuel" ? " (saisi)" : ""));
   const bloc = el("div", { class: "chiffres-post" }, el("b", { text: "Chiffres" }), lignes.length ? lignes : el("span", { class: "legende", text: "Relevés chaque lundi pour Instagram et Threads." }));
-  if (p.reseaux.linkedin) bloc.append(el("button", { class: "lien", type: "button", text: "Saisir les chiffres LinkedIn", onclick: () => saisirLinkedin(p) }));
+  if (p.reseaux.linkedin) bloc.append(el("button", { class: "lien", type: "button", text: st.linkedin ? "Mettre à jour les chiffres LinkedIn" : "Saisir les chiffres LinkedIn", onclick: () => saisirLinkedin(p) }));
   return bloc;
 }
 function saisirLinkedin(p) {
@@ -1612,7 +1620,7 @@ function saisirLinkedin(p) {
     const r = await appeler(`select prive.stats_manuelles(${lit(p.nom)}, 'linkedin', ${lit(JSON.stringify(mesures))}::jsonb) as ok`);
     if (!r) return false;
     if (!STATS.has(p.nom)) STATS.set(p.nom, {});
-    STATS.get(p.nom).linkedin = { ...mesures, source: "manuel" };
+    STATS.get(p.nom).linkedin = { ...mesures, source: "manuel", releve: new Date().toLocaleDateString("en-CA") };
     toast("Chiffres enregistrés ✓");
     fermerPanneau(); rafraichir(); return true;
   }, "Tu les trouves sous ton post LinkedIn, dans « Statistiques ».");
