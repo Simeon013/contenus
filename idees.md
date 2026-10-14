@@ -32,15 +32,15 @@ Des histoires vraies et surprenantes : inventions inattendues, origines d'outils
 - [x] Un statut, c'est un mot, pas juste une couleur *(12 oct. 2026)*
 - [x] Arrête d'écrire tes types d'API à la main (openapi-typescript) *(7 oct. 2026)*
 - [x] 3 réflexes mobile : petit Android, 3G, plein soleil *(9 oct. 2026)*
-- [ ] 44 px : la taille minimum d'un bouton, et pourquoi 52 px sur une tablette de serveur
+- [x] 44 px : la taille minimum d'un bouton, et pourquoi 52 px sur une tablette de serveur *(21/10/2026)*
 - [ ] Images WebP générées au build : un site deux fois plus léger
 - [ ] Flutter : un retour sonore et une vibration pour valider une action
 - [ ] Afficher des données en temps réel sans recharger la page
 - [ ] « Le bug de la semaine » : le symptôme, la cause, le correctif, en 3 blocs
 - [ ] Site web, appli mobile ou PWA : lequel pour ton business ?
-- [ ] 5 questions à te poser avant de faire développer ton appli *(visuels d'exemple faits)*
-- [ ] Je ne sais pas si je suis dans le bon type de contenu, mais je le mets ici. 
-J'aimerais parler du fait que pour moi, l'ia est une bonne opportunité du fait que j'ai de plus en plus l'impression et le ressenti que je n'arrive pas a faire tout ce que je veux faire en seulement 24h. J'ai l'impression que 24h c'est peu pour une journée. Et donc avec l'ia, je peux relayer quelques tâches a l'ia. Il travaille en autonomie lui seul sur plusieurs sections pour diverses tâches. Et meme peut travailler pendant que je dors. *(ajoutée depuis l'app le 02/10/2026)*
+- [x] 5 questions à te poser avant de faire développer ton appli *(23/10/2026)*
+- [x] Je ne sais pas si je suis dans le bon type de contenu, mais je le mets ici. 
+J'aimerais parler du fait que pour moi, l'ia est une bonne opportunité du fait que j'ai de plus en plus l'impression et le ressenti que je n'arrive pas a faire tout ce que je veux faire en seulement 24h. J'ai l'impression que 24h c'est peu pour une journée. Et donc avec l'ia, je peux relayer quelques tâches a l'ia. Il travaille en autonomie lui seul sur plusieurs sections pour diverses tâches. Et meme peut travailler pendant que je dors. *(ajoutée depuis l'app le 02/10/2026 ; Threads du 25/10/2026)*
 
 ## 3. Actu, outils, liens
 

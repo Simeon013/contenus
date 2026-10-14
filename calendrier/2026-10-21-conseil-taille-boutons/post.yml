@@ -1,0 +1,49 @@
+date: 2026-10-21 08:17
+titre: 44 px, la taille minimum d'un bouton
+pilier: conseil
+sources:
+  - https://developer.apple.com/design/tips/
+  - https://support.google.com/accessibility/android/answer/7101858
+  - https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html
+
+linkedin:
+  medias: [visuel.png]
+  textes_alternatifs:
+    - "Deux exemples : à gauche, des boutons de 24 px, le doigt en couvre deux. À droite, des boutons de 44 px, le doigt tombe juste. En dessous, les tailles recommandées par Apple, Google et le W3C."
+  texte: |
+    Un bouton trop petit, c'est un bouton raté. Même s'il est joli.
+
+    Sur un écran, on ne clique pas avec une souris précise au pixel près. On tape avec un doigt, souvent d'une main, parfois en marchant. Et un doigt, c'est large.
+
+    Les trois grands guides disent à peu près la même chose :
+    → Apple : au moins 44 × 44 points
+    → Google (Android) : au moins 48 × 48 dp
+    → W3C (accessibilité web) : 44 × 44 pixels CSS
+
+    L'astuce : le dessin peut rester petit. Une icône de 24 px va très bien, tant que la zone qu'on peut toucher autour fait 44 px. Un peu de marge invisible, et tout le monde tombe juste du premier coup.
+
+    Et sur une tablette posée sur un comptoir, utilisée vite et debout, je prends encore plus large.
+
+    Enregistre ce post pour ta prochaine interface.
+
+    #UX #Mobile #Accessibilité #DéveloppementWeb
+
+instagram:
+  type: image
+  medias: [visuel.png]
+  legende: |
+    44 px : la taille minimum d'un bouton 👆
+
+    Le dessin peut être petit. La zone qu'on touche, non.
+    Apple dit 44 points, Google 48 dp, le W3C 44 px. Tout le monde est d'accord : un doigt, c'est large.
+
+    Enregistre ce post pour ta prochaine interface.
+
+    #ux #uxdesign #mobile #accessibilite #webdev #developpeur #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Un bouton trop petit, c'est un bouton raté. Même s'il est joli.
+
+    Apple recommande au moins 44 × 44 points, Google 48 × 48 dp, le W3C 44 × 44 px. Le dessin peut rester petit : c'est la zone qu'on touche qui compte.
+  medias: [visuel.png]
