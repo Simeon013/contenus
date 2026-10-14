@@ -3,6 +3,7 @@
     python outils/modifier.py DOSSIER texte linkedin.texte VALEUR_BASE64
     python outils/modifier.py DOSSIER date  ""             VALEUR_BASE64   # « 2026-10-12 08:05 »
     python outils/modifier.py DOSSIER retirer ""           ""
+    python outils/modifier.py NOM programmer ""            VALEUR_BASE64   # sortir reserve/NOM au calendrier
 
 Lancé par le workflow « Modifier » (déclenché par Supabase quand Siméon agit dans l'app).
 Refuse de toucher un post déjà publié. Après une modification, le post doit passer la
@@ -71,7 +72,33 @@ def verifier_date(valeur: str, donnees: dict) -> str:
     return d.strftime("%Y-%m-%d %H:%M")
 
 
+def programmer(dossier: str, valeur: str) -> str:
+    """Un post de la réserve (reserve/<dossier>) reçoit une date et entre au calendrier."""
+    source = ROOT / "reserve" / dossier
+    if not (source / "post.yml").exists():
+        raise Echec(f"post introuvable dans la réserve : {dossier}")
+    texte_avant = (source / "post.yml").read_text(encoding="utf-8")
+    donnees = yaml.safe_load(texte_avant)
+    date = verifier_date(valeur, donnees)
+    dest = ROOT / "calendrier" / f"{date[:10]}-{dossier}"
+    if dest.exists():
+        raise Echec(f"un post porte déjà ce nom : {dest.name}")
+    shutil.move(str(source), str(dest))
+    # la date remplace la première ligne (« date: … # en réserve »), le reste du fichier ne bouge pas
+    lignes = (dest / "post.yml").read_text(encoding="utf-8").splitlines(keepends=True)
+    lignes = [f"date: {date}\n" if l.startswith("date:") else l for l in lignes]
+    (dest / "post.yml").write_text("".join(lignes), encoding="utf-8")
+    erreurs = posts.verifier(posts.charger(dest))
+    if erreurs:
+        shutil.move(str(dest), str(source))
+        (source / "post.yml").write_text(texte_avant, encoding="utf-8")
+        raise Echec("le post ne passe pas la vérification : " + " ; ".join(erreurs))
+    return f"{dossier} programmé le {date} ({dest.name})"
+
+
 def modifier(dossier: str, action: str, champ: str, valeur: str) -> str:
+    if action == "programmer":
+        return programmer(dossier, valeur)
     chemin = ROOT / "calendrier" / dossier
     if not (chemin / "post.yml").exists():
         raise Echec(f"post introuvable : {dossier}")

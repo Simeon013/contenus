@@ -46,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A calendrier annules
+          git add -A calendrier annules reserve
           git diff --cached --quiet && exit 0
           git commit -m "Depuis l'app : $ACTION sur $DOSSIER"
           for essai in 1 2 3; do

@@ -130,6 +130,10 @@ a.lien-kpi.alerte .detail { color: var(--ambre); }
 .chiffres { color: var(--vert); }
 .chiffres-post { display: grid; gap: 6px; border-top: 1px solid var(--ligne); padding-top: 10px; }
 .chiffres-post > span { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--texte); }
+.ligne-reserve { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; border-bottom: 1px solid var(--ligne); }
+.ligne-reserve .ligne-post { border-bottom: 0; }
+.reserve-liste { max-width: 860px; }
+.nav a .compteur.discret { background: var(--surface-2); color: var(--gris); }
 .modifie.deplace { background: var(--violet); color: #fff; }
 .puce-actu { display: grid; gap: 2px; padding: 5px 7px; border: 1px dashed var(--ligne-forte); text-decoration: none; min-width: 0; }
 .puce-actu .h { font: 11px var(--mono); color: var(--gris); }
@@ -149,6 +153,7 @@ a.lien-kpi.alerte .detail { color: var(--ambre); }
 .etat.valide { color: var(--violet); }
 .etat.publie { color: var(--vert); }
 .etat.retard { color: var(--rouge); }
+.etat.reserve { color: var(--gris); }
 .pilier { font: 11px var(--mono); padding: 1px 7px; border: 1px solid; white-space: nowrap; }
 .reseaux { display: inline-flex; gap: 4px; }
 .sigle { font: 600 10px var(--mono); width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid var(--ligne-forte); color: var(--texte); flex: none; line-height: 1; }
@@ -505,6 +510,7 @@ function el(tag, attrs = {}, ...enfants) {
   return e;
 }
 const ICONES = {
+  reserve: '<path d="M3 7h18v13H3z"/><path d="M3 7l2-3h14l2 3M9 12h6"/>',
   propositions: '<path d="M4 6h11M4 12h11M4 18h7"/><path d="m14 17 2.5 2.5L21 15"/>',
   valider: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/>',
   demandes: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
@@ -530,6 +536,7 @@ function toast(msg) {
 }
 
 function etatDe(p) {
+  if (p.etat === "reserve") return ["reserve", "En réserve"];
   if (p.etat === "publie") return ["publie", "Publié"];
   if (p.etat === "attente") return ["attente", "À valider"];
   if (new Date(p.date).getTime() + 20 * 60000 < Date.now()) return ["retard", "En retard"];
@@ -631,6 +638,7 @@ const ATTENTE = POSTS.filter(p => p.etat === "attente");
 // Demandes envoyées depuis l'app (Supabase, chargées en direct ; celles déjà traitées viennent aussi du dépôt)
 const DEMANDES = [];
 const PROPOSITIONS = D.propositions || [];
+const RESERVE = (D.reserve || []).map(p => ({ ...p, d: benin(p.date) }));
 const DECISIONS = new Map();   // "semaine|id" → { choix, note }
 const STATS = new Map();       // dossier → { reseau → mesures }
 const tousSujets = p => [...(p.sujets || []), ...(p.actus || []), ...(p.rechange || [])];
@@ -712,7 +720,8 @@ function ouvrirPost(p, reseau) {
   noms.forEach(n => onglets.append(el("button", { type: "button", role: "tab", "data-r": n, text: RESEAUX[n][0], onclick: () => { actif = n; rendre(); } })));
   const actions = el("div", { class: "actions" });
   if (p.etat === "attente") actions.append(el("button", { class: "bouton principal-btn", type: "button", text: "Valider", onclick: () => validerBranche(p.branche) }));
-  if (p.etat !== "publie") actions.append(
+  if (p.etat === "reserve") actions.append(el("button", { class: "bouton principal-btn", type: "button", text: "Programmer", onclick: () => programmerReserve(p) }));
+  else if (p.etat !== "publie") actions.append(
     el("button", { class: "bouton", type: "button", text: "Modifier le texte", onclick: () => editerTexte(p, actif, contenu, rendre) }),
     el("button", { class: "bouton", type: "button", text: "Reprogrammer", onclick: () => reprogrammer(p) }),
     el("button", { class: "bouton", type: "button", text: "Demander à Claude", onclick: () => demander(p) }),
@@ -722,7 +731,7 @@ function ouvrirPost(p, reseau) {
       el("div", { class: "haut" }, el("div", { class: "meta" }, badgeEtat(p), badgePilier(p), badgeReseaux(p)),
         el("button", { class: "icone-btn", type: "button", "aria-label": "Fermer", onclick: fermerPanneau }, icone("fermer"))),
       el("h2", { text: court(p.titre) }),
-      el("div", { class: "meta", text: `${JOURS_L[p.d.getDay()]} ${p.d.getDate()} ${MOIS[p.d.getMonth()]} ${p.d.getFullYear()} · ${heure(p.d)} (heure du Bénin)` +
+      el("div", { class: "meta", text: p.etat === "reserve" ? "En réserve : prêt, pas encore programmé" : `${JOURS_L[p.d.getDay()]} ${p.d.getDate()} ${MOIS[p.d.getMonth()]} ${p.d.getFullYear()} · ${heure(p.d)} (heure du Bénin)` +
         (p.deplace_de ? ` · déplacé du ${JOURS_L[benin(p.deplace_de).getDay()].toLowerCase()} ${benin(p.deplace_de).getDate()}, une fois validé` : "") }),
       actions),
     onglets, contenu);
@@ -857,7 +866,7 @@ function programmerIdee(idee, categorie) {
 // ---------- vues ----------
 const VUES = {
   accueil: ["Accueil", vueAccueil], valider: ["À valider", vueAValider], propositions: ["Propositions", vuePropositions], calendrier: ["Calendrier", vueCalendrier], publications: ["Publications", vuePublications],
-  idees: ["Idées", vueIdees], demandes: ["Demandes", vueDemandes], medias: ["Médias", vueMedias], stats: ["Statistiques", vueStats], reglages: ["Réglages", vueReglages],
+  idees: ["Idées", vueIdees], demandes: ["Demandes", vueDemandes], reserve: ["Réserve", vueReserve], medias: ["Médias", vueMedias], stats: ["Statistiques", vueStats], reglages: ["Réglages", vueReglages],
 };
 
 function vueAccueil(zone) {
@@ -1147,6 +1156,48 @@ function vueAValider(zone) {
   }
 }
 
+// ---------- réserve ----------
+function vueReserve(zone) {
+  zone.append(el("div", { class: "filtres" }, el("span", { class: "legende", text: "Des posts déjà prêts (textes et visuels), mis de côté. Programme-les quand tu veux : ils ne coûtent rien à refaire. Je te les propose aussi en priorité le dimanche." })));
+  if (!RESERVE.length) {
+    zone.append(el("section", { class: "a-venir" }, el("h2", { text: "La réserve est vide" }), el("p", { text: "Un post retiré du calendrier ou mis de côté arrive ici." })));
+    return;
+  }
+  zone.append(el("div", { class: "liste-posts reserve-liste" }, RESERVE.map(p => {
+    const ligne = el("div", { class: "ligne-reserve" }, el("button", { class: "ligne-post", type: "button", onclick: () => ouvrirPost(p) }, vignette(p),
+      el("span", { style: "min-width:0" }, el("span", { class: "t", text: court(p.titre) }), el("span", { class: "m" }, badgePilier(p), badgeReseaux(p)))),
+      el("button", { class: "bouton", type: "button", text: "Programmer", onclick: () => programmerReserve(p) }));
+    return ligne;
+  })));
+}
+function programmerReserve(p) {
+  const pad = n => String(n).padStart(2, "0");
+  const demain = maintenantB(); demain.setDate(demain.getDate() + 1);
+  const jour = el("input", { type: "date", id: "reserve-date", required: true, min: `${demain.getFullYear()}-${pad(demain.getMonth() + 1)}-${pad(demain.getDate())}` });
+  const h = el("input", { type: "time", id: "reserve-heure", required: true, value: Object.keys(p.reseaux).every(r => r === "threads") ? "12:41" : "08:23" });
+  const aide = el("p", { class: "note" });
+  const maj = () => { if (!jour.value) return; const [n, a, b] = creneau(jour.value, p); aide.textContent = `Créneau ${n} ce jour-là : entre ${hm(a)} et ${hm(b)}.`; };
+  jour.addEventListener("input", maj);
+  fenetre(`Programmer « ${court(p.titre)} »`, [el("div", { class: "ligne-champs" }, el("label", {}, "Jour", jour), el("label", {}, "Heure", h)), aide], "Programmer", async () => {
+    if (!jour.value) { toast("Choisis un jour."); return false; }
+    const [n, a, b] = creneau(jour.value, p);
+    const [hh, mm] = h.value.split(":").map(Number);
+    const j = new Date(jour.value + "T12:00").getDay();
+    if ((j === 0 || j === 6) && p.reseaux.linkedin) { toast("Pas de LinkedIn le week-end : choisis un jour de semaine."); return false; }
+    if (hh * 60 + mm < a || hh * 60 + mm > b) { toast(`Hors du créneau ${n} : entre ${hm(a)} et ${hm(b)}.`); return false; }
+    const valeur = `${jour.value} ${h.value}`;
+    const ok = await lancer(`select prive.modifier(${lit(p.nom)}, 'main', 'programmer', '', ${lit(valeur)}) as requete`,
+      `Programmé ✓ le ${valeur.replace(" ", " à ")}. Il part tout seul à cette date.`);
+    if (ok) {
+      RESERVE.splice(RESERVE.indexOf(p), 1);
+      POSTS.push({ ...p, etat: "valide", date: valeur.replace(" ", "T") + ":00+01:00", d: benin(valeur.replace(" ", "T") + ":00+01:00"), nom: `${jour.value}-${p.nom}` });
+      POSTS.sort((x, y) => x.d - y.d);
+      fermerPanneau(); rafraichir();
+    }
+    return ok;
+  }, "Tu choisis la date : c'est ta validation, le post est programmé directement (vérifié avant, comme toute modification).");
+}
+
 function vueDemandes(zone) {
   zone.append(el("div", { class: "filtres" }, el("span", { class: "legende", text: "Ce que tu m'as demandé depuis l'app. Je le traite au prochain passage, au plus tard le dimanche." })));
   if (!DEMANDES.length) {
@@ -1320,7 +1371,7 @@ function menu() {
   nav.append(el("span", { class: "groupe", text: "Piloter" }), lien("accueil"),
     lien("valider", ATTENTE.length ? el("span", { class: "compteur", text: String(ATTENTE.length) }) : null),
     lien("propositions", aChoisir() ? el("span", { class: "compteur", text: String(aChoisir()) }) : null), lien("calendrier"),
-    lien("publications"), el("span", { class: "groupe", text: "Créer" }), lien("idees"), lien("demandes", DEMANDES.some(d => d.statut === "a_faire" || d.statut === "transmise") ? el("span", { class: "compteur", text: String(DEMANDES.filter(d => d.statut === "a_faire" || d.statut === "transmise").length) }) : null), lien("medias"),
+    lien("publications"), el("span", { class: "groupe", text: "Créer" }), lien("idees"), lien("reserve", RESERVE.length ? el("span", { class: "compteur discret", text: String(RESERVE.length) }) : null), lien("demandes", DEMANDES.some(d => d.statut === "a_faire" || d.statut === "transmise") ? el("span", { class: "compteur", text: String(DEMANDES.filter(d => d.statut === "a_faire" || d.statut === "transmise").length) }) : null), lien("medias"),
     el("span", { class: "groupe", text: "Suivre" }), lien("stats"), lien("reglages"));
 }
 function navBas() {
@@ -1336,7 +1387,7 @@ function navBas() {
 function afficher() {
   const cle = VUES[location.hash.slice(1)] ? location.hash.slice(1) : "accueil";
   document.getElementById("titre-vue").textContent = VUES[cle][0];
-  const plus = ["valider", "propositions", "demandes", "medias", "stats", "reglages"].includes(cle);
+  const plus = ["valider", "propositions", "reserve", "demandes", "medias", "stats", "reglages"].includes(cle);
   document.querySelectorAll(".nav a, .nav-bas [data-vue]").forEach(a =>
     (a.dataset.vue === cle || (plus && a.dataset.vue === "plus")) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const zone = document.getElementById("vue");

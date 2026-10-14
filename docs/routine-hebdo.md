@@ -37,7 +37,12 @@ candidats pour le **jeudi qui vient** (créneau Threads), écrits le mercredi un
 2. Lire les **statistiques** (table `app.stats` dans Supabase, voir « Résultats » plus bas)
    et en tirer 2 ou 3 constats concrets, qui orientent la proposition.
 3. Faire la **veille** (plus bas) : 1 ou 2 sujets d'actu pour le jeudi qui vient.
-4. Écrire `propositions/semaine-AAAA-MM-JJ.yml` (date du lundi de la semaine proposée),
+4. **La réserve d'abord** : les posts de `reserve/` sont déjà créés (textes et visuels).
+   Les proposer en premier quand ils vont dans le mélange de la semaine, avec
+   `reserve: <nom du dossier>` dans le sujet : s'ils sont acceptés, on ne crée rien, on les
+   programme seulement (`python outils/modifier.py <nom> programmer "" <date en base64>`,
+   ou depuis l'app). Siméon peut aussi les programmer lui-même depuis l'écran « Réserve ».
+5. Écrire `propositions/semaine-AAAA-MM-JJ.yml` (date du lundi de la semaine proposée),
    au format :
 
    ```yaml
@@ -55,6 +60,8 @@ candidats pour le **jeudi qui vient** (créneau Threads), écrits le mercredi un
        synopsis: |        # seulement pour une vidéo : étapes et style d'animation
          …
        sources: [https://…]
+       reserve: threads-formulaire-contact   # seulement pour un post déjà prêt en réserve
+       force: courte      # pour une actu : courte (Threads) ou forte (Threads + LinkedIn)
    rechange:              # 2 sujets de secours, même format, sans date
      - id: r1
        …
@@ -67,7 +74,7 @@ candidats pour le **jeudi qui vient** (créneau Threads), écrits le mercredi un
    Mélange de la semaine : **3 conseils au plus**, au moins **une actu** (le jeudi), un
    « saviez-vous », un post léger le samedi ; jamais deux fois de suite la même mise en page
    ni le même style d'animation (voir le catalogue dans `docs/ton.md`).
-5. Pousser ce seul fichier sur `main` (commit « Propositions de la semaine du JJ/MM »),
+6. Pousser ce seul fichier sur `main` (commit « Propositions de la semaine du JJ/MM »),
    régénérer et republier le tableau de bord (étape « Tableau de bord » plus bas), puis
    prévenir Siméon en une phrase : les propositions l'attendent dans l'app.
 
@@ -81,7 +88,10 @@ semaine, id du sujet, `accepte` / `refuse` / `remplace`, et sa note ou son idée
 1. Lire les décisions de la semaine proposée et des actus du lendemain :
    `select * from app.decisions where semaine = 'AAAA-MM-JJ'`. Aucune décision ? Ne rien
    créer, rappeler simplement à Siméon que ses propositions l'attendent.
-2. Créer **seulement** les sujets acceptés, et les remplacements (l'idée de Siméon prend la
+2. Un sujet accepté qui vient de la réserve (`reserve:`) n'est pas recréé : le programmer
+   à sa date avec `outils/modifier.py <nom> programmer`. Une actu « forte » acceptée part
+   sur Threads et LinkedIn le jeudi (voir « L'actualité » dans `docs/ton.md`).
+   Créer **seulement** les sujets acceptés, et les remplacements (l'idée de Siméon prend la
    place du sujet, sur le même créneau) ; un sujet de rechange accepté va sur le créneau
    qu'il indique, ou sur un créneau refusé.
 3. **Produire** chaque sujet accepté dans `calendrier/AAAA-MM-JJ-sujet/` :
