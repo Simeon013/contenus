@@ -121,12 +121,59 @@ a.lien-kpi.alerte .detail { color: var(--ambre); }
 .boutons-sujet { display: flex; flex-wrap: wrap; gap: 8px; }
 .decision { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .decision .lien, .chiffres-post .lien { background: none; border: 0; padding: 0; color: var(--vert); font: 12px var(--mono); cursor: pointer; }
-.grille-stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 14px; margin-top: 14px; align-items: start; }
-.barres { display: grid; gap: 10px; }
-.barre-stat { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13px; }
-.barre-stat .piste { height: 10px; background: var(--surface-2); }
-.barre-stat .piste i { display: block; height: 100%; }
-.barre-stat b { font: 600 13px var(--mono); color: var(--blanc); }
+.grille-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.filtres-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.filtres-stats .legende { margin-left: auto; }
+button.kpi { text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.kpi-lien:hover { border-color: var(--vert); background: var(--surface-2); }
+.kpi-lien .detail { color: var(--vert); }
+.kpi .valeur.petit { font-size: 17px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kpi .valeur.vert { color: var(--vert); }
+.constats-stats { border-left: 3px solid var(--violet); }
+.liste-constats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+.constat { background: var(--surface-2); border: 1px solid var(--ligne); border-top: 3px solid var(--ligne-forte); padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+.constat b { color: var(--blanc); font: 600 14px/1.4 var(--sans); }
+.constat p { margin: 0; color: var(--gris); font-size: 13.5px; }
+.constat::before { font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.constat.fort { border-top-color: var(--vert); }
+.constat.fort::before { content: "▲ ce qui marche"; color: var(--vert); }
+.constat.info { border-top-color: var(--violet); }
+.constat.info::before { content: "● à savoir"; color: var(--violet); }
+.constat.action { border-top-color: var(--ambre); }
+.constat.action::before { content: "→ à faire"; color: var(--ambre); }
+.legende-series { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 12px var(--mono); color: var(--gris); }
+.legende-series span { display: inline-flex; align-items: center; gap: 6px; }
+.legende-series i, .ib-ligne i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.defile-graphe { overflow-x: auto; width: 0; min-width: 100%; padding-bottom: 4px; }
+.graphe-colonnes { display: block; }
+.graphe-colonnes text.axe { font: 10.5px var(--mono); fill: var(--pale); }
+.graphe-colonnes line.repere { stroke: var(--ligne); stroke-dasharray: 2 4; }
+.graphe-colonnes line.base { stroke: var(--ligne-forte); }
+.graphe-colonnes .colonne { cursor: pointer; outline: none; }
+.graphe-colonnes .colonne:hover rect:not([fill="transparent"]), .graphe-colonnes .colonne:focus rect:not([fill="transparent"]) { filter: brightness(1.25); }
+.graphe-colonnes .colonne:focus-visible rect[fill="transparent"] { stroke: var(--vert); stroke-width: 1; }
+.barres-h { display: grid; gap: 4px; }
+.barre-h { display: grid; grid-template-columns: minmax(0, 14em) minmax(0, 1fr) 3.2em; gap: 10px; align-items: center; font-size: 13px; padding: 5px 4px; cursor: pointer; outline: none; }
+.barre-h:hover, .barre-h:focus-visible { background: var(--surface-2); }
+.barre-h .nom { color: var(--texte); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barre-h .nom small { color: var(--pale); font: 11px var(--mono); }
+.barre-h .nom small::before { content: " · "; }
+.barre-h .piste { height: 10px; background: var(--fond); display: block; }
+.barre-h .piste i { display: block; height: 100%; border-radius: 0 3px 3px 0; }
+.barre-h b { font: 600 13px var(--mono); color: var(--blanc); text-align: right; font-variant-numeric: tabular-nums; }
+.infobulle { position: absolute; z-index: 60; display: none; background: var(--panneau); border: 1px solid var(--ligne-forte); padding: 8px 10px; min-width: 150px; max-width: 260px; box-shadow: 0 6px 20px #000a; pointer-events: none; }
+.ib-ligne { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--gris); }
+.ib-ligne:first-child { color: var(--blanc); font-weight: 600; margin-bottom: 2px; }
+.ib-ligne b { margin-left: auto; padding-left: 10px; font: 600 12.5px var(--mono); color: var(--blanc); white-space: nowrap; }
+.tableau-defile { overflow-x: auto; width: 0; min-width: 100%; }
+.table-stats { width: 100%; min-width: 0; border-collapse: collapse; font-size: 13px; }
+.table-stats th { font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--gris); text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--ligne-forte); white-space: nowrap; }
+.table-stats td { padding: 9px 10px; border-bottom: 1px solid var(--ligne); text-align: right; font: 13px var(--mono); color: var(--blanc); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table-stats th:first-child, .table-stats td:first-child { text-align: left; white-space: normal; min-width: 170px; width: 100%; }
+.table-stats tbody tr { cursor: pointer; }
+.table-stats tbody tr:hover { background: var(--surface-2); }
+.table-stats .t { display: block; font: 500 13.5px var(--sans); color: var(--texte); }
+.table-stats .m { display: flex; align-items: center; gap: 6px; font: 11.5px var(--mono); color: var(--pale); margin-top: 3px; }
 .chiffres { color: var(--vert); }
 .chiffres-post { display: grid; gap: 6px; border-top: 1px solid var(--ligne); padding-top: 10px; }
 .chiffres-post > span { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--texte); }
@@ -437,7 +484,16 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
   .entete-valider > .bouton, .carte.lot > .bouton { width: 100%; justify-content: center; min-height: 46px; }
   .boutons-sujet .bouton { flex: 1 1 calc(50% - 8px); justify-content: center; min-height: 44px; white-space: normal; text-align: center; }
   .grille-stats { grid-template-columns: minmax(0, 1fr); }
-  .barre-stat { grid-template-columns: minmax(0, 7em) minmax(0, 1fr) auto; }
+  .barre-h { grid-template-columns: minmax(0, 10em) minmax(0, 1fr) 2.6em; gap: 8px; }
+  .barre-h .nom small { display: block; }
+  .barre-h .nom small::before { content: none; }
+  .table-stats th:nth-child(3), .table-stats td:nth-child(3), .table-stats th:nth-child(5), .table-stats td:nth-child(5) { display: none; }
+  .table-stats th, .table-stats td { padding: 9px 6px; }
+  .table-stats th:first-child, .table-stats td:first-child { min-width: 0; width: auto; }
+  .bloc-stats > header { flex-wrap: wrap; }
+  .filtres-stats .groupe-btn { width: 100%; }
+  .filtres-stats .groupe-btn button { flex: 1 1 0; padding: 9px 4px; min-height: 40px; }
+  .filtres-stats .legende { margin-left: 0; }
   .modale { place-items: end stretch; padding: 0; }
   .modale form { width: 100%; max-height: 92dvh; padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); border-left: 0; border-right: 0; border-bottom: 0; }
   .modale input, .modale select, .modale textarea, .champ-texte textarea { font-size: 16px; }
@@ -1289,37 +1345,254 @@ function vuePropositions(zone) {
 }
 
 // ---------- statistiques ----------
-const MESURE = { vues: "vues", likes: "likes", commentaires: "commentaires", partages: "partages", enregistrements: "enregistrements", reposts: "reposts" };
+// ---------- statistiques : tableau de bord ----------
+// Une couleur par réseau, vérifiée (contraste et daltonisme) sur le fond sombre de l'app.
+const COULEUR_RESEAU = { instagram: "#9073e0", threads: "#14a874", linkedin: "#c4801e" };
+const UNE_SERIE = "#3aa8d8";  // une seule série : ni la couleur d'un réseau, ni le vert des boutons
+const INTERACTIONS = ["likes", "commentaires", "partages", "enregistrements", "reposts"];
 const somme = (st, k) => Object.values(st || {}).reduce((n, m) => n + (m[k] || 0), 0);
+const fmt = n => Math.round(n).toLocaleString("fr-FR");
+const pct = x => `${(x * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
+let statsPeriode = "tout", statsReseau = "tous";
+
+function infobulle() {
+  let b = document.querySelector(".infobulle");
+  if (!b) {
+    b = el("div", { class: "infobulle", role: "tooltip" }); document.body.append(b);
+    const cacher = () => { b.style.display = "none"; };
+    document.addEventListener("click", cacher);
+  }
+  return b;
+}
+function survol(cible, lignes) {
+  const montrer = e => {
+    const b = infobulle();
+    b.replaceChildren(...lignes.map(([t, v, c]) => el("div", { class: "ib-ligne" },
+      c ? el("i", { style: `background:${c}` }) : null, el("span", { text: t }), v != null ? el("b", { text: v }) : null)));
+    const r = cible.getBoundingClientRect();
+    b.style.display = "block";
+    const x = Math.min(window.innerWidth - b.offsetWidth - 8, Math.max(8, r.left + r.width / 2 - b.offsetWidth / 2));
+    const y = r.top - b.offsetHeight - 8 < 8 ? r.bottom + 8 : r.top - b.offsetHeight - 8;
+    b.style.left = `${x}px`; b.style.top = `${y + window.scrollY}px`;
+  };
+  const cacher = () => { const b = document.querySelector(".infobulle"); if (b) b.style.display = "none"; };
+  cible.addEventListener("mouseenter", montrer); cible.addEventListener("mouseleave", cacher);
+  cible.addEventListener("focus", montrer); cible.addEventListener("blur", cacher);
+  cible.addEventListener("click", e => { e.stopPropagation(); montrer(e); });
+  cible.setAttribute("tabindex", "0");
+}
+const NS = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs = {}) { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; }
+
+// Barres horizontales : [{ nom, valeur, couleur?, detail? }]
+function barresH(donnees, { unite = "vues", couleur = UNE_SERIE } = {}) {
+  const max = Math.max(1, ...donnees.map(d => d.valeur));
+  return el("div", { class: "barres-h" }, donnees.map(d => {
+    const piste = el("span", { class: "piste" }, el("i", { style: `width:${Math.max(2, d.valeur / max * 100)}%;background:${d.couleur || couleur}` }));
+    const nom = el("span", { class: "nom" }, d.nom, d.n ? el("small", { text: `${d.n} post${d.n > 1 ? "s" : ""}` }) : null);
+    const ligne = el("div", { class: "barre-h" }, nom, piste, el("b", { text: fmt(d.valeur) }));
+    survol(ligne, [[d.nom, null, d.couleur || couleur], [`${unite} en moyenne`, fmt(d.valeur)], ...(d.detail || [])]);
+    return ligne;
+  }));
+}
+
+// Colonnes empilées par réseau, une par post, dans l'ordre de publication
+function colonnesPosts(posts, reseaux, dispo = 320) {
+  const H = 220, bas = 26, haut = 12;
+  const pas = Math.max(28, Math.min(90, (dispo - 44) / Math.max(1, posts.length))), larg = Math.round(Math.min(40, pas * 0.62));
+  const W = Math.max(dispo, posts.length * pas + 44);
+  const total = p => reseaux.reduce((n, r) => n + (STATS.get(p.nom)?.[r]?.vues || 0), 0);
+  const max = Math.max(1, ...posts.map(total));
+  const echelle = v => v / max * (H - bas - haut);
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: "graphe-colonnes", role: "img",
+    "aria-label": "Vues de chaque post, par réseau" });
+  for (const f of [0.5, 1]) {  // deux repères discrets
+    const y = H - bas - echelle(max * f);
+    svg.append(svgEl("line", { x1: 30, x2: W, y1: y, y2: y, class: "repere" }));
+    const t = svgEl("text", { x: 26, y: y + 4, class: "axe", "text-anchor": "end" }); t.textContent = fmt(max * f); svg.append(t);
+  }
+  svg.append(svgEl("line", { x1: 30, x2: W, y1: H - bas, y2: H - bas, class: "base" }));
+  posts.forEach((p, i) => {
+    const x = 40 + i * pas + (pas - larg) / 2;
+    let y = H - bas;
+    const g = svgEl("g", { class: "colonne" });
+    const segs = reseaux.filter(r => STATS.get(p.nom)?.[r]?.vues);
+    segs.forEach((r, k) => {
+      const h = echelle(STATS.get(p.nom)[r].vues);
+      const dessus = k === segs.length - 1;
+      const hh = Math.max(1, h - (dessus ? 0 : 2));  // 2 px de vide entre deux segments
+      g.append(svgEl("rect", { x, y: y - hh, width: larg, height: hh, rx: dessus ? 3 : 0, fill: COULEUR_RESEAU[r] }));
+      y -= h;
+    });
+    g.append(svgEl("rect", { x: x - 6, y: haut, width: larg + 12, height: H - bas - haut, fill: "transparent" }));
+    const t = svgEl("text", { x: x + larg / 2, y: H - 8, class: "axe", "text-anchor": "middle" });
+    t.textContent = pas >= 44 ? `${p.d.getDate()}/${p.d.getMonth() + 1}` : String(p.d.getDate());
+    g.append(t);
+    svg.append(g);
+    survol(g, [[court(p.titre)], ...segs.map(r => [RESEAUX[r][0], `${fmt(STATS.get(p.nom)[r].vues)} vues`, COULEUR_RESEAU[r]]),
+      ["Total", `${fmt(total(p))} vues`]]);
+  });
+  return el("div", { class: "defile-graphe" }, svg);
+}
+
+// Les constats, calculés : seulement quand l'écart est net et qu'il y a assez de posts.
+function constats(posts, reseaux) {
+  const out = [];
+  const moyenne = liste => liste.length ? liste.reduce((a, b) => a + b, 0) / liste.length : 0;
+  const vuesDe = (p, r) => STATS.get(p.nom)?.[r]?.vues;
+  const comparer = (groupes, unite) => {
+    const ok = Object.entries(groupes).filter(([, l]) => l.length >= 2).map(([k, l]) => [k, moyenne(l), l.length]).sort((a, b) => b[1] - a[1]);
+    return ok.length >= 2 && ok[0][1] >= 1.5 * Math.max(1, ok.at(-1)[1]) ? ok : null;
+  };
+  // Threads : texte écrit pour lui ou visuel repris
+  if (reseaux.includes("threads")) {
+    const g = { "texte seul": [], "avec visuel": [] };
+    posts.forEach(p => { const v = vuesDe(p, "threads"); if (v != null) g[p.reseaux.threads?.medias?.length ? "avec visuel" : "texte seul"].push(v); });
+    const c = comparer(g);
+    if (c) out.push({ ton: "fort", titre: `Threads : les posts « ${c[0][0]} » font ${fmt(c[0][1])} vues en moyenne, contre ${fmt(c.at(-1)[1])}`,
+      conseil: c[0][0] === "texte seul" ? "Écrire de vrais textes pour Threads, plutôt que d'y reprendre le visuel des autres réseaux." : "Les visuels passent bien sur Threads : continuer à en mettre." });
+  }
+  // Instagram : quel format
+  if (reseaux.includes("instagram")) {
+    const g = {};
+    posts.forEach(p => { const v = vuesDe(p, "instagram"); if (v != null) (g[p.reseaux.instagram?.forme || "image"] ||= []).push(v); });
+    const ok = comparer(g);
+    if (ok)
+      out.push({ ton: "fort", titre: `Instagram : les ${ok[0][0]}s font le plus de vues (${fmt(ok[0][1])} en moyenne, ${ok[0][2]} post${ok[0][2] > 1 ? "s" : ""})`,
+        conseil: ok[0][0] === "reel" ? "Plus de vidéos courtes : une par semaine au moins." : `Garder le format « ${ok[0][0]} » en priorité.` });
+  }
+  // type de contenu
+  const parType = {};
+  posts.forEach(p => { const v = reseaux.reduce((n, r) => n + (vuesDe(p, r) || 0), 0); if (v) (parType[p.pilier] ||= []).push(v); });
+  const t = comparer(parType);
+  if (t) out.push({ ton: "fort", titre: `Les « ${(PILIERS[t[0][0]] || [t[0][0]])[0]} » attirent le plus : ${fmt(t[0][1])} vues par post, contre ${fmt(t.at(-1)[1])} pour les « ${(PILIERS[t.at(-1)[0]] || [t.at(-1)[0]])[0]} »`,
+    conseil: "En proposer un de plus par semaine, et garder l'autre type pour les jours creux." });
+  // engagement
+  const vues = posts.reduce((n, p) => n + reseaux.reduce((m, r) => m + (vuesDe(p, r) || 0), 0), 0);
+  const com = posts.reduce((n, p) => n + reseaux.reduce((m, r) => m + (STATS.get(p.nom)?.[r]?.commentaires || 0), 0), 0);
+  const enr = posts.reduce((n, p) => n + reseaux.reduce((m, r) => m + (STATS.get(p.nom)?.[r]?.enregistrements || 0), 0), 0);
+  if (vues && !com) out.push({ ton: "info", titre: "Pas encore de commentaire du public",
+    conseil: "Normal avec une petite audience : on garde des posts qui se suffisent à eux-mêmes, et on lance les énigmes mi-novembre (la réponse est donnée de toute façon)." });
+  if (enr) out.push({ ton: "info", titre: `${fmt(enr)} enregistrement${enr > 1 ? "s" : ""} : des gens gardent tes posts pour plus tard`,
+    conseil: "C'est le signe d'un contenu utile : les carrousels pratiques et les « à garder » valent la peine." });
+  // LinkedIn
+  const sansLi = POSTS.filter(p => p.etat === "publie" && p.reseaux.linkedin && !STATS.get(p.nom)?.linkedin);
+  if (sansLi.length) out.push({ ton: "action", titre: `${sansLi.length} post${sansLi.length > 1 ? "s" : ""} LinkedIn sans chiffres`,
+    conseil: "LinkedIn ne donne pas ses chiffres à l'app : saisis-les plus bas (deux minutes), sinon ton réseau le plus important reste invisible ici." });
+  if (posts.length < 8) out.push({ ton: "info", titre: `Encore peu de recul : ${posts.length} posts mesurés`,
+    conseil: "Les écarts peuvent venir du hasard. On confirme sur 4 semaines avant de changer le rythme." });
+  return out;
+}
+
 function vueStats(zone) {
-  const publies = POSTS.filter(p => p.etat === "publie");
-  const avecChiffres = publies.filter(p => STATS.has(p.nom));
-  if (!avecChiffres.length) {
-    zone.append(el("section", { class: "a-venir" }, el("h2", { text: "Les premiers chiffres arrivent lundi" }),
-      el("p", { text: "Chaque lundi matin, je relève les chiffres de chaque post publié sur Instagram et Threads (vues, likes, commentaires, partages, enregistrements). LinkedIn ne les donne pas pour un profil personnel : ouvre un post publié et touche « Saisir les chiffres LinkedIn ». Ces chiffres servent à mes propositions du dimanche." })));
+  const reseaux = statsReseau === "tous" ? Object.keys(RESEAUX) : [statsReseau];
+  const depuis = statsPeriode === "tout" ? 0 : Date.now() - (statsPeriode === "4s" ? 28 : 7) * 864e5;
+  const publies = POSTS.filter(p => p.etat === "publie" && new Date(p.date).getTime() >= depuis);
+  const mesures = publies.filter(p => reseaux.some(r => STATS.get(p.nom)?.[r]));
+  const releve = [...STATS.values()].flatMap(o => Object.values(o)).map(m => m.releve).filter(Boolean).sort().at(-1);
+
+  // filtres : une seule rangée
+  const bouton = (val, texte, courant, changer) => el("button", { type: "button", "aria-pressed": String(val === courant), text: texte,
+    onclick: () => { changer(val); zone.replaceChildren(); vueStats(zone); } });
+  zone.append(el("div", { class: "filtres-stats" },
+    el("div", { class: "groupe-btn", role: "group", "aria-label": "Période" },
+      [["tout", "Depuis le début"], ["4s", "4 semaines"], ["7j", "7 jours"]].map(([v, t]) => bouton(v, t, statsPeriode, x => { statsPeriode = x; }))),
+    el("div", { class: "groupe-btn", role: "group", "aria-label": "Réseau" },
+      [["tous", "Tous"], ["instagram", "Instagram"], ["threads", "Threads"], ["linkedin", "LinkedIn"]].map(([v, t]) => bouton(v, t, statsReseau, x => { statsReseau = x; }))),
+    el("span", { class: "legende", text: releve ? `Dernier relevé : ${new Date(releve + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} · chaque lundi` : "" })));
+
+  if (!mesures.length) {
+    zone.append(el("section", { class: "a-venir" }, el("h2", { text: "Pas encore de chiffres sur cette sélection" }),
+      el("p", { text: "Les chiffres d'Instagram et de Threads sont relevés chaque lundi matin. LinkedIn ne les donne pas pour un profil personnel : ouvre un post publié et touche « Saisir les chiffres LinkedIn »." })));
     return;
   }
-  const total = k => avecChiffres.reduce((n, p) => n + somme(STATS.get(p.nom), k), 0);
-  zone.append(el("section", { class: "kpis" }, [["Vues", "vues"], ["Likes", "likes"], ["Partages", "partages"], ["Enregistrements", "enregistrements"]].map(([t, k]) =>
-    el("div", { class: "kpi" }, el("span", { class: "etiquette", text: t }), el("span", { class: "valeur", text: total(k).toLocaleString("fr-FR") }),
-      el("span", { class: "detail", text: `sur ${avecChiffres.length} posts` })))));
-  // par type de contenu : vues moyennes
-  const parType = new Map();
-  avecChiffres.forEach(p => { const v = somme(STATS.get(p.nom), "vues"); const t = parType.get(p.pilier) || [0, 0]; parType.set(p.pilier, [t[0] + v, t[1] + 1]); });
-  const lignesType = [...parType].map(([k, [v, n]]) => [k, Math.round(v / n), n]).sort((a, b) => b[1] - a[1]);
-  const max = Math.max(1, ...lignesType.map(l => l[1]));
+
+  // chiffres clés
+  const tot = k => mesures.reduce((n, p) => n + reseaux.reduce((m, r) => m + (STATS.get(p.nom)?.[r]?.[k] || 0), 0), 0);
+  const vues = tot("vues"), inter = INTERACTIONS.reduce((n, k) => n + tot(k), 0);
+  const parVues = mesures.slice().sort((a, b) => reseaux.reduce((n, r) => n + (STATS.get(b.nom)?.[r]?.vues || 0), 0) - reseaux.reduce((n, r) => n + (STATS.get(a.nom)?.[r]?.vues || 0), 0));
+  const meilleur = parVues[0];
+  zone.append(el("section", { class: "kpis" },
+    el("div", { class: "kpi" }, el("span", { class: "etiquette", text: "Vues" }), el("span", { class: "valeur", text: fmt(vues) }),
+      el("span", { class: "detail", text: `${fmt(vues / mesures.length)} par post en moyenne` })),
+    el("div", { class: "kpi" }, el("span", { class: "etiquette", text: "Interactions" }), el("span", { class: "valeur", text: fmt(inter) }),
+      el("span", { class: "detail", text: "likes, partages, commentaires…" })),
+    el("div", { class: "kpi" }, el("span", { class: "etiquette", text: "Taux d'engagement" }), el("span", { class: "valeur", text: vues ? pct(inter / vues) : "–" }),
+      el("span", { class: "detail", text: "pour 100 vues" })),
+    el("button", { class: "kpi kpi-lien", type: "button", onclick: () => ouvrirPost(meilleur) }, el("span", { class: "etiquette", text: "Post le plus vu" }),
+      el("span", { class: "valeur petit", text: court(meilleur.titre) }),
+      el("span", { class: "detail", text: `${fmt(reseaux.reduce((n, r) => n + (STATS.get(meilleur.nom)?.[r]?.vues || 0), 0))} vues · ${meilleur.d.getDate()} ${MOIS[meilleur.d.getMonth()].slice(0, 4)}.` }))));
+
+  // ce qu'on en tire
+  const c = constats(mesures, reseaux);
+  if (c.length) zone.append(el("section", { class: "carte bloc-stats constats-stats" }, el("header", {}, el("h2", { text: "Ce qu'on en tire" }),
+    el("span", { class: "legende", text: "repris dans mes propositions du dimanche" })),
+    el("div", { class: "liste-constats" }, c.map(x => el("article", { class: `constat ${x.ton}` },
+      el("b", { text: x.titre }), el("p", { text: x.conseil }))))));
+
+  // vues par post, par réseau
+  const chrono = mesures.slice().sort((a, b) => a.d - b.d);
+  const legende = el("div", { class: "legende-series" }, reseaux.filter(r => mesures.some(p => STATS.get(p.nom)?.[r])).map(r =>
+    el("span", {}, el("i", { style: `background:${COULEUR_RESEAU[r]}` }), RESEAUX[r][0])));
+  const noteGraphe = el("p", { class: "legende", style: "margin:0", text: "Touche une colonne pour le détail. Les chiffres d'un post continuent de monter quelques jours après sa publication." });
+  const carteGraphe = el("section", { class: "carte bloc-stats" }, el("header", {}, el("h2", { text: "Vues de chaque post" }), legende), noteGraphe);
+  zone.append(carteGraphe);  // posé d'abord, pour mesurer la place disponible
+  carteGraphe.insertBefore(colonnesPosts(chrono, reseaux, Math.floor(carteGraphe.clientWidth - 34)), noteGraphe);
+
+  // comparaisons
+  const moyennePar = (cle, r = reseaux) => {
+    const g = new Map();
+    mesures.forEach(p => {
+      const k = cle(p); if (k == null) return;
+      const v = r.reduce((n, x) => n + (STATS.get(p.nom)?.[x]?.vues || 0), 0);
+      if (!g.has(k)) g.set(k, []); g.get(k).push(v);
+    });
+    return [...g].map(([k, l]) => ({ nom: k, valeur: l.reduce((a, b) => a + b, 0) / l.length, n: l.length,
+      detail: [] })).sort((a, b) => b.valeur - a.valeur);
+  };
+  const parReseau = reseaux.map(r => {
+    const l = mesures.map(p => STATS.get(p.nom)?.[r]?.vues).filter(v => v != null);
+    return { nom: RESEAUX[r][0], valeur: l.length ? l.reduce((a, b) => a + b, 0) / l.length : 0, couleur: COULEUR_RESEAU[r], n: l.length, detail: [] };
+  }).filter(d => d.valeur);
+  const parType = moyennePar(p => (PILIERS[p.pilier] || [p.pilier])[0]);
+  const parFormat = [];
+  if (reseaux.includes("instagram")) parFormat.push(...moyennePar(p => STATS.get(p.nom)?.instagram ? `Instagram · ${p.reseaux.instagram?.forme || "image"}` : null, ["instagram"]).map(d => ({ ...d, couleur: COULEUR_RESEAU.instagram })));
+  if (reseaux.includes("threads")) parFormat.push(...moyennePar(p => STATS.get(p.nom)?.threads ? `Threads · ${p.reseaux.threads?.medias?.length ? "avec visuel" : "texte seul"}` : null, ["threads"]).map(d => ({ ...d, couleur: COULEUR_RESEAU.threads })));
+  parFormat.sort((a, b) => b.valeur - a.valeur);
+  const creneau = p => p.d.getDay() === 6 ? "Samedi matin" : p.d.getDay() === 0 ? "Dimanche soir" : p.d.getHours() >= 11 ? "Midi (semaine)" : "Matin (semaine)";
+  const parCreneau = moyennePar(creneau);
+  const carteBarres = (titre, sous, donnees, opts) => el("section", { class: "carte bloc-stats" }, el("header", {}, el("h2", { text: titre })),
+    sous ? el("p", { class: "legende", style: "margin:0", text: sous }) : null, donnees.length ? barresH(donnees, opts) : el("p", { class: "legende", text: "Pas assez de données." }));
   zone.append(el("div", { class: "grille-stats" },
-    el("section", { class: "carte" }, el("header", {}, el("h2", { text: "Vues moyennes par type" })),
-      el("div", { class: "barres" }, lignesType.map(([k, v, n]) => { const [l, c] = PILIERS[k] || [k, "#8fb3a2"];
-        return el("div", { class: "barre-stat" }, el("span", { class: "nom", text: `${l} (${n})` }), el("span", { class: "piste" }, el("i", { style: `width:${Math.max(3, v / max * 100)}%;background:${c}` })), el("b", { text: v.toLocaleString("fr-FR") })); }))),
-    el("section", { class: "carte" }, el("header", {}, el("h2", { text: "Les posts, du plus vu au moins vu" })),
-      el("div", { class: "liste-posts" }, avecChiffres.slice().sort((a, b) => somme(STATS.get(b.nom), "vues") - somme(STATS.get(a.nom), "vues")).map(p => {
-        const ligne = lignePost(p);
-        const st = STATS.get(p.nom);
-        ligne.querySelector(".m").append(el("span", { class: "chiffres", text: Object.keys(RESEAUX).filter(r => st[r]).map(r => `${RESEAUX[r][1]} ${st[r].vues ?? "–"} vues · ${st[r].likes ?? 0} ♥`).join("  ·  ") }));
-        return ligne;
-      })))));
+    carteBarres("Vues moyennes par réseau", "Pour un post publié sur ce réseau.", parReseau),
+    carteBarres("Par type de contenu", "Vues moyennes d'un post, tous réseaux confondus.", parType),
+    carteBarres("Par format", "Ce qui marche le mieux, réseau par réseau.", parFormat),
+    carteBarres("Par créneau de publication", "Vues moyennes selon le moment où le post part.", parCreneau)));
+
+  // tableau : les posts du plus vu au moins vu
+  const tete = ["Post", "Vues", "Likes", "Partages", "Enreg.", "Engag."];
+  const lignesT = parVues.map(p => {
+    const st = STATS.get(p.nom) || {};
+    const v = reseaux.reduce((n, r) => n + (st[r]?.vues || 0), 0);
+    const i = INTERACTIONS.reduce((n, k) => n + reseaux.reduce((m, r) => m + (st[r]?.[k] || 0), 0), 0);
+    const s = k => reseaux.reduce((n, r) => n + (st[r]?.[k] || 0), 0);
+    return el("tr", { onclick: () => ouvrirPost(p) },
+      el("td", {}, el("span", { class: "t", text: court(p.titre) }), el("span", { class: "m" }, `${p.d.getDate()}/${p.d.getMonth() + 1} · `, badgeReseaux(p))),
+      el("td", { text: fmt(v) }), el("td", { text: fmt(s("likes")) }), el("td", { text: fmt(s("partages") + s("reposts")) }),
+      el("td", { text: fmt(s("enregistrements")) }), el("td", { text: v ? pct(i / v) : "–" }));
+  });
+  zone.append(el("section", { class: "carte bloc-stats" }, el("header", {}, el("h2", { text: "Tous les posts mesurés" }),
+    el("span", { class: "legende", text: "du plus vu au moins vu · touche une ligne pour ouvrir le post" })),
+    el("div", { class: "tableau-defile" }, el("table", { class: "table-stats" }, el("thead", {}, el("tr", {}, tete.map(t => el("th", { text: t })))), el("tbody", {}, lignesT)))));
+
+  // LinkedIn à saisir
+  const sansLi = POSTS.filter(p => p.etat === "publie" && p.reseaux.linkedin && !STATS.get(p.nom)?.linkedin);
+  if (sansLi.length && reseaux.includes("linkedin")) zone.append(el("section", { class: "carte bloc-stats" },
+    el("header", {}, el("h2", { text: "Chiffres LinkedIn à saisir" }), el("span", { class: "legende", text: "Sous ton post LinkedIn : « Statistiques »" })),
+    el("div", { class: "liste-posts" }, sansLi.map(p => el("div", { class: "ligne-reserve" }, lignePost(p),
+      el("button", { class: "bouton", type: "button", text: "Saisir", onclick: () => saisirLinkedin(p) }))))));
 }
+
 function blocChiffres(p) {
   const st = STATS.get(p.nom) || {};
   const lignes = Object.keys(RESEAUX).filter(r => st[r]).map(r => el("span", {}, logo(r), " ",
