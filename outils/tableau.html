@@ -1605,7 +1605,8 @@ function blocChiffres(p) {
 function saisirLinkedin(p) {
   const st = STATS.get(p.nom)?.linkedin || {};
   const champ = (k, t) => { const i = el("input", { id: `li-${k}`, type: "number", min: "0", inputmode: "numeric", value: st[k] ?? "" }); return [k, i, el("label", {}, t, i)]; };
-  const champs = [champ("vues", "Impressions"), champ("likes", "Réactions"), champ("commentaires", "Commentaires"), champ("partages", "Republications")];
+  const champs = [champ("vues", "Impressions"), champ("portee", "Membres touchés"), champ("likes", "Réactions"), champ("commentaires", "Commentaires"),
+    champ("partages", "Republications"), champ("enregistrements", "Enregistrements")];
   fenetre("Chiffres LinkedIn", [el("div", { class: "ligne-champs" }, champs.map(c => c[2]))], "Enregistrer", async () => {
     const mesures = Object.fromEntries(champs.filter(([, i]) => i.value !== "").map(([k, i]) => [k, Number(i.value)]));
     const r = await appeler(`select prive.stats_manuelles(${lit(p.nom)}, 'linkedin', ${lit(JSON.stringify(mesures))}::jsonb) as ok`);
