@@ -24,11 +24,10 @@ sujets:
     date: 2026-11-04
     reseaux: [linkedin, instagram, threads]
     type: guide-client
-    sujet: "Ce qui se passe quand tu paies en Mobile Money sur un site : le premier test avec ta voix"
-    format: vidéo 4:5 pour le fil + reel 9:16, environ 50 s, avec ta voix et les sous-titres
+    sujet: "Ce qui se passe quand tu paies en Mobile Money sur un site"
+    format: vidéo 4:5 pour le fil + reel 9:16, environ 40 s, sans voix (texte à l'écran et habillage sonore, comme les autres vidéos)
     mise_en_page: schéma qui se construit
     synopsis: |
-      Le texte est celui que je t'ai donné pour l'enregistrement (8 phrases). L'animation se cale sur ta voix.
       1. Un téléphone, un bouton « Payer » ; le doigt appuie. Titre : « Ton argent fait tout un voyage. »
       2. Une flèche part du site vers une boîte « plateforme de paiement » ; le site, lui, reste les mains vides.
       3. La plateforme contacte l'opérateur (MTN, Moov) : une deuxième boîte s'allume.
@@ -37,7 +36,7 @@ sujets:
       6. La plateforme prévient le site, qui affiche « Paiement réussi ».
       7. Grand message : « Un site ne te demande jamais ton code Mobile Money. »
       8. Signature, et le lien vers simeon013.github.io.
-      Style : schéma qui se construit (on ne refait pas le plan-séquence de l'adresse web). Son : ta voix devant, une nouvelle ambiance « voix » très basse dessous. À créer seulement quand tu auras validé ta voix ; sinon le sujet glisse d'une semaine.
+      Style : schéma qui se construit (on ne refait pas le plan-séquence de l'adresse web). Son : une nouvelle ambiance, différente de « jeu » et de « reseau ». La voix (IA ou clonée) est reportée à plus tard (idees.md, section 10).
     sources: [https://fedapay.com, https://kkiapay.me]
   - id: jeu
     date: 2026-11-05
@@ -64,7 +63,7 @@ sujets:
     date: 2026-11-08
     reseaux: [threads]
     type: coulisses
-    sujet: "Pourquoi j'ai mis ma voix dans ma dernière vidéo, et ce que ça m'a appris (seulement si la vidéo de mercredi sort avec ta voix ; sinon le rechange r1)"
+    sujet: "Pourquoi je relis chaque ligne de code écrite par l'IA avant de la livrer : l'IA va vite, mais c'est moi qui signe"
     format: texte seul, mini-fil de 2 posts
 rechange:
   - id: r1

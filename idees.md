@@ -116,6 +116,16 @@ Un schéma dans la DA qui s'anime, étape par étape. Marche seul (reel) ou en o
 - [ ] Le morse lettre par lettre (pour accompagner le projet de démonstration)
 - [ ] Une sauvegarde 3-2-1 : 3 copies, 2 supports, 1 ailleurs (en écho à la blague du délestage)
 
+## 10. Pour plus tard (pistes à reprendre)
+
+Des idées étudiées avec Siméon, mises de côté pour l'instant.
+
+- [ ] **Une voix sur les vidéos** *(étudié le 18-21/10/2026, reporté)*. Rendre les vidéos plus explicatives pour ceux qui ne lisent pas. Le test avec la voix de Siméon (texte Mobile Money) n'a pas convaincu : écho de la pièce, coupes saccadées, prises ratées impossibles à repérer sans entendre les mots. Pistes retenues :
+  - une **voix IA naturelle** (ElevenLabs, ou Google « Chirp HD ») : rien à enregistrer, générée automatiquement par la routine, avec la mention « voix générée par IA » ;
+  - ou la **voix de Siméon clonée** (ElevenLabs), à partir de 2 à 3 minutes enregistrées dans un endroit sans écho ;
+  - coût : ElevenLabs Starter environ 6 $ par mois (licence commerciale + clone rapide), Creator environ 22 $ pour un clone plus fidèle ; Google : quelques centimes par mois, sans clone (prix d'octobre 2026, à revérifier) ;
+  - à prévoir : une carte de paiement internationale, autoriser api.elevenlabs.io dans le réseau de l'environnement, la clé placée par Siméon dans les secrets ; une voix qui n'est pas la sienne ne dit pas « Moi, c'est Siméon ».
+
 ---
 - [ ] Comment fonctionne internet. Vulgariser le fonctionnement d'internet, expliquer comment fonctionne internet. Avec de l'animation, de l'illustration et tout. *(ajoutée depuis l'app le 02/10/2026)*
 
