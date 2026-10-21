@@ -1,0 +1,37 @@
+date: 2026-10-22 12:37
+titre: Actu — Gemini 4 Argon, le nouveau modèle de Google (et ce qu'il a fait sur Chrome)
+pilier: actu
+sources:
+  - https://blog.google/intl/fr-fr/nouveautes-produits/gemini-4-argon/
+
+linkedin:
+  texte: |
+    Google a lancé Gemini 4 Argon le 13 octobre. Au-delà des scores, un exemple concret m'a marqué.
+
+    L'équipe Chrome s'en est servie pour démêler un dossier historique d'environ 6 millions de lignes de code, au milieu des 40 millions que compte Chromium. Une refonte de centaines de fichiers : plusieurs mois de travail condensés en quelques semaines, selon Google.
+
+    Ce que ça doit apporter à tout le monde : déplacer une page ouverte entre un onglet, le panneau latéral et une fenêtre flottante, sans qu'elle se recharge.
+
+    Ce que j'en retiens, comme développeur :
+    → l'IA ne se contente plus de compléter une ligne : elle mène des chantiers entiers ;
+    → le temps gagné ne disparaît pas, il se déplace : décider quoi changer, relire ce qui part en production ;
+    → pour un projet, ça ne veut pas dire « un site en un clic », mais des améliorations qui demandent moins de temps.
+
+    Qui peut l'utiliser : les abonnés Google AI Pro et Ultra dans l'application Gemini, et les développeurs via l'API (tarif de lancement : 2 $ par million de tokens en entrée, 10 $ en sortie).
+
+    Source : blog Google France, 13 octobre 2026.
+
+    #IA #Gemini #DéveloppementWeb
+
+threads:
+  texte: |
+    Google a sorti son nouveau Gemini : Argon. Disponible depuis le 13 octobre pour les abonnés Gemini Pro et Ultra, et pour les développeurs.
+
+    Le détail qui m'a marqué n'est pas un score. C'est Chrome : Argon a aidé l'équipe à démêler environ 6 millions de lignes de code (sur 40 millions). Un chantier de plusieurs mois, bouclé en quelques semaines.
+  suite:
+    - |
+      Ce que ça change pour toi : bientôt, dans Chrome, déplacer une page ouverte d'un onglet vers une fenêtre sans qu'elle se recharge.
+
+      Pour nous, les devs : l'IA ne complète plus seulement des lignes, elle mène des chantiers entiers. Mais quelqu'un doit toujours relire ce qui part en production.
+
+      Source : blog.google, 13 octobre 2026.
