@@ -25,7 +25,7 @@ from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, VIO
 
 OUT = ROOT / "calendrier" / "2026-10-23-actu-journee-noire"
 W, H = 1080, 1350
-TOTAL = 6
+TOTAL = 9
 AMBRE = (242, 184, 75)
 
 
@@ -92,25 +92,177 @@ def accroche(c):
     c.tear(700, 12, -26)
 
 
+def maison(c, x, y, w, php=False, fissure=False, wp=False):
+    """Une petite maison : toit, murs, et sa dalle de fondation (le « ciment »)."""
+    h = w * 0.8
+    c.d.polygon([c._p(x - 6, y + h * 0.42), c._p(x + w / 2, y), c._p(x + w + 6, y + h * 0.42)], outline=TEXT, width=3 * c.s)
+    c.d.rectangle(c._p(x, y + h * 0.42, x + w, y + h), outline=TEXT, width=3 * c.s)
+    c.d.rectangle(c._p(x + w * 0.4, y + h * 0.66, x + w * 0.6, y + h), outline=TEXT, width=2 * c.s)
+    dalle = VIOLET if php else (40, 60, 52)
+    c.d.rectangle(c._p(x - 10, y + h, x + w + 10, y + h + 18), fill=dalle)
+    if wp:
+        c.text((x + w * 0.22, y + h * 0.56), "W", c.mono(18, 500), MUTED, anchor="mm")
+    if fissure:
+        pts = [(x + w * 0.15, y + h), (x + w * 0.3, y + h + 9), (x + w * 0.45, y + h + 2), (x + w * 0.6, y + h + 14), (x + w * 0.8, y + h + 4)]
+        c.d.line([c._p(*p) for p in pts], fill=RED, width=4 * c.s)
+
+
 def php(c):
     y = entete(c, 1, "PHP", "21 octobre · surnommée « PHP2Shell »", 9.2)
-    y = encadre(c, y, "L'IMAGE", "Un défaut dans le ciment utilisé par 7\u00a0maisons sur\u00a010.") + 34
-    y = bloc(c, y, "CONCRÈTEMENT", "Quand un site reçoit une demande (une page, un formulaire), PHP la prépare d'abord en mémoire. Une demande piégée le fait «\u00a0craquer\u00a0» en plein rangement : il laisse un tiroir à moitié rempli, puis s'en sert sans vérifier. L'attaquant y glisse ses propres ordres. Et tout ça avant même que le site et ses protections ne démarrent.")
-    bloc(c, y, "L'AMPLEUR", "PHP fait tourner environ 7 sites sur 10. WordPress, à lui seul, c'est 4 sites sur 10 : TIME, la NASA, le site d'actualités de Meta… Versions 5.4 à 8.5.11. Les détails ont fuité la veille du correctif.")
+    y = encadre(c, y, "L'IMAGE", "Un défaut dans le ciment utilisé par 7 maisons sur 10.") + 50
+    w, ecart = 120, 46
+    x0 = (W - (5 * w + 4 * ecart)) / 2
+    for k in range(10):
+        ligne, col = divmod(k, 5)
+        maison(c, x0 + col * (w + ecart), y + ligne * 175, w, php=k < 7, fissure=k < 7, wp=k < 4)
+    c.protect(x0 - 20, y, x0 + 5 * w + 4 * ecart + 20, y + 330, pad=6)
+    y += 360
+    c.d.rectangle(c._p(c.m, y + 4, c.m + 30, y + 22), fill=VIOLET)
+    c.text((c.m + 44, y + 13), "PHP : environ 7 sites sur 10", c.mono(23, 500), WHITE, anchor="lm")
+    c.text((c.m + 44, y + 55), "W  = WordPress : 4 sites sur 10 (TIME, la NASA, Meta…)", c.mono(21), MUTED, anchor="lm")
+    c.text((c.m + 44, y + 95), "Versions 5.4 à 8.5.11 : des années de sites concernés.", c.mono(21), MUTED, anchor="lm")
+
+
+def tiroirs(c, x, y, w, h, piege=False):
+    c.d.rounded_rectangle(c._p(x, y, x + w, y + h), radius=12 * c.s, fill=SURFACE, outline=VIOLET, width=3 * c.s)
+    for k in range(3):
+        yy = y + 18 + k * (h - 30) / 3
+        plein = 0.45 if (piege and k == 1) else 1
+        c.d.rectangle(c._p(x + 18, yy, x + w - 18, yy + (h - 30) / 3 - 12), outline=TEXT, width=2 * c.s)
+        c.d.rectangle(c._p(x + 24, yy + 6, x + 24 + (w - 48) * plein, yy + (h - 30) / 3 - 18),
+                      fill=RED if (piege and k == 1) else (20, 70, 50))
+
+
+def php_suite(c):
+    c.tag((c.m, 160), "faille_1 · concrètement")
+    y = c.para((c.m, 206), "Le piège se joue avant le site.", c.display(60), fill=WHITE, leading=1.1, glitch=True, slice=0, width=W - 2 * c.m) + 50
+    # trois étapes : la demande, PHP qui prépare, le site
+    bw, bh = 250, 190
+    xs = [c.m, (W - bw) / 2, W - c.m - bw]
+    # la demande : une enveloppe piégée
+    x = xs[0]
+    c.d.rectangle(c._p(x + 30, y + 40, x + bw - 30, y + 150), outline=RED, width=3 * c.s)
+    c.d.line(c._p(x + 30, y + 40, x + bw / 2, y + 100, x + bw - 30, y + 40), fill=RED, width=3 * c.s)
+    c.text((x + bw / 2, y + bh + 20), "la demande piégée", c.mono(20, 500), RED, anchor="ma")
+    tiroirs(c, xs[1], y, bw, bh, piege=True)
+    c.text((xs[1] + bw / 2, y + bh + 20), "PHP la prépare", c.mono(20, 500), WHITE, anchor="ma")
+    c.text((xs[1] + bw / 2, y + bh + 50), "un tiroir à moitié rempli", c.mono(18), RED, anchor="ma")
+    x = xs[2]
+    c.d.rounded_rectangle(c._p(x, y, x + bw, y + bh), radius=12 * c.s, outline=LINE, width=3 * c.s)
+    c.text((x + bw / 2, y + 70), "le site", c.display(32), FAINT, anchor="mm")
+    c.text((x + bw / 2, y + 115), "+ ses protections", c.mono(19), FAINT, anchor="mm")
+    c.text((x + bw / 2, y + bh + 20), "pas encore démarrés", c.mono(20, 500), FAINT, anchor="ma")
+    for a, b in [(0, 1), (1, 2)]:
+        c.arrow(xs[a] + bw + 8, y + bh / 2, xs[b] - xs[a] - bw - 18, fill=MUTED)
+    c.protect(c.m, y, W - c.m, y + bh + 70, pad=6)
+    y += bh + 120
+    for n, texte in [("1", "Ton site reçoit une demande : une page, un formulaire. Avant de la lui donner, PHP la range en mémoire, comme dans des tiroirs."),
+                     ("2", "Une demande piégée le fait manquer de mémoire en plein rangement. Il s'arrête, et laisse un tiroir à moitié rempli."),
+                     ("3", "En faisant le ménage, il se sert de ce tiroir sans vérifier. L'attaquant y avait glissé ses propres ordres : le serveur les exécute.")]:
+        c.text((c.m, y), n, c.display(44), VIOLET)
+        y = c.para((c.m + 60, y + 6), texte, c.mono(24), fill=TEXT, width=W - 2 * c.m - 60) + 24
+    c.para((c.m, y + 6), "Les protections du site n'y peuvent rien : elles n'ont pas encore démarré.", c.mono(24, 500), fill=GREEN, width=W - 2 * c.m)
+
+
+def compteur(c, x, y, chiffres, couleur, taille=86):
+    case_w = taille * 0.75
+    for k, ch in enumerate(chiffres):
+        c.d.rounded_rectangle(c._p(x + k * (case_w + 10), y, x + k * (case_w + 10) + case_w, y + taille * 1.2), radius=8 * c.s,
+                              fill=SURFACE, outline=couleur, width=3 * c.s)
+        c.text((x + k * (case_w + 10) + case_w / 2, y + taille * 0.6), ch, c.display(taille, 700), couleur, anchor="mm")
+    return x + len(chiffres) * (case_w + 10)
 
 
 def gitlab(c):
     y = entete(c, 2, "GitLab", "21 octobre · la note maximale", 10)
-    y = encadre(c, y, "L'IMAGE", "Le compteur kilométrique qui repasse à zéro.") + 34
-    y = bloc(c, y, "CONCRÈTEMENT", "GitLab, c'est le coffre où beaucoup d'entreprises rangent le code de leurs logiciels. Pour chercher dans du texte, il utilise des «\u00a0règles de recherche\u00a0». Une règle piégée fait déborder un compteur : comme un compteur kilométrique qui repasse à 0, le programme croit avoir de la place et écrit plus loin que prévu. C'est là que l'attaquant place ses commandes. Sans compte, sans mot de passe.")
-    bloc(c, y, "L'AMPLEUR", "Les GitLab installés par les entreprises elles-mêmes, depuis la version 7.0, sortie en 2014 : 12 ans. GitLab.com est déjà corrigé.")
+    y = encadre(c, y, "L'IMAGE", "Le compteur kilométrique qui repasse à zéro.") + 70
+    largeur = 5 * (70 * 0.75 + 10)
+    xc = (W - largeur) / 2
+    x = compteur(c, xc, y, "99999", TEXT, 70)
+    c.text((x + 20, y + 42), "+1", c.display(44), GREEN, anchor="lm")
+    y += 130
+    c.arrow(W / 2, y, 50, down=True, fill=MUTED)
+    y += 70
+    compteur(c, xc, y, "00000", RED, 70)
+    c.protect(c.m, y - 200, W - c.m, y + 90, pad=6)
+    y += 130
+    c.para((c.m, y), "Ta voiture n'a pas fait zéro kilomètre. Mais le compteur n'avait que 5 cases : arrivé au bout, il repart à 0. Un programme peut se tromper exactement de la même façon.",
+           c.mono(24), fill=TEXT, width=W - 2 * c.m)
+    c.para((c.m, H - 200), "GitLab, c'est le coffre où beaucoup d'entreprises rangent le code de leurs logiciels.", c.mono(22, 500), fill=GREEN, width=W - 2 * c.m)
+
+
+def gitlab_suite(c):
+    c.tag((c.m, 160), "faille_2 · concrètement")
+    y = c.para((c.m, 206), "Le programme écrit plus loin que prévu.", c.display(58), fill=WHITE, leading=1.1, glitch=True, slice=0, width=W - 2 * c.m) + 50
+    n, cw, ch = 10, (W - 2 * c.m) / 10, 90
+    for k in range(n):  # la mémoire : des cases ; 4 réservées, puis la zone voisine
+        x = c.m + k * cw
+        reserve, deborde = k < 4, 4 <= k < 7
+        fond = (20, 70, 50) if reserve else ((80, 20, 24) if deborde else SURFACE)
+        c.d.rectangle(c._p(x + 3, y, x + cw - 3, y + ch), fill=fond, outline=GREEN if reserve else (RED if deborde else LINE), width=2 * c.s)
+    c.text((c.m + 2 * cw, y + ch + 22), "la place réservée", c.mono(20, 500), GREEN, anchor="ma")
+    c.text((c.m + 5.5 * cw, y + ch + 22), "écrit en trop", c.mono(20, 500), RED, anchor="ma")
+    c.text((c.m + 8.5 * cw, y + ch + 22), "la suite", c.mono(20), FAINT, anchor="ma")
+    c.d.line(c._p(c.m, y - 26, c.m + 7 * cw - 6, y - 26), fill=RED, width=3 * c.s)
+    c.d.polygon(c._p(c.m + 7 * cw - 6, y - 26, c.m + 7 * cw - 22, y - 34, c.m + 7 * cw - 22, y - 18), fill=RED)
+    c.protect(c.m, y - 40, W - c.m, y + ch + 60, pad=6)
+    y += ch + 100
+    for k, texte in [("1", "Pour chercher dans du texte, GitLab utilise des « règles de recherche » (ex. : « trouve tous les e-mails »)."),
+                     ("2", "Une règle piégée, très longue, fait déborder un compteur. Comme le compteur kilométrique, il repasse à un petit nombre."),
+                     ("3", "Le programme réserve donc trop peu de place, puis écrit la règle en entier : il déborde sur la mémoire d'à côté. C'est là que l'attaquant place ses commandes.")]:
+        c.text((c.m, y), k, c.display(44), VIOLET)
+        y = c.para((c.m + 60, y + 6), texte, c.mono(24), fill=TEXT, width=W - 2 * c.m - 60) + 22
+    c.para((c.m, y + 4), "Sans compte, sans mot de passe. Présent depuis la version 7.0, en 2014 : 12 ans. GitLab.com est déjà corrigé.",
+           c.mono(24, 500), fill=GREEN, width=W - 2 * c.m)
+
+
+def cadenas(c, x, y, taille, couleur):
+    c.d.arc(c._p(x + taille * 0.2, y, x + taille * 0.8, y + taille * 0.7), start=180, end=360, fill=couleur, width=int(taille * 0.09) * c.s)
+    c.d.line(c._p(x + taille * 0.2, y + taille * 0.35, x + taille * 0.2, y + taille * 0.5), fill=couleur, width=int(taille * 0.09) * c.s)
+    c.d.line(c._p(x + taille * 0.8, y + taille * 0.35, x + taille * 0.8, y + taille * 0.5), fill=couleur, width=int(taille * 0.09) * c.s)
+    c.d.rounded_rectangle(c._p(x, y + taille * 0.45, x + taille, y + taille * 1.1), radius=int(taille * 0.1) * c.s, fill=couleur)
 
 
 def certificats(c):
     y = entete(c, 3, "Une clé qui valait… 4", "17-21 octobre · l'autorité de certificats eMudhra")
-    y = encadre(c, y, "L'IMAGE", "Un coffre-fort dont le code était 4.") + 34
-    y = bloc(c, y, "CONCRÈTEMENT", "Le certificat, c'est la carte d'identité d'un site : c'est lui qui donne le cadenas dans ton navigateur. Pour signer ces cartes, une autorité garde une clé secrète : un nombre de 116 chiffres, plus de possibilités que d'atomes dans l'univers. eMudhra en avait 8 plus petites que 256. L'une valait 4. Retrouvées en moins d'une seconde, de quoi fabriquer un faux cadenas pour n'importe quel site.")
-    bloc(c, y, "LA RÉPONSE", "Firefox les a bloquées en moins de 3 heures, puis Chrome, Apple et Microsoft. Aucun faux certificat repéré. eMudhra quitte le marché mondial des certificats.")
+    y = encadre(c, y, "L'IMAGE", "Un coffre-fort dont le code était 4.") + 50
+    # la barre d'adresse et son cadenas
+    c.d.rounded_rectangle(c._p(c.m, y, W - c.m, y + 80), radius=40 * c.s, fill=SURFACE, outline=LINE, width=2 * c.s)
+    cadenas(c, c.m + 34, y + 18, 40, GREEN)
+    c.text((c.m + 96, y + 40), "ton-site.com", c.mono(28, 500), WHITE, anchor="lm")
+    y += 120
+    # la carte d'identité du site
+    x0, x1 = c.m + 60, W - c.m - 60
+    c.d.rounded_rectangle(c._p(x0, y, x1, y + 250), radius=18 * c.s, fill=(10, 30, 22), outline=TEXT, width=3 * c.s)
+    c.text((x0 + 36, y + 30), "CARTE D'IDENTITÉ DU SITE", c.mono(20, 500), MUTED)
+    c.text((x0 + 36, y + 80), "ton-site.com", c.display(40), WHITE)
+    c.text((x0 + 36, y + 140), "certifié par : eMudhra", c.mono(22), TEXT)
+    cx, cy = x1 - 110, y + 150
+    c.d.ellipse(c._p(cx - 70, cy - 70, cx + 70, cy + 70), outline=RED, width=5 * c.s)
+    c.text((cx, cy - 12), "TAMPON", c.mono(18, 500), RED, anchor="mm")
+    c.text((cx, cy + 22), "code : 4", c.mono(20, 500), RED, anchor="mm")
+    c.protect(c.m, y - 120, W - c.m, y + 250, pad=6)
+    y += 290
+    c.para((c.m, y), "Le certificat, c'est la carte d'identité d'un site : c'est lui qui donne le cadenas. Une autorité la signe avec son tampon secret. Si le tampon se copie, n'importe qui peut fabriquer une fausse carte.",
+           c.mono(24), fill=TEXT, width=W - 2 * c.m)
+
+
+def certificats_suite(c):
+    c.tag((c.m, 160), "faille_3 · concrètement")
+    y = c.para((c.m, 206), "4 au lieu de 116 chiffres.", c.display(62), fill=WHITE, leading=1.1, glitch=True, slice=0, width=W - 2 * c.m) + 40
+    c.text((c.m, y), "Une vraie clé secrète : un nombre de cette taille-là", c.mono(21, 500), GREEN)
+    chiffres = str(2 ** 384)
+    groupes = " ".join(chiffres[max(0, k - 3):k] for k in range(len(chiffres), 0, -3)[::-1])
+    y = c.para((c.m, y + 34), groupes, c.mono(22), fill=MUTED, width=W - 2 * c.m, leading=1.3) + 20
+    c.text((c.m, y), "Les 8 clés d'eMudhra : plus petites que 256. L'une valait…", c.mono(21, 500), RED)
+    c.text((W / 2, y + 120), "4", c.display(170, 700), RED, anchor="mm")
+    y += 230
+    for k, texte in [("1", "Une clé aussi petite se retrouve en essayant 256 nombres. Moins d'une seconde pour un ordinateur."),
+                     ("2", "Avec, on pouvait signer une fausse carte d'identité pour n'importe quel site, et ton navigateur y aurait cru."),
+                     ("3", "17 octobre : un chercheur prévient. Firefox bloque les 8 clés en moins de 3 heures, puis Chrome, Apple et Microsoft. Aucun faux certificat repéré.")]:
+        c.text((c.m, y), k, c.display(44), VIOLET)
+        y = c.para((c.m + 60, y + 6), texte, c.mono(24), fill=TEXT, width=W - 2 * c.m - 60) + 22
+    c.para((c.m, y + 4), "eMudhra quitte le marché mondial des certificats.", c.mono(24, 500), fill=GREEN, width=W - 2 * c.m)
 
 
 def aussi(c):
@@ -152,7 +304,7 @@ def pourquoi(c):
     c.para((c.m, H - 170), "Sources : php.net, CISA, GitLab, Mozilla, W3Techs, WordPress VIP.", c.mono(19), fill=FAINT, width=W - 2 * c.m)
 
 
-SLIDES = [accroche, php, gitlab, certificats, aussi, pourquoi]
+SLIDES = [accroche, php, php_suite, gitlab, gitlab_suite, certificats, certificats_suite, aussi, pourquoi]
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)

@@ -43,7 +43,7 @@ linkedin:
 
 instagram:
   type: carrousel
-  medias: [01-accroche.png, 02-php.png, 03-gitlab.png, 04-certificats.png, 05-aussi.png, 06-pourquoi.png]
+  medias: [01-accroche.png, 02-php.png, 03-php_suite.png, 04-gitlab.png, 05-gitlab_suite.png, 06-certificats.png, 07-certificats_suite.png, 08-aussi.png, 09-pourquoi.png]
   legende: |
     Le web a passé une sale semaine 🚨
 
@@ -58,21 +58,31 @@ instagram:
 
 threads:
   texte: |
-    Le web a passé une sale semaine.
+    Le web a passé une sale semaine. Trois failles critiques, et une clé secrète qui valait… 4.
 
-    PHP (le moteur de 7 sites sur 10) : 9,2/10.
-    GitLab (le coffre à code des entreprises) : 10/10.
-    Et une autorité de certificats dont une clé secrète valait… 4.
-
-    Simplement 🧵
+    Je t'explique chacune simplement 🧵
   suite:
     - |
-      PHP : une demande piégée le fait « craquer » pendant qu'il la prépare. Il réutilise des données à moitié construites, et l'attaquant y glisse ses ordres. Avant même que le site ne démarre.
+      1. PHP, le moteur de 7 sites sur 10 (WordPress compris). 9,2/10.
 
-      Tu as un site (WordPress compris) ? Demande si PHP est à jour.
+      Quand ton site reçoit une demande, PHP la range d'abord en mémoire, comme dans des tiroirs. Une demande piégée le fait manquer de mémoire en plein rangement : il laisse un tiroir à moitié rempli, puis s'en sert sans vérifier. L'attaquant y avait glissé ses ordres.
+
+      Le pire : ça se passe avant que le site et ses protections ne démarrent.
     - |
-      Une clé de certificat, c'est normalement un nombre de 116 chiffres. eMudhra en avait 8 plus petites que 256. L'une valait 4. Firefox, Chrome, Apple et Microsoft les ont bloquées.
+      2. GitLab, le coffre où des entreprises rangent le code de leurs logiciels. 10/10, la note maximale.
 
-      Toi : garde ton navigateur à jour.
+      Une « règle de recherche » piégée fait déborder un compteur, qui repasse à zéro comme un vieux compteur kilométrique. Le programme réserve trop peu de place, écrit plus loin que prévu, et l'attaquant y place ses commandes. Sans compte.
 
-      Sources : php.net, CISA, Mozilla.
+      La faille existait depuis 2014.
+    - |
+      3. Les certificats, la carte d'identité qui donne le cadenas à un site.
+
+      Une autorité les signe avec une clé secrète : normalement un nombre de 116 chiffres. eMudhra en avait 8 plus petites que 256. L'une valait 4. Avec, on pouvait fabriquer un faux cadenas pour n'importe quel site.
+
+      Firefox, Chrome, Apple et Microsoft les ont bloquées en quelques jours.
+    - |
+      Et aussi cette semaine : Node.js (10 failles), Next.js (2 critiques), et BeyondTrust, un outil de dépannage à distance exploité par des espions depuis août.
+
+      Ce que ça change pour toi : tu as un site ? Demande si PHP est à jour (8.2 ou plus, correctif du 21 octobre). Sinon, garde juste ton navigateur à jour.
+
+      Sources : php.net, CISA, GitLab, Mozilla.
