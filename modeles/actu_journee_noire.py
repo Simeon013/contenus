@@ -134,7 +134,7 @@ def tiroirs(c, x, y, w, h, piege=False):
 
 
 def php_suite(c):
-    c.tag((c.m, 160), "faille_1 · concrètement")
+    c.tag((c.m, 160), "faille_1")
     y = c.para((c.m, 206), "Le piège se joue avant le site.", c.display(60), fill=WHITE, leading=1.1, glitch=True, slice=0, width=W - 2 * c.m) + 50
     # trois étapes : la demande, PHP qui prépare, le site
     bw, bh = 250, 190
@@ -192,7 +192,7 @@ def gitlab(c):
 
 
 def gitlab_suite(c):
-    c.tag((c.m, 160), "faille_2 · concrètement")
+    c.tag((c.m, 160), "faille_2")
     y = c.para((c.m, 206), "Le programme écrit plus loin que prévu.", c.display(58), fill=WHITE, leading=1.1, glitch=True, slice=0, width=W - 2 * c.m) + 50
     n, cw, ch = 10, (W - 2 * c.m) / 10, 90
     for k in range(n):  # la mémoire : des cases ; 4 réservées, puis la zone voisine
@@ -248,7 +248,7 @@ def certificats(c):
 
 
 def certificats_suite(c):
-    c.tag((c.m, 160), "faille_3 · concrètement")
+    c.tag((c.m, 160), "faille_3")
     y = c.para((c.m, 206), "4 au lieu de 116 chiffres.", c.display(62), fill=WHITE, leading=1.1, glitch=True, slice=0, width=W - 2 * c.m) + 40
     c.text((c.m, y), "Une vraie clé secrète : un nombre de cette taille-là", c.mono(21, 500), GREEN)
     chiffres = str(2 ** 384)
