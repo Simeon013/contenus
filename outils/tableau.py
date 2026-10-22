@@ -177,11 +177,12 @@ def posts_en_attente(deja, publies=frozenset()):
         for ligne in git("ls-tree", "--name-only", f"{ref}:calendrier", ok=True).decode().splitlines():
             if ligne.startswith(".") or ligne in remplaces:
                 continue
+            # ajouté ou modifié sur la branche depuis qu'elle est partie de main ? Sinon, ce n'est
+            # qu'un reste d'une branche plus ancienne (ex. un post que main a depuis mis en réserve).
+            change = git("diff", "--name-only", f"HEAD...{ref}", "--", f"calendrier/{ligne}", ok=True)
+            if not change.strip() or ligne in publies:
+                continue
             if ligne in deja:
-                # modifié sur la branche depuis qu'elle est partie de main ?
-                change = git("diff", "--name-only", f"HEAD...{ref}", "--", f"calendrier/{ligne}", ok=True)
-                if ligne in publies or not change.strip():
-                    continue
                 remplaces.add(ligne)
             brut = git("show", f"{ref}:calendrier/{ligne}/post.yml", ok=True)
             if not brut:
