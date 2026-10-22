@@ -1,15 +1,20 @@
-"""Actu : mardi 21 octobre 2026, journée noire pour la sécurité du web (PHP, GitLab, certificats).
+"""Actu : le web a passé une sale semaine (PHP, GitLab, certificats eMudhra, et le reste).
 
     python modeles/actu_journee_noire.py
 
-Sortie : 6 slides 1080 × 1350 et un PDF, dans calendrier/2026-10-23-actu-journee-noire/.
-Mise en page « fiche d'alerte » : une faille par slide, son image simple, sa note, qui est touché.
-On explique le principe, jamais le mode d'emploi : aucun détail qui aiderait une attaque.
-Faits (sources dans le post.yml) : PHP 8.5.12 / 8.4.27 / 8.3.36 / 8.2.35 (21/10), versions 5.4
-à 8.5.11 touchées, 9,2/10, fuite la veille, ~70 % des sites (W3Techs) ; GitLab 19.5.1 et
-suivantes (21/10), 10/10, depuis la 7.0 (juin 2014), GitLab.com déjà corrigé ; eMudhra :
-8 certificats intermédiaires aux clés devinables, bloqués par Firefox (17/10), Chrome, Apple,
-Microsoft ; eMudhra quitte le marché mondial des certificats.
+Sortie : 7 slides 1080 × 1350 et un PDF, dans calendrier/2026-10-23-actu-journee-noire/.
+Mise en page « fiche d'alerte » : une faille par slide, son image, ce qui se passe concrètement,
+son ampleur. On explique le principe, jamais le mode d'emploi : aucun détail qui aiderait une attaque.
+Faits (sources dans le post.yml) :
+- PHP « PHP2Shell » (21/10, 9,2/10) : une demande piégée qui fait manquer de mémoire PHP pendant
+  qu'il prépare la requête laisse des données à moitié construites, qu'il suit ensuite ; ça se
+  passe avant le code du site et ses protections. Versions 5.4 à 8.5.11 ; ~70 % des sites en PHP,
+  WordPress ~43 % de tous les sites (W3Techs) ; TIME, NASA, Meta : clients de WordPress VIP.
+- GitLab (21/10, 10/10) : dépassement d'entier dans le moteur d'expressions régulières (Onigmo) ;
+  depuis la 7.0 (22 juin 2014) ; GitLab.com déjà corrigé.
+- eMudhra (17-21/10) : 8 clés privées P-384 inférieures à 256, l'une valait 4 ; une clé normale
+  est un nombre de 116 chiffres (2^384) ; bloquées par Firefox, Chrome, Apple, Microsoft.
+- Et aussi : Node.js (21/10), Next.js (14/10), BeyondTrust Remote Support (exploitée depuis août).
 """
 
 import sys
@@ -31,7 +36,6 @@ def slide(i):
 
 
 def jauge(c, x, y, note, sur=10, largeur=420):
-    """La note de gravité : une barre de 10 cases."""
     pas = largeur / sur
     for k in range(sur):
         plein = k < round(note)
@@ -40,76 +44,94 @@ def jauge(c, x, y, note, sur=10, largeur=420):
     c.text((x + largeur + 24, y + 15), f"{note:g}/10".replace(".", ","), c.display(36), RED, anchor="lm")
 
 
-def fiche(c, i, nom, sous_titre, note, image, quoi, qui):
-    c.tag((c.m, 160), f"faille_{i}")
-    y = c.para((c.m, 210), nom, c.display(80), fill=WHITE, leading=1.05, glitch=True, slice=0, width=W - 2 * c.m)
-    c.text((c.m, y + 14), sous_titre, c.mono(25), MUTED)
-    y += 76
-    c.text((c.m, y), "gravité", c.mono(20), FAINT)
-    jauge(c, c.m + 120, y - 8, note)
-    y += 70
-    lignes = len(c.wrap(image, c.display(36, 500), W - 2 * c.m - 72))
-    hb = 90 + lignes * 44
-    c.box(c.m, y, W - c.m, y + hb, fill=SURFACE, outline=VIOLET)
+def encadre(c, y, titre, texte, couleur=VIOLET, taille=36):
+    """Un encadré dont la hauteur suit le texte ; renvoie le bas."""
+    f = c.display(taille, 500)
+    lignes = len(c.wrap(texte, f, W - 2 * c.m - 72))
+    hb = 86 + lignes * taille * 1.22
+    c.box(c.m, y, W - c.m, y + hb, fill=SURFACE, outline=couleur)
     c.protect(c.m, y, W - c.m, y + hb, pad=4)
-    c.text((c.m + 36, y + 26), "L'IMAGE", c.mono(19, 500), VIOLET_SOFT)
-    c.para((c.m + 36, y + 62), image, c.display(36, 500), fill=WHITE, leading=1.2, width=W - 2 * c.m - 72)
-    y += hb + 40
-    c.text((c.m, y), "CE QUI SE PASSE", c.mono(19, 500), GREEN)
-    y = c.para((c.m, y + 34), quoi, c.mono(26), fill=TEXT, width=W - 2 * c.m) + 30
-    c.text((c.m, y), "QUI EST TOUCHÉ", c.mono(19, 500), GREEN)
-    c.para((c.m, y + 34), qui, c.mono(26), fill=TEXT, width=W - 2 * c.m)
+    c.text((c.m + 36, y + 24), titre, c.mono(19, 500), VIOLET_SOFT if couleur == VIOLET else couleur)
+    c.para((c.m + 36, y + 60), texte, f, fill=WHITE, leading=1.2, width=W - 2 * c.m - 72)
+    return y + hb
+
+
+def bloc(c, y, titre, texte, taille=24):
+    c.text((c.m, y), titre, c.mono(19, 500), GREEN)
+    return c.para((c.m, y + 32), texte, c.mono(taille), fill=TEXT, width=W - 2 * c.m) + 26
+
+
+def entete(c, i, nom, sous_titre, note=None):
+    c.tag((c.m, 160), f"faille_{i}")
+    y = c.para((c.m, 206), nom, c.display(72), fill=WHITE, leading=1.05, glitch=True, slice=0, width=W - 2 * c.m)
+    c.text((c.m, y + 10), sous_titre, c.mono(24), MUTED)
+    y += 64
+    if note is not None:
+        c.text((c.m, y + 6), "gravité", c.mono(20), FAINT)
+        jauge(c, c.m + 120, y - 2, note)
+        y += 60
+    return y
 
 
 def accroche(c):
     c.tag((c.m, 170), "actu")
-    y = c.para((c.m, 226), "Mardi 21 octobre : journée noire pour la sécurité du web.", c.display(72), fill=WHITE,
-               leading=1.1, glitch=True, slice=0, width=W - 2 * c.m)
-    y = c.para((c.m, y + 26), "Trois failles critiques en quelques jours. Expliquées simplement, sans jargon.", c.mono(28),
-               fill=MUTED, width=W - 2 * c.m) + 60
-    for k, (nom, detail, note) in enumerate([("PHP", "le moteur de 7 sites sur 10", "9,2"), ("GitLab", "le coffre à code des entreprises", "10"),
-                                             ("Certificats", "le cadenas des sites web", "!")]):
+    y = c.para((c.m, 226), "Le web a passé une sale semaine.", c.display(84), fill=WHITE, leading=1.05, glitch=True,
+               slice=0, width=W - 2 * c.m)
+    y = c.para((c.m, y + 24), "Trois failles critiques. Et une clé secrète qui valait… 4.", c.display(40, 500),
+               fill=GREEN, leading=1.2, width=W - 2 * c.m) + 54
+    for nom, detail, note in [("PHP", "le moteur de 7 sites sur 10", "9,2/10"), ("GitLab", "le coffre à code des entreprises", "10/10"),
+                              ("Certificats", "le cadenas des sites web", "4 ?!")]:
         c.box(c.m, y, W - c.m, y + 120, fill=SURFACE, outline=LINE)
         c.protect(c.m, y, W - c.m, y + 120, pad=4)
         c.d.ellipse(c._p(c.m + 34, y + 48, c.m + 58, y + 72), fill=RED)
         c.text((c.m + 86, y + 22), nom, c.display(40), WHITE)
         c.text((c.m + 86, y + 92), detail, c.mono(22), MUTED, anchor="lm")
-        c.text((W - c.m - 36, y + 60), note if note == "!" else f"{note}/10", c.display(40), RED, anchor="rm")
+        c.text((W - c.m - 36, y + 60), note, c.display(40), RED, anchor="rm")
         y += 140
-    c.tear(640, 12, -26)
+    c.para((c.m, y + 16), "Expliquées sans jargon. Glisse.", c.mono(24), fill=MUTED)
+    c.tear(700, 12, -26)
 
 
 def php(c):
-    fiche(c, 1, "PHP", "21 octobre · surnommée « PHP2Shell »", 9.2,
-          "Pas une porte mal fermée dans un appartement : une faille dans les fondations de millions d'immeubles.",
-          "Deux failles dans PHP lui-même permettent de prendre la main sur un serveur, sans mot de passe. Les détails ont fuité la veille du correctif.",
-          "Environ 7 sites sur 10 tournent sur PHP (dont WordPress). Versions 5.4 à 8.5.11.")
+    y = entete(c, 1, "PHP", "21 octobre · surnommée « PHP2Shell »", 9.2)
+    y = encadre(c, y, "L'IMAGE", "Un défaut dans le ciment utilisé par 7\u00a0maisons sur\u00a010.") + 34
+    y = bloc(c, y, "CONCRÈTEMENT", "Quand un site reçoit une demande (une page, un formulaire), PHP la prépare d'abord en mémoire. Une demande piégée le fait «\u00a0craquer\u00a0» en plein rangement : il laisse un tiroir à moitié rempli, puis s'en sert sans vérifier. L'attaquant y glisse ses propres ordres. Et tout ça avant même que le site et ses protections ne démarrent.")
+    bloc(c, y, "L'AMPLEUR", "PHP fait tourner environ 7 sites sur 10. WordPress, à lui seul, c'est 4 sites sur 10 : TIME, la NASA, le site d'actualités de Meta… Versions 5.4 à 8.5.11. Les détails ont fuité la veille du correctif.")
 
 
 def gitlab(c):
-    fiche(c, 2, "GitLab", "21 octobre · note maximale", 10,
-          "Un passe-partout pour le coffre où une entreprise range tous ses plans.",
-          "GitLab, c'est là que beaucoup d'entreprises gardent le code de leurs logiciels. La faille permet d'y entrer et d'y lancer ses propres commandes, sans compte.",
-          "Les GitLab installés par les entreprises elles-mêmes, depuis la version 7.0 (2014) : 12 ans. GitLab.com est déjà corrigé.")
+    y = entete(c, 2, "GitLab", "21 octobre · la note maximale", 10)
+    y = encadre(c, y, "L'IMAGE", "Le compteur kilométrique qui repasse à zéro.") + 34
+    y = bloc(c, y, "CONCRÈTEMENT", "GitLab, c'est le coffre où beaucoup d'entreprises rangent le code de leurs logiciels. Pour chercher dans du texte, il utilise des «\u00a0règles de recherche\u00a0». Une règle piégée fait déborder un compteur : comme un compteur kilométrique qui repasse à 0, le programme croit avoir de la place et écrit plus loin que prévu. C'est là que l'attaquant place ses commandes. Sans compte, sans mot de passe.")
+    bloc(c, y, "L'AMPLEUR", "Les GitLab installés par les entreprises elles-mêmes, depuis la version 7.0, sortie en 2014 : 12 ans. GitLab.com est déjà corrigé.")
 
 
 def certificats(c):
-    c.tag((c.m, 160), "faille_3")
-    y = c.para((c.m, 210), "Les certificats", c.display(80), fill=WHITE, leading=1.05, glitch=True, slice=0, width=W - 2 * c.m)
-    c.text((c.m, y + 14), "17-21 octobre · l'autorité eMudhra", c.mono(25), MUTED)
-    y += 80
-    c.box(c.m, y, W - c.m, y + 190, fill=SURFACE, outline=VIOLET)
-    c.protect(c.m, y, W - c.m, y + 190, pad=4)
-    c.text((c.m + 36, y + 26), "L'IMAGE", c.mono(19, 500), VIOLET_SOFT)
-    c.para((c.m + 36, y + 62), "La mairie qui délivre les cartes d'identité avait un tampon que n'importe qui pouvait copier.",
-           c.display(36, 500), fill=WHITE, leading=1.2, width=W - 2 * c.m - 72)
-    y += 230
-    c.text((c.m, y), "CE QUI SE PASSE", c.mono(19, 500), GREEN)
-    y = c.para((c.m, y + 34), "Le certificat, c'est la carte d'identité d'un site : c'est lui qui donne le cadenas. eMudhra, une autorité qui en délivre, avait 8 « tampons » dont la clé secrète se devinait en quelques secondes. De quoi fabriquer un faux certificat pour n'importe quel site.",
-               c.mono(25), fill=TEXT, width=W - 2 * c.m) + 30
-    c.text((c.m, y), "LA RÉPONSE", c.mono(19, 500), GREEN)
-    c.para((c.m, y + 34), "Firefox les a bloqués en moins de 3 heures, puis Chrome, Apple et Microsoft. eMudhra quitte le marché mondial des certificats.",
-           c.mono(25), fill=TEXT, width=W - 2 * c.m)
+    y = entete(c, 3, "Une clé qui valait… 4", "17-21 octobre · l'autorité de certificats eMudhra")
+    y = encadre(c, y, "L'IMAGE", "Un coffre-fort dont le code était 4.") + 34
+    y = bloc(c, y, "CONCRÈTEMENT", "Le certificat, c'est la carte d'identité d'un site : c'est lui qui donne le cadenas dans ton navigateur. Pour signer ces cartes, une autorité garde une clé secrète : un nombre de 116 chiffres, plus de possibilités que d'atomes dans l'univers. eMudhra en avait 8 plus petites que 256. L'une valait 4. Retrouvées en moins d'une seconde, de quoi fabriquer un faux cadenas pour n'importe quel site.")
+    bloc(c, y, "LA RÉPONSE", "Firefox les a bloquées en moins de 3 heures, puis Chrome, Apple et Microsoft. Aucun faux certificat repéré. eMudhra quitte le marché mondial des certificats.")
+
+
+def aussi(c):
+    c.tag((c.m, 170), "et_aussi")
+    y = c.para((c.m, 226), "Et ce n'est pas tout.", c.display(72), fill=WHITE, leading=1.1, glitch=True, slice=0,
+               width=W - 2 * c.m)
+    y = c.para((c.m, y + 20), "Les autres alertes de ces derniers jours :", c.mono(26), fill=MUTED, width=W - 2 * c.m) + 40
+    for nom, date, texte in [
+        ("Node.js", "21 oct.", "10 failles corrigées dans le moteur de beaucoup de sites et d'applis. La version 20 n'est plus corrigée."),
+        ("Next.js", "14 oct.", "2 failles critiques dans un outil très utilisé pour faire des sites. Corrigées dans les versions 15.5.28 et 16.4.1."),
+        ("BeyondTrust", "16 oct.", "L'outil qu'utilisent des services informatiques pour dépanner des ordinateurs à distance. Exploité par des espions depuis août, avant tout correctif."),
+    ]:
+        c.bar(c.m, y, y + 140, AMBRE if nom == "BeyondTrust" else VIOLET_SOFT)
+        c.text((c.m + 36, y + 2), nom, c.display(38), WHITE)
+        c.text((W - c.m, y + 14), date, c.mono(20), FAINT, anchor="ra")
+        yy = c.para((c.m + 36, y + 56), texte, c.mono(23), fill=TEXT, width=W - 2 * c.m - 40)
+        y = max(y + 160, yy + 34)
+    c.box(c.m, y + 10, W - c.m, y + 140, fill=SURFACE, outline=AMBRE)
+    c.protect(c.m, y + 10, W - c.m, y + 140, pad=4)
+    c.para((c.m + 36, y + 36), "Pourquoi tout en même temps ? Les éditeurs publient leurs correctifs à date prévue, préparés en secret. Pour PHP, le secret a fuité la veille.",
+           c.mono(23, 500), fill=AMBRE, width=W - 2 * c.m - 72)
 
 
 def pourquoi(c):
@@ -127,34 +149,20 @@ def pourquoi(c):
         y = max(y + 170, yy + 40)
     c.para((c.m, y + 10), "La sécurité d'un site, ce n'est pas une fois pour toutes : ce sont des mises à jour, souvent.",
            c.display(34, 500), fill=GREEN, width=W - 2 * c.m, leading=1.2)
+    c.para((c.m, H - 170), "Sources : php.net, CISA, GitLab, Mozilla, W3Techs, WordPress VIP.", c.mono(19), fill=FAINT, width=W - 2 * c.m)
 
 
-def sources(c):
-    c.tag((c.m, 170), "sources")
-    y = c.para((c.m, 226), "Pourquoi tout le même\u00a0jour\u00a0?", c.display(68), fill=WHITE, leading=1.1, glitch=True, slice=0,
-               width=W - 2 * c.m)
-    y = c.para((c.m, y + 30), "Les éditeurs publient souvent leurs correctifs à date prévue, le temps de les préparer en secret. Le 21 octobre, PHP, GitLab et aussi Node.js ont publié les leurs.",
-               c.mono(27), fill=TEXT, width=W - 2 * c.m) + 50
-    c.box(c.m, y, W - c.m, y + 150, fill=SURFACE, outline=AMBRE)
-    c.protect(c.m, y, W - c.m, y + 150, pad=4)
-    c.para((c.m + 36, y + 32), "Pour PHP, le secret n'a pas tenu : les détails ont fuité la veille. D'où l'urgence.",
-           c.mono(27, 500), fill=AMBRE, width=W - 2 * c.m - 72)
-    y += 210
-    c.text((c.m, y), "SOURCES", c.mono(19, 500), FAINT)
-    c.para((c.m, y + 34), "php.net · CISA (agence américaine de cybersécurité) · GitLab · Mozilla · W3Techs",
-           c.mono(22), fill=MUTED, width=W - 2 * c.m)
-    c.tear(y + 160, 14, -24)
-
-
-SLIDES = [accroche, php, gitlab, certificats, sources, pourquoi]
+SLIDES = [accroche, php, gitlab, certificats, aussi, pourquoi]
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    for vieux in OUT.glob("0*.png"):
+        vieux.unlink()
     pages = []
     for i, dessiner in enumerate(SLIDES, 1):
         c = slide(i)
         dessiner(c)
-        c.footer(H - 70, right="partage-le à ton équipe" if i == TOTAL else "glisse", arrow=i < TOTAL)
+        c.footer(H - 70, right="partage-le à ton équipe" if i == len(SLIDES) else "glisse", arrow=i < len(SLIDES))
         pages.append(c.save(OUT / f"{i:02d}-{dessiner.__name__}.png"))
     pages[0].save(OUT / "carrousel.pdf", save_all=True, append_images=pages[1:], resolution=144)
     print(f"{len(pages)} slides dans {OUT.relative_to(ROOT)}")

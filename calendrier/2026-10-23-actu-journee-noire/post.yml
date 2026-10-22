@@ -1,72 +1,78 @@
 date: 2026-10-23 08:41
-titre: Actu forte — mardi 21 octobre, journée noire pour la sécurité du web (PHP, GitLab, certificats)
+titre: Actu forte — le web a passé une sale semaine (PHP, GitLab, certificats eMudhra, et le reste)
 pilier: actu
 sources:
   - https://www.php.net/releases/8_5_12.php
   - https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching
+  - https://www.huntress.com/blog/php2shell-leaked-critical-php-vulnerabilities
   - https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-5-1-released/
   - https://about.gitlab.com/releases/2014/06/22/gitlab-7-dot-0-released
   - https://blog.mozilla.org/security/2026/10/20/protecting-firefox-users-following-the-compromise-of-emudhra-intermediate-certificates/
+  - https://bugzilla.mozilla.org/show_bug.cgi?id=2083449
   - https://emudhra.com/en/post/certificate-security-incident
-  - https://w3techs.com/technologies/overview/programming_language
+  - https://w3techs.com/technologies/comparison/pl-php
+  - https://wpvip.com/about/
+  - https://www.rapid7.com/blog/post/etr-cve-2026-102764-critical-beyondtrust-remote-support-authentication-bypass-exploited-in-the-wild
 
 linkedin:
-  titre_document: Mardi 21 octobre, journée noire pour la sécurité du web
+  titre_document: Le web a passé une sale semaine
   medias: [carrousel.pdf]
   texte: |
-    Mardi 21 octobre a été une journée noire pour la sécurité du web. Trois failles critiques en quelques jours, expliquées simplement :
+    Le web a passé une sale semaine. Trois failles critiques, et une clé secrète qui valait… 4.
 
-    1. PHP (9,2/10). Le langage qui fait tourner environ 7 sites sur 10, dont WordPress. Deux failles permettent de prendre la main sur un serveur, sans mot de passe. Les détails ont fuité la veille du correctif.
-    → Pas une porte mal fermée dans un appartement : une faille dans les fondations de millions d'immeubles.
+    1. PHP (9,2/10), surnommée « PHP2Shell ». Quand un site reçoit une demande, PHP la prépare d'abord en mémoire. Une demande piégée le fait « craquer » en plein rangement : il laisse des données à moitié construites, puis s'en sert sans vérifier. De quoi glisser ses propres ordres, avant même que le site et ses protections ne démarrent. Or PHP fait tourner environ 7 sites sur 10, et WordPress, à lui seul, 4 sur 10.
+    → Un défaut dans le ciment utilisé par 7 maisons sur 10.
 
-    2. GitLab (10/10, la note maximale). L'outil où beaucoup d'entreprises gardent le code de leurs logiciels. La faille existait depuis la version 7.0, sortie en 2014.
-    → Un passe-partout pour le coffre où une entreprise range tous ses plans.
+    2. GitLab (10/10, la note maximale). L'outil où beaucoup d'entreprises rangent le code de leurs logiciels. Une « règle de recherche » piégée fait déborder un compteur, qui repasse à zéro comme un vieux compteur kilométrique : le programme écrit plus loin que prévu, et l'attaquant y place ses commandes. Sans compte. La faille existait depuis la version 7.0, en 2014.
 
-    3. Les certificats (eMudhra). Le certificat, c'est la carte d'identité d'un site, celle qui donne le cadenas. Une autorité qui en délivre avait 8 « tampons » dont la clé secrète se devinait en quelques secondes. Firefox les a bloqués en moins de 3 heures, puis Chrome, Apple et Microsoft.
-    → La mairie avait un tampon que n'importe qui pouvait copier.
+    3. Les certificats. C'est la carte d'identité d'un site, celle qui donne le cadenas dans ton navigateur. Pour les signer, une autorité garde une clé secrète : normalement un nombre de 116 chiffres. eMudhra en avait 8 plus petites que 256. L'une valait 4. Firefox les a bloquées en moins de 3 heures, puis Chrome, Apple et Microsoft.
+    → Un coffre-fort dont le code était 4.
+
+    Et aussi cette semaine : Node.js (10 failles), Next.js (2 critiques), et BeyondTrust, un outil de dépannage à distance exploité par des espions depuis août.
 
     Ce que ça change pour toi :
-    • tu as un site : demande à ton développeur ou à ton hébergeur si PHP est à jour (8.2 ou plus récent, avec le correctif du 21 octobre) ;
-    • ton entreprise a son propre GitLab : la mise à jour est à faire maintenant ;
-    • tu es simple utilisateur : garde ton navigateur à jour, le reste est déjà réglé de ton côté.
+    • tu as un site : demande si PHP est à jour (8.2 ou plus récent, avec le correctif du 21 octobre) ;
+    • ton entreprise a son propre GitLab : la mise à jour, c'est maintenant ;
+    • tu es simple utilisateur : garde ton navigateur à jour.
 
-    La sécurité d'un site n'est pas réglée une fois pour toutes : ce sont des mises à jour, souvent.
+    La sécurité d'un site, ce n'est pas une fois pour toutes : ce sont des mises à jour, souvent.
 
     Sources : php.net, CISA, GitLab, Mozilla, W3Techs.
 
-    #Cybersécurité #PHP #GitLab #HTTPS #Actu
+    #Cybersécurité #PHP #WordPress #GitLab #HTTPS
 
 instagram:
   type: carrousel
-  medias: [01-accroche.png, 02-php.png, 03-gitlab.png, 04-certificats.png, 05-sources.png, 06-pourquoi.png]
+  medias: [01-accroche.png, 02-php.png, 03-gitlab.png, 04-certificats.png, 05-aussi.png, 06-pourquoi.png]
   legende: |
-    Mardi 21 octobre : journée noire pour la sécurité du web 🚨
+    Le web a passé une sale semaine 🚨
 
-    PHP, GitLab, les certificats des sites : 3 failles critiques, expliquées sans jargon. Et ce que ça change pour toi.
+    Une faille dans le « ciment » de 7 sites sur 10, une note de 10/10 pour GitLab, et une clé secrète qui valait… 4.
+    Tout est expliqué sans jargon. Et ce que ça change pour toi.
 
     Partage-le à la personne qui s'occupe de ton site 😉
 
     Sources : php.net, CISA, GitLab, Mozilla.
 
-    #cybersecurite #securite #php #siteweb #actu #cotonou #benin #tech229
+    #cybersecurite #securite #php #wordpress #siteweb #actu #cotonou #benin #tech229
 
 threads:
   texte: |
-    Mardi 21 octobre, journée noire pour la sécurité du web :
+    Le web a passé une sale semaine.
 
     PHP (le moteur de 7 sites sur 10) : 9,2/10.
     GitLab (le coffre à code des entreprises) : 10/10.
-    Et une autorité de certificats dont les clés se devinaient en quelques secondes.
+    Et une autorité de certificats dont une clé secrète valait… 4.
 
-    Ce que ça veut dire, simplement 🧵
+    Simplement 🧵
   suite:
     - |
-      PHP : une faille dans les fondations de millions de sites. On peut prendre la main sur un serveur sans mot de passe. Les détails ont fuité la veille du correctif.
+      PHP : une demande piégée le fait « craquer » pendant qu'il la prépare. Il réutilise des données à moitié construites, et l'attaquant y glisse ses ordres. Avant même que le site ne démarre.
 
-      Tu as un site ? Demande si PHP est à jour (8.2 ou plus, avec le correctif du 21 octobre).
+      Tu as un site (WordPress compris) ? Demande si PHP est à jour.
     - |
-      Les certificats, c'est la carte d'identité qui donne le cadenas à un site. L'autorité eMudhra avait des « tampons » copiables par n'importe qui. Firefox, Chrome, Apple et Microsoft les ont bloqués.
+      Une clé de certificat, c'est normalement un nombre de 116 chiffres. eMudhra en avait 8 plus petites que 256. L'une valait 4. Firefox, Chrome, Apple et Microsoft les ont bloquées.
 
-      Toi, garde juste ton navigateur à jour.
+      Toi : garde ton navigateur à jour.
 
-      Sources : php.net, CISA, GitLab, Mozilla.
+      Sources : php.net, CISA, Mozilla.
