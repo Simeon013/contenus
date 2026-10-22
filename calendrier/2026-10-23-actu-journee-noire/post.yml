@@ -1,0 +1,72 @@
+date: 2026-10-23 08:41
+titre: Actu forte — mardi 21 octobre, journée noire pour la sécurité du web (PHP, GitLab, certificats)
+pilier: actu
+sources:
+  - https://www.php.net/releases/8_5_12.php
+  - https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching
+  - https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-5-1-released/
+  - https://about.gitlab.com/releases/2014/06/22/gitlab-7-dot-0-released
+  - https://blog.mozilla.org/security/2026/10/20/protecting-firefox-users-following-the-compromise-of-emudhra-intermediate-certificates/
+  - https://emudhra.com/en/post/certificate-security-incident
+  - https://w3techs.com/technologies/overview/programming_language
+
+linkedin:
+  titre_document: Mardi 21 octobre, journée noire pour la sécurité du web
+  medias: [carrousel.pdf]
+  texte: |
+    Mardi 21 octobre a été une journée noire pour la sécurité du web. Trois failles critiques en quelques jours, expliquées simplement :
+
+    1. PHP (9,2/10). Le langage qui fait tourner environ 7 sites sur 10, dont WordPress. Deux failles permettent de prendre la main sur un serveur, sans mot de passe. Les détails ont fuité la veille du correctif.
+    → Pas une porte mal fermée dans un appartement : une faille dans les fondations de millions d'immeubles.
+
+    2. GitLab (10/10, la note maximale). L'outil où beaucoup d'entreprises gardent le code de leurs logiciels. La faille existait depuis la version 7.0, sortie en 2014.
+    → Un passe-partout pour le coffre où une entreprise range tous ses plans.
+
+    3. Les certificats (eMudhra). Le certificat, c'est la carte d'identité d'un site, celle qui donne le cadenas. Une autorité qui en délivre avait 8 « tampons » dont la clé secrète se devinait en quelques secondes. Firefox les a bloqués en moins de 3 heures, puis Chrome, Apple et Microsoft.
+    → La mairie avait un tampon que n'importe qui pouvait copier.
+
+    Ce que ça change pour toi :
+    • tu as un site : demande à ton développeur ou à ton hébergeur si PHP est à jour (8.2 ou plus récent, avec le correctif du 21 octobre) ;
+    • ton entreprise a son propre GitLab : la mise à jour est à faire maintenant ;
+    • tu es simple utilisateur : garde ton navigateur à jour, le reste est déjà réglé de ton côté.
+
+    La sécurité d'un site n'est pas réglée une fois pour toutes : ce sont des mises à jour, souvent.
+
+    Sources : php.net, CISA, GitLab, Mozilla, W3Techs.
+
+    #Cybersécurité #PHP #GitLab #HTTPS #Actu
+
+instagram:
+  type: carrousel
+  medias: [01-accroche.png, 02-php.png, 03-gitlab.png, 04-certificats.png, 05-sources.png, 06-pourquoi.png]
+  legende: |
+    Mardi 21 octobre : journée noire pour la sécurité du web 🚨
+
+    PHP, GitLab, les certificats des sites : 3 failles critiques, expliquées sans jargon. Et ce que ça change pour toi.
+
+    Partage-le à la personne qui s'occupe de ton site 😉
+
+    Sources : php.net, CISA, GitLab, Mozilla.
+
+    #cybersecurite #securite #php #siteweb #actu #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Mardi 21 octobre, journée noire pour la sécurité du web :
+
+    PHP (le moteur de 7 sites sur 10) : 9,2/10.
+    GitLab (le coffre à code des entreprises) : 10/10.
+    Et une autorité de certificats dont les clés se devinaient en quelques secondes.
+
+    Ce que ça veut dire, simplement 🧵
+  suite:
+    - |
+      PHP : une faille dans les fondations de millions de sites. On peut prendre la main sur un serveur sans mot de passe. Les détails ont fuité la veille du correctif.
+
+      Tu as un site ? Demande si PHP est à jour (8.2 ou plus, avec le correctif du 21 octobre).
+    - |
+      Les certificats, c'est la carte d'identité qui donne le cadenas à un site. L'autorité eMudhra avait des « tampons » copiables par n'importe qui. Firefox, Chrome, Apple et Microsoft les ont bloqués.
+
+      Toi, garde juste ton navigateur à jour.
+
+      Sources : php.net, CISA, GitLab, Mozilla.
