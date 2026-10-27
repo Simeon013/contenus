@@ -41,7 +41,7 @@ instagram:
 
 threads:
   texte: |
-    Une ligne pour un site plus léger en 3G : loading="lazy" sur tes images.
+    Une ligne pour un site plus léger, même quand la connexion est faible : loading="lazy" sur tes images.
 
     Le navigateur ne les charge que quand elles approchent de l'écran. Ajoute width et height pour que la page ne saute pas.
 

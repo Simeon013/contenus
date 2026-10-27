@@ -11,7 +11,8 @@ Règles du glitch (c'est l'identité, on l'utilise, mais il ne gêne jamais la l
   tranche décalée (glitch_slice) sur le titre principal, fine pour rester lisible.
 - Une capture ne se glitche que par son cadre (dédoublé vert / violet), jamais l'image.
 - Deux ou trois déchirures par visuel, dans les zones vides, sur le globe ou
-  derrière une capture. En vidéo, le glitch fort se limite aux transitions.
+  derrière une capture. En vidéo, quelques glitchs courts à des moments
+  tirés au hasard, jamais systématiquement à chaque transition.
 """
 
 import math

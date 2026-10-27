@@ -23,7 +23,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
-from animation import FPS, adoucir, brouiller, video  # noqa: E402
+from animation import FPS, adoucir, video  # noqa: E402
 from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, VIOLET, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
 
 OUT = ROOT / "calendrier" / "2026-11-04-anim-paiement-mobile-money"
@@ -58,6 +58,25 @@ INTRO = 3.0
 DUREES = [5.0, 5.5, 5.0, 6.5, 5.0, 5.0, 6.0]
 DEBUTS = [INTRO + sum(DUREES[:k]) for k in range(len(DUREES))]
 DUREE = DEBUTS[-1] + DUREES[-1]
+
+# Glitchs : pas à chaque changement d'étape (trop régulier), mais quelques-uns, courts, à des
+# moments tirés au hasard au milieu de l'action, loin des changements d'étape (docs/ton.md).
+def _glitchs(n=4, graine=11):
+    rnd, sortie = random.Random(graine), []
+    while len(sortie) < n:
+        t = rnd.uniform(INTRO + 1.0, DUREE - 1.0)
+        if all(abs(t - d) > 1.0 for d in DEBUTS) and all(abs(t - g) > 4.0 for g in sortie):
+            sortie.append(round(t, 2))
+    return sorted(sortie)
+
+
+GLITCHS = _glitchs()
+
+
+def apparait(couleur, p):
+    """Le texte apparaît en fondu (du fond vers sa couleur) : une suite simple, sans effet."""
+    p = max(0.0, min(1.0, p))
+    return tuple(int(c * p) for c in couleur)
 
 
 def centre(acteur):
@@ -255,17 +274,17 @@ def image(t):
             c.header(70, "COMMENT ÇA MARCHE", "07/07")
             yy = (F["haut"] + F["bas"]) / 2 - 80
             c.box(c.m, yy, W - c.m, yy + 200, fill=(3, 16, 10), outline=VIOLET)
-            c.para((c.m + 40, yy + 40), brouiller("Ton code Mobile Money : sur ton téléphone. Jamais sur un site.", u / 0.6, i),
-                   c.display(40, 600), fill=WHITE, leading=1.2, width=W - 2 * c.m - 80)
+            c.para((c.m + 40, yy + 40), "Ton code Mobile Money : sur ton téléphone. Jamais sur un site.",
+                   c.display(40, 600), fill=apparait(WHITE, u / 0.5), leading=1.2, width=W - 2 * c.m - 80)
         nom, detail = ETAPES[etape - 1]
         y = F["legende"]
-        c.text((c.m, y), f"0{etape}", c.display(48), VIOLET)
-        c.text((c.m + 96, y + 4), brouiller(nom, u / 0.4, i), c.display(F["nom_px"]), WHITE)
-        c.para((c.m + 96, y + 20 + F["nom_px"] * 1.15), brouiller(detail, (u - 0.1) / 0.5, i + 1), c.mono(F["texte_px"]),
-               width=W - 2 * c.m - 96, fill=TEXT)
+        c.text((c.m, y), f"0{etape}", c.display(48), apparait(VIOLET, u / 0.3))
+        c.text((c.m + 96, y + 4), nom, c.display(F["nom_px"]), apparait(WHITE, u / 0.3))
+        c.para((c.m + 96, y + 20 + F["nom_px"] * 1.15), detail, c.mono(F["texte_px"]),
+               width=W - 2 * c.m - 96, fill=apparait(TEXT, (u - 0.15) / 0.35))
 
-    for d0 in DEBUTS:  # glitch fort de 0,15 s aux changements d'étape
-        if 0 <= t - d0 < 0.15:
+    for g in GLITCHS:  # quelques glitchs courts, au hasard (pas aux changements d'étape)
+        if 0 <= t - g < 0.12:
             rnd = random.Random(i)
             c.protected.clear()
             for _ in range(4):
@@ -280,9 +299,7 @@ def bande_son(sortie):
     import son
     d = DEBUTS
     effets = []
-    for k, d0 in enumerate(d, 1):
-        effets.append((d0, son.glitch(graine=k)))
-        effets += [(d0 + 0.06 + j * 0.045, son.tic(graine=k * 100 + j)) for j in range(12)]
+    effets += [(g, son.glitch(duree=0.12, graine=k) * 0.6) for k, g in enumerate(GLITCHS, 1)]  # les glitchs au hasard
     effets.append((d[0] + 1.6, son.blip(84)))                    # « Payer »
     effets.append((d[1] + 1.8, son.blip(79, 0.12)))              # la demande arrive à la plateforme
     effets.append((d[2] + 1.8, son.blip(81, 0.12)))              # puis à l'opérateur

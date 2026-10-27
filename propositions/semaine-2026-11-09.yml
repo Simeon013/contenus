@@ -9,7 +9,7 @@ sujets:
     date: 2026-11-09
     reseaux: [linkedin, instagram, threads]
     type: conseil
-    sujet: "Charger les images seulement quand on les voit : un site plus rapide, surtout en 3G (déjà prêt, en réserve)"
+    sujet: "Charger les images seulement quand on les voit : un site plus rapide, surtout quand la connexion est faible (déjà prêt, en réserve)"
     format: visuel
     reserve: astuce-images-lazy
   - id: mar

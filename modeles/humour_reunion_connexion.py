@@ -1,8 +1,8 @@
-"""Post léger du samedi : la 3G en pleine réunion en ligne, en BD de 3 cases.
+"""Post léger du samedi : la connexion qui lâche en pleine réunion en ligne, en BD de 3 cases.
 
-    python modeles/humour_reunion_3g.py
+    python modeles/humour_reunion_connexion.py
 
-Sortie : calendrier/2026-11-07-humour-reunion-3g/visuel.png (1080 × 1350).
+Sortie : calendrier/2026-11-07-humour-reunion-connexion/visuel.png (1080 × 1350).
 Mise en page « BD en 3 cases » ; personnages dessinés dans la DA (têtes rondes, traits simples).
 """
 
@@ -12,17 +12,19 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, VIOLET, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
 
-OUT = ROOT / "calendrier" / "2026-11-07-humour-reunion-3g"
+OUT = ROOT / "calendrier" / "2026-11-07-humour-reunion-connexion"
 W, H = 1080, 1350
 
 
 def reseau(c, x, y, barres, couleur):
-    """L'indicateur de réseau : 4 barres, dont `barres` pleines, et « 3G »."""
-    for k in range(4):
-        h = 10 + k * 8
-        c.d.rectangle(c._p(x + k * 14, y + 34 - h, x + k * 14 + 9, y + 34),
-                      fill=couleur if k < barres else None, outline=couleur if k < barres else FAINT, width=2 * c.s)
-    c.text((x + 64, y + 18), "3G", c.mono(22, 500), couleur, anchor="lm")
+    """L'icône du Wi-Fi : un point et 3 arcs, dont `barres` allumés (le reste en gris)."""
+    cx, cy = x + 40, y + 36
+    c.d.ellipse(c._p(cx - 5, cy - 5, cx + 5, cy + 5), fill=couleur if barres else FAINT)
+    for k in range(3):
+        r = 14 + k * 11
+        c.d.arc(c._p(cx - r, cy - r, cx + r, cy + r), start=225, end=315, fill=couleur if k < barres else FAINT, width=4 * c.s)
+    if barres == 0:
+        c.cross(cx + 30, cy - 34, 16, fill=couleur)
 
 
 def tete(c, cx, cy, r, bouche="parle", couleur=TEXT):
@@ -51,7 +53,7 @@ def visuel():
     c = Canvas(W, H)
     c.header(70, "VIE DE DEV")
     c.tag((c.m, 160), "réunion_en_ligne")
-    c.para((c.m, 210), "La 3G en réunion en ligne.", c.display(62), fill=WHITE, leading=1.1, glitch=True,
+    c.para((c.m, 210), "Le réseau qui lâche en réunion.", c.display(58), fill=WHITE, leading=1.1, glitch=True,
            slice=0, width=W - 2 * c.m)
     x0, x1 = c.m, W - c.m
     hc = 280

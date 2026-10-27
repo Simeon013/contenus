@@ -5,7 +5,8 @@ Règles (en plus de celles de content_kit) :
   (c'est la miniature qu'affichent Instagram et Threads) ;
 - le texte apparaît en « brouillage » comme les titres du site, puis reste immobile
   assez longtemps pour être lu ;
-- le glitch fort ne dure que 0,15 s, aux transitions.
+- pas de glitch à chaque transition : les étapes s'enchaînent en fondu ; quelques glitchs
+  courts (0,1 s) à des moments tirés au hasard, au milieu de l'action (docs/ton.md).
 """
 
 import random
