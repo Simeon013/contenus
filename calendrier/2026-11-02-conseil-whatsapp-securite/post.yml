@@ -1,0 +1,61 @@
+date: 2026-11-02 08:16
+titre: Conseil grand public — 3 réglages pour que personne ne vole ton compte WhatsApp
+pilier: conseil
+sources:
+  - https://faq.whatsapp.com/1095301557782068/?cms_platform=android
+  - https://faq.whatsapp.com/1920866721452534/?cms_platform=android
+  - https://faq.whatsapp.com/1850567238795036/?cms_platform=android
+  - https://blog.whatsapp.com/one-billion-people-are-now-protected-with-passkeys-on-whatsapp-plus-more-account-security-features
+
+linkedin:
+  titre_document: 3 réglages pour protéger ton compte WhatsApp
+  medias: [carrousel.pdf]
+  texte: |
+    Un compte WhatsApp peut se voler avec 6 chiffres : le code reçu par SMS.
+
+    Le scénario classique : « Je t'ai envoyé un code par erreur, tu peux me le renvoyer ? » Ce code sert à installer WhatsApp sur un téléphone. Celui qui l'a peut prendre ton compte, et écrire à tous tes contacts en ton nom.
+
+    Trois réglages règlent le problème, en deux minutes :
+
+    1. La vérification en deux étapes (Paramètres › Compte › Vérification en deux étapes). Même avec le code SMS, il faut aussi ton mot de passe. WhatsApp a remplacé l'ancien code à 6 chiffres par un vrai mot de passe.
+    2. Ton adresse e-mail, dans le même menu : c'est elle qui te permet de récupérer ton compte si tu oublies ce mot de passe.
+    3. Une clé d'accès (Paramètres › Compte › Clés d'accès) : ton téléphone te reconnaît par empreinte, visage ou code de l'écran, et le code SMS n'est plus nécessaire pour te connecter.
+
+    Et une règle : ce code ne se donne jamais. Un proche te le réclame ? Appelle-le, son compte a peut-être été volé.
+
+    Pour une entreprise qui vend sur WhatsApp, c'est encore plus important : le compte, c'est la vitrine.
+
+    Sources : centre d'aide et blog de WhatsApp.
+
+    #Sécurité #WhatsApp #ConseilTech
+
+instagram:
+  type: carrousel
+  medias: [01-accroche.png, 02-code.png, 03-deux_etapes.png, 04-email.png, 05-cle.png]
+  legende: |
+    Ton compte WhatsApp peut se voler avec 6 chiffres 🔐
+
+    « Je t'ai envoyé un code par erreur, tu peux me le renvoyer ? » : ne le renvoie jamais.
+    3 réglages pour être tranquille : vérification en deux étapes, adresse e-mail, clé d'accès. 2 minutes, une fois pour toutes.
+
+    Enregistre le post et fais-le aussi pour tes parents 😉
+
+    Source : centre d'aide de WhatsApp.
+
+    #whatsapp #securite #astuce #conseiltech #cotonou #benin #tech229
+
+threads:
+  texte: |
+    « Je t'ai envoyé un code par erreur, tu peux me le renvoyer ? »
+
+    Ne le renvoie jamais. Ce code à 6 chiffres sert à installer WhatsApp sur un téléphone : celui qui l'a peut prendre ton compte.
+  suite:
+    - |
+      3 réglages, 2 minutes :
+      1. Paramètres › Compte › Vérification en deux étapes (c'est maintenant un vrai mot de passe).
+      2. Dans le même menu, ton adresse e-mail, pour récupérer ton compte si tu l'oublies.
+      3. Paramètres › Compte › Clés d'accès : ton téléphone te reconnaît, plus besoin du code SMS.
+    - |
+      Et si un proche te réclame ce code, appelle-le : son compte a peut-être déjà été volé.
+
+      Source : centre d'aide de WhatsApp.

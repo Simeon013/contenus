@@ -1,0 +1,57 @@
+date: 2026-11-06 08:09
+titre: Le saviez-vous — le micro-ondes est né d'une barre qui a fondu (Percy Spencer, 1945)
+pilier: saviez-vous
+sources:
+  - https://patentimages.storage.googleapis.com/pdfs/US2495429.pdf
+  - https://blogs.loc.gov/inside_adams/2021/01/microwaves/
+  - https://www.invent.org/inductees/percy-l-spencer
+credits:
+  - fichier: brevet-US2495429.png
+    auteur: Percy L. Spencer (brevet US 2 495 429, office américain des brevets)
+    licence: domaine public
+    lien: https://patentimages.storage.googleapis.com/pdfs/US2495429.pdf
+
+linkedin:
+  titre_document: Le micro-ondes est né d'une barre qui a fondu
+  medias: [carrousel.pdf]
+  texte: |
+    Le four à micro-ondes est né d'une barre qui a fondu dans une poche.
+
+    1945, chez Raytheon, aux États-Unis. Percy Spencer travaille sur le magnétron, la pièce qui produit les ondes des radars. Un jour, près d'un magnétron en marche, la barre qu'il a dans la poche fond. Chocolatée ou aux cacahuètes : les récits ne sont pas d'accord.
+
+    Au lieu de s'énerver, il fait des tests : du maïs devant le magnétron (il éclate en pop-corn), puis un œuf. Ensuite, une boîte en métal pour garder les ondes enfermées avec les aliments. L'idée du four est là.
+
+    Le 8 octobre 1945, il dépose le brevet : « Method of treating foodstuffs ». Il est accordé le 24 janvier 1950.
+
+    Le chiffre que j'aime dans ce brevet : pour cuire une pomme de terre, Spencer compte environ 240 kW·s avec son système, contre 72 000 au four électrique. 300 fois moins d'énergie.
+
+    Ce que je retiens comme développeur : les meilleures idées naissent souvent d'un « bug » qu'on prend le temps d'observer au lieu de le balayer.
+
+    Sources : brevet US 2 495 429 ; Library of Congress ; National Inventors Hall of Fame.
+
+    #LeSaviezVous #Invention #Histoire #Tech
+
+instagram:
+  type: carrousel
+  medias: [01-accroche.png, 02-radar.png, 03-declic.png, 04-brevet.png, 05-chiffre.png]
+  legende: |
+    Le micro-ondes est né d'une barre qui a fondu dans une poche 🍫
+
+    1945 : Percy Spencer, ingénieur radar, sent sa barre fondre près d'un magnétron. Il teste du maïs (pop-corn !), puis un œuf. Le brevet est déposé le 8 octobre 1945.
+
+    Glisse jusqu'au dessin original du brevet 👀
+
+    Sources : brevet US 2 495 429, Library of Congress.
+
+    #lesaviezvous #invention #histoire #microondes #tech #cotonou #benin
+
+threads:
+  texte: |
+    Le micro-ondes est né d'une barre qui a fondu dans une poche.
+
+    1945 : Percy Spencer, ingénieur radar chez Raytheon, travaille près d'un magnétron en marche. Sa barre fond. Au lieu de s'énerver, il met du maïs devant la machine : pop-corn.
+  suite:
+    - |
+      Le 8 octobre 1945, il dépose le brevet. Mon passage préféré : pour cuire une pomme de terre, il compte environ 240 kW·s avec son système, contre 72 000 au four électrique. 300 fois moins.
+
+      Source : brevet US 2 495 429.

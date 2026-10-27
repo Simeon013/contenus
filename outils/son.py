@@ -1,8 +1,8 @@
 """Habillage sonore maison, généré par programme : aucun morceau ni bruitage emprunté,
 donc aucun droit à vérifier.
 
-- `musique(duree)` : une boucle douce façon petit jeu vidéo (accords tenus, arpège
-  feutré, basse ronde), très en retrait ;
+- `musique(duree, ambiance=…)` : une boucle très en retrait ; « jeu » (petit jeu vidéo),
+  « reseau » (pulsations électroniques calmes) ou « marimba » (lames boisées, chaleureuses) ;
 - les effets : `glitch()` aux transitions, `tic()` quand le texte s'écrit, `blip()` pour
   un élément qui s'allume, `reussite()` à la fin ;
 - `mixer(...)` assemble le tout et `ajouter_son(video, pistes)` remplace la piste muette.
@@ -61,7 +61,7 @@ def carre_doux(f, duree, cycle=0.25):
 
 
 # Ambiances : une par vidéo, pour qu'elles ne se ressemblent pas (docs/ton.md, « Animations »).
-AMBIANCES = ("jeu", "reseau")
+AMBIANCES = ("jeu", "reseau", "marimba")
 
 
 def musique(duree, tempo=84, ambiance="jeu"):
@@ -69,6 +69,8 @@ def musique(duree, tempo=84, ambiance="jeu"):
     (petit jeu vidéo). « reseau » : voir musique_reseau."""
     if ambiance == "reseau":
         return musique_reseau(duree)
+    if ambiance == "marimba":
+        return musique_marimba(duree)
     temps = 60 / tempo
     mesure = 4 * temps
     accords = [(57, [69, 72, 76]), (53, [65, 69, 72]), (48, [64, 67, 72]), (55, [62, 67, 71])]
@@ -134,6 +136,58 @@ def musique_reseau(duree, tempo=100):
     piste[:fondu] *= np.linspace(0, 1, fondu)
     piste[-fondu:] *= np.linspace(1, 0, fondu)
     return piste
+
+
+def lame(f, duree, brillance=4.0):
+    """Une lame de marimba : fondamentale + partiel à 4 fois, attaque sèche, déclin rapide."""
+    t = _t(duree)
+    s = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * f * 3.98 * t) * np.exp(-t * 18)
+    return s * np.exp(-t * brillance) * enveloppe(len(t), 0.002, 0.04)
+
+
+def musique_marimba(duree, tempo=96):
+    """Ambiance « marimba » : lames boisées sur une gamme pentatonique (fa majeur), motif
+    syncopé léger, basse ronde et nappe à peine audible. Chaleureuse, posée, sans onde carrée
+    ni pulsation électronique : pour les sujets du quotidien (paiement, téléphone)."""
+    temps = 60 / tempo
+    mesure = 4 * temps
+    accords = [(41, [65, 69, 72]), (46, [65, 70, 74]), (48, [67, 72, 76]), (41, [65, 69, 72])]
+    penta = [65, 67, 69, 72, 74, 77, 79]
+    motifs = [[0, None, 2, 3, None, 2, 4, None], [3, None, 4, 2, None, 3, 1, None],
+              [4, 5, None, 3, 2, None, 3, None], [2, None, 1, 0, None, 1, None, None]]
+    piste = np.zeros(int((duree + 2 * mesure) * TAUX))
+    debut, k = 0.0, 0
+    while debut < duree:
+        basse, notes = accords[k % 4]
+        i0 = int(debut * TAUX)
+        nappe = sum(np.sin(2 * np.pi * note(n - 12) * _t(mesure)) for n in notes) / 3
+        nappe *= enveloppe(len(nappe), attaque=0.8, relache=0.8) * 0.10
+        piste[i0:i0 + len(nappe)] += nappe
+        for j in (0, 2):  # basse : deux notes rondes par mesure
+            b = np.sin(2 * np.pi * note(basse) * _t(temps * 1.5)) * np.exp(-_t(temps * 1.5) * 3) * 0.32
+            j0 = i0 + int(j * temps * TAUX)
+            piste[j0:j0 + len(b)] += b
+        for j, m in enumerate(motifs[k % 4]):  # le motif de lames, en croches
+            if m is None or (k < 2 and j % 2):  # le début respire
+                continue
+            l = lame(note(penta[m]), temps * 1.2) * 0.16
+            j0 = i0 + int(j * temps / 2 * TAUX)
+            piste[j0:j0 + len(l)] += l
+        debut += mesure
+        k += 1
+    piste = adoucir(piste[:int(duree * TAUX)], 2600)
+    fondu = int(1.5 * TAUX)
+    piste[:fondu] *= np.linspace(0, 1, fondu)
+    piste[-fondu:] *= np.linspace(1, 0, fondu)
+    return piste
+
+
+def vibre(duree=0.9):
+    """Un téléphone qui vibre : deux salves de grondement grave."""
+    t = _t(duree)
+    grondement = np.sin(2 * np.pi * 150 * t) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t))
+    salves = ((t % 0.45) < 0.3).astype(float)
+    return adoucir(grondement * salves * enveloppe(len(t), 0.01, 0.05), 900) * 0.45
 
 
 def souffle(duree=0.7, graine=0, monte=True):
