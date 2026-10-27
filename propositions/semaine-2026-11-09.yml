@@ -5,13 +5,14 @@ constats: |
   3. LinkedIn : plus aucun chiffre saisi depuis le 14/10 (QR code animé, boutons 44 px, sécurité du 23/10). Deux minutes dans l'app (Statistiques › Chiffres LinkedIn) et on saura si le succès des « types d'API » se répète.
   (Instagram et Threads relevés le 19/10 ; nouveau relevé demain lundi.)
 sujets:
-  - id: lun
+  - id: lun2
     date: 2026-11-09
     reseaux: [linkedin, instagram, threads]
     type: conseil
-    sujet: "Charger les images seulement quand on les voit : un site plus rapide, surtout en 3G (déjà prêt, en réserve)"
-    format: visuel
-    reserve: astuce-images-lazy
+    sujet: "Ton site s'affiche-t-il bien sur téléphone ? 3 tests à faire toi-même en 2 minutes, sans être développeur (le texte qui déborde, les boutons trop petits, la page qui rame quand la connexion est faible)"
+    format: carrousel 5 slides
+    mise_en_page: liste à cocher
+    note: "Nouveau sujet du lundi 9 : le post sur les images est parti au lundi 2. Deux autres idées pour ce lundi plus bas (r3, r4)."
   - id: mar
     date: 2026-11-10
     reseaux: [threads]
@@ -75,6 +76,18 @@ rechange:
     sujet: "Les 5 étapes du mot de passe oublié (« Mot de passe incorrect » → « Il ne peut pas être identique à l'ancien »)"
     format: une image
     mise_en_page: BD en 3 cases
+  - id: r3
+    reseaux: [linkedin, instagram, threads]
+    type: conseil
+    sujet: "Pour le lundi 9 : repérer un faux site avant de payer, en 4 réflexes (l'adresse exacte, le cadenas ne suffit pas, le prix trop beau, le paiement demandé hors du site). Complète la vidéo du cadenas du mercredi"
+    format: carrousel 5 slides
+    mise_en_page: fausse interface
+  - id: r4
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Pour le lundi 9 : combien pèse une photo prise avec ton téléphone, et pourquoi elle ralentit ton site si on la met telle quelle"
+    format: carrousel 4 slides
+    mise_en_page: grand chiffre
 actus:
   - id: a1
     date: 2026-10-29
