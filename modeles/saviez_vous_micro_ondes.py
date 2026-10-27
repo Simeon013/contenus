@@ -18,11 +18,12 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
-from content_kit import FAINT, GREEN, GREEN_SOFT, LINE, MUTED, ROOT, SURFACE, TEXT, VIOLET, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
+from content_kit import FAINT, GREEN, GREEN_SOFT, LINE, MUTED, RED, ROOT, SURFACE, TEXT, VIOLET, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
 
 OUT = ROOT / "calendrier" / "2026-11-06-saviez-vous-micro-ondes"
 W, H = 1080, 1350
 TOTAL = 5
+AMBRE_CHAUD = (242, 184, 75)
 DESSIN = OUT / "brevet-US2495429.png"
 
 
@@ -63,48 +64,131 @@ def ondes(c, cx, cy, n=4, couleur=GREEN):
         c.d.arc(c._p(cx - r, cy - r, cx + r, cy + r), start=-40, end=40, fill=couleur, width=3 * c.s)
 
 
+def magnetron(c, x, y, w=220, h=170, actif=True):
+    """Le magnétron, dessiné simplement : un bloc avec des aimants et une sortie d'ondes."""
+    c.d.rounded_rectangle(c._p(x, y, x + w, y + h), radius=14 * c.s, fill=SURFACE, outline=VIOLET_SOFT, width=4 * c.s)
+    cx, cy = x + w / 2, y + h / 2
+    c.d.ellipse(c._p(cx - 46, cy - 46, cx + 46, cy + 46), outline=TEXT, width=4 * c.s)
+    for k in range(8):  # les cavités de l'anode, vues de face
+        import math
+        a = k * math.pi / 4
+        c.d.ellipse(c._p(cx + 30 * math.cos(a) - 7, cy + 30 * math.sin(a) - 7, cx + 30 * math.cos(a) + 7, cy + 30 * math.sin(a) + 7), outline=TEXT, width=2 * c.s)
+    c.d.ellipse(c._p(cx - 8, cy - 8, cx + 8, cy + 8), fill=GREEN if actif else FAINT)
+    c.d.rectangle(c._p(x + w, cy - 16, x + w + 30, cy + 16), fill=VIOLET_SOFT)
+
+
+def ondes_vers(c, x0, x1, cy, couleur=GREEN, n=5):
+    """Des ondes qui partent vers la droite : arcs qui s'élargissent."""
+    pas = (x1 - x0) / n
+    for k in range(n):
+        r = 30 + k * 8
+        cx = x0 + k * pas
+        c.d.arc(c._p(cx - r, cy - r, cx + r, cy + r), start=-45, end=45, fill=couleur, width=4 * c.s)
+
+
+def poche(c, x, y, fondu=True):
+    """Une poche de veste vue de face, avec la barre dedans, qui coule."""
+    brun = (98, 58, 32)
+    c.d.rounded_rectangle(c._p(x, y, x + 230, y + 270), radius=20 * c.s, outline=MUTED, width=3 * c.s)
+    c.d.line(c._p(x, y + 70, x + 230, y + 70), fill=MUTED, width=3 * c.s)  # le rabat
+    c.d.rounded_rectangle(c._p(x + 70, y + 30, x + 160, y + 200), radius=10 * c.s, fill=brun)
+    c.d.rectangle(c._p(x + 70, y + 30, x + 160, y + 80), fill=(34, 24, 66))
+    c.text((x + 115, y + 55), "CHOCO", c.mono(18, 500), VIOLET_SOFT, anchor="mm")
+    if fondu:
+        for gx, lg in [(90, 70), (118, 110), (145, 50)]:
+            c.d.rounded_rectangle(c._p(x + gx - 8, y + 190, x + gx + 8, y + 200 + lg), radius=8 * c.s, fill=brun)
+            c.d.ellipse(c._p(x + gx - 13, y + 190 + lg, x + gx + 13, y + 216 + lg), fill=brun)
+
+
 def accroche(c):
     c.tag((c.m, 170), "le_saviez_vous")
-    y = c.para((c.m, 226), "Le micro-ondes est né d'une barre qui a fondu dans une poche.", c.display(68),
+    y = c.para((c.m, 226), "Le micro-ondes est né d'une barre qui a fondu dans une poche.", c.display(64),
                fill=WHITE, leading=1.12, glitch=True, slice=0, width=W - 2 * c.m)
     c.para((c.m, y + 20), "1945. Un ingénieur radar. Une poche toute collante.", c.mono(28), fill=MUTED)
-    barre_fondue(c, 330, 820, 560, 130)
-    ondes(c, 230, 885, couleur=GREEN)
-    c.tear(700, 14, -26)
-    c.tear(1180, 10, 24, color=GREEN, alpha=0.2)
+    y0 = 700
+    magnetron(c, c.m, y0, 220, 170)
+    ondes_vers(c, c.m + 270, c.m + 520, y0 + 85)
+    poche(c, W - c.m - 250, y0 - 50)
+    c.text((c.m + 110, y0 + 200), "le magnétron", c.mono(22, 500), WHITE, anchor="ma")
+    c.text((c.m + 110, y0 + 232), "(il fabrique les ondes", c.mono(19), MUTED, anchor="ma")
+    c.text((c.m + 110, y0 + 258), "des radars)", c.mono(19), MUTED, anchor="ma")
+    c.text((c.m + 395, y0 + 150), "les ondes", c.mono(22, 500), GREEN, anchor="ma")
+    c.text((W - c.m - 135, y0 + 310), "la barre fond", c.mono(22, 500), RED, anchor="ma")
+    c.protect(c.m, y0 - 60, W - c.m, y0 + 340, pad=6)
+    c.tear(640, 14, -26)
 
 
 def radar(c):
     c.tag((c.m, 170), "raytheon_1945")
     y = c.para((c.m, 226), "Percy Spencer fabrique des pièces de radar.", c.display(64), fill=WHITE, leading=1.14,
                glitch=True, slice=0, width=W - 2 * c.m)
-    y = c.para((c.m, y + 30), "Il travaille chez Raytheon, aux États-Unis, sur le magnétron : la pièce qui produit les ondes des radars pendant la Seconde Guerre mondiale.",
-               c.mono(28), fill=TEXT, width=W - 2 * c.m) + 50
-    c.box(c.m, y, W - c.m, y + 170, fill=SURFACE)
-    c.protect(c.m, y, W - c.m, y + 170, pad=4)
-    c.bar(c.m, y, y + 170)
-    c.para((c.m + 40, y + 34), "Un jour, près d'un magnétron en marche, il sent que la barre dans sa poche a fondu.",
-           c.mono(29, 500), width=W - 2 * c.m - 80, fill=GREEN)
-    c.para((c.m, y + 210), "Chocolatée ou aux cacahuètes ? Les récits ne sont pas d'accord. Mais elle avait fondu.", c.mono(23), fill=FAINT,
+    y = c.para((c.m, y + 30), "Il travaille chez Raytheon, aux États-Unis, sur le magnétron : la pièce qui fabrique les ondes des radars.",
+               c.mono(27), fill=TEXT, width=W - 2 * c.m) + 50
+    # le radar : le magnétron envoie des ondes, elles rebondissent sur un avion et reviennent
+    magnetron(c, c.m, y + 20, 180, 140)
+    ondes_vers(c, c.m + 230, c.m + 560, y + 90, GREEN, 6)
+    ax, ay = W - c.m - 150, y + 90  # un avion, de profil
+    c.d.polygon([c._p(ax - 90, ay), c._p(ax + 90, ay - 10), c._p(ax + 110, ay), c._p(ax + 90, ay + 10)], fill=TEXT)
+    c.d.polygon([c._p(ax - 10, ay), c._p(ax + 30, ay - 70), c._p(ax + 50, ay - 70), c._p(ax + 30, ay)], fill=TEXT)
+    c.d.polygon([c._p(ax - 70, ay), c._p(ax - 60, ay - 34), c._p(ax - 48, ay - 34), c._p(ax - 50, ay)], fill=TEXT)
+    c.text((c.m + 90, y + 180), "magnétron", c.mono(20, 500), WHITE, anchor="ma")
+    c.text((c.m + 400, y + 160), "les ondes partent…", c.mono(19), GREEN, anchor="ma")
+    c.text((ax + 10, y + 130), "…rebondissent sur l'avion", c.mono(19), MUTED, anchor="ma")
+    c.protect(c.m, y, W - c.m, y + 210, pad=6)
+    y += 260
+    c.box(c.m, y, W - c.m, y + 150, fill=SURFACE)
+    c.protect(c.m, y, W - c.m, y + 150, pad=4)
+    c.bar(c.m, y, y + 150)
+    c.para((c.m + 40, y + 30), "Un jour, devant un magnétron en marche, il sent que la barre dans sa poche a fondu.",
+           c.mono(27, 500), width=W - 2 * c.m - 80, fill=GREEN)
+    c.para((c.m, y + 186), "Chocolatée ou aux cacahuètes ? Les récits ne sont pas d'accord. Mais elle avait fondu.", c.mono(22), fill=FAINT,
            width=W - 2 * c.m)
-    c.tear(y + 380, 16, -24)
+
+
+def molecule(c, x, y, angle, couleur):
+    """Une molécule d'eau stylisée : un O et deux H, tournée de `angle` degrés."""
+    import math
+    r = math.radians(angle)
+    for da in (-52, 52):
+        a2 = r + math.radians(da)
+        hx, hy = x + 30 * math.sin(a2), y - 30 * math.cos(a2)
+        c.d.line(c._p(x, y, hx, hy), fill=couleur, width=3 * c.s)
+        c.d.ellipse(c._p(hx - 9, hy - 9, hx + 9, hy + 9), fill=TEXT)
+    c.d.ellipse(c._p(x - 15, y - 15, x + 15, y + 15), fill=couleur)
 
 
 def declic(c):
     c.tag((c.m, 170), "le_déclic")
-    y = c.para((c.m, 226), "Au lieu de s'énerver, il fait des tests.", c.display(66), fill=WHITE, leading=1.12,
-               glitch=True, slice=0, width=W - 2 * c.m)
-    y += 50
+    y = c.para((c.m, 226), "Au lieu de s'énerver, il fait des tests.", c.display(62), fill=WHITE, leading=1.12,
+               glitch=True, slice=0, width=W - 2 * c.m) + 30
     for k, (titre, texte) in enumerate([("Du maïs", "devant le magnétron : il éclate en pop-corn."),
-                                        ("Un œuf", "il chauffe de l'intérieur, à toute vitesse."),
-                                        ("Une boîte en métal", "pour garder les ondes enfermées avec la nourriture.")]):
-        c.text((c.m, y), f"0{k + 1}", c.display(52), VIOLET)
-        c.text((c.m + 110, y + 4), titre, c.display(40), WHITE)
-        c.para((c.m + 110, y + 60), texte, c.mono(26), fill=TEXT, width=W - 2 * c.m - 110)
-        y += 190
-    c.para((c.m, y + 10), "C'est l'idée du four : des ondes qui chauffent l'eau des aliments, dans une boîte fermée.",
-           c.mono(26, 500), fill=GREEN, width=W - 2 * c.m)
-    c.tear(y + 150, 14, 26)
+                                        ("Un œuf", "il chauffe de l'intérieur, à toute vitesse.")]):
+        c.text((c.m, y), f"0{k + 1}", c.display(44), VIOLET)
+        c.text((c.m + 90, y + 2), titre, c.display(36), WHITE)
+        c.text((c.m + 300, y + 22), texte, c.mono(22), TEXT, anchor="lm")
+        y += 80
+    y += 30
+    c.text((c.m, y), "CE QUI SE PASSE DANS L'ALIMENT", c.mono(19, 500), GREEN)
+    y += 50
+    # avant : molécules d'eau calmes ; après : elles tournent dans tous les sens = chaleur
+    bw = (W - 2 * c.m - 80) / 2
+    for k, (titre, agite) in enumerate([("sans ondes : l'eau est calme", False), ("avec les ondes : l'eau s'agite", True)]):
+        x0 = c.m + k * (bw + 80)
+        c.box(x0, y, x0 + bw, y + 280, fill=SURFACE, outline=RED if agite else LINE)
+        import random
+        rnd = random.Random(3)
+        for i in range(9):
+            mx, my = x0 + 60 + (i % 3) * (bw - 120) / 2, y + 60 + (i // 3) * 80
+            ang = rnd.uniform(-160, 160) if agite else 0
+            molecule(c, mx, my + 10, ang, RED if agite else VIOLET_SOFT)
+            if agite:
+                c.d.arc(c._p(mx - 34, my - 24, mx + 34, my + 44), start=200, end=320, fill=AMBRE_CHAUD, width=2 * c.s)
+        c.text((x0 + bw / 2, y + 300), titre, c.mono(19, 500), RED if agite else MUTED, anchor="ma")
+    ondes_vers(c, c.m + bw + 4, c.m + bw + 60, y + 140, GREEN, 3)
+    c.protect(c.m, y, W - c.m, y + 330, pad=6)
+    y += 360
+    c.para((c.m, y), "Les ondes font tourner les molécules d'eau des aliments des milliards de fois par seconde. Ce frottement, c'est la chaleur. Enfermées dans une boîte en métal, elles cuisent vite : c'est le four.",
+           c.mono(23), fill=TEXT, width=W - 2 * c.m)
 
 
 def teinter(chemin, couleur=GREEN_SOFT):
@@ -130,13 +214,20 @@ def brevet(c):
     dessin = dessin.resize((int(lw * c.s), int(lh * c.s)), Image.LANCZOS)
     oy = y0 + (y1 - y0 - lh) / 2
     c.img.paste(dessin, (int((x0 + 20) * c.s), int(oy * c.s)), dessin)
-    # repère : les aliments sur le tapis roulant (en haut à droite du dessin d'origine)
-    fx, fy = x0 + 20 + lw * 0.85, oy + lh * 0.45
-    c.d.ellipse(c._p(fx - 62, fy - 62, fx + 62, fy + 62), outline=VIOLET, width=4 * c.s)
-    lx, ly = fx - 250, fy + 150  # l'étiquette, sur un fond plein pour rester lisible sur le dessin
-    c.d.line(c._p(fx - 40, fy + 48, lx + 150, ly), fill=VIOLET, width=3 * c.s)
-    c.d.rectangle(c._p(lx - 14, ly - 8, lx + 196, ly + 40), fill=(6, 22, 15), outline=VIOLET, width=2 * c.s)
-    c.text((lx + 91, ly + 16), "les aliments", c.mono(22, 500), WHITE, anchor="mm")
+    def etiquette(fx, fy, texte, lx, ly, couleur=VIOLET):
+        """Une étiquette en français, reliée à la pièce du dessin (positions en fraction du dessin)."""
+        px, py = x0 + 20 + lw * fx, oy + lh * fy
+        tw = c.length(texte, c.mono(20, 500)) + 24
+        c.d.ellipse(c._p(px - 8, py - 8, px + 8, py + 8), outline=couleur, width=3 * c.s)
+        c.d.line(c._p(px, py, lx + tw / 2, ly + 18), fill=couleur, width=3 * c.s)
+        if not texte:  # deuxième pièce reliée à la même étiquette
+            return
+        c.d.rectangle(c._p(lx, ly, lx + tw, ly + 36), fill=(6, 22, 15), outline=couleur, width=2 * c.s)
+        c.text((lx + 12, ly + 18), texte, c.mono(20, 500), WHITE, anchor="lm")
+    etiquette(0.365, 0.64, "", x0 + 30, y0 + 20)
+    etiquette(0.365, 0.32, "fabriquent les ondes", x0 + 30, y0 + 20)
+    etiquette(0.66, 0.48, "conduit les ondes", x0 + 380, y1 - 60, GREEN)
+    etiquette(0.85, 0.45, "les aliments", x1 - 230, y0 + 20, RED)
     c.protect(x0, y0, x1, y1, pad=6)
     c.para((c.m, y1 + 24), "Le dessin du brevet US 2 495 429, accordé le 24 janvier 1950 et cédé à Raytheon. Domaine public.",
            c.mono(21), fill=FAINT, width=W - 2 * c.m)
