@@ -1,0 +1,56 @@
+date: 2026-11-13 08:26
+titre: Le saviez-vous — pour tirer au hasard, Cloudflare filme des lampes à lave
+pilier: saviez-vous
+sources:
+  - https://blog.cloudflare.com/randomness-101-lavarand-in-production/
+  - https://www.cloudflare.com/learning/ssl/lava-lamp-encryption/
+  - https://blog.cloudflare.com/harnessing-office-chaos
+
+linkedin:
+  titre_document: Pour tirer au hasard, Cloudflare filme des lampes à lave
+  medias: [carrousel.pdf]
+  texte: |
+    Un ordinateur ne sait pas tirer au hasard.
+
+    Il calcule. Même point de départ, même calcul : même résultat. Or ces nombres « au hasard » servent à fabriquer les clés secrètes qui protègent tes connexions (le cadenas de ton navigateur). Qui devine le point de départ devine la clé.
+
+    Alors Cloudflare, une entreprise qui sécurise et accélère des sites web, a eu une idée : regarder le monde réel.
+
+    Dans le hall de ses bureaux de San Francisco, un mur de lampes à lave. La cire ne bouge jamais deux fois pareil. Une caméra filme le mur, chaque image est mélangée en une suite de nombres, et ce hasard vient s'ajouter à celui des serveurs. Le système s'appelle LavaRand, il tourne depuis 2017.
+
+    Et chaque bureau a son chaos : des pendules doubles à Londres, des arcs-en-ciel suspendus à Austin, des machines à vagues à Lisbonne depuis mars 2025.
+
+    Mon détail préféré : les visiteurs qui passent devant le mur cachent une partie des lampes, et ajoutent eux aussi du hasard.
+
+    Ce que je retiens : la sécurité, ce n'est pas un seul verrou. Cloudflare présente ce mur comme une source de plus, au cas où les autres auraient un défaut.
+
+    Sources : blog et centre d'apprentissage de Cloudflare.
+
+    #LeSaviezVous #Cybersécurité #Tech #Internet
+
+instagram:
+  type: carrousel
+  medias: [01-accroche.png, 02-probleme.png, 03-solution.png, 04-ailleurs.png, 05-passant.png]
+  legende: |
+    Pour tirer au hasard, Cloudflare filme un mur de lampes à lave 🌋
+
+    Un ordinateur ne sait pas inventer : il calcule. Alors pour un vrai hasard (celui qui protège tes connexions), on regarde le monde réel.
+
+    Glisse pour voir comment une lampe devient une clé secrète 👉
+
+    Source : Cloudflare.
+
+    #lesaviezvous #tech #cybersecurite #internet #cotonou #benin
+
+threads:
+  texte: |
+    Un ordinateur ne sait pas tirer au hasard. Il calcule : même point de départ, même résultat.
+
+    Problème : ce « hasard » fabrique les clés secrètes qui protègent tes connexions. Qui devine le départ devine la clé.
+  suite:
+    - |
+      La solution de Cloudflare : un mur de lampes à lave dans son hall à San Francisco. Une caméra le filme, chaque image devient une suite de nombres que personne ne peut prévoir.
+
+      Même les passants devant le mur ajoutent du hasard.
+
+      Source : blog de Cloudflare.

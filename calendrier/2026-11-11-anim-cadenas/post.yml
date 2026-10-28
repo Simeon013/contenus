@@ -1,0 +1,46 @@
+date: 2026-11-11 08:41
+titre: Le cadenas de ton navigateur, qui le donne et ce qu'il garantit (illustration animée)
+pilier: guide-client
+sources:
+  - https://blog.mozilla.org/security/2026/10/20/protecting-firefox-users-following-the-compromise-of-emudhra-intermediate-certificates/
+
+linkedin:
+  medias: [cadenas-4x5.mp4]
+  titre_video: Le cadenas de ton navigateur, expliqué
+  texte: |
+    Le petit cadenas à côté de l'adresse d'un site : tu sais qui le donne ?
+
+    1. Chaque site présente une carte d'identité, le certificat : « je suis bien boutique-awa.com ». N'importe qui peut en fabriquer une.
+    2. Ce qui compte, c'est la signature. Une autorité de certification vérifie le site, puis signe sa carte avec sa clé secrète.
+    3. Ton navigateur vérifie cette signature. Valable : cadenas. Fausse : page bloquée, avant que tu tapes quoi que ce soit.
+
+    En octobre, l'affaire eMudhra a montré pourquoi tout repose sur cette clé : celle d'une autorité était devinable (l'une valait… 4). Un faux site aurait pu afficher un vrai cadenas. Firefox, Chrome, Apple et Microsoft ont bloqué ces certificats en quelques jours.
+
+    Et la limite à retenir : le cadenas garantit que tu parles bien à ce site, sans que personne n'écoute. Il ne garantit pas que le site soit honnête. Un site d'arnaque peut avoir un cadenas.
+
+    Source : blog sécurité de Mozilla, 20 octobre 2026.
+
+    #Sécurité #HTTPS #CommentÇaMarche #DéveloppementWeb
+
+instagram:
+  type: reel
+  medias: [cadenas-9x16.mp4]
+  legende: |
+    Le cadenas de ton navigateur : qui le donne, et ce qu'il garantit vraiment 🔒
+
+    Une carte d'identité, une signature, une vérification. Et une limite : un cadenas ne dit pas qu'un site est honnête.
+
+    Partage-le à tes proches 😉
+
+    #securite #internet #commentcamarche #cotonou #benin #tech229 #developpeur
+
+threads:
+  texte: |
+    Le cadenas à côté de l'adresse d'un site, ça veut dire quoi ?
+
+    Que ton navigateur a vérifié la carte d'identité du site (le certificat), signée par une autorité. Tu parles bien à ce site, et personne n'écoute en chemin.
+  suite:
+    - |
+      Ce que ça ne veut pas dire : que le site est honnête. Un site d'arnaque peut très bien avoir un cadenas.
+
+      Le cadenas protège le chemin, pas la destination. Pour la destination, regarde l'adresse, lettre par lettre.

@@ -1,0 +1,16 @@
+date: 2026-11-10 12:36
+titre: Threads — pourquoi ton téléphone te demande tout le temps des mises à jour
+pilier: conseil
+
+threads:
+  texte: |
+    « Mise à jour disponible. » Encore ? Tu cliques sur « Plus tard » depuis trois semaines ?
+
+    Une mise à jour, ce n'est pas seulement des nouveautés. Très souvent, c'est une serrure qu'on change : quelqu'un a trouvé un défaut, et le fabricant le bouche avant que les voleurs s'en servent.
+  suite:
+    - |
+      Il y a deux semaines, le web a passé une sale semaine : PHP, GitLab, des certificats de sites. À chaque fois, la réponse était la même : « mettez à jour ».
+
+      Ton téléphone, c'est pareil. Le défaut est public dès que le correctif sort. Ceux qui attendent restent la porte ouverte.
+
+      Ce soir, branche-le au Wi-Fi et dis oui.

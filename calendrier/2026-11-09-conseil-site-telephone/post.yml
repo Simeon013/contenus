@@ -1,0 +1,48 @@
+date: 2026-11-09 08:17
+titre: Conseil — 3 tests pour voir si ton site s'affiche bien sur téléphone
+pilier: conseil
+sources:
+  - https://www.w3.org/WAI/WCAG21/Understanding/target-size.html
+  - https://pagespeed.web.dev/
+
+linkedin:
+  titre_document: Ton site s'affiche-t-il bien sur téléphone ? 3 tests
+  medias: [carrousel.pdf]
+  texte: |
+    Tes clients voient ton site sur leur téléphone. Toi, tu le regardes souvent sur ton ordinateur.
+
+    Voici 3 tests à faire toi-même, en 2 minutes, sans être développeur.
+
+    1. Le texte qui déborde. Ouvre ton site sur ton téléphone et fais glisser ton doigt vers la gauche. Si la page bouge de côté, ou si un mot est coupé au bord, un élément est trop large pour l'écran.
+
+    2. Les boutons trop petits. Touche chaque bouton avec ton pouce, sans zoomer. Si tu touches le mauvais, ils sont trop petits ou trop serrés. Le repère des règles d'accessibilité du web : au moins 44 pixels, la taille d'un bout de doigt.
+
+    3. La page qui rame. Coupe le Wi-Fi, passe en données mobiles, et ouvre ton site. Tu as le temps de compter au-delà de 3 sur une page blanche ? Tes clients aussi. Pour une mesure plus précise : pagespeed.web.dev, l'outil gratuit de Google, onglet « Mobile ».
+
+    Un test a raté ? Ça se corrige, et souvent vite.
+
+    Combien de tests ton site réussit-il sur 3 ?
+
+    #SiteWeb #Mobile #Entrepreneur #Bénin
+
+instagram:
+  type: carrousel
+  medias: [01-accroche.png, 02-deborde.png, 03-boutons.png, 04-rame.png, 05-bilan.png]
+  legende: |
+    Ton site s'affiche-t-il bien sur téléphone ? 📱
+
+    3 tests à faire toi-même, en 2 minutes : le texte qui déborde, les boutons trop petits, la page qui rame.
+
+    Enregistre ce post et fais les tests ce soir. Dis-moi ton score sur 3 en commentaire 👇
+
+    #siteweb #mobile #entrepreneur #petiteentreprise #cotonou #benin #conseil
+
+threads:
+  texte: |
+    Ton site s'affiche-t-il bien sur téléphone ? 3 tests, 2 minutes, sans être développeur :
+
+    1. Fais glisser ton doigt vers la gauche. Si la page bouge de côté, un élément déborde.
+    2. Touche chaque bouton au pouce, sans zoomer. Tu rates ? Trop petits.
+    3. Coupe le Wi-Fi et ouvre ton site en données mobiles. Tu comptes au-delà de 3 ? Ça rame.
+
+    Ton score sur 3 ?
