@@ -1,0 +1,21 @@
+date: 2026-10-29 12:14
+titre: Actu — la faille PHP, une semaine après
+pilier: actu
+sources:
+- https://www.cisa.gov/news-events/alerts/2026/10/26/cisa-adds-two-known-exploited-vulnerabilities-catalog
+- https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching
+- https://www.php.net/archive/2026.php
+threads:
+  texte: |
+    Il y a une semaine, je te parlais de la grosse faille PHP. Petit point.
+
+    Le 26 octobre, l'agence américaine de cybersécurité (CISA) l'a ajoutée à sa liste des failles « exploitées pour de vrai ». Ce n'est plus une menace sur le papier : des attaques ont lieu.
+
+    Ton site tourne sous PHP (WordPress, par exemple) ? Vérifie que ton hébergeur est passé en 8.5.12, 8.4.27, 8.3.36 ou 8.2.35.
+  suite:
+  - |
+    Et entre-temps, PHP a signalé une seconde faille (le 23/10). Elle ne touche que certaines configurations rares, et les détails arriveront avec la prochaine version.
+
+    La leçon de la semaine tient en deux mots : mettre à jour. Pas « quand j'aurai le temps », maintenant.
+
+    Sources : CISA (26/10), php.net.
