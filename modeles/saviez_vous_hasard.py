@@ -177,7 +177,7 @@ def passant(c):
     y = fin + 60
     c.box(c.m, y, W - c.m, y + 170, fill=SURFACE, outline=VIOLET)
     c.protect(c.m, y, W - c.m, y + 170, pad=4)
-    c.para((c.m + 40, y + 34), "Tu connaissais l'histoire ? Dis-moi quel objet tu filmerais, toi.", c.display(36, 500),
+    c.para((c.m + 40, y + 34), "La prochaine fois que tu vois une lampe à lave, pense au cadenas de ton navigateur.", c.display(36, 500),
            fill=WHITE, width=W - 2 * c.m - 80, leading=1.2)
     c.para((c.m, y + 200), "Sources : blog et centre d'apprentissage de Cloudflare.", c.mono(19), fill=FAINT, width=W - 2 * c.m)
 

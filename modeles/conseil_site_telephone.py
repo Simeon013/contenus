@@ -168,7 +168,7 @@ def bilan(c):
         y += 172
     c.box(c.m, y + 20, W - c.m, y + 200, fill=SURFACE, outline=GREEN)
     c.protect(c.m, y + 20, W - c.m, y + 200, pad=4)
-    c.para((c.m + 40, y + 52), "Fais les 3 tests, puis dis-moi en commentaire combien de tests tu as réussis sur 3.",
+    c.para((c.m + 40, y + 52), "Fais les 3 tests ce soir : 2 minutes qui peuvent t'éviter de perdre des clients.",
            c.display(34, 500), fill=WHITE, width=W - 2 * c.m - 80, leading=1.25)
 
 
