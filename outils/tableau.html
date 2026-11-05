@@ -379,15 +379,51 @@ td.date { font: 12.5px var(--mono); white-space: nowrap; font-variant-numeric: t
 .ajout-colonne { background: none; border: 1px dashed var(--ligne-forte); color: var(--gris); padding: 8px; cursor: pointer; font: 12px var(--mono); }
 
 /* médias */
+.barre-medias { display: grid; gap: 10px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--ligne); }
+.ligne-filtres { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; min-width: 0; }
+.ligne-filtres input[type=search] { flex: 1 1 240px; min-width: 0; background: var(--surface); border: 1px solid var(--ligne); color: var(--blanc); padding: 8px 10px; font: 14px var(--sans); }
+.ligne-filtres input[type=search]:focus, .choix select:focus { outline: 2px solid var(--vert); outline-offset: -1px; }
+.choix { display: inline-grid; gap: 3px; min-width: 0; }
+.choix span { font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.choix select { background: var(--surface); border: 1px solid var(--ligne); color: var(--blanc); padding: 7px 8px; font: 13px var(--sans); max-width: 100%; }
+.ligne-filtres .legende { font: 12px var(--mono); color: var(--gris); }
+.groupe-medias { margin-bottom: 26px; display: grid; gap: 10px; }
+.groupe-medias > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px; border-bottom: 1px solid var(--ligne); padding-bottom: 8px; }
+.titre-groupe { display: grid; gap: 4px; min-width: 0; }
+.titre-groupe h3 { font-size: 16px; color: var(--blanc); margin: 0; overflow-wrap: anywhere; }
+.date-groupe, .groupe-medias .nb { font: 11px var(--mono); color: var(--gris); }
+.titre-groupe .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.actions-groupe { display: flex; flex-wrap: wrap; gap: 6px; }
+.filtre.fort { border-color: var(--vert); color: var(--vert); }
+.vide-medias { color: var(--gris); }
 .galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
-.media { background: var(--surface); border: 1px solid var(--ligne); cursor: pointer; display: grid; text-align: left; padding: 0; min-width: 0; }
+.media { background: var(--surface); border: 1px solid var(--ligne); display: grid; text-align: left; padding: 0; min-width: 0; }
 .media:hover { border-color: var(--ligne-forte); }
-.media .cadre { position: relative; aspect-ratio: 4 / 5; background: #000; overflow: hidden; max-width: 100%; }
+.media .cadre { position: relative; aspect-ratio: 4 / 5; background: #000; overflow: hidden; max-width: 100%; border: 0; padding: 0; cursor: zoom-in; display: block; width: 100%; }
 .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .media .type { position: absolute; top: 6px; right: 6px; font: 10px var(--mono); background: rgba(0,0,0,.75); color: var(--blanc); padding: 1px 6px; border: 1px solid var(--ligne); }
-.media .info { padding: 8px; display: grid; gap: 2px; }
+.media .info { padding: 8px; display: grid; gap: 4px; }
 .media .info b { font: 600 12px/1.3 var(--sans); color: var(--blanc); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.media .info span { font: 11px var(--mono); color: var(--gris); }
+.media .ligne-info { display: flex; justify-content: space-between; align-items: center; gap: 6px; font: 11px var(--mono); color: var(--gris); }
+.media .dl { background: none; border: 1px solid var(--ligne); color: var(--vert); font: 14px var(--mono); width: 30px; height: 28px; cursor: pointer; flex: none; }
+.media .dl:hover { border-color: var(--vert); }
+.visionneuse { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.92); display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; padding: 16px; }
+.visionneuse .scene { grid-column: 2; grid-row: 1; display: grid; place-items: center; min-height: 0; }
+.visionneuse .scene img, .visionneuse .scene video { max-width: 100%; max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); object-fit: contain; display: block; }
+.visionneuse .legende-vis { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.visionneuse .legende-vis .t { display: grid; gap: 2px; min-width: 0; }
+.visionneuse .legende-vis b { color: var(--blanc); }
+.visionneuse .legende-vis span { font: 11px var(--mono); color: var(--gris); overflow-wrap: anywhere; }
+.actions-vis { display: flex; gap: 8px; }
+.nav-vis { grid-row: 1; align-self: center; background: rgba(255,255,255,.06); border: 1px solid var(--ligne); color: var(--blanc); font: 28px var(--sans); height: 56px; cursor: pointer; }
+.nav-vis.precedent { grid-column: 1; } .nav-vis.suivant { grid-column: 3; }
+.fermer-vis { position: absolute; top: 10px; right: 12px; z-index: 1; background: rgba(0,0,0,.6); border: 1px solid var(--ligne); color: var(--blanc); width: 38px; height: 38px; cursor: pointer; font-size: 16px; }
+@media (max-width: 860px) {
+  .choix { flex: 1 1 calc(50% - 12px); }
+  .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .visionneuse { grid-template-columns: 0 minmax(0, 1fr) 0; padding: 50px 10px 12px; }
+  .nav-vis { display: none; }
+}
 
 /* bientôt */
 .a-venir { border: 1px dashed var(--ligne-forte); background: var(--panneau); padding: 20px; display: grid; gap: 10px; }
@@ -1229,22 +1265,205 @@ function vueIdees(zone, q = "") {
   zone.append(tableau);
 }
 
-function vueMedias(zone) {
-  const g = el("div", { class: "galerie" });
+// ---------- médiathèque ----------
+const FILTRES_MEDIAS = { q: "", type: "tout", pilier: "", mois: "", etat: "", reseau: "", tri: "recent", vue: "post" };
+try { Object.assign(FILTRES_MEDIAS, JSON.parse(localStorage.getItem("filtres-medias") || "{}")); } catch (e) { /* stockage indisponible */ }
+const FORMATS = { "9x16": "9:16", "4x5": "4:5", "1x1": "1:1", "16x9": "16:9" };
+function catalogueMedias() {
+  const liste = [];
   for (const p of POSTS) {
-    const vus = new Set();
+    const vus = new Map();
     for (const n of Object.keys(RESEAUX)) for (const m of p.reseaux[n]?.medias || []) {
-      if (vus.has(m)) continue; vus.add(m);
+      if (!vus.has(m)) vus.set(m, new Set());
+      vus.get(m).add(n);
+    }
+    const images = [...vus.keys()].filter(m => !m.endsWith(".mp4"));
+    [...vus.entries()].forEach(([m, reseaux], i) => {
       const video = m.endsWith(".mp4");
-      const image = video ? (m.replace(/\.mp4$/, "-vignette.jpg")) : m;
-      g.append(el("button", { class: "media", type: "button", onclick: () => ouvrirPost(p, n) },
-        el("span", { class: "cadre" }, el("img", { src: image, alt: "", loading: "lazy" }),
-          el("span", { class: "type", text: video ? "▶ vidéo" : "image" })),
-        el("span", { class: "info" }, el("b", { text: court(p.titre) }), el("span", { text: `${p.d.getDate()} ${MOIS[p.d.getMonth()].slice(0, 4)}. · ${m.split("/").pop()}` }))));
+      const fichier = m.split("/").pop();
+      const format = Object.keys(FORMATS).find(f => fichier.includes(f));
+      liste.push({ p, m, reseaux: [...reseaux], fichier, ordre: i, video,
+        type: video ? "video" : images.length > 1 ? "slide" : "image",
+        apercu: video ? m.replace(/\.mp4$/, "-vignette.jpg") : m, format: format ? FORMATS[format] : null,
+        rang: video ? null : images.indexOf(m) + 1, nbSlides: images.length });
+    });
+  }
+  return liste;
+}
+const nomTelechargement = it => `${it.p.nom}-${it.fichier}`;
+const TYPES_MEDIA = { tout: "Tout", image: "Images", slide: "Carrousels", video: "Vidéos" };
+const libelleType = it => it.type === "video" ? "▶ vidéo" + (it.format ? " " + it.format : "") : it.type === "slide" ? `slide ${it.rang}/${it.nbSlides}` : "image";
+
+async function telecharger(chemin, nom) {
+  try {
+    const dl = window.claude?.use ? await window.claude.use("downloads").catch(() => null) : null;
+    if (!dl) { el("a", { href: chemin, download: nom }).click(); return; }
+    toast("Préparation du fichier…");
+    const r = await fetch(chemin);
+    if (!r.ok) throw new Error(String(r.status));
+    await dl.save({ filename: nom, data: await r.blob() });
+  } catch (e) {
+    if (e?.code === "declined") return;
+    if (e?.code === "rate_limited") { toast("Une fenêtre de téléchargement est déjà ouverte."); return; }
+    toast("Téléchargement impossible ici. Ouvre le fichier puis enregistre-le.");
+    window.open(chemin, "_blank", "noopener");
+  }
+}
+let promesseZip = null;
+const chargerZip = () => promesseZip ??= new Promise((ok, ko) => {
+  document.head.append(el("script", { src: "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
+    onload: () => ok(window.JSZip), onerror: () => { promesseZip = null; ko(new Error("jszip")); } }));
+});
+async function telechargerTout(p, items) {
+  try {
+    toast(`Préparation du dossier (${items.length + (p.pdf ? 1 : 0)} fichiers)…`);
+    const JSZip = await chargerZip();
+    const zip = new JSZip();
+    const fichiers = items.map(it => [it.m, it.fichier]);
+    if (p.pdf) fichiers.push([p.pdf, p.pdf.split("/").pop()]);
+    for (const [chemin, nom] of fichiers) {
+      const r = await fetch(chemin);
+      if (r.ok) zip.file(nom, await r.blob());
+    }
+    const blob = await zip.generateAsync({ type: "blob" });
+    const dl = window.claude?.use ? await window.claude.use("downloads").catch(() => null) : null;
+    if (dl) await dl.save({ filename: `${p.nom}.zip`, data: blob });
+    else el("a", { href: URL.createObjectURL(blob), download: `${p.nom}.zip` }).click();
+  } catch (e) {
+    if (e?.code === "declined") return;
+    toast("Impossible de préparer le dossier. Télécharge les fichiers un par un.");
+  }
+}
+
+function visionneuse(liste, index) {
+  document.querySelector(".visionneuse")?.remove();
+  let i = index;
+  const scene = el("div", { class: "scene" });
+  const legende = el("div", { class: "legende-vis" });
+  const fermer = () => { boite.remove(); document.removeEventListener("keydown", clavier); };
+  const aller = d => { i = (i + d + liste.length) % liste.length; rendre(); };
+  const clavier = e => { if (e.key === "Escape") fermer(); if (e.key === "ArrowRight") aller(1); if (e.key === "ArrowLeft") aller(-1); };
+  function rendre() {
+    const it = liste[i];
+    scene.replaceChildren(it.video
+      ? el("video", { src: it.m, controls: true, autoplay: true, playsinline: true, poster: it.apercu })
+      : el("img", { src: it.m, alt: court(it.p.titre) }));
+    legende.replaceChildren(
+      el("div", { class: "t" }, el("b", { text: court(it.p.titre) }),
+        el("span", { text: `${it.p.d.getDate()} ${MOIS[it.p.d.getMonth()]} ${it.p.d.getFullYear()} · ${libelleType(it)} · ${it.fichier} · ${i + 1}/${liste.length}` })),
+      el("div", { class: "actions-vis" },
+        el("button", { type: "button", class: "bouton principal-btn", onclick: () => telecharger(it.m, nomTelechargement(it)) }, "⤓ Télécharger"),
+        el("button", { type: "button", class: "bouton", onclick: () => { fermer(); ouvrirPost(it.p, it.reseaux[0]); } }, "Voir le post")));
+  }
+  const boite = el("div", { class: "visionneuse", role: "dialog", "aria-modal": "true", "aria-label": "Aperçu du média",
+    onclick: e => { if (e.target === boite) fermer(); } },
+    el("button", { type: "button", class: "fermer-vis", "aria-label": "Fermer", text: "✕", onclick: fermer }),
+    liste.length > 1 ? el("button", { type: "button", class: "nav-vis precedent", "aria-label": "Précédent", text: "‹", onclick: () => aller(-1) }) : null,
+    scene,
+    liste.length > 1 ? el("button", { type: "button", class: "nav-vis suivant", "aria-label": "Suivant", text: "›", onclick: () => aller(1) }) : null,
+    legende);
+  document.addEventListener("keydown", clavier);
+  document.body.append(boite);
+  rendre();
+}
+
+function carteMedia(it, liste, index) {
+  return el("div", { class: "media" },
+    el("button", { type: "button", class: "cadre", "aria-label": `Agrandir : ${court(it.p.titre)}, ${libelleType(it)}`, onclick: () => visionneuse(liste, index) },
+      el("img", { src: it.apercu, alt: "", loading: "lazy" }),
+      el("span", { class: "type", text: libelleType(it) })),
+    el("span", { class: "info" },
+      el("b", { text: court(it.p.titre) }),
+      el("span", { class: "ligne-info" },
+        el("span", { text: `${it.p.d.getDate()} ${MOIS[it.p.d.getMonth()].slice(0, 4)}. · ${it.reseaux.map(r => RESEAUX[r][1]).join(" ")}` }),
+        el("button", { type: "button", class: "dl", title: "Télécharger", "aria-label": `Télécharger ${it.fichier}`, text: "⤓",
+          onclick: () => telecharger(it.m, nomTelechargement(it)) }))));
+}
+
+function vueMedias(zone) {
+  const tous = catalogueMedias();
+  const F = FILTRES_MEDIAS;
+  const sauver = () => { try { localStorage.setItem("filtres-medias", JSON.stringify(F)); } catch (e) { /* rien */ } };
+  const cleMois = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  const nomMois = c => { const [a, m] = c.split("-"); return `${MOIS[Number(m) - 1]} ${a}`; };
+  const mois = [...new Set(tous.map(it => cleMois(it.p.d)))].sort().reverse();
+  const piliers = [...new Set(tous.map(it => it.p.pilier).filter(Boolean))];
+  const resultats = el("div", { class: "resultats-medias" });
+  const compte = el("span", { class: "legende" });
+
+  const groupeBtn = (cle, options, label) => el("div", { class: "groupe-btn", role: "group", "aria-label": label },
+    Object.entries(options).map(([v, l]) => el("button", { type: "button", "aria-pressed": String(F[cle] === v),
+      onclick: e => { F[cle] = v; e.currentTarget.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); maj(); } }, l)));
+  const choix = (cle, options, label) => el("label", { class: "choix" }, el("span", { text: label }),
+    el("select", { onchange: e => { F[cle] = e.target.value; maj(); } },
+      options.map(([v, l]) => el("option", { value: v, selected: F[cle] === v, text: l }))));
+
+  const recherche = el("input", { type: "search", placeholder: "Chercher un post, un fichier…", value: F.q, "aria-label": "Chercher",
+    oninput: e => { F.q = e.target.value; maj(); } });
+  const reinit = el("button", { type: "button", class: "filtre", text: "Tout afficher",
+    onclick: () => { Object.assign(F, { q: "", type: "tout", pilier: "", mois: "", etat: "", reseau: "" }); sauver(); afficher(); } });
+
+  zone.append(el("div", { class: "barre-medias" },
+    el("div", { class: "ligne-filtres" }, recherche, groupeBtn("type", TYPES_MEDIA, "Type de média")),
+    el("div", { class: "ligne-filtres" },
+      choix("mois", [["", "Tous les mois"], ...mois.map(m => [m, nomMois(m)])], "Mois"),
+      choix("pilier", [["", "Tous les thèmes"], ...piliers.map(p => [p, (PILIERS[p] || [p])[0]])], "Thème"),
+      choix("etat", [["", "Tous les états"], ["publie", "Publié"], ["valide", "Programmé"], ["attente", "À valider"], ["retard", "En retard"]], "État"),
+      choix("reseau", [["", "Tous les réseaux"], ...Object.entries(RESEAUX).map(([k, [l]]) => [k, l])], "Réseau"),
+      choix("tri", [["recent", "Plus récents d'abord"], ["ancien", "Plus anciens d'abord"], ["titre", "Titre (A → Z)"], ["type", "Par type"]], "Trier"),
+      groupeBtn("vue", { post: "Par post", grille: "Par mois" }, "Regrouper")),
+    el("div", { class: "ligne-filtres" }, compte, reinit)),
+    resultats);
+
+  function maj() {
+    sauver();
+    const sansAccents = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const mots = sansAccents(F.q).split(/\s+/).filter(Boolean);
+    let liste = tous.filter(it =>
+      (F.type === "tout" || it.type === F.type) &&
+      (!F.pilier || it.p.pilier === F.pilier) &&
+      (!F.mois || cleMois(it.p.d) === F.mois) &&
+      (!F.etat || etatDe(it.p)[0] === F.etat) &&
+      (!F.reseau || it.reseaux.includes(F.reseau)) &&
+      (!mots.length || mots.every(m => sansAccents(`${it.p.titre} ${it.fichier} ${it.p.nom} ${(PILIERS[it.p.pilier] || [it.p.pilier])[0]}`).includes(m))));
+    const ordreType = { video: 0, slide: 1, image: 2 };
+    const parDate = (a, b) => (F.tri === "ancien" ? a.p.d - b.p.d : b.p.d - a.p.d) || a.ordre - b.ordre;
+    liste.sort(F.tri === "titre" ? (a, b) => court(a.p.titre).localeCompare(court(b.p.titre), "fr") || a.ordre - b.ordre
+      : F.tri === "type" ? (a, b) => ordreType[a.type] - ordreType[b.type] || parDate(a, b) : parDate);
+    const nbPosts = new Set(liste.map(it => it.p.nom)).size;
+    compte.textContent = `${liste.length} média${liste.length > 1 ? "s" : ""} · ${nbPosts} post${nbPosts > 1 ? "s" : ""}`;
+    resultats.replaceChildren();
+    if (!liste.length) { resultats.append(el("p", { class: "vide-medias", text: "Aucun média avec ces filtres." })); return; }
+
+    if (F.vue === "post") {
+      const groupes = new Map();
+      liste.forEach(it => { if (!groupes.has(it.p.nom)) groupes.set(it.p.nom, []); groupes.get(it.p.nom).push(it); });
+      for (const items of groupes.values()) {
+        const p = items[0].p;
+        const complet = tous.filter(it => it.p === p);
+        resultats.append(el("section", { class: "groupe-medias" },
+          el("header", {},
+            el("div", { class: "titre-groupe" },
+              el("span", { class: "date-groupe", text: `${JOURS[p.d.getDay()]} ${p.d.getDate()} ${MOIS[p.d.getMonth()]} ${p.d.getFullYear()}` }),
+              el("h3", { text: court(p.titre) }),
+              el("div", { class: "badges" }, badgePilier(p), badgeEtat(p), badgeReseaux(p, 18),
+                el("span", { class: "nb", text: `${complet.length} fichier${complet.length > 1 ? "s" : ""}${p.pdf ? " + PDF" : ""}` }))),
+            el("div", { class: "actions-groupe" },
+              el("button", { type: "button", class: "filtre", text: "Voir le post", onclick: () => ouvrirPost(p, nomsReseaux(p)[0]) }),
+              p.pdf ? el("button", { type: "button", class: "filtre", text: "⤓ PDF LinkedIn", onclick: () => telecharger(p.pdf, `${p.nom}.pdf`) }) : null,
+              complet.length + (p.pdf ? 1 : 0) > 1 ? el("button", { type: "button", class: "filtre fort", text: "⤓ Tout (.zip)", onclick: () => telechargerTout(p, complet) }) : null)),
+          el("div", { class: "galerie" }, items.map((it, i) => carteMedia(it, items, i)))));
+      }
+    } else {
+      const groupes = new Map();
+      liste.forEach(it => { const c = cleMois(it.p.d); if (!groupes.has(c)) groupes.set(c, []); groupes.get(c).push(it); });
+      for (const [c, items] of groupes) resultats.append(el("section", { class: "groupe-medias" },
+        el("header", {}, el("div", { class: "titre-groupe" }, el("h3", { text: nomMois(c).replace(/^./, x => x.toUpperCase()) }),
+          el("span", { class: "nb", text: `${items.length} média${items.length > 1 ? "s" : ""}` }))),
+        el("div", { class: "galerie" }, items.map((it, i) => carteMedia(it, items, i)))));
     }
   }
-  zone.append(el("div", { class: "filtres" }, el("span", { class: "legende", text: "Tous les visuels et vidéos des posts. Clique pour voir le post." }),
-), g);
+  maj();
 }
 
 // ---------- à valider ----------
