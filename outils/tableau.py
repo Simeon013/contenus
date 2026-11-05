@@ -98,6 +98,11 @@ def lire_post(nom, donnees, lire_fichier, fichiers, etat, branche=None, publie=N
         forme = "texte"
         if any(m.endswith(".pdf") for m in meds):
             forme = "carrousel PDF"
+            # le PDF lui-même, pour pouvoir le télécharger depuis la médiathèque
+            for m in meds:
+                contenu = lire_fichier(m) if m.endswith(".pdf") else None
+                if contenu is not None:
+                    p["pdf"] = media(Path(m), nom, contenu)
             # les slides du PDF : les images numérotées du dossier (01-…, 02-…)
             slides = sorted(f for f in fichiers if re.match(r"^\d\d-.*\.png$", f))
             meds = slides or meds
