@@ -98,8 +98,10 @@ semaine, id du sujet, `accepte` / `refuse` / `remplace`, et sa note ou son idée
    - les visuels avec `outils/content_kit.py`, dans un modèle de `modeles/`
      (en créer un nouveau si besoin, sur le modèle des existants) ;
    - respecter les règles du glitch (docstring de `content_kit.py`) ;
-   - environ un post sur quatre est animé (voir « Animations » dans `docs/ton.md`),
-     de préférence une illustration animée qui explique ;
+   - une ou deux vidéos par semaine, **avec voix** (voir « Animations » et « La voix » dans
+     `docs/ton.md`) : écrire le texte parlé, le générer en un seul appel (`outils/voix.py`),
+     puis caler la vidéo sur la voix ; un style d'animation différent à chaque fois ;
+     « Voix générée par IA » dans la légende Instagram et le texte LinkedIn ;
    - images venues d'internet : Pexels (clé fournie par l'environnement, en-tête
      `Authorization` ; si la clé est une variable, elle s'appelle `PEXELS_API_KEY`)
      et Wikimedia Commons (sans clé). Noter chaque image dans `credits` du `post.yml`
