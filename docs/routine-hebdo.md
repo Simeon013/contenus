@@ -91,6 +91,8 @@ semaine, id du sujet, `accepte` / `refuse` / `remplace`, et sa note ou son idée
 2. Un sujet accepté qui vient de la réserve (`reserve:`) n'est pas recréé : le programmer
    à sa date avec `outils/modifier.py <nom> programmer`. Une actu « forte » acceptée part
    sur Threads et LinkedIn le jeudi (voir « L'actualité » dans `docs/ton.md`).
+   Ne rien recréer de ce qui existe déjà (dans `calendrier/` ou dans une PR ouverte « Semaine du … ») :
+   une semaine peut avoir été créée en avance, dès que Siméon a choisi.
    Créer **seulement** les sujets acceptés, et les remplacements (l'idée de Siméon prend la
    place du sujet, sur le même créneau) ; un sujet de rechange accepté va sur le créneau
    qu'il indique, ou sur un créneau refusé.
