@@ -1,0 +1,98 @@
+semaine: 2026-11-02
+constats: |
+  1. LinkedIn : « Arrête d'écrire tes types d'API à la main » a fait 9 574 impressions, contre 30 à 70 pour les autres posts. Un outil concret qui fait gagner du temps aux devs, c'est ce qui a pris : je propose lundi un post de la même veine.
+  2. Threads : les textes écrits pour Threads font 11 à 33 vues, les visuels repris des autres réseaux 1 à 3. On garde les posts Threads en texte seul.
+  3. Instagram : les « Le saviez-vous » et le reel font le plus de vues (46 et 54) ; aucun commentaire public encore, d'où des fins sans question.
+  (Chiffres relevés le 13 octobre pour Instagram et Threads, saisis le 14 pour LinkedIn ; nouveau relevé demain.)
+sujets:
+  - id: lun
+    date: 2026-11-02
+    reseaux: [linkedin, instagram, threads]
+    type: conseil
+    sujet: "Un seul schéma pour valider tes formulaires côté navigateur et côté serveur (Zod) : fini les règles écrites deux fois qui finissent par se contredire"
+    format: carrousel 5 slides (PDF sur LinkedIn), texte seul sur Threads
+    mise_en_page: avant / après
+    sources: [https://zod.dev]
+  - id: mar
+    date: 2026-11-03
+    reseaux: [threads]
+    type: conseil
+    sujet: "Un message d'erreur, c'est pour l'utilisateur, pas pour le développeur (déjà prêt, en réserve)"
+    format: texte seul
+    reserve: threads-messages-erreur
+  - id: mer
+    date: 2026-11-04
+    reseaux: [linkedin, instagram, threads]
+    type: guide-client
+    sujet: "Ce qui se passe quand tu paies en Mobile Money sur un site"
+    format: vidéo 4:5 pour le fil + reel 9:16, environ 40 s, sans voix (texte à l'écran et habillage sonore, comme les autres vidéos)
+    mise_en_page: schéma qui se construit
+    synopsis: |
+      1. Un téléphone, un bouton « Payer » ; le doigt appuie. Titre : « Ton argent fait tout un voyage. »
+      2. Une flèche part du site vers une boîte « plateforme de paiement » ; le site, lui, reste les mains vides.
+      3. La plateforme contacte l'opérateur (MTN, Moov) : une deuxième boîte s'allume.
+      4. Le téléphone vibre, la demande de confirmation s'affiche, on tape le code ; un cadenas sur le téléphone, une croix sur le site.
+      5. L'opérateur valide : la confirmation repart vers la plateforme.
+      6. La plateforme prévient le site, qui affiche « Paiement réussi ».
+      7. Grand message : « Un site ne te demande jamais ton code Mobile Money. »
+      8. Signature, et le lien vers simeon013.github.io.
+      Style : schéma qui se construit (on ne refait pas le plan-séquence de l'adresse web). Son : une nouvelle ambiance, différente de « jeu » et de « reseau ». La voix (IA ou clonée) est reportée à plus tard (idees.md, section 10).
+    sources: [https://fedapay.com, https://kkiapay.me]
+  - id: jeu
+    date: 2026-11-05
+    reseaux: [threads]
+    type: actu
+    sujet: "L'actu de la semaine : choisie dimanche 1er novembre, dans la veille des 7 derniers jours"
+    format: texte seul (et LinkedIn si c'est une actu forte)
+  - id: ven
+    date: 2026-11-06
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Le four à micro-ondes est né d'une barre chocolatée qui a fondu dans la poche d'un ingénieur radar (Percy Spencer, Raytheon, 1945)"
+    format: carrousel 5 slides, version express en 2 posts sur Threads
+    mise_en_page: archive (le dessin du brevet de 1945, domaine public, teinté dans la DA)
+    sources: [https://patents.google.com/patent/US2495429A/en, https://lemelson.mit.edu/resources/percy-spencer]
+  - id: sam
+    date: 2026-11-07
+    reseaux: [instagram, threads]
+    type: humour
+    sujet: "La 3G en pleine réunion en ligne : « Tu m'entends ? » / « …tends ? » / l'écran figé sur ta pire grimace"
+    format: une image
+    mise_en_page: BD en 3 cases
+  - id: dim
+    date: 2026-11-08
+    reseaux: [threads]
+    type: coulisses
+    sujet: "Pourquoi je relis chaque ligne de code écrite par l'IA avant de la livrer : l'IA va vite, mais c'est moi qui signe"
+    format: texte seul, mini-fil de 2 posts
+rechange:
+  - id: r1
+    reseaux: [threads]
+    type: conseil
+    sujet: "Teste toi-même ton formulaire de contact, une fois par mois (déjà prêt, en réserve)"
+    format: texte seul
+    reserve: threads-formulaire-contact
+  - id: r2
+    reseaux: [linkedin, instagram, threads]
+    type: conseil
+    sujet: "Charger les images seulement quand on les voit (loading=\"lazy\") : déjà prêt, en réserve"
+    format: visuel
+    reserve: astuce-images-lazy
+actus:
+  - id: a1
+    date: 2026-10-22
+    reseaux: [threads, linkedin]
+    type: actu
+    force: forte
+    sujet: "Next.js : le correctif annoncé est sorti (16.4.1 et 15.5.28, deux failles critiques), et Next.js 15 a fini ses deux ans de support le 21 octobre. Ce que ça change pour toi : mettre à jour, vérifier la version de sharp, prévoir le passage à la 16"
+    format: texte (Threads + LinkedIn développé), suite de l'actu du 15 octobre
+    sources: [https://nextjs.org/blog/nextjs-security-update-october-14-2026, https://nextjs.org/support-policy]
+  - id: a2
+    date: 2026-10-22
+    reseaux: [threads]
+    type: actu
+    force: courte
+    sujet: "Le Bénin lance le Prix national de la simplification administrative : candidatures du 29 octobre au 12 novembre, avec une catégorie innovation numérique. Une démarche que tu voudrais voir en ligne ? C'est le moment"
+    format: texte seul ; story Instagram possible · source officielle à confirmer avant d'écrire
+    sources: [https://french.xinhuanet.com/20261012/dc699e3396b2449591ebdb0008bc0c7d/c.html, https://matinlibre.com/2026/10/13/moins-de-papier-moins-de-deplacements-le-benin-lance-le-prix-national-de-la-simplification-administrative-a-la-cle-un-trophee-une-reconnaissance-officielle/]
+    note: "Le site officiel (prix-simplification.gouv.bj) n'était pas joignable depuis mon environnement : je vérifie dates et catégories dans la source officielle avant d'écrire le post ; si je n'y arrive pas, je ne le fais pas."
