@@ -26,6 +26,7 @@ Des histoires vraies et surprenantes : inventions inattendues, origines d'outils
 - [ ] Le copier-coller, inventé par Larry Tesler
 
 **Formats :** carrousel de 4-5 slides sur LinkedIn et Instagram (accroche, contexte, déclic, suite, morale) ; version express de 2-3 posts sur Threads. Illustrations redessinées dans la DA, ou photos d'archives libres de droits avec crédit (voir `docs/ton.md`).
+- [ ] Comment l'informatique détermine l'aléatoire *(ajoutée depuis l'app le 25/10/2026)*
 
 ## 2. Conseils, astuces, manières de faire
 

@@ -1,0 +1,48 @@
+date: 2026-11-04 08:47
+titre: Ce qui se passe quand tu paies en Mobile Money sur un site (illustration animée)
+pilier: guide-client
+sources:
+  - https://fedapay.com
+  - https://kkiapay.me
+
+linkedin:
+  medias: [paiement-mobile-money-4x5.mp4]
+  titre_video: Ce qui se passe quand tu paies en Mobile Money sur un site
+  texte: |
+    Tu cliques sur « Payer » avec Mobile Money. En quelques secondes, ta demande fait tout un voyage.
+
+    1. Le site ne touche pas ton argent : il envoie la demande à une plateforme de paiement (FedaPay, KkiaPay…).
+    2. La plateforme transmet à ton opérateur : ce montant, ce numéro.
+    3. Ton téléphone vibre. Tu confirmes avec ton code secret, sur ton téléphone.
+    4. L'opérateur débite ton compte et prévient la plateforme.
+    5. La plateforme confirme au site, qui affiche « Paiement réussi ».
+
+    Ce que j'en retiens, côté client comme côté développeur : à aucun moment le site ne voit ton code. Si une page te demande ton code Mobile Money, ferme-la.
+
+    Et pour un commerçant : c'est la plateforme qui fait le lien avec les opérateurs. Le site, lui, doit surtout bien attendre la confirmation avant de valider la commande.
+
+    #MobileMoney #Paiement #CommentÇaMarche #DéveloppementWeb
+
+instagram:
+  type: reel
+  medias: [paiement-mobile-money-9x16.mp4]
+  legende: |
+    Ce qui se passe quand tu paies en Mobile Money sur un site 📲
+
+    Le site, la plateforme de paiement, ton opérateur, ton téléphone : 4 étapes en quelques secondes.
+    Et une règle : ton code secret se tape sur ton téléphone, jamais sur un site 🔐
+
+    Partage-le à tes proches 😉
+
+    #mobilemoney #paiement #commentcamarche #cotonou #benin #tech229 #developpeur
+
+threads:
+  texte: |
+    Ce qui se passe quand tu paies en Mobile Money sur un site, en 4 temps :
+
+    Le site envoie la demande à une plateforme de paiement. La plateforme la transmet à ton opérateur. Ton téléphone vibre, tu confirmes avec ton code. L'opérateur prévient la plateforme, qui prévient le site : « Paiement réussi ».
+  suite:
+    - |
+      Le détail qui compte : à aucun moment le site ne voit ton code secret. Il se tape sur ton téléphone.
+
+      Une page te demande ton code Mobile Money ? Ferme-la.

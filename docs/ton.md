@@ -13,7 +13,7 @@ on partage des choses utiles, sans se mettre en scène.
 
 - **Le fond est sérieux :** info juste, vérifiée, utile. Une source pour chaque fait.
 - **La forme est détendue :** tutoiement, phrases courtes, autodérision, humour de dev.
-- **Touches locales** quand elles viennent naturellement : le maquis, la 3G, le
+- **Touches locales** quand elles viennent naturellement : le maquis, le réseau qui lâche, le
   délestage au mauvais moment. C'est ce qui distingue Siméon des mille autres comptes de devs.
 - **« Mercenaire du développement »** comme signature, avec parcimonie : drôle parce que rare.
 - **À éviter :** le ton gourou (« 10 secrets pour… »), le jargon gratuit, se plaindre
@@ -42,6 +42,16 @@ Revu avec Siméon le 13 octobre 2026 : trop de conseils, pas assez d'actualité.
 | Humour, post léger | 1 (le samedi) |
 | Projets de Siméon (QuickEat, Layers-Tec…) ou coulisses de son travail | 1 toutes les deux semaines (un projet), les coulisses en plus |
 | Énigme (à partir de mi-novembre, voir plus bas) | 1 toutes les deux semaines |
+
+**Le réseau, pas la 3G** (Siméon, 27 octobre 2026) : presque tout le monde est en Wi-Fi ou en
+fibre, et aucun développeur ne travaille en 3G. On parle de « mauvaise connexion », de « réseau
+qui lâche », de « coupure », jamais de 3G.
+
+**Grand public d'abord** (demandé par Siméon le 21 octobre 2026) : des sujets qui parlent à
+tout passionné de tech, pas seulement aux développeurs. L'IA, les nouveautés que tout le
+monde utilise, la sécurité du téléphone, les arnaques, le paiement mobile… Les sujets très
+techniques (une librairie, une option de framework) restent possibles, mais minoritaires,
+et toujours expliqués pour un non-développeur.
 
 **« Le saviez-vous »** : des histoires vraies, surprenantes, pas forcément liées à
 l'informatique ni à Siméon. Une invention inattendue (le four à micro-ondes, le QR code
@@ -165,7 +175,7 @@ De temps à autre (environ un post sur quatre), une animation plutôt qu'une ima
 2. **Le texte animé** : un chiffre qui fond, un titre qui se révèle en brouillage, une liste qui s'écrit. Exemple : `modeles/anim_layers_tec.py`.
 
 Outils : `outils/animation.py` (rendu image par image, encodage MP4) avec les formes de `content_kit.py`.
-- 25 à 40 s pour une explication, avec **au moins 5 s par étape** (le texte apparaît en moins d'une seconde puis ne bouge plus : compter 1 s pour 20 caractères à lire) ; 5 à 8 s pour du texte animé ; habillage sonore maison (`outils/son.py`), jamais de musique empruntée : une musique de fond très en retrait et des effets aux moments clés. **Chaque vidéo a son ambiance**, différente de la précédente : `jeu` (petit jeu vidéo, onde carrée : QR code, reel « 3 réflexes ») ou `reseau` (pulsations électroniques calmes, souffles de caméra, cloches, frappes au clavier : « adresse web ») ; en ajouter une nouvelle dans `son.py` plutôt que de réutiliser deux fois de suite la même ; le texte porte toujours le message, la vidéo doit se comprendre sans le son ; MP4 1080 × 1350 (fil) ou 1080 × 1920 (reel, story).
+- 25 à 40 s pour une explication, avec **au moins 5 s par étape** (le texte apparaît en moins d'une seconde puis ne bouge plus : compter 1 s pour 20 caractères à lire) ; 5 à 8 s pour du texte animé ; habillage sonore maison (`outils/son.py`), jamais de musique empruntée : une musique de fond très en retrait et des effets aux moments clés. **Chaque vidéo a son ambiance**, différente de la précédente : `jeu` (petit jeu vidéo, onde carrée : QR code, reel « 3 réflexes ») ou `reseau` (pulsations électroniques calmes, souffles de caméra, cloches, frappes au clavier : « adresse web ») ou `marimba` (lames boisées, chaleureuses, et une vibration de téléphone : « paiement Mobile Money ») ; en ajouter une nouvelle dans `son.py` plutôt que de réutiliser deux fois de suite la même ; le texte porte toujours le message, la vidéo doit se comprendre sans le son ; MP4 1080 × 1350 (fil) ou 1080 × 1920 (reel, story).
 - La première image se lit seule : c'est la miniature.
-- Une étape à la fois ; chaque étape reste immobile assez longtemps pour être lue ; le glitch fort ne dure que 0,15 s, aux transitions.
+- Une étape à la fois ; chaque étape reste immobile assez longtemps pour être lue ; les étapes s'enchaînent simplement (un fondu, ou rien) ; **pas de glitch à chaque transition** (demandé par Siméon le 27 octobre 2026 : trop régulier, ça fait mécanique). Le glitch reste, mais rare et imprévisible : 3 ou 4 fois par vidéo, 0,1 s, à des moments tirés au hasard au milieu de l'action.
 - Instagram : reel, ou première slide d'un carrousel ; Threads : vidéo ; LinkedIn : vidéo pour un post seul (un carrousel PDF ne peut pas contenir de vidéo).

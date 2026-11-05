@@ -1,0 +1,98 @@
+semaine: 2026-11-16
+constats: |
+  1. Threads décolle avec le concret et l'humour : les boutons de 44 px font 1 561 vues et 7 commentaires, l'humour « solution temporaire » 273, Halloween 194, la sale semaine du web 137, les images au chargement 127. Les conseils trop abstraits restent sous 15 vues. On garde des sujets concrets, et un post léger par semaine.
+  2. Instagram : la vidéo « adresse web » est le meilleur post du compte (120 vues, 105 comptes touchés), loin devant les carrousels (4 à 18). Une vidéo par semaine reste la règle, en changeant de style.
+  3. LinkedIn (merci pour les chiffres saisis) : stable entre 54 et 103 vues. En tête : la vidéo adresse web (103), l'actu Gemini (98), le QR code (95). Vidéos et actus fortes y marchent le mieux.
+  (Relevé du 2 novembre.)
+sujets:
+  - id: lun
+    date: 2026-11-16
+    reseaux: [linkedin, instagram, threads]
+    type: conseil
+    sujet: "Le code reçu par SMS, c'est la clé de ton WhatsApp : l'arnaque en 3 temps, et le réglage qui protège quand même (version réécrite plus simplement le 28/10)"
+    format: carrousel 5 slides
+    mise_en_page: fausse interface
+    reserve: conseil-whatsapp-securite
+    note: "Déjà prêt en réserve : rien à créer. La version réécrite est dans la PR de la semaine du 9/11 ; si tu l'acceptes, je la programme."
+  - id: mar
+    date: 2026-11-17
+    reseaux: [threads]
+    type: conseil
+    sujet: "« Votre colis est bloqué, payez 1 500 F de frais » : comment reconnaître le SMS du faux livreur, en 3 indices"
+    format: texte seul, mini-fil de 2 posts
+  - id: mer
+    date: 2026-11-18
+    reseaux: [linkedin, instagram, threads]
+    type: guide-client
+    sujet: "Pourquoi ton Wi-Fi rame dans la chambre : les murs, la distance… et le micro-ondes (en écho au post du 6/11)"
+    format: vidéo 4:5 pour le fil + reel 9:16, environ 40 s, texte à l'écran et habillage sonore (Threads en texte seul)
+    mise_en_page: plan-séquence
+    synopsis: |
+      Style « plan-séquence » (une seule scène qui défile, différent de l'écran partagé du 11/11) : une maison vue de dessus, la caméra suit les ondes depuis la box.
+      1. La box au salon : les ondes partent en cercles. Dans le salon, 4 barres de Wi-Fi.
+      2. Les ondes traversent un mur : elles en ressortent plus faibles. Puis un deuxième mur. Dans la chambre, 1 barre.
+      3. La distance : plus on s'éloigne, plus les cercles s'espacent et pâlissent.
+      4. Dans la cuisine, le micro-ondes se met en marche : il chauffe avec des ondes de la même famille que le Wi-Fi (2,4 GHz), le signal se brouille le temps de la cuisson.
+      5. Les gestes : la box en hauteur, au centre de la maison, pas dans un placard ni derrière la télé.
+      6. À retenir : le Wi-Fi n'aime ni les murs, ni la distance, ni le micro-ondes.
+      Son : ambiance « jeu » (après « reseau » le 11/11).
+    sources: [https://www.fcc.gov/consumers/guides/interference-defining-source]
+  - id: jeu
+    date: 2026-11-19
+    reseaux: [threads]
+    type: actu
+    sujet: "L'actu de la semaine : choisie dimanche 15 novembre, dans la veille des 7 derniers jours"
+    format: texte seul (et LinkedIn si c'est une actu forte)
+  - id: ven
+    date: 2026-11-20
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Internet passe sous la mer : en 1858, le premier câble télégraphique sous l'Atlantique a transmis un message de la reine Victoria… puis s'est tu au bout de quelques semaines. Aujourd'hui, ce sont des câbles sous-marins qui relient aussi Cotonou au reste du monde"
+    format: carrousel 5 slides, version express en 2 posts sur Threads
+    mise_en_page: archive
+    sources: [https://www.submarinecablemap.com/, https://commons.wikimedia.org/wiki/Category:Transatlantic_telegraph_cable]
+    note: "Je vérifie chaque fait (dates, durée de vie du câble de 1858, câbles qui arrivent au Bénin) dans les sources premières avant de créer ; illustration d'archive libre de droits (Wikimedia Commons)."
+  - id: sam
+    date: 2026-11-21
+    reseaux: [instagram, threads]
+    type: enigme
+    sujet: "Énigme : « Je suis né en 1973 dans une rue de New York, je pesais plus d'un kilo, et je ne servais qu'à appeler. Qui suis-je ? » Réponse sur la dernière slide : le premier téléphone portable (Motorola, Martin Cooper)"
+    format: carrousel 4 slides (3 indices, puis la réponse) ; sur Threads, la question puis la réponse en suite
+    mise_en_page: question-réponse
+    note: "Une autre énigme que celle du Post-it. Si tu préfères un post d'humour, prends r1."
+  - id: dim
+    date: 2026-11-22
+    reseaux: [threads]
+    type: coulisses
+    sujet: "Pourquoi je réponds « ça dépend » quand on me demande le prix d'un site : les 3 questions qui font vraiment le prix"
+    format: texte seul
+rechange:
+  - id: r1
+    reseaux: [instagram, threads]
+    type: humour
+    sujet: "47 onglets ouverts dans le navigateur, « je les lirai plus tard » (fausse interface, la barre d'onglets qui déborde)"
+    format: une image
+    mise_en_page: fausse interface
+  - id: r2
+    reseaux: [linkedin, instagram, threads]
+    type: conseil
+    sujet: "La règle 3-2-1 pour ne jamais perdre tes photos et documents : 3 copies, 2 supports, 1 ailleurs"
+    format: carrousel 5 slides
+    mise_en_page: schéma
+actus:
+  - id: a1
+    date: 2026-11-05
+    reseaux: [threads, linkedin]
+    type: actu
+    force: forte
+    sujet: "Bientôt une seule ligne pour dire aux IA « n'apprenez pas sur mon site » : Google et OpenAI annoncent qu'ils respecteront un signal commun dans le fichier robots.txt (Google vise 2027). Ce que ça change pour ton site"
+    format: texte seul (Threads) et texte développé (LinkedIn)
+    sources: [https://developers.google.com/search/blog/2026/10/ai-training-control, https://openai.com/index/helping-websites-express-ai-training-preferences/]
+  - id: a2
+    date: 2026-11-05
+    reseaux: [threads]
+    type: actu
+    force: courte
+    sujet: "ChatGPT : à partir de décembre, les abonnés Plus, Pro et Business auront une seule réserve d'utilisation pour ChatGPT et Codex, comptée selon le modèle et la tâche. Le chat rapide (Instant) ne la consomme pas"
+    format: texte seul, à midi
+    sources: [https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits]

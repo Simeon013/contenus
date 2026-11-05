@@ -1,0 +1,109 @@
+semaine: 2026-11-09
+constats: |
+  1. Threads : le texte seul reste devant. Le post humour du 17/10 fait 21 vues en texte sur Threads, contre 6 en image sur Instagram ; les posts Threads avec visuel tombent à 0-5 vues. On garde Threads en texte seul.
+  2. Instagram : les vidéos et les « Le saviez-vous » tirent le compte (reel 57 vues, QR code 47, vidéo QR 25 en un jour) ; l'humour en image et les conseils restent sous 20. D'où une vidéo et un « saviez-vous » cette semaine, et une énigme (format qui se partage) pour lancer le contenu interactif.
+  3. LinkedIn : plus aucun chiffre saisi depuis le 14/10 (QR code animé, boutons 44 px, sécurité du 23/10). Deux minutes dans l'app (Statistiques › Chiffres LinkedIn) et on saura si le succès des « types d'API » se répète.
+  (Instagram et Threads relevés le 19/10 ; nouveau relevé demain lundi.)
+sujets:
+  - id: lun2
+    date: 2026-11-09
+    reseaux: [linkedin, instagram, threads]
+    type: conseil
+    sujet: "Ton site s'affiche-t-il bien sur téléphone ? 3 tests à faire toi-même en 2 minutes, sans être développeur (le texte qui déborde, les boutons trop petits, la page qui rame quand la connexion est faible)"
+    format: carrousel 5 slides
+    mise_en_page: liste à cocher
+    note: "Nouveau sujet du lundi 9 : le post sur les images est parti au lundi 2. Deux autres idées pour ce lundi plus bas (r3, r4)."
+  - id: mar
+    date: 2026-11-10
+    reseaux: [threads]
+    type: conseil
+    sujet: "Pourquoi ton téléphone te demande tout le temps des mises à jour (et pourquoi il faut dire oui) : le lien avec la semaine des failles"
+    format: texte seul, mini-fil de 2 posts
+  - id: mer
+    date: 2026-11-11
+    reseaux: [linkedin, instagram, threads]
+    type: guide-client
+    sujet: "Le cadenas 🔒 dans ton navigateur : qui le donne, ce qu'il garantit, et comment l'affaire eMudhra a failli le casser"
+    format: vidéo 4:5 pour le fil + reel 9:16, environ 40 s, texte à l'écran et habillage sonore (Threads en texte seul)
+    mise_en_page: écran partagé
+    synopsis: |
+      Style « écran partagé » (on ne refait pas le schéma qui se construit du 4/11) : à gauche le vrai site, à droite un faux.
+      1. Deux barres d'adresse identiques, deux cadenas. Titre : « Lequel est le vrai ? »
+      2. On zoome sur le cadenas : derrière, une carte d'identité du site (le certificat).
+      3. Qui signe cette carte : une autorité de certification, avec sa clé secrète.
+      4. Le navigateur vérifie la signature : vert à gauche. À droite, pas de signature valable : alerte rouge, page bloquée.
+      5. Le cas eMudhra : la clé de l'autorité était devinable (« 4 »). Le faux site aurait eu un vrai cadenas. Les navigateurs ont retiré la confiance en quelques jours.
+      6. Ce que garantit le cadenas : que tu parles bien à ce site, sans écoute. Ce qu'il ne garantit pas : que le site soit honnête.
+      Son : ambiance « reseau » (la dernière vidéo était en « marimba »).
+    sources: [https://blog.mozilla.org/security/2026/10/20/protecting-firefox-users-following-the-compromise-of-emudhra-intermediate-certificates/]
+  - id: jeu
+    date: 2026-11-12
+    reseaux: [threads]
+    type: actu
+    sujet: "L'actu de la semaine : choisie dimanche 8 novembre, dans la veille des 7 derniers jours"
+    format: texte seul (et LinkedIn si c'est une actu forte)
+  - id: ven
+    date: 2026-11-13
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Comment un ordinateur tire au hasard ? (ton idée) Un ordinateur ne sait pas inventer : il calcule. Alors pour le vrai hasard, certains regardent le monde réel… comme le mur de lampes à lave de Cloudflare"
+    format: carrousel 5 slides, version express en 2 posts sur Threads
+    mise_en_page: schéma
+    sources: [https://blog.cloudflare.com/randomness-101-lavarand-in-production/]
+  - id: sam
+    date: 2026-11-14
+    reseaux: [instagram, threads]
+    type: enigme
+    sujet: "Première énigme : « Quelle invention se cache derrière ces 3 indices ? » (une colle ratée, un chercheur qui chante à la chorale, du jaune). Réponse sur la dernière slide : le Post-it (3M)"
+    format: carrousel 4 slides (3 indices, puis la réponse) ; sur Threads, la question puis la réponse en suite
+    mise_en_page: question-réponse
+  - id: dim
+    date: 2026-11-15
+    reseaux: [threads]
+    type: conseil
+    sujet: "Le meilleur mot de passe, c'est celui que tu n'as pas à retenir : pourquoi j'utilise un gestionnaire de mots de passe"
+    format: texte seul
+rechange:
+  - id: r1
+    reseaux: [linkedin, instagram, threads]
+    type: projet
+    sujet: "Le blog automatique de Layers-Tec : trois brouillons par semaine tirés de l'actu, relus par une seconde IA avant d'arriver chez un humain"
+    format: carrousel 5 slides
+    mise_en_page: schéma
+  - id: r2
+    reseaux: [instagram, threads]
+    type: humour
+    sujet: "Les 5 étapes du mot de passe oublié (« Mot de passe incorrect » → « Il ne peut pas être identique à l'ancien »)"
+    format: une image
+    mise_en_page: BD en 3 cases
+  - id: r3
+    reseaux: [linkedin, instagram, threads]
+    type: conseil
+    sujet: "Pour le lundi 9 : repérer un faux site avant de payer, en 4 réflexes (l'adresse exacte, le cadenas ne suffit pas, le prix trop beau, le paiement demandé hors du site). Complète la vidéo du cadenas du mercredi"
+    format: carrousel 5 slides
+    mise_en_page: fausse interface
+  - id: r4
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Pour le lundi 9 : combien pèse une photo prise avec ton téléphone, et pourquoi elle ralentit ton site si on la met telle quelle"
+    format: carrousel 4 slides
+    mise_en_page: grand chiffre
+actus:
+  - id: a1
+    date: 2026-10-29
+    reseaux: [threads]
+    type: actu
+    force: courte
+    sujet: "Retour sur la faille PHP, une semaine après : des tentatives d'attaque partout, mais les codes publics ne marchent pas sur une installation par défaut. Et une nouvelle faille PHP annoncée le 23/10, qui dépend de la configuration. Conclusion : mettre à jour, toujours"
+    format: texte seul, à midi (le matin est pris par « 5 questions »)
+    sources: [https://sansec.io/research/php2shell, https://thehackernews.com/2026/10/php2shell-exploit-attempts-hit-millions.html]
+    note: "Je vérifie la nouvelle faille (CVE-2026-115560) sur php.net avant d'écrire."
+  - id: a2
+    date: 2026-10-29
+    reseaux: [threads]
+    type: actu
+    force: courte
+    sujet: "WhatsApp ouvre ses appels aux personnes qui n'ont pas WhatsApp : un lien, un navigateur, jusqu'à 32 personnes. Ce que ça change pour tes réunions avec des clients"
+    format: texte seul ; story Instagram possible
+    sources: [https://www.tomsguide.fr/whatsapp-adopte-une-fonction-cle-de-zoom-et-google-meet-pour-ses-appels/]
+    note: "Source première (blog ou centre d'aide WhatsApp) à vérifier avant d'écrire ; sinon je ne le fais pas."
