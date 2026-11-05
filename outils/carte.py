@@ -123,6 +123,32 @@ class Carte:
         calque.putalpha(Image.composite(calque.getchannel("A"), Image.new("L", c.img.size, 0), masque))
         c.img.paste(calque, (0, 0), calque)
 
+    def decoupe(self):
+        """Contexte : ce qui est dessiné dedans ne déborde pas du rectangle de la carte.
+            with k.decoupe():
+                k.ligne(...)"""
+        carte = self
+
+        class _Decoupe:
+            def __enter__(self_):
+                from PIL import ImageDraw, Image
+                c = carte.c
+                self_.d, self_.calque = c.d, Image.new("RGBA", c.img.size, (0, 0, 0, 0))
+                c.d = ImageDraw.Draw(self_.calque)
+                return carte
+
+            def __exit__(self_, *exc):
+                from PIL import ImageDraw, Image
+                c = carte.c
+                c.d = self_.d
+                x0, y0, x1, y1 = carte.rect
+                masque = Image.new("L", c.img.size, 0)
+                ImageDraw.Draw(masque).rectangle([int(v * c.s) for v in (x0, y0, x1, y1)], fill=255)
+                self_.calque.putalpha(Image.composite(self_.calque.getchannel("A"), Image.new("L", c.img.size, 0), masque))
+                c.img.paste(self_.calque, (0, 0), self_.calque)
+                return False
+        return _Decoupe()
+
     def ligne(self, points, couleur, largeur=3, p=1.0, pointille=False):
         """Un tracé (lon, lat) dessiné jusqu'à la fraction p de sa longueur ; renvoie le point d'arrivée."""
         xy = [self.xy(*q) for q in points]
@@ -217,3 +243,11 @@ class Globe:
                 morceau = []
         if len(morceau) > 1:
             self.c.d.line([tuple(self.c._p(*q)) for q in morceau], fill=couleur, width=largeur * self.c.s, joint="curve")
+
+
+@lru_cache(maxsize=None)
+def cables():
+    """Les câbles sous-marins réels : {id: (nom, [tracés (lon, lat)])}, d'après la carte de TeleGeography
+    (submarinecablemap.com, CC BY-SA 4.0 : à créditer sur chaque image qui les montre)."""
+    data = json.loads((ASSETS / "cables-telegeography.json").read_text())
+    return {c["id"]: (c["nom"], [tuple(map(tuple, t)) for t in c["traces"]]) for c in data["cables"]}

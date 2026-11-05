@@ -2,5 +2,5 @@ Quand tu ouvres un site hébergé à l'autre bout du monde… ta demande passe t
 Tout commence en 1858. Deux navires déroulent un câble au fond de l'Atlantique, entre l'Irlande et Terre-Neuve.
 Le 16 août, la reine Victoria envoie un message au président des États-Unis. Quatre-vingt-dix-huit mots… et il faut environ seize heures pour les faire passer.
 Trois semaines plus tard, le câble se tait. Il faudra attendre 1866 pour une liaison qui tienne vraiment.
-Aujourd'hui, des câbles en fibre optique, à peine plus épais qu'un tuyau d'arrosage, relient tous les continents. Ils transportent l'essentiel d'Internet.
-Le Bénin, lui, est relié par deux câbles qui arrivent à Cotonou : SAT-3, depuis 2002, puis ACE. Un troisième, 2Africa, est en préparation.
+Aujourd'hui, plus de cinq cents câbles en fibre optique, à peine plus épais qu'un tuyau d'arrosage, relient tous les continents. Ils transportent l'essentiel d'Internet.
+Le Bénin, lui, est relié par trois câbles qui arrivent à Cotonou : SAT-3, depuis 2002, ACE, depuis 2012, et le câble de Maroc Telecom, depuis 2021.

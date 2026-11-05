@@ -9,15 +9,16 @@ Sortie dans calendrier/2026-11-20-anim-cables-sous-la-mer/ (51 s) : cables-voix-
 
 La vidéo suit la voix (voix-cables.wav, outils/voix.py, un seul appel ; texte dans voix-cables.txt).
 Style « gravure » (nouveau) : navires, mer en coupe, ruban du télégraphe, sur de vraies cartes
-(outils/carte.py, Natural Earth) : l'Atlantique nord en 1858, le monde et ses principaux câbles
-(tracés simplifiés, d'après la carte de TeleGeography), le golfe de Guinée et Cotonou.
+(outils/carte.py, Natural Earth) : l'Atlantique nord en 1858, le globe qui tourne avec les 733 vrais
+câbles de TeleGeography (Submarine Cable Map, CC BY-SA 4.0, crédité à l'image), puis le golfe de
+Guinée et les trois câbles qui arrivent à Cotonou.
 Pas d'étape « à retenir » à la fin : la vidéo se termine sur Cotonou (demande de Siméon, 5/11). Ambiance « marimba » (après
 « reseau » pour le cadenas et « jeu » pour le hasard).
 Faits : câble de 1858 entre l'Irlande et Terre-Neuve, message de la reine Victoria au président
 Buchanan le 16 août 1858 (98 mots, environ 16 h), câble muet au bout d'environ trois semaines,
 liaison durable en 1866 (The Henry Ford) ; câbles « de la taille d'un tuyau d'arrosage »
-qui portent l'essentiel du trafic international (TeleGeography) ; SAT-3/WASC à Cotonou depuis
-2002, ACE ensuite, 2Africa en préparation (Conseil des ministres du 23/12/2020, La Nation).
+qui portent l'essentiel du trafic international (TeleGeography) ; à Cotonou : SAT-3/WASC (2002),
+ACE (2012), Maroc Telecom West Africa (2021) (TeleGeography, fiche « Benin », relevée le 5/11/2026).
 """
 
 import math
@@ -29,7 +30,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 from animation import FPS, adoucir, video  # noqa: E402
-from carte import Carte, Globe  # noqa: E402
+from carte import Carte, Globe, cables  # noqa: E402
 from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, VIOLET, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
 
 OUT = ROOT / "calendrier" / "2026-11-20-anim-cables-sous-la-mer"
@@ -59,16 +60,16 @@ ETAPES = [
     ("1858\u00a0: un câble sous l'Atlantique", "Deux navires le déroulent au fond de l'océan, entre l'Irlande et Terre-Neuve."),
     ("Le premier message", "98 mots de la reine Victoria au président des États-Unis. Environ 16 heures pour passer."),
     ("Le câble se tait", "Au bout de trois semaines. La première liaison durable arrive en 1866."),
-    ("Aujourd'hui", "Des câbles en fibre optique relient tous les continents. Ils portent l'essentiel d'Internet."),
-    ("Et le Bénin\u00a0?", "SAT-3 (depuis 2002) et ACE arrivent à Cotonou. 2Africa est en préparation."),
+    ("Aujourd'hui", "Plus de 500 câbles en fibre optique relient tous les continents. Ils portent l'essentiel d'Internet."),
+    ("Et le Bénin\u00a0?", "Trois câbles arrivent à Cotonou\u00a0: SAT-3 (2002), ACE (2012) et Maroc Telecom West Africa (2021)."),
 ]
 
 DECALAGE = 0.5
-# fins de paragraphes (voix.decouper ; la 3e corrigée à l'écoute des pauses : 22,2 s et non 23,85)
-PAUSES = [6.46, 13.67, 22.2, 28.94, 37.8]
-FIN_VOIX = 48.36
-MOTS = dict(mer=5.0, navires=9.2, message=14.2, mots=18.6, heures=19.9, tait=24.1, a1866=26.5,
-            fibre=29.4, tuyau=31.5, continents=33.6, cotonou=40.3, sat3=41.7, ace=42.8, deux_africa=44.0)
+# fins de paragraphes (voix.decouper)
+PAUSES = [5.34, 12.21, 20.17, 26.41, 37.72]
+FIN_VOIX = 44.32
+MOTS = dict(mer=3.5, navires=8.0, message=12.6, mots=16.6, heures=18.0, tait=21.0, a1866=23.0,
+            fibre=27.6, tuyau=30.0, continents=33.0, cotonou=38.8, sat3=40.0, ace=41.0, mtwa=42.2)
 DEBUTS = [p + DECALAGE for p in PAUSES]
 DUREE = FIN_VOIX + DECALAGE + 2.5
 INTRO = DEBUTS[0]
@@ -207,74 +208,79 @@ def silence(c, t):
         c.text((W / 2, yc + 255), "la liaison qui tient", c.mono(22, 500), apparait(WHITE, q), anchor="mm")
 
 
-# Grands axes de câbles sous-marins (tracés simplifiés, longitude, latitude), d'après la carte de TeleGeography.
-CABLES = [
-    [(-74.0, 40.5), (-50, 44), (-25, 49), (-5.5, 50.1)],                                  # États-Unis – Royaume-Uni
-    [(-76.0, 36.8), (-45, 39), (-20, 42), (-3.0, 43.4)],                                  # États-Unis – Espagne
-    [(-80.1, 26.0), (-65, 18), (-48, 10), (-38.5, -3.7)],                                 # Floride – Brésil
-    [(-38.5, -3.7), (-15, -6), (13.2, -8.8)],                                             # Brésil – Angola
-    [(-9.2, 38.7), (-16, 28), (-20, 14), (-12, 4), (0, 3.5), (2.4, 6.35), (6, 2), (9, -4),
-     (11, -16), (15, -30), (18.4, -33.9)],                                                # Europe – Afrique de l'Ouest – Le Cap
-    [(18.4, -33.9), (32, -36), (42, -24), (42, -10), (39.7, -4.0), (50, 8), (43.1, 11.6)],  # Afrique de l'Est
-    [(5.4, 43.3), (15, 37), (28, 33.5), (32.5, 29.8), (38, 20), (43.3, 12.6), (55, 13), (72.8, 19.0),
-     (78, 6), (92, 6), (103.8, 1.3), (110, 10), (114.2, 22.3), (125, 28), (139.8, 35.0)],  # Europe – Asie
-    [(103.8, 1.3), (108, -9), (115.9, -31.9)],                                            # Singapour – Australie
-    [(139.8, 35.0), (165, 42), (190, 43)],                                                # Japon – Pacifique
-    [(-170, 43), (-145, 42), (-122.4, 37.7)],                                             # Pacifique – Californie
-    [(151.2, -33.9), (172, -20), (190, -2)],                                              # Australie – Pacifique
-    [(-170, -2), (-157.9, 21.3), (-122.4, 37.7)],                                         # Hawaï – Californie
-    [(-80.1, 26.0), (-78, 18), (-79.5, 9.0), (-82, -2), (-77.0, -12.0), (-71.6, -33.0)],  # Floride – Panama – Chili
-]
+CREDIT = "Câbles : TeleGeography (CC BY-SA 4.0)"
 
 
 def aujourd_hui(c, t):
-    """Le globe qui tourne lentement, de l'Atlantique vers l'Asie, et les câbles qui s'y dessinent."""
+    """Le globe qui tourne lentement, de l'Atlantique vers l'Asie, et les vrais câbles qui s'y dessinent."""
     r = (F["bas"] - F["haut"]) / 2 - 50
     cx, cy = W / 2, F["haut"] + 10 + r
     g = Globe(c, cx, cy, r, lon0=-45 + (t - DEBUTS[3]) * 9, lat0=18)
     g.fond()
-    p = depuis(t, "fibre", 4.5)
-    n = len(CABLES)
-    for i, trace in enumerate(CABLES):
-        q = max(0.0, min(1.0, p * n - i * 0.6))
-        if q > 0:
-            g.ligne(trace, GREEN, 2, q)
+    p = depuis(t, "fibre", 4.0)
+    tous = sorted(cables().items())
+    rnd = random.Random(5)
+    ordre = sorted(range(len(tous)), key=lambda i: rnd.random())
+    montres = set(ordre[:int(len(tous) * p)])
+    for i, (_, (nom, traces)) in enumerate(tous):
+        if i in montres:
+            for trace in traces:
+                g.ligne(list(trace), (20, 190, 125), 1, pas=4)
     c.protect(cx - r, cy - r, cx + r, cy + r, pad=6)
-    c.text((W - c.m, cy + r + 18), "tracés simplifiés", c.mono(17), FAINT, anchor="ra")
+    c.text((W - c.m, cy + r + 66), CREDIT, c.mono(17), FAINT, anchor="ra")
     q = depuis(t, "tuyau", 0.5)
     if q > 0:  # la coupe d'un câble
         x, y = c.m + 36, cy + r + 30
         for rr, col in [(32, (60, 70, 66)), (25, AMBRE), (17, (40, 60, 52)), (7, GREEN)]:
             c.d.ellipse(c._p(x - rr, y - rr, x + rr, y + rr), fill=apparait(col, q))
-        c.text((x + 50, y), "à peine plus épais qu'un tuyau d'arrosage", c.mono(22, 500), apparait(WHITE, q), anchor="lm")
+        c.text((x + 50, y), "à peine plus épais qu'un tuyau d'arrosage", c.mono(21, 500), apparait(WHITE, q), anchor="lm")
+    if depuis(t, "fibre", 0.5) > 0:
+        c.text((c.m, F["haut"] + 20), "+ de 500", c.display(52, 700), apparait(GREEN, depuis(t, "fibre", 0.5)))
+        c.text((c.m, F["haut"] + 82), "câbles", c.mono(22, 500), apparait(WHITE, depuis(t, "fibre", 0.5)))
+
+
+BENIN = [("sat3", "sat-3wasc", "SAT-3 · 2002", GREEN), ("ace", "africa-coast-to-europe-ace", "ACE · 2012", VIOLET_SOFT),
+         ("mtwa", "maroc-telecom-west-africa", "Maroc Telecom · 2021", AMBRE)]
 
 
 def benin(c, t):
     x0, x1, y0, y1 = c.m, W - c.m, F["haut"] + 20, F["bas"] - 50
-    k = Carte(c, (-4.5, 0.5, 9.5, 11.5), (x0, y0, x1, y1))
+    bbox = (-4.0, -0.5, 8.5, 10.5)
+    k = Carte(c, bbox, (x0, y0, x1, y1))
     k.mer(MER)
     k.terres(TERRE)
     k.frontieres()
-    for nom, lo, la in [("Ghana", -1.2, 8.0), ("Togo", 1.0, 8.6), ("Bénin", 2.3, 9.6), ("Nigeria", 7.0, 9.0)]:
+    for nom, lo, la in [("Ghana", -1.2, 8.0), ("Togo", 1.0, 8.6), ("Bénin", 2.3, 9.6), ("Nigeria", 6.5, 9.0)]:
         x, y = k.xy(lo, la)
         c.text((x, y), nom, c.mono(21, 500), MUTED, anchor="mm")
-    cotonou = (2.43, 6.36)
-    vx, vy = k.xy(*cotonou)
-    p = depuis(t, "cotonou", 0.5)
-    c.d.ellipse(c._p(vx - 10, vy - 10, vx + 10, vy + 10), fill=apparait(AMBRE, p))
-    c.text((vx + 16, vy - 34), "Cotonou", c.display(30, 600), apparait(WHITE, p))
-    # les câbles longent la côte au large, et une branche remonte jusqu'à Cotonou (tracés simplifiés)
-    for cle, nom, trace, couleur, pointille, etiquette in [
-            ("sat3", "SAT-3 · 2002", [(-4.5, 3.6), (0.5, 4.4), (2.43, 4.6), (2.43, 6.3), (2.43, 4.6), (6, 3.2), (9.5, 2.2)], GREEN, False, (-2.6, 3.5)),
-            ("ace", "ACE", [(-4.5, 2.6), (1.0, 3.5), (2.3, 3.9), (2.38, 6.3)], VIOLET_SOFT, False, (-2.6, 2.4)),
-            ("deux_africa", "2Africa · en préparation", [(9.5, 1.2), (5.0, 2.6), (2.5, 3.2), (2.47, 6.3)], AMBRE, True, (5.6, 1.35))]:
+    tous = cables()
+    a_nous = {cid for _, cid, _, _ in BENIN}
+    dans = lambda trace: any(bbox[0] - 2 < lo < bbox[2] + 2 and bbox[1] - 2 < la < bbox[3] + 2 for lo, la in trace)
+    with k.decoupe():
+        for cid, (nom, traces) in tous.items():  # les autres câbles du golfe, en fond
+            if cid not in a_nous:
+                for trace in traces:
+                    if dans(trace):
+                        k.ligne(list(trace), (24, 70, 60), 2)
+        for cle, cid, nom, couleur in BENIN:  # les trois câbles du Bénin, un par un
+            q = depuis(t, cle, 1.2)
+            if q > 0:
+                for trace in tous[cid][1]:
+                    if dans(trace):
+                        k.ligne(list(trace), couleur, 4, q)
+    c.d.rectangle(c._p(x1 - 330, y1 - 140, x1 - 12, y1 - 12), fill=(3, 16, 10), outline=LINE, width=2 * c.s)
+    for n, (cle, cid, nom, couleur) in enumerate(BENIN):
         q = depuis(t, cle, 1.2)
         if q <= 0:
             continue
-        k.ligne(trace, couleur, 4, q, pointille=pointille)
-        ex, ey = k.xy(*etiquette)
-        c.text((ex, ey), nom, c.mono(21, 500), apparait(couleur, q), anchor="mm")
-    c.text((x1 - 10, y1 + 14), "tracés simplifiés", c.mono(17), FAINT, anchor="ra")
+        lx, ly = x1 - 24, y1 - 30 - (2 - n) * 36
+        c.d.rectangle(c._p(lx - 310, ly - 14, lx - 290, ly + 2), fill=apparait(couleur, q))
+        c.text((lx - 280, ly - 6), nom, c.mono(22, 500), apparait(WHITE, q), anchor="lm")
+    vx, vy = k.xy(2.43, 6.36)
+    p = depuis(t, "cotonou", 0.5)
+    c.d.ellipse(c._p(vx - 10, vy - 10, vx + 10, vy + 10), fill=apparait(WHITE, p))
+    c.text((vx + 16, vy - 34), "Cotonou", c.display(30, 600), apparait(WHITE, p))
+    c.text((x1 - 10, y1 + 14), CREDIT, c.mono(17), FAINT, anchor="ra")
 
 
 SCENES = [carte_1858, telegraphe, silence, aujourd_hui, benin]
@@ -322,7 +328,7 @@ def bande_son(sortie):
     effets += [(k["mer"], son.souffle(1.2, graine=1)), (k["navires"], son.souffle(0.8, graine=2))]
     effets += [(k["message"] + j * 0.22, son.blip(84 if j % 3 else 79, 0.06)) for j in range(14)]  # le télégraphe
     effets += [(k["mots"], son.ping(86, 0.4)), (k["tait"] + 1.2, son.blip(55, 0.3)), (k["a1866"], son.reussite())]
-    effets += [(k["continents"], son.ping(88, 0.5)), (k["cotonou"], son.ping(84, 0.4)), (k["deux_africa"] + 1.5, son.ping(84, 0.7))]
+    effets += [(k["continents"], son.ping(88, 0.5)), (k["cotonou"], son.ping(84, 0.4)), (k["mtwa"] + 1.5, son.ping(84, 0.7))]
     effets = [(t, e * 0.5) for t, e in effets]
     voix = v.charger(VOIX, son.TAUX)
     voix *= 0.8 / (np.abs(voix).max() or 1) / son.EFFETS
@@ -353,7 +359,7 @@ if __name__ == "__main__":
         regler(nom)
         if mode == ["apercu"]:
             instants = [0, 4.5, CUES["navires"] + 2, CUES["heures"] + 1, CUES["a1866"] + 1, CUES["tuyau"] + 1.5,
-                        CUES["continents"] + 3, CUES["deux_africa"] + 1.5, DUREE - 1]
+                        CUES["continents"] + 3, CUES["mtwa"] + 1.5, DUREE - 1]
             for k, t in enumerate(instants):
                 image(t).save(OUT / f"apercu-{nom}-{k:02d}.png")
         else:
