@@ -2,7 +2,7 @@
 
     python modeles/conseil_whatsapp_securite.py
 
-Sortie : 5 slides 1080 × 1350 et un PDF, dans reserve/conseil-whatsapp-securite/ (en réserve).
+Sortie : 5 slides 1080 × 1350 et un PDF, dans calendrier/2026-11-16-conseil-whatsapp-securite/.
 Réécrit le 28/10 pour être plus simple (demande n° 3 : « on ne comprend pas ce qui est dit ») :
 l'arnaque racontée en 3 temps, une règle, un seul réglage, sans les clés d'accès.
 Mise en page « fausse interface » : les écrans sont redessinés dans la DA (aucun logo ni
@@ -18,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, VIOLET, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
 
-OUT = ROOT / "reserve" / "conseil-whatsapp-securite"
+OUT = ROOT / "calendrier" / "2026-11-16-conseil-whatsapp-securite"
 W, H = 1080, 1350
 TOTAL = 5
 

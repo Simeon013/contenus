@@ -1,0 +1,17 @@
+date: 2026-11-17 12:33
+titre: Threads — le SMS du faux livreur, en 3 indices
+pilier: conseil
+
+threads:
+  texte: |
+    « Votre colis est bloqué. Payez 1 500 F de frais ici : [lien] »
+
+    Ce SMS-là, c'est presque toujours une arnaque. 3 indices :
+    1. Tu n'attends aucun colis, ou il ne dit ni qui l'envoie ni quel transporteur.
+    2. Le lien n'est pas le site officiel : un lien raccourci, des lettres en trop.
+    3. On te presse de payer une petite somme, tout de suite.
+  suite:
+    - |
+      La petite somme n'est qu'un appât : le but, c'est ta carte, ton code Mobile Money ou ton compte.
+
+      Le bon réflexe : ne clique pas. Si tu attends vraiment un colis, va toi-même sur le site du vendeur ou du transporteur, en tapant l'adresse.
