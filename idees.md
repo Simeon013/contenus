@@ -121,7 +121,7 @@ Un schéma dans la DA qui s'anime, étape par étape. Marche seul (reel) ou en o
 
 Des idées étudiées avec Siméon, mises de côté pour l'instant.
 
-- [ ] **Une voix sur les vidéos** *(étudié le 18-21/10/2026, reporté)*. Rendre les vidéos plus explicatives pour ceux qui ne lisent pas. Le test avec la voix de Siméon (texte Mobile Money) n'a pas convaincu : écho de la pièce, coupes saccadées, prises ratées impossibles à repérer sans entendre les mots. Pistes retenues :
+- [x] **Une voix sur les vidéos** *(étudié le 18-21/10/2026, reporté ; adopté le 5/11/2026 : voix IA Gemini « Puck », gratuite, `outils/voix.py`, règles dans `docs/ton.md` › « La voix » ; premières vidéos : le cadenas du 11/11 et le hasard du 13/11)*. Rendre les vidéos plus explicatives pour ceux qui ne lisent pas. Le test avec la voix de Siméon (texte Mobile Money) n'a pas convaincu : écho de la pièce, coupes saccadées, prises ratées impossibles à repérer sans entendre les mots. Pistes retenues :
   - une **voix IA naturelle** (ElevenLabs, ou Google « Chirp HD ») : rien à enregistrer, générée automatiquement par la routine, avec la mention « voix générée par IA » ;
   - ou la **voix de Siméon clonée** (ElevenLabs), à partir de 2 à 3 minutes enregistrées dans un endroit sans écho ;
   - coût : ElevenLabs Starter environ 6 $ par mois (licence commerciale + clone rapide), Creator environ 22 $ pour un clone plus fidèle ; Google : quelques centimes par mois, sans clone (prix d'octobre 2026, à revérifier) ;
