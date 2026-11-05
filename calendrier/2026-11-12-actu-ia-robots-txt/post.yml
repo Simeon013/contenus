@@ -1,0 +1,36 @@
+date: 2026-11-12 12:22
+titre: Actu forte — bientôt une seule ligne pour dire aux IA « n'apprenez pas sur mon site »
+pilier: actu
+sources:
+- https://developers.google.com/search/blog/2026/10/ai-training-control
+- https://openai.com/index/helping-websites-express-ai-training-preferences/
+
+linkedin:
+  texte: |
+    Ton site sert peut-être déjà à entraîner des IA. Bientôt, tu pourras le refuser plus simplement.
+
+    Fin octobre, Google et OpenAI ont annoncé qu'ils respecteront un signal commun, placé dans le fichier robots.txt de ton site (le petit fichier qui dit aux robots ce qu'ils ont le droit de lire). Il est préparé par un groupe de travail de l'IETF, l'organisme qui écrit les normes d'Internet.
+
+    Ce que ça change :
+    · Aujourd'hui, pour dire non à l'entraînement des IA, il faut bloquer chaque robot un par un, avec son nom.
+    · Demain, une seule indication suffira pour tous les fournisseurs qui l'adoptent.
+    · Google vise 2027. OpenAI garde aussi ses réglages actuels.
+
+    Ce que je conseille à mes clients : rien ne presse, mais c'est le moment de se poser la question. Ton contenu (tes articles, tes photos, tes fiches produits) a de la valeur. Veux-tu qu'il serve à entraîner des IA, ou non ? Le jour où le signal sera prêt, la réponse se met en place en une ligne.
+
+    Sources : blog Google Search Central (30 octobre 2026) ; OpenAI.
+
+    #IA #SiteWeb #Google #OpenAI #Entrepreneur
+
+threads:
+  texte: |
+    Bientôt, une seule ligne pour dire aux IA : « n'apprenez pas sur mon site ».
+
+    Google et OpenAI ont annoncé fin octobre qu'ils respecteront un signal commun dans le fichier robots.txt (celui qui dit aux robots ce qu'ils peuvent lire). Google vise 2027.
+  suite:
+  - |
+    Aujourd'hui, il faut bloquer chaque robot d'IA un par un. Demain, une seule indication suffira pour tous ceux qui l'adoptent.
+
+    Ton contenu a de la valeur : c'est le moment de décider si tu veux qu'il serve à entraîner des IA.
+
+    Sources : Google, OpenAI.

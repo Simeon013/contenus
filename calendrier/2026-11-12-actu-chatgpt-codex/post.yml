@@ -1,0 +1,18 @@
+date: 2026-11-12 13:34
+titre: Actu — ChatGPT et Codex, une seule réserve d'utilisation à partir de décembre
+pilier: actu
+sources:
+- https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits
+
+threads:
+  texte: |
+    Tu paies ChatGPT Plus ? À partir de décembre, ChatGPT et Codex (l'outil de code d'OpenAI) piocheront dans une seule et même réserve d'utilisation, pour les abonnements Plus, Pro et Business.
+
+    La réserve est comptée selon le modèle choisi et la tâche. Le chat rapide (Instant), lui, ne la consomme pas.
+  suite:
+  - |
+    Ce que ça change : si tu codes beaucoup avec Codex, tu auras moins pour discuter, et inversement. OpenAI dit que la plupart des gens n'attendront pas plus souvent qu'aujourd'hui.
+
+    Ton solde et la remise à zéro s'affichent dans Paramètres › Utilisation.
+
+    Source : centre d'aide d'OpenAI.
