@@ -8,33 +8,32 @@ sources:
   - https://blog.whatsapp.com/one-billion-people-are-now-protected-with-passkeys-on-whatsapp-plus-more-account-security-features
 
 linkedin:
-  titre_document: Le code SMS, c'est la clé de ton WhatsApp
+  titre_document: WhatsApp t'envoie un code par SMS sans que tu l'aies demandé ?
   medias: [carrousel.pdf]
   texte: |
-    Le code à 6 chiffres que WhatsApp t'envoie par SMS, c'est la clé de ton compte.
+    « Ton code WhatsApp : 482-913. Ne partage ce code avec personne. »
 
-    L'arnaque se passe en 3 temps :
-    1. Le voleur installe WhatsApp sur son téléphone et tape TON numéro.
-    2. WhatsApp t'envoie un code par SMS, à toi, le vrai propriétaire du numéro.
-    3. Il te le réclame en se faisant passer pour un ami : « Je t'ai envoyé un code par erreur, tu peux me le renvoyer ? » Tu le donnes : il entre dans ton compte, et peut écrire à tous tes contacts en ton nom.
+    Tu reçois ce SMS alors que tu n'as rien demandé ? Quelqu'un est en train d'essayer d'ouvrir ton compte WhatsApp sur son téléphone.
+
+    Ce code sert à une seule chose : ouvrir un compte WhatsApp sur un téléphone. Quand tu changes de téléphone, tu installes WhatsApp, tu tapes ton numéro, WhatsApp t'envoie ce code par SMS, tu le tapes, et ton compte s'ouvre. C'est normal.
+
+    Mais si tu le reçois sans rien avoir fait, c'est que quelqu'un a tapé TON numéro sur SON téléphone. Le code arrive chez toi, pas chez lui. Alors il te le réclame, en se faisant passer pour un proche : « Je t'ai envoyé un code par erreur, tu peux me le renvoyer ? » Tu le donnes, il ouvre ton compte et écrit à tous tes contacts en ton nom.
 
     La règle : ce code ne se donne jamais, à personne. Un proche te le réclame ? Appelle-le, son compte a peut-être déjà été volé.
 
-    Et pour être protégé même si tu te fais avoir : active la vérification en deux étapes (Paramètres › Compte › Vérification en deux étapes). Avec le code SMS, WhatsApp demandera aussi un mot de passe que toi seul connais. Ajoute ton adresse e-mail dans le même menu, pour le retrouver si tu l'oublies.
+    Et pour être protégé même si tu te fais avoir : Paramètres › Compte › Vérification en deux étapes. WhatsApp demandera aussi un mot de passe que toi seul connais. Deux minutes. Fais-le aussi pour tes parents.
 
-    Deux minutes. Fais-le aussi pour tes parents.
-
-    Sources : centre d'aide de WhatsApp.
+    Source : centre d'aide de WhatsApp.
 
     #Sécurité #WhatsApp #ConseilTech
 
 instagram:
   type: carrousel
-  medias: [01-accroche.png, 02-arnaque.png, 03-code.png, 04-deux_etapes.png, 05-parents.png]
+  medias: [01-accroche.png, 02-a_quoi_sert.png, 03-arnaque.png, 04-code.png, 05-deux_etapes.png]
   legende: |
-    Le code reçu par SMS, c'est la clé de ton WhatsApp 🔐
+    WhatsApp t'envoie un code par SMS, et tu n'as rien demandé ? 🔐
 
-    « Je t'ai envoyé un code par erreur, tu peux me le renvoyer ? » : ne le renvoie jamais. Glisse pour voir l'arnaque en 3 temps, et le réglage qui te protège quand même.
+    Quelqu'un essaie d'ouvrir ton compte sur son téléphone. Glisse : à quoi sert ce code, l'arnaque, et le réglage qui te protège.
 
     Enregistre le post et fais-le aussi pour tes parents 😉
 
@@ -44,13 +43,13 @@ instagram:
 
 threads:
   texte: |
-    « Je t'ai envoyé un code par erreur, tu peux me le renvoyer ? »
+    WhatsApp t'envoie un code par SMS alors que tu n'as rien demandé ?
 
-    Ne le renvoie jamais. Ce message vient de quelqu'un qui installe WhatsApp avec TON numéro. Le code que tu as reçu, c'est la clé de ton compte.
+    Ce code sert à ouvrir un compte WhatsApp sur un téléphone. Si tu le reçois sans rien avoir fait, quelqu'un a tapé TON numéro sur SON téléphone. Il ne lui manque plus que ce code.
   suite:
     - |
-      Et pour être protégé même si tu te fais avoir : Paramètres › Compte › Vérification en deux étapes. WhatsApp demandera aussi un mot de passe que toi seul connais.
+      Alors il te le réclame : « Je t'ai envoyé un code par erreur, tu peux me le renvoyer ? » Ne le donne jamais.
 
-      Un proche te réclame ce code ? Appelle-le : son compte a peut-être déjà été volé.
+      Et active la vérification en deux étapes (Paramètres › Compte) : même avec le code, il lui faudra un mot de passe que toi seul connais.
 
       Source : centre d'aide de WhatsApp.
