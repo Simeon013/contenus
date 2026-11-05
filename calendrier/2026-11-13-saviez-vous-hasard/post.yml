@@ -28,16 +28,17 @@ linkedin:
     #LeSaviezVous #Cybersécurité #Tech #Internet
 
 instagram:
-  type: carrousel
-  medias: [01-accroche.png, 02-probleme.png, 03-graine.png, 04-cloudflare.png, 05-solution.png, 06-ailleurs.png, 07-passant.png]
+  type: reel
+  medias: [hasard-voix-9x16.mp4]
   legende: |
     Comment un ordinateur tire-t-il au hasard ? 🎲
 
     Il ne sait pas vraiment : il calcule. Alors il s'appuie sur des détails imprévisibles… et Cloudflare, par où passe près d'un site sur quatre, va jusqu'à filmer un mur de lampes à lave 🌋
 
-    Glisse pour tout comprendre 👉
+    Partage-le à tes proches 😉
 
     Sources : Cloudflare, W3Techs.
+    🎙️ Voix générée par IA.
 
     #lesaviezvous #tech #cybersecurite #internet #cotonou #benin
 
