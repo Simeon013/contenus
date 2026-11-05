@@ -5,6 +5,8 @@
 Sortie : 5 slides 1080 × 1350 et un PDF, dans calendrier/2026-11-16-conseil-whatsapp-securite/.
 Réécrit le 28/10 pour être plus simple (demande n° 3 : « on ne comprend pas ce qui est dit ») :
 l'arnaque racontée en 3 temps, une règle, un seul réglage, sans les clés d'accès.
+Revu le 5/11 (« on ne comprend pas de quel code on parle ») : le SMS exact, à quoi sert ce code
+(ouvrir son compte sur un téléphone), puis pourquoi le recevoir sans rien demander est une alerte.
 Mise en page « fausse interface » : les écrans sont redessinés dans la DA (aucun logo ni
 couleur de WhatsApp). Faits tirés du centre d'aide et du blog officiels de WhatsApp
 (sources dans le post.yml) : le code d'inscription ne se partage jamais ; vérification en
@@ -86,41 +88,55 @@ def chemin(c, y, etapes):
 
 def accroche(c):
     c.tag((c.m, 170), "whatsapp")
-    y = c.para((c.m, 226), "Le code reçu par SMS, c'est la clé de ton WhatsApp.", c.display(68),
+    y = c.para((c.m, 226), "WhatsApp t'envoie un code par SMS, et tu n'as rien demandé ?", c.display(64),
                fill=WHITE, leading=1.12, glitch=True, slice=0, width=W - 2 * c.m)
-    c.para((c.m, y + 22), "Celui qui l'a peut ouvrir ton compte sur son téléphone à lui. Voici comment on te le vole.", c.mono(27),
-           fill=MUTED, width=W - 2 * c.m)
-    x0, x1, y0 = 170, W - 170, 680
-    telephone(c, x0, y0, x1, y0 + 440)
-    c.d.rounded_rectangle(c._p(x0 + 30, y0 + 80, x1 - 30, y0 + 200), radius=20 * c.s, fill=(12, 34, 26), outline=LINE, width=2 * c.s)
-    c.text((x0 + 56, y0 + 100), "SMS de WhatsApp", c.mono(19), FAINT)
-    c.text((x0 + 56, y0 + 138), "Ton code : 482 913", c.mono(26, 500), WHITE)
-    c.text((x0 + 56, y0 + 172), "Ne le partage avec personne.", c.mono(19), MUTED)
-    c.text((x0 + 40, y0 + 244), "« Un ami »", c.mono(20, 500), VIOLET_SOFT)
-    y2 = bulle(c, x0 + 30, y0 + 276, x1 - x0 - 110, "Je t'ai envoyé un code par erreur, tu peux me le renvoyer stp ?", c.mono(23))
-    c.cross(x1 - 66, y2 - 50, 26)
-    c.tear(630, 12, -24)
+    c.para((c.m, y + 22), "Quelqu'un est en train d'essayer d'ouvrir ton compte WhatsApp sur son téléphone. Voici comment, et comment l'en empêcher.",
+           c.mono(26), fill=MUTED, width=W - 2 * c.m)
+    x0, x1, y0 = 170, W - 170, 700
+    telephone(c, x0, y0, x1, y0 + 400)
+    c.text(((x0 + x1) / 2, y0 + 80), "09:41", c.display(56, 600), WHITE, anchor="mm")
+    c.d.rounded_rectangle(c._p(x0 + 30, y0 + 140, x1 - 30, y0 + 290), radius=20 * c.s, fill=(12, 34, 26), outline=GREEN, width=2 * c.s)
+    c.text((x0 + 56, y0 + 160), "SMS · WhatsApp", c.mono(19, 500), GREEN)
+    c.text((x0 + 56, y0 + 200), "Ton code WhatsApp : 482-913", c.mono(25, 500), WHITE)
+    c.text((x0 + 56, y0 + 240), "Ne partage ce code avec personne.", c.mono(19), MUTED)
+    c.text(((x0 + x1) / 2, y0 + 340), "… et tu n'as rien demandé.", c.mono(22, 500), RED, anchor="mm")
+    c.tear(650, 12, -24)
     c.tear(1170, 10, 22, color=GREEN, alpha=0.2)
+
+
+def a_quoi_sert(c):
+    c.tag((c.m, 170), "ce_code")
+    y = c.para((c.m, 226), "Ce code sert à une seule chose : ouvrir ton compte sur un téléphone.", c.display(58), fill=WHITE,
+               leading=1.12, glitch=True, slice=0, width=W - 2 * c.m) + 40
+    etapes = [("Sur un téléphone, on installe WhatsApp", "et on tape un numéro."),
+              ("WhatsApp envoie un code par SMS", "au propriétaire de ce numéro."),
+              ("On tape le code", "et le compte s'ouvre sur ce téléphone.")]
+    for k, (titre, texte) in enumerate(etapes):
+        c.box(c.m, y, W - c.m, y + 150, fill=SURFACE, outline=LINE)
+        c.protect(c.m, y, W - c.m, y + 150, pad=4)
+        c.text((c.m + 30, y + 26), f"0{k + 1}", c.display(48), VIOLET)
+        c.text((c.m + 120, y + 30), titre, c.display(32, 500), WHITE)
+        c.text((c.m + 120, y + 86), texte, c.mono(23), TEXT)
+        y += 150
+        if k < 2:
+            c.arrow(W / 2, y + 6, 28, down=True, fill=MUTED)
+            y += 44
+    c.para((c.m, y + 30), "Quand c'est toi qui changes de téléphone, c'est normal de le recevoir. Sinon, attention.",
+           c.mono(25, 500), fill=GREEN, width=W - 2 * c.m)
 
 
 def arnaque(c):
     c.tag((c.m, 170), "l_arnaque")
-    y = c.para((c.m, 226), "L'arnaque, en 3 temps.", c.display(66), fill=WHITE, leading=1.12, glitch=True,
-               slice=0, width=W - 2 * c.m) + 40
-    etapes = [("Le voleur installe WhatsApp", "sur son téléphone, et tape TON numéro."),
-              ("WhatsApp t'envoie un code", "par SMS, à toi, le vrai propriétaire du numéro."),
-              ("Il te le réclame", "en se faisant passer pour un ami. Tu le donnes : il entre dans ton compte.")]
-    for k, (titre, texte) in enumerate(etapes):
-        c.box(c.m, y, W - c.m, y + 190, fill=SURFACE, outline=RED if k == 2 else LINE)
-        c.protect(c.m, y, W - c.m, y + 190, pad=4)
-        c.text((c.m + 30, y + 28), f"0{k + 1}", c.display(52), VIOLET)
-        c.text((c.m + 130, y + 30), titre, c.display(36, 500), WHITE)
-        c.para((c.m + 130, y + 84), texte, c.mono(24), fill=TEXT, width=W - 2 * c.m - 160)
-        y += 190
-        if k < 2:
-            c.arrow(W / 2, y + 6, 30, down=True, fill=MUTED)
-            y += 50
-    c.para((c.m, y + 30), "Ensuite, il peut écrire à tous tes contacts en ton nom, par exemple pour leur demander de l'argent.",
+    y = c.para((c.m, 226), "Si tu n'as rien demandé, quelqu'un a tapé TON numéro sur SON téléphone.", c.display(56), fill=WHITE,
+               leading=1.12, glitch=True, slice=0, width=W - 2 * c.m)
+    y = c.para((c.m, y + 24), "Le code t'arrive à toi, pas à lui. Il ne lui manque plus que ça. Alors il te le réclame, en se faisant passer pour un proche :",
+               c.mono(26), fill=TEXT, width=W - 2 * c.m) + 30
+    x0, x1 = 170, W - 170
+    telephone(c, x0, y, x1, y + 330)
+    c.text((x0 + 40, y + 70), "« Ta cousine »", c.mono(20, 500), VIOLET_SOFT)
+    y2 = bulle(c, x0 + 30, y + 100, x1 - x0 - 110, "Je t'ai envoyé un code par erreur, tu peux me le renvoyer stp ? C'est urgent", c.mono(23))
+    c.cross(x1 - 66, y2 - 50, 26)
+    c.para((c.m, y + 360), "Tu le donnes : il ouvre ton compte, et peut écrire à tous tes contacts en ton nom.",
            c.mono(25, 500), fill=RED, width=W - 2 * c.m)
 
 
@@ -151,25 +167,15 @@ def deux_etapes(c):
     c.text((x0 + 40, y + 66), "Compte", c.display(34), WHITE)
     yy = ligne_reglage(c, x0, x1, y + 110, "Vérification en deux étapes", "un mot de passe en plus du code", actif=True, surligne=True)
     ligne_reglage(c, x0, x1, yy, "Adresse e-mail", "pour le retrouver si tu l'oublies")
+    yy = y + 350
+    c.box(c.m, yy, W - c.m, yy + 130, fill=SURFACE, outline=VIOLET)
+    c.protect(c.m, yy, W - c.m, yy + 150, pad=4)
+    c.para((c.m + 40, yy + 34), "Deux minutes. Fais-le aussi pour tes parents.", c.display(36, 500), fill=WHITE,
+           width=W - 2 * c.m - 80, leading=1.2)
+    c.para((c.m, yy + 150), "Source : centre d'aide de WhatsApp.", c.mono(20), fill=FAINT)
 
 
-def parents(c):
-    c.tag((c.m, 170), "à_retenir")
-    y = c.para((c.m, 226), "Deux minutes, et ton compte est à l'abri.", c.display(66), fill=WHITE, leading=1.12, glitch=True,
-               slice=0, width=W - 2 * c.m) + 50
-    for k, texte in enumerate(["Je ne donne jamais le code reçu par SMS.", "J'active la vérification en deux étapes.",
-                               "J'ajoute mon adresse e-mail, au cas où j'oublie le mot de passe."]):
-        c.check(c.m + 6, y + 8, 30)
-        y = c.para((c.m + 70, y), texte, c.display(36, 500), fill=WHITE, width=W - 2 * c.m - 70, leading=1.2) + 40
-    y += 20
-    c.box(c.m, y, W - c.m, y + 200, fill=SURFACE, outline=VIOLET)
-    c.protect(c.m, y, W - c.m, y + 200, pad=4)
-    c.para((c.m + 40, y + 36), "Fais-le aussi pour tes parents : deux minutes, et leur compte est à l'abri.", c.display(36, 500),
-           fill=WHITE, width=W - 2 * c.m - 80, leading=1.2)
-    c.para((c.m, y + 240), "Source : centre d'aide de WhatsApp.", c.mono(20), fill=FAINT)
-
-
-SLIDES = [accroche, arnaque, code, deux_etapes, parents]
+SLIDES = [accroche, a_quoi_sert, arnaque, code, deux_etapes]
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)

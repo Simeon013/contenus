@@ -43,17 +43,23 @@ def disque(c, cx, cy, l, couleur=WHITE):
     c.d.line(c._p(cx - l * 0.35, cy - l * 0.1, cx + l * 0.1, cy - l * 0.1), fill=couleur, width=3 * c.s)
 
 
-def nuage(c, cx, cy, l, couleur=WHITE):
-    r = l * 0.2
-    for dx, dy, k in [(-0.22, 0.05, 1), (0, -0.1, 1.35), (0.22, 0.05, 1.05)]:
-        c.d.ellipse(c._p(cx + dx * l - r * k, cy + dy * l - r * k, cx + dx * l + r * k, cy + dy * l + r * k), outline=couleur, width=4 * c.s)
-    c.d.rectangle(c._p(cx - l * 0.3, cy + l * 0.02, cx + l * 0.3, cy + l * 0.25), fill=(0, 0, 0))
-    c.d.line(c._p(cx - l * 0.4, cy + l * 0.25, cx + l * 0.4, cy + l * 0.25), fill=couleur, width=4 * c.s)
+def nuage(c, cx, cy, l, couleur=WHITE, fond=(0, 0, 0)):
+    """L'icône du cloud : trois bosses sur une base plate, dessinée en contour plein."""
+    def forme(e, col):
+        r1, r2, r3 = l * 0.2 - e, l * 0.28 - e, l * 0.17 - e
+        c.d.ellipse(c._p(cx - l * 0.24 - r1, cy - r1, cx - l * 0.24 + r1, cy + r1), fill=col)
+        c.d.ellipse(c._p(cx - r2, cy - l * 0.12 - r2, cx + r2, cy - l * 0.12 + r2), fill=col)
+        c.d.ellipse(c._p(cx + l * 0.26 - r3, cy + l * 0.03 - r3, cx + l * 0.26 + r3, cy + l * 0.03 + r3), fill=col)
+        c.d.rounded_rectangle(c._p(cx - l * 0.42 + e, cy, cx + l * 0.42 - e, cy + l * 0.2 - e), radius=int((l * 0.1) * c.s), fill=col)
+    forme(0, couleur)
+    forme(4, fond)
 
 
 def maison(c, cx, cy, l, couleur=MUTED):
-    c.d.line(c._p(cx - l / 2, cy, cx, cy - l * 0.4, cx + l / 2, cy), fill=couleur, width=3 * c.s)
-    c.d.rectangle(c._p(cx - l * 0.38, cy, cx + l * 0.38, cy + l * 0.45), outline=couleur, width=3 * c.s)
+    """Une petite maison : toit, murs, porte."""
+    c.d.polygon(c._p(cx - l * 0.55, cy, cx, cy - l * 0.45, cx + l * 0.55, cy), outline=couleur, width=3 * c.s)
+    c.d.rectangle(c._p(cx - l * 0.42, cy, cx + l * 0.42, cy + l * 0.5), outline=couleur, width=3 * c.s)
+    c.d.rectangle(c._p(cx - l * 0.09, cy + l * 0.22, cx + l * 0.09, cy + l * 0.5), fill=couleur)
 
 
 def gros_chiffre(c, chiffre, mot, y=230):
@@ -64,14 +70,17 @@ def gros_chiffre(c, chiffre, mot, y=230):
 
 def accroche(c):
     c.tag((c.m, 170), "tes_données")
-    y = c.para((c.m, 226), "Ton téléphone tombe dans l'eau. Tes photos sont où ?", c.display(68), fill=WHITE, leading=1.12,
+    y = c.para((c.m, 226), "Ton téléphone te lâche demain. Tes photos sont où\u00a0?", c.display(64), fill=WHITE, leading=1.12,
                glitch=True, slice=0, width=W - 2 * c.m)
-    c.para((c.m, y + 22), "Si la réponse est « dans le téléphone », elles sont perdues. La règle 3-2-1 évite ça.", c.mono(27),
+    c.para((c.m, y + 22), "Si tout est dans le téléphone, tout part avec lui. La règle 3-2-1 évite ça.", c.mono(27),
            fill=MUTED, width=W - 2 * c.m)
-    telephone(c, W / 2, 880, 330, WHITE, barre=True)
-    for k in range(4):  # l'eau
-        y = 1060 + k * 22
-        c.d.arc(c._p(W / 2 - 300 + (k % 2) * 30, y - 20, W / 2 + 300, y + 20), start=200, end=340, fill=VIOLET_SOFT, width=3 * c.s)
+    cx, cy, h = W / 2, 860, 330
+    telephone(c, cx, cy, h, WHITE)
+    for a, b in [((-0.05, -0.2), (0.12, 0.02)), ((0.12, 0.02), (0.04, 0.2)), ((0.12, 0.02), (0.3, 0.1))]:  # l'écran fissuré
+        c.d.line(c._p(cx + a[0] * h, cy + a[1] * h, cx + b[0] * h, cy + b[1] * h), fill=RED, width=3 * c.s)
+    x = c.m
+    for mot in ["perdu", "volé", "tombé dans l'eau", "écran noir"]:
+        x = c.chip(x, 1070, mot, color=RED, size=22) + 14
     c.tear(640, 12, -24)
     c.tear(1180, 10, 22, color=GREEN, alpha=0.2)
 
@@ -108,29 +117,36 @@ def deux(c):
 def un(c):
     gros_chiffre(c, "1", "ailleurs")
     y = c.para((c.m, 520), "Une copie hors de chez toi : un vol, un incendie, une inondation n'emportent pas tout.", c.mono(28),
-               fill=TEXT, width=W - 2 * c.m) + 60
-    maison(c, c.m + 170, y + 120, 240)
-    telephone(c, c.m + 120, y + 200, 110, WHITE)
-    disque(c, c.m + 225, y + 200, 90, WHITE)
-    c.text((c.m + 170, y + 300), "chez toi", c.mono(22, 500), MUTED, anchor="mm")
-    c.arrow(c.m + 340, y + 150, 160, fill=GREEN)
-    nuage(c, W - c.m - 200, y + 140, 260, GREEN)
-    c.text((W - c.m - 200, y + 300), "le cloud, ou chez un proche", c.mono(22, 500), GREEN, anchor="mm")
-    c.tear(y + 380, 14, 24)
+               fill=TEXT, width=W - 2 * c.m) + 50
+    # deux cadres : chez toi (le téléphone et le disque), ailleurs (en ligne, ou chez un proche)
+    largeur = (W - 2 * c.m - 80) / 2
+    gx, dx = c.m, c.m + largeur + 80
+    for x, titre, couleur in [(gx, "CHEZ TOI", MUTED), (dx, "AILLEURS", GREEN)]:
+        c.box(x, y, x + largeur, y + 300, fill=SURFACE, outline=couleur)
+        c.text((x + 24, y + 22), titre, c.mono(20, 500), couleur)
+    c.protect(c.m, y, W - c.m, y + 300, pad=4)
+    telephone(c, gx + largeur * 0.3, y + 160, 150, WHITE)
+    disque(c, gx + largeur * 0.72, y + 165, 120, WHITE)
+    c.arrow(gx + largeur + 12, y + 150, 56, fill=GREEN)
+    nuage(c, dx + largeur * 0.3, y + 150, 150, GREEN, SURFACE)
+    c.text((dx + largeur * 0.3, y + 250), "en ligne", c.mono(20, 500), GREEN, anchor="mm")
+    maison(c, dx + largeur * 0.74, y + 140, 90, GREEN)
+    c.text((dx + largeur * 0.74, y + 250), "chez un proche", c.mono(20, 500), GREEN, anchor="mm")
+    c.para((c.m, y + 340), "L'un ou l'autre suffit : à toi de choisir à qui tu confies ta copie.", c.mono(23), fill=MUTED, width=W - 2 * c.m)
 
 
 def ce_soir(c):
     c.tag((c.m, 170), "ce_soir")
     y = c.para((c.m, 226), "Deux gestes, ce soir.", c.display(66), fill=WHITE, leading=1.12, glitch=True, slice=0,
                width=W - 2 * c.m) + 40
-    for k, (titre, texte) in enumerate([("Active la sauvegarde automatique", "Dans les réglages de ton téléphone : Google Photos ou Google One sur Android, iCloud sur iPhone. C'est ta copie « ailleurs »."),
+    for k, (titre, texte) in enumerate([("Choisis ta copie « ailleurs »", "La sauvegarde automatique de ton téléphone (Google sur Android, iCloud sur iPhone) ou un autre service en ligne. Tu préfères ne rien confier à une entreprise ? Un disque rangé chez un proche."),
                                         ("Fais une copie sur un disque", "Une fois par mois, branche une clé USB ou un disque dur et copie tes photos et tes documents.")]):
-        c.box(c.m, y, W - c.m, y + 240, fill=SURFACE, outline=LINE)
-        c.protect(c.m, y, W - c.m, y + 240, pad=4)
+        c.box(c.m, y, W - c.m, y + 250, fill=SURFACE, outline=LINE)
+        c.protect(c.m, y, W - c.m, y + 250, pad=4)
         c.text((c.m + 30, y + 28), f"0{k + 1}", c.display(52), VIOLET)
         c.text((c.m + 130, y + 34), titre, c.display(34, 500), WHITE)
         c.para((c.m + 130, y + 90), texte, c.mono(23), fill=TEXT, width=W - 2 * c.m - 160)
-        y += 270
+        y += 275
     c.box(c.m, y + 10, W - c.m, y + 170, fill=SURFACE, outline=GREEN)
     c.protect(c.m, y + 10, W - c.m, y + 170, pad=4)
     c.para((c.m + 40, y + 42), "Et de temps en temps, vérifie qu'une photo s'ouvre bien depuis ta sauvegarde.", c.display(32, 500),

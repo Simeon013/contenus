@@ -4,4 +4,3 @@ Le 16 août, la reine Victoria envoie un message au président des États-Unis. 
 Trois semaines plus tard, le câble se tait. Il faudra attendre 1866 pour une liaison qui tienne vraiment.
 Aujourd'hui, des câbles en fibre optique, à peine plus épais qu'un tuyau d'arrosage, relient tous les continents. Ils transportent l'essentiel d'Internet.
 Le Bénin, lui, est relié par deux câbles qui arrivent à Cotonou : SAT-3, depuis 2002, puis ACE. Un troisième, 2Africa, est en préparation.
-Alors retiens ça : Internet ne passe pas par les nuages… il passe sous la mer.
