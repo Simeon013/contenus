@@ -3,6 +3,7 @@
     python modeles/anim_cadenas.py            # les deux vidéos
     python modeles/anim_cadenas.py apercu     # une image fixe par étape et par format
     python modeles/anim_cadenas.py son        # refait seulement le son
+    python modeles/anim_cadenas.py voix       # la version avec voix (cadenas-voix-*.mp4), calée sur voix-cadenas.wav
 
 Sortie dans calendrier/2026-11-11-anim-cadenas/ (42 s) : cadenas-4x5.mp4 (1080 × 1350,
 LinkedIn) et cadenas-9x16.mp4 (1080 × 1920, reel Instagram ; rien d'important dans le bas).
@@ -58,6 +59,26 @@ ETAPES = [
 ]
 INTRO = 2.5
 DUREES = [6.0, 6.5, 7.0, 6.5, 8.5, 6.5]
+# Instants des événements, en secondes depuis le début de leur étape.
+CUES = dict(s1_q=2.0, s2_g=0.8, s2_d=2.4, s3_g=0.6, s3_d=3.0, s4_g=0.8, s4_d=2.2,
+            s5_sceau=0.5, s5_ok=3.2, s5_bloque=5.2, s6_lignes=(0.4, 0.9, 1.4))
+
+# Version avec voix (voix-cadenas.wav, Gemini TTS, voix « Puck », un seul appel) : la vidéo
+# suit la voix. Les fins de paragraphes (pauses repérées dans le fichier) donnent le début de
+# chaque étape ; les événements tombent sur les mots qui les décrivent.
+VOIX = OUT / "voix-cadenas.wav"
+VOIX_DECALAGE = 0.5
+VOIX_PAUSES = [4.64, 12.36, 22.47, 33.52, 42.92, 58.37]   # fin de l'intro, puis de chaque étape
+VOIX_FIN = 65.2
+VOIX_CUES = dict(s1_q=2.96, s2_g=2.2, s2_d=8.1, s3_g=4.9, s3_d=8.7, s4_g=3.9, s4_d=5.6,
+                 s5_sceau=6.6, s5_ok=9.9, s5_bloque=13.1, s6_lignes=(1.4, 3.1, 5.1))
+AVEC_VOIX = "voix" in sys.argv[1:]
+if AVEC_VOIX:
+    debuts = [b + VOIX_DECALAGE for b in VOIX_PAUSES]
+    INTRO = debuts[0]
+    DUREES = [b - a for a, b in zip(debuts, debuts[1:])] + [VOIX_FIN + VOIX_DECALAGE + 1.8 - debuts[-1]]
+    CUES = VOIX_CUES
+    NOM = "cadenas-voix"
 DEBUTS = [INTRO + sum(DUREES[:k]) for k in range(len(DUREES))]
 DUREE = DEBUTS[-1] + DUREES[-1]
 
@@ -193,11 +214,11 @@ def scene(c, etape, u):
         gauche_p = adoucir(u / 0.8)
     verrou_g = verrou_d = "gris" if etape in (0, 2, 3) or (etape == 1 and u > 1.6) else None
     if etape == 4:
-        verrou_g = "vert" if u > 0.8 else "gris"
-        verrou_d = "rouge" if u > 2.2 else "gris"
+        verrou_g = "vert" if u > CUES["s4_g"] else "gris"
+        verrou_d = "rouge" if u > CUES["s4_d"] else "gris"
     if etape == 5:
         verrou_g = "vert"
-        verrou_d = "vert" if u > 3.2 else "gris"
+        verrou_d = "vert" if u > CUES["s5_ok"] else "gris"
     if etape == 6:
         verrou_g = verrou_d = "vert"
     fenetre(c, "g", gauche_p, verrou_g)
@@ -205,7 +226,7 @@ def scene(c, etape, u):
 
     if etape == 0 or etape == 1:
         # le point d'interrogation entre les deux fenêtres
-        p = 1 if etape == 0 else adoucir((u - 2.0) / 0.6)
+        p = 1 if etape == 0 else adoucir((u - CUES["s1_q"]) / 0.6)
         if p > 0:
             r = 46
             c.d.ellipse(c._p(W / 2 - r, (F["haut"] + F["bas"]) / 2 - r, W / 2 + r, (F["haut"] + F["bas"]) / 2 + r),
@@ -216,31 +237,32 @@ def scene(c, etape, u):
     etiquette(c, "g", "le vrai site", GREEN, 1)
     etiquette(c, "d", "un faux", RED, 1)
     if etape == 2:
-        carte(c, "g", (u - 0.8) / 0.7)
-        carte(c, "d", (u - 2.4) / 0.7)
+        carte(c, "g", (u - CUES["s2_g"]) / 0.7)
+        carte(c, "d", (u - CUES["s2_d"]) / 0.7)
     elif etape == 3:
-        carte(c, "g", 1, "vraie" if u > 2.0 else None)
-        carte(c, "d", 1, "fausse" if u > 4.4 else None)
-        sceau(c, "g", (u - 0.6) / 1.4, GREEN, "autorité")
-        sceau(c, "d", (u - 3.0) / 1.4, RED, "lui-même")
+        carte(c, "g", 1, "vraie" if u > CUES["s3_g"] + 1.4 else None)
+        carte(c, "d", 1, "fausse" if u > CUES["s3_d"] + 1.4 else None)
+        sceau(c, "g", (u - CUES["s3_g"]) / 1.4, GREEN, "autorité")
+        sceau(c, "d", (u - CUES["s3_d"]) / 1.4, RED, "lui-même")
     elif etape == 4:
-        carte(c, "g", 1 - (u - 0.8) / 0.4, "vraie")
-        if u <= 2.2:
+        carte(c, "g", 1 - (u - CUES["s4_g"]) / 0.4, "vraie")
+        if u <= CUES["s4_d"]:
             carte(c, "d", 1, "fausse")
-        alerte(c, "d", (u - 2.2) / 0.5)
-        if u > 0.8:
+        alerte(c, "d", (u - CUES["s4_d"]) / 0.5)
+        if u > CUES["s4_g"]:
             x0, y0, x1, y1 = panneau("g")
             c.check(x1 - 70, y0 + 120, 34)
     elif etape == 5:
         carte(c, "g", 1 - u / 0.3, "vraie")
-        carte(c, "d", 1 if u < 3.2 else 1 - (u - 3.2) / 0.4, "devinee" if u > 1.9 else None)
-        sceau(c, "d", (u - 0.5) / 1.4, GREEN, "clé : 4")
-        if u > 3.2:
+        ok = CUES["s5_ok"]
+        carte(c, "d", 1 if u < ok else 1 - (u - ok) / 0.4, "devinee" if u > CUES["s5_sceau"] + 1.4 else None)
+        sceau(c, "d", (u - CUES["s5_sceau"]) / 1.4, GREEN, "clé : 4")
+        if u > ok:
             for cote in ("g", "d"):
                 x0, y0, x1, y1 = panneau(cote)
                 c.check(x1 - 70, y0 + 120, 34)
-        if u > 5.2:  # les navigateurs coupent la confiance : la droite repasse en alerte
-            alerte(c, "d", (u - 5.2) / 0.5)
+        if u > CUES["s5_bloque"]:  # les navigateurs coupent la confiance : la droite repasse en alerte
+            alerte(c, "d", (u - CUES["s5_bloque"]) / 0.5)
 
 
 def image(t):
@@ -266,7 +288,7 @@ def image(t):
             lignes = [(True, "Tu parles bien à ce site."), (True, "Personne n'écoute en chemin."),
                       (False, "Le site est honnête : ça, le cadenas ne le dit pas.")]
             for k, (ok, texte) in enumerate(lignes):
-                p = (u - 0.4 - k * 0.5) / 0.4
+                p = (u - CUES["s6_lignes"][k]) / 0.4
                 ly = yy + 50 + k * 100
                 if p > 0:
                     (c.check if ok else c.cross)(c.m + 40, ly + 4, 26, fill=apparait(GREEN if ok else RED, p))
@@ -294,13 +316,27 @@ def bande_son(sortie):
     import son
     d = DEBUTS
     effets = [(g, son.glitch(duree=0.12, graine=k) * 0.6) for k, g in enumerate(GLITCHS, 1)]
-    effets += [(d[0] + 0.1, son.blip(76)), (d[0] + 0.7, son.blip(76)), (d[0] + 2.0, son.ping(81, 0.4))]  # fenêtres, « ? »
-    effets += [(d[1] + 0.8, son.souffle(0.5, graine=1)), (d[1] + 2.4, son.souffle(0.5, graine=2))]       # les cartes
-    effets += [(d[2] + 2.0, son.touche(graine=3) * 1.6), (d[2] + 4.4, son.touche(graine=4) * 1.6)]       # les tampons
-    effets += [(d[3] + 0.8, son.reussite()), (d[3] + 2.2, son.blip(60, 0.25))]                          # vérifié / bloqué
-    effets += [(d[4] + 1.9, son.touche(graine=5) * 1.6), (d[4] + 3.2, son.blip(84, 0.12)), (d[4] + 5.2, son.blip(60, 0.25))]
+    k = CUES
+    effets += [(d[0] + 0.1, son.blip(76)), (d[0] + 0.7, son.blip(76)), (d[0] + k["s1_q"], son.ping(81, 0.4))]  # fenêtres, « ? »
+    effets += [(d[1] + k["s2_g"], son.souffle(0.5, graine=1)), (d[1] + k["s2_d"], son.souffle(0.5, graine=2))]  # les cartes
+    effets += [(d[2] + k["s3_g"] + 1.4, son.touche(graine=3) * 1.6), (d[2] + k["s3_d"] + 1.4, son.touche(graine=4) * 1.6)]  # tampons
+    effets += [(d[3] + k["s4_g"], son.reussite()), (d[3] + k["s4_d"], son.blip(60, 0.25))]                  # vérifié / bloqué
+    effets += [(d[4] + k["s5_sceau"] + 1.4, son.touche(graine=5) * 1.6), (d[4] + k["s5_ok"], son.blip(84, 0.12)),
+               (d[4] + k["s5_bloque"], son.blip(60, 0.25))]
     effets.append((d[5] + 0.1, son.ping(84, 0.7)))
+    musique_db = son.MUSIQUE_DB
+    if AVEC_VOIX:  # la musique passe sous la voix, les effets aussi
+        import numpy as np
+        import wave
+        with wave.open(str(VOIX)) as w:
+            taux, brut = w.getframerate(), w.readframes(w.getnframes())
+        voix = np.frombuffer(brut, dtype=np.int16).astype(np.float64) / 32768
+        voix = np.interp(np.arange(int(len(voix) * son.TAUX / taux)) * taux / son.TAUX, np.arange(len(voix)), voix)
+        voix *= 0.8 / (np.abs(voix).max() or 1) / son.EFFETS
+        effets = [(t, e * 0.5) for t, e in effets] + [(VOIX_DECALAGE, voix)]
+        son.MUSIQUE_DB = musique_db - 9
     piste = son.mixer(DUREE, son.musique(DUREE, ambiance="reseau"), effets)
+    son.MUSIQUE_DB = musique_db
     son.ecrire_wav(sortie, piste)
     return sortie
 
@@ -315,18 +351,19 @@ def sonoriser():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    if sys.argv[1:] == ["son"]:
+    mode = [a for a in sys.argv[1:] if a != "voix"]   # « voix » : la version calée sur la voix
+    if mode == ["son"]:
         sonoriser()
         sys.exit()
     for nom in FORMATS:
         regler(nom)
-        if sys.argv[1:] == ["apercu"]:
+        if mode == ["apercu"]:
             instants = [0, DEBUTS[0] + 3, DEBUTS[1] + 3.5, DEBUTS[2] + 1.2, DEBUTS[2] + 5.5, DEBUTS[3] + 4,
                         DEBUTS[4] + 1.0, DEBUTS[4] + 4.2, DEBUTS[4] + 7, DEBUTS[5] + 4]
             for k, t in enumerate(instants):
-                image(t).save(OUT / f"apercu-{nom}-{k}.png")
+                image(t).save(OUT / f"apercu-{NOM}-{nom}-{k}.png")
         else:
             video(image, DUREE, OUT / f"{NOM}-{nom}.mp4")
             print(f"{(OUT / f'{NOM}-{nom}.mp4').relative_to(ROOT)} ({DUREE} s)")
-    if sys.argv[1:] != ["apercu"]:
+    if mode != ["apercu"]:
         sonoriser()

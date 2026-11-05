@@ -22,7 +22,7 @@ from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, VIO
 
 OUT = ROOT / "calendrier" / "2026-11-13-saviez-vous-hasard"
 W, H = 1080, 1350
-TOTAL = 5
+TOTAL = 7
 COULEURS = [(255, 92, 92), (242, 184, 75), (30, 242, 160), (140, 111, 216), (255, 120, 190)]
 
 
@@ -71,15 +71,28 @@ def boite(c, x, y, w, h, titre, detail="", couleur=GREEN):
         c.para((x + w / 2, y + 66), detail, c.mono(19), fill=MUTED, width=w - 30, anchor="ma")
 
 
+def de(c, cx, cy, t, points, couleur=WHITE):
+    """Un dé vu de face, avec `points` (1 à 6)."""
+    c.d.rounded_rectangle(c._p(cx - t / 2, cy - t / 2, cx + t / 2, cy + t / 2), radius=int(t * 0.18 * c.s), outline=couleur, width=4 * c.s)
+    pos = {1: [(0, 0)], 2: [(-1, -1), (1, 1)], 3: [(-1, -1), (0, 0), (1, 1)], 4: [(-1, -1), (1, -1), (-1, 1), (1, 1)],
+           5: [(-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)], 6: [(-1, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (1, 1)]}[points]
+    r = t * 0.08
+    for x, y in pos:
+        px, py = cx + x * t * 0.26, cy + y * t * 0.26
+        c.d.ellipse(c._p(px - r, py - r, px + r, py + r), fill=couleur)
+
+
 def accroche(c):
     c.tag((c.m, 170), "le_saviez_vous")
-    y = c.para((c.m, 226), "Pour tirer au hasard, une entreprise d'Internet filme des lampes à lave.", c.display(64),
+    y = c.para((c.m, 226), "Comment un ordinateur tire-t-il au hasard ?", c.display(68),
                fill=WHITE, leading=1.12, glitch=True, slice=0, width=W - 2 * c.m)
-    c.para((c.m, y + 20), "Et ce n'est pas une blague : ça sert à protéger des sites web.", c.mono(28), fill=MUTED,
-           width=W - 2 * c.m)
-    fin = mur(c, c.m + 20, 640, W - c.m - 20, 2, 7, 190)
-    c.text((W / 2, fin + 40), "le mur du hall de Cloudflare, à San Francisco", c.mono(21), FAINT, anchor="mm")
-    c.tear(600, 12, -24)
+    c.para((c.m, y + 20), "Il le fait des milliards de fois par jour. Pourtant, il ne sait pas vraiment le faire.", c.mono(28),
+           fill=MUTED, width=W - 2 * c.m)
+    for k, (pts, couleur) in enumerate([(3, WHITE), (6, GREEN), (1, VIOLET_SOFT)]):
+        de(c, W / 2 - 240 + k * 240, 820, 170, pts, couleur)
+    c.text((W / 2, 1000), "?", c.display(120, 700), VIOLET, anchor="mm")
+    c.text((W / 2, 1110), "et la réponse finit… devant un mur de lampes à lave", c.mono(23), FAINT, anchor="mm")
+    c.tear(640, 12, -24)
     c.tear(1180, 10, 22, color=GREEN, alpha=0.2)
 
 
@@ -105,9 +118,53 @@ def probleme(c):
            c.mono(26, 500), fill=WHITE, width=W - 2 * c.m - 80)
 
 
+def graine(c):
+    c.tag((c.m, 170), "l_astuce")
+    y = c.para((c.m, 226), "Alors il part d'un point de départ imprévisible.", c.display(62), fill=WHITE, leading=1.12,
+               glitch=True, slice=0, width=W - 2 * c.m)
+    y = c.para((c.m, y + 24), "Ton ordinateur note sans arrêt de minuscules détails que personne ne peut deviner, et les mélange pour fabriquer ce point de départ.",
+               c.mono(26), fill=TEXT, width=W - 2 * c.m) + 40
+    for k, (titre, detail) in enumerate([("ta souris", "ses moindres mouvements"),
+                                         ("ton clavier", "l'instant de chaque touche"),
+                                         ("les composants", "leurs infimes variations")]):
+        boite(c, c.m, y, 380, 110, titre, detail, VIOLET_SOFT)
+        c.arrow(c.m + 400, y + 55, 60, fill=MUTED)
+        y += 130
+    yy = y - 3 * 130
+    c.box(W - c.m - 360, yy + 110, W - c.m, yy + 280, fill=(10, 52, 36), outline=GREEN)
+    c.protect(W - c.m - 360, yy + 110, W - c.m, yy + 280, pad=4)
+    c.text((W - c.m - 180, yy + 165), "départ", c.display(36, 600), WHITE, anchor="mm")
+    c.text((W - c.m - 180, yy + 220), "imprévisible", c.mono(22, 500), GREEN, anchor="mm")
+    c.para((c.m, y + 30), "Pour un jeu, ça suffit. Pour les clés secrètes qui protègent Internet, on veut encore plus de hasard.",
+           c.mono(25, 500), fill=GREEN, width=W - 2 * c.m)
+
+
+def cloudflare(c):
+    c.tag((c.m, 170), "cloudflare")
+    y = c.para((c.m, 226), "Cloudflare, c'est quoi ?", c.display(66), fill=WHITE, leading=1.12, glitch=True,
+               slice=0, width=W - 2 * c.m)
+    y = c.para((c.m, y + 24), "Une entreprise américaine qui se place entre les visiteurs et les sites web : elle les rend plus rapides et les protège des attaques.",
+               c.mono(26), fill=TEXT, width=W - 2 * c.m) + 50
+    # visiteurs → Cloudflare → sites
+    for k in range(3):
+        yy = y + k * 90
+        c.d.ellipse(c._p(c.m + 10, yy, c.m + 70, yy + 60), outline=MUTED, width=3 * c.s)
+        c.arrow(c.m + 90, yy + 30, 150, fill=MUTED)
+        c.d.rectangle(c._p(W - c.m - 180, yy, W - c.m, yy + 60), outline=MUTED, width=3 * c.s)
+        c.text((W - c.m - 90, yy + 30), "un site", c.mono(19), MUTED, anchor="mm")
+    c.text((c.m + 40, y + 280), "toi", c.mono(20), MUTED, anchor="mm")
+    boite(c, W / 2 - 150, y + 40, 260, 160, "Cloudflare", "le passage obligé", GREEN)
+    for k in range(3):
+        c.arrow(W / 2 + 120, y + k * 90 + 30, 70, fill=GREEN)
+    y += 330
+    c.text((c.m, y), "1 sur 4", c.display(130, 700), GREEN)
+    c.para((c.m, y + 160), "Près d'un site web sur quatre dans le monde passe par Cloudflare (W3Techs, 2026). Leur hasard protège donc une énorme partie du web.",
+           c.mono(25, 500), fill=WHITE, width=W - 2 * c.m)
+
+
 def solution(c):
     c.tag((c.m, 170), "la_solution")
-    y = c.para((c.m, 226), "Alors on regarde le monde réel.", c.display(64), fill=WHITE, leading=1.12,
+    y = c.para((c.m, 226), "Cloudflare, lui, regarde le monde réel.", c.display(64), fill=WHITE, leading=1.12,
                glitch=True, slice=0, width=W - 2 * c.m)
     y = c.para((c.m, y + 24), "La cire des lampes ne bouge jamais deux fois pareil. Une caméra la filme.",
                c.mono(27), fill=TEXT, width=W - 2 * c.m) + 40
@@ -182,7 +239,7 @@ def passant(c):
     c.para((c.m, y + 200), "Sources : blog et centre d'apprentissage de Cloudflare.", c.mono(19), fill=FAINT, width=W - 2 * c.m)
 
 
-SLIDES = [accroche, probleme, solution, ailleurs, passant]
+SLIDES = [accroche, probleme, graine, cloudflare, solution, ailleurs, passant]
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
