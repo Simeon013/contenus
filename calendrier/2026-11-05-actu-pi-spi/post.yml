@@ -1,0 +1,37 @@
+date: 2026-11-05 12:41
+titre: Actu forte — PI-SPI, les transferts entre Mobile Money et banques passent par la BCEAO depuis le 2 novembre
+pilier: actu
+sources:
+- https://www.bceao.int/fr/communique-presse/transactions-de-monnaie-electronique-entre-personnes-physiques-par-0
+- https://pispi.bceao.int/
+- https://pispi.bceao.int/foire-aux-questions
+
+linkedin:
+  texte: |
+    Depuis lundi 2 novembre, ton argent prend un nouveau chemin.
+
+    Dans toute l'UEMOA (Bénin compris), les transferts de monnaie électronique entre opérateurs, ou entre un portefeuille Mobile Money et une banque, passent obligatoirement par PI-SPI : la plateforme de paiement instantané de la BCEAO.
+
+    Comment ça marche, en simple : avant, chaque opérateur et chaque banque devaient se brancher les uns aux autres. Maintenant, chacun se branche une seule fois à la BCEAO, qui fait le lien avec tous les autres. Résultat annoncé : un virement en moins de 10 secondes, 24 h/24 et 7 j/7.
+
+    Ce que ça change pour toi :
+    · Particulier : envoyer de l'argent d'un opérateur à un autre, ou de ton Mobile Money vers une banque, devient un paiement instantané.
+    · Commerçant : un client qui n'a pas le même opérateur que toi peut te payer tout de suite, et l'argent arrive.
+    · Développeur : la BCEAO ouvre un environnement de test pour les API des entreprises. Les paiements en ligne de demain dans la zone passeront par là.
+
+    Une réforme discrète, mais qui touche presque tout le monde ici.
+
+    Sources : BCEAO, communiqué du 2 octobre 2026 ; pispi.bceao.int.
+
+    #MobileMoney #Paiement #UEMOA #Bénin #Fintech
+
+threads:
+  texte: |
+    Depuis lundi, un transfert entre deux opérateurs Mobile Money, ou de ton Mobile Money vers une banque, passe par PI-SPI : la plateforme de paiement instantané de la BCEAO.
+
+    Chacun se branche une seule fois à la BCEAO, qui fait le lien avec tous les autres. Annoncé : moins de 10 secondes, 24 h/24.
+  suite:
+  - |
+    Ce que ça change pour toi : un client qui n'a pas le même opérateur que toi peut te payer tout de suite. Et pour les développeurs, la BCEAO ouvre un environnement de test pour ses API.
+
+    Source : BCEAO, communiqué du 2 octobre 2026.

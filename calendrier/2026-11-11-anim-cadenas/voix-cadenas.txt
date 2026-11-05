@@ -1,0 +1,7 @@
+Le petit cadenas à côté de l'adresse d'un site… tu sais qui te le donne ?
+Regarde. Deux sites identiques, à la même adresse. L'un est le vrai… l'autre, un faux. Sur un Wi-Fi piégé, ça peut arriver.
+Derrière le cadenas, il y a une carte d'identité : le certificat. Elle dit : « je suis bien ce site ». Le problème ? Le faux peut en fabriquer une, lui aussi.
+Alors, ce qui compte, c'est la signature. Une autorité de certification vérifie le vrai site, puis signe sa carte avec une clé secrète. Le faux, lui, n'a pas cette clé : il signe tout seul.
+Ton navigateur vérifie la signature. Elle est bonne ? Cadenas. Elle est fausse ? Page bloquée… avant même que tu tapes quoi que ce soit.
+En octobre, chez une autorité appelée eMudhra, la clé secrète… se devinait. L'une d'elles valait… quatre. Un faux site aurait pu avoir un vrai cadenas. Firefox, Chrome, Apple et Microsoft ont bloqué ces certificats en quelques jours.
+Alors retiens ça : le cadenas te dit que tu parles bien à ce site, et que personne n'écoute. Mais il ne te dit pas que le site est honnête.

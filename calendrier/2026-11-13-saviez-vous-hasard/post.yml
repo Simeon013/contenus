@@ -1,0 +1,53 @@
+date: 2026-11-13 08:26
+titre: Le saviez-vous — comment un ordinateur tire au hasard (et le mur de lampes à lave de Cloudflare)
+pilier: saviez-vous
+sources:
+  - https://blog.cloudflare.com/randomness-101-lavarand-in-production/
+  - https://www.cloudflare.com/learning/ssl/lava-lamp-encryption/
+  - https://blog.cloudflare.com/harnessing-office-chaos
+  - https://w3techs.com/technologies/overview/proxy
+
+linkedin:
+  titre_document: Comment un ordinateur tire au hasard
+  medias: [carrousel.pdf]
+  texte: |
+    Un ordinateur ne sait pas tirer au hasard.
+
+    Il calcule. Même point de départ, même calcul : même résultat. Or ces nombres « au hasard » servent partout : un jeu, un mélange de playlist… et surtout les clés secrètes qui protègent tes connexions (le cadenas de ton navigateur). Qui devine le point de départ devine la clé.
+
+    Alors l'ordinateur part d'un point de départ imprévisible. Il note sans arrêt de minuscules détails que personne ne peut deviner : les mouvements de ta souris, l'instant exact où tu appuies sur une touche, les infimes variations du matériel. Il les mélange, et ça lui donne son point de départ.
+
+    Pour protéger Internet, certains vont encore plus loin. Cloudflare, une entreprise américaine qui se place entre les visiteurs et les sites pour les accélérer et les protéger (près d'un site sur quatre dans le monde passe par elle, selon W3Techs), filme un mur de lampes à lave dans le hall de ses bureaux de San Francisco. La cire ne bouge jamais deux fois pareil : chaque image est mélangée en une suite de nombres, qui s'ajoute au hasard de ses serveurs. Le système s'appelle LavaRand, il tourne depuis 2017.
+
+    Et chaque bureau a son chaos : des pendules doubles à Londres, des arcs-en-ciel suspendus à Austin, des machines à vagues à Lisbonne depuis mars 2025. Même les visiteurs qui passent devant le mur ajoutent du hasard.
+
+    Ce que je retiens : la sécurité, ce n'est jamais un seul verrou.
+
+    Sources : blog et centre d'apprentissage de Cloudflare ; W3Techs.
+
+    #LeSaviezVous #Cybersécurité #Tech #Internet
+
+instagram:
+  type: carrousel
+  medias: [01-accroche.png, 02-probleme.png, 03-graine.png, 04-cloudflare.png, 05-solution.png, 06-ailleurs.png, 07-passant.png]
+  legende: |
+    Comment un ordinateur tire-t-il au hasard ? 🎲
+
+    Il ne sait pas vraiment : il calcule. Alors il s'appuie sur des détails imprévisibles… et Cloudflare, par où passe près d'un site sur quatre, va jusqu'à filmer un mur de lampes à lave 🌋
+
+    Glisse pour tout comprendre 👉
+
+    Sources : Cloudflare, W3Techs.
+
+    #lesaviezvous #tech #cybersecurite #internet #cotonou #benin
+
+threads:
+  texte: |
+    Un ordinateur ne sait pas tirer au hasard. Il calcule : même point de départ, même résultat.
+
+    Alors il part d'un départ imprévisible : les mouvements de ta souris, l'instant exact de chaque touche, les infimes variations du matériel. C'est ce hasard qui fabrique les clés secrètes de tes connexions.
+  suite:
+    - |
+      Et pour protéger Internet, Cloudflare (par où passe près d'un site sur quatre) va plus loin : un mur de lampes à lave filmé en continu à San Francisco. Chaque image devient une suite de nombres que personne ne peut prévoir.
+
+      Sources : blog de Cloudflare, W3Techs.
