@@ -25,7 +25,7 @@ sujets:
     reseaux: [linkedin, instagram, threads]
     type: guide-client
     sujet: "Pourquoi ton Wi-Fi rame dans la chambre : les murs, la distance… et le micro-ondes (en écho au post du 6/11)"
-    format: vidéo 4:5 pour le fil + reel 9:16, environ 40 s, texte à l'écran et habillage sonore (Threads en texte seul)
+    format: vidéo avec voix, 4:5 pour le fil + reel 9:16, environ 50 s, texte à l'écran et habillage sonore (Threads en texte seul)
     mise_en_page: plan-séquence
     synopsis: |
       Style « plan-séquence » (une seule scène qui défile, différent de l'écran partagé du 11/11) : une maison vue de dessus, la caméra suit les ondes depuis la box.
@@ -48,10 +48,18 @@ sujets:
     reseaux: [linkedin, instagram, threads]
     type: saviez-vous
     sujet: "Internet passe sous la mer : en 1858, le premier câble télégraphique sous l'Atlantique a transmis un message de la reine Victoria… puis s'est tu au bout de quelques semaines. Aujourd'hui, ce sont des câbles sous-marins qui relient aussi Cotonou au reste du monde"
-    format: carrousel 5 slides, version express en 2 posts sur Threads
-    mise_en_page: archive
+    format: deuxième vidéo de la semaine, avec voix (4:5 + reel 9:16, environ 45 s) ; carrousel 5 slides sur LinkedIn ; version express en 2 posts sur Threads
+    mise_en_page: "archive animée (nouveau style : les documents d'époque, en lents zooms, puis une carte qui se dessine)"
+    synopsis: |
+      Style « archive animée » (nouveau, différent des schémas des autres vidéos) : la voix raconte, l'image avance comme un documentaire.
+      1. Une gravure d'époque du navire qui déroule le câble (domaine public), en lent zoom. « En 1858, on pose un câble au fond de l'Atlantique. »
+      2. Le premier message, mot par mot, comme sur un télégraphe. « Il a fallu des heures pour transmettre quelques mots. »
+      3. Le câble se tait au bout de quelques semaines : la ligne s'éteint.
+      4. Fondu vers aujourd'hui : une carte de l'Afrique de l'Ouest où les câbles se dessinent un à un jusqu'à Cotonou.
+      5. À retenir : quand tu ouvres un site hébergé loin, ta demande passe très probablement sous la mer.
+      Son : ambiance nouvelle, plus « documentaire » (à créer dans son.py), sous la voix.
     sources: [https://www.submarinecablemap.com/, https://commons.wikimedia.org/wiki/Category:Transatlantic_telegraph_cable]
-    note: "Je vérifie chaque fait (dates, durée de vie du câble de 1858, câbles qui arrivent au Bénin) dans les sources premières avant de créer ; illustration d'archive libre de droits (Wikimedia Commons)."
+    note: "Je vérifie chaque fait (dates, durée de vie du câble de 1858, câbles qui arrivent au Bénin) dans les sources premières avant de créer ; illustrations d'archive libres de droits (Wikimedia Commons). Mis à jour le 5/11 : deux vidéos avec voix par semaine."
   - id: sam
     date: 2026-11-21
     reseaux: [instagram, threads]
