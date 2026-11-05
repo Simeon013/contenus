@@ -119,10 +119,37 @@ a.lien-kpi.alerte .detail { color: var(--ambre); }
 .synopsis b { font: 500 12px var(--mono); color: var(--gris); }
 .synopsis p { margin: 0; white-space: pre-wrap; font-size: 14px; color: var(--texte); }
 .boutons-sujet { display: flex; flex-wrap: wrap; gap: 8px; }
+/* propositions rangées : sommaire, semaines à choisir ouvertes, semaines choisies repliées */
+.sommaire-propositions { display: grid; gap: 10px; max-width: 860px; margin-bottom: 22px; }
+.sommaire-propositions h2 { font-size: 22px; margin: 0; }
+.sommaire-propositions .puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.puce-semaine { display: inline-flex; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--ligne-forte); padding: 8px 12px; color: var(--texte); font: 600 13px var(--sans); cursor: pointer; }
+.puce-semaine b { color: var(--blanc); }
+.puce-semaine.a-faire { border-color: var(--vert); }
+.puce-semaine.a-faire span { color: var(--vert); }
+details.semaine { max-width: 860px; margin-bottom: 18px; border: 1px solid var(--ligne); background: color-mix(in srgb, var(--surface) 60%, transparent); }
+details.semaine > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+details.semaine > summary::-webkit-details-marker { display: none; }
+details.semaine > summary h2 { font-size: 20px; margin: 0; }
+details.semaine > summary h2::before { content: "▸ "; color: var(--gris); }
+details.semaine[open] > summary h2::before { content: "▾ "; }
+details.semaine > .bloc-propositions { padding: 0 16px 16px; margin: 0; }
+details.repli { border-top: 1px solid var(--ligne); padding-top: 8px; }
+details.repli > summary { cursor: pointer; font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--gris); padding: 6px 0; }
+details.repli[open] > summary { margin-bottom: 10px; }
 .decision { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .decision .lien, .chiffres-post .lien { background: none; border: 0; padding: 0; color: var(--vert); font: 12px var(--mono); cursor: pointer; }
 .grille-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
 .filtres-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.grille-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.top-reseau { display: grid; gap: 6px; align-content: start; }
+.top-ligne { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; text-align: left; background: var(--surface-2); border: 1px solid var(--ligne); padding: 8px 10px; color: var(--texte); cursor: pointer; font: 14px var(--sans); }
+.top-ligne .rang { grid-row: span 2; font: 700 18px var(--titre); color: var(--gris); }
+.top-ligne .t { color: var(--blanc); font-weight: 600; }
+.onglets-stats { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--ligne-forte); margin: 14px 0 16px; }
+.onglets-stats button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; font: 600 14px var(--sans); color: var(--gris); cursor: pointer; white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; }
+.onglets-stats button[aria-pressed="true"] { color: var(--blanc); border-bottom-color: var(--vert); }
+.onglets-stats .pastille { background: var(--vert); color: #000; font: 700 11px var(--mono); padding: 1px 6px; border-radius: 9px; }
 .filtres-stats .legende { margin-left: auto; }
 button.kpi { text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .kpi-lien:hover { border-color: var(--vert); background: var(--surface-2); }
@@ -745,7 +772,8 @@ const RESERVE = (D.reserve || []).map(p => ({ ...p, d: benin(p.date) }));
 const DECISIONS = new Map();   // "semaine|id" → { choix, note }
 const STATS = new Map();       // dossier → { reseau → mesures }
 const tousSujets = p => [...(p.sujets || []), ...(p.actus || []), ...(p.rechange || [])];
-const aChoisir = () => PROPOSITIONS.reduce((n, p) => n + [...(p.sujets || []), ...(p.actus || [])].filter(x => !DECISIONS.has(`${p.semaine}|${x.id}`)).length, 0);
+const semainePassee = p => new Date(p.semaine + "T00:00").getTime() <= Date.now();  // la semaine a commencé : trop tard pour choisir
+const aChoisir = () => PROPOSITIONS.filter(p => !semainePassee(p)).reduce((n, p) => n + [...(p.sujets || []), ...(p.actus || [])].filter(x => !DECISIONS.has(`${p.semaine}|${x.id}`)).length, 0);
 const STATUTS = { a_faire: ["attente", "Envoyée"], transmise: ["valide", "Transmise à Claude"], faite: ["publie", "Faite"], refusee: ["retard", "Pas faite"] };
 function rafraichir() {
   document.getElementById("nav").replaceChildren(); menu();
@@ -1372,23 +1400,51 @@ function vuePropositions(zone) {
       el("p", { text: "Chaque dimanche soir, je te propose ici les sujets de la semaine dans trois semaines, et l'actu du jeudi qui vient. Rien n'est créé avant que tu aies choisi : le mercredi, je fabrique seulement les sujets acceptés, puis ils arrivent « À valider »." })));
     return;
   }
-  for (const p of PROPOSITIONS) {
+  const decide = (p, x) => DECISIONS.has(`${p.semaine}|${x.id}`);
+  const nomSemaine = p => { const l = new Date(p.semaine + "T12:00"); return `Semaine du ${l.getDate()} ${MOIS[l.getMonth()]}`; };
+  const infos = PROPOSITIONS.map(p => {
     const principaux = [...(p.sujets || []), ...(p.actus || [])];
-    const faits = principaux.filter(x => DECISIONS.has(`${p.semaine}|${x.id}`)).length;
-    const lundi = new Date(p.semaine + "T12:00");
-    zone.append(el("section", { class: "bloc-propositions" },
-      el("header", { class: "entete-propositions" },
-        el("h2", { text: `Semaine du ${lundi.getDate()} ${MOIS[lundi.getMonth()]}` }),
-        el("span", { class: faits === principaux.length ? "etat publie" : "etat attente", text: `${faits} / ${principaux.length} choisis` })),
-      el("p", { class: "legende", text: "Rien n'est créé avant ton choix. Mercredi soir, je fabrique seulement les sujets acceptés (et tes idées de remplacement) ; ils arrivent ensuite « À valider »." }),
-      p.constats ? el("div", { class: "constats" }, el("b", { text: "Ce que disent les chiffres" }), el("p", { text: p.constats.trim() })) : null,
-      (p.actus || []).length ? [el("h3", { class: "titre-groupe", text: "L'actu du jeudi" }), el("div", { class: "liste-sujets" }, p.actus.map(x => carteSujet(p, x)))] : null,
-      el("h3", { class: "titre-groupe", text: "Les sujets de la semaine" }),
-      el("div", { class: "liste-sujets" }, (p.sujets || []).slice().sort((a, b) => (a.date || "").localeCompare(b.date || "")).map(x => carteSujet(p, x))),
-      (p.rechange || []).length ? [el("h3", { class: "titre-groupe", text: "Sujets de rechange" }),
+    const passee = semainePassee(p);
+    return { p, principaux, passee, reste: passee ? 0 : principaux.filter(x => !decide(p, x)).length };
+  });
+  // les semaines à choisir d'abord (la plus proche en tête), puis celles déjà choisies (la plus récente en tête)
+  const aChoisir = infos.filter(i => i.reste).sort((a, b) => a.p.semaine.localeCompare(b.p.semaine));
+  const choisies = infos.filter(i => !i.reste).sort((a, b) => b.p.semaine.localeCompare(a.p.semaine));
+  const ancre = p => `semaine-${p.semaine}`;
+
+  zone.append(el("section", { class: "sommaire-propositions" },
+    el("h2", { text: aChoisir.length ? `${aChoisir.reduce((n, i) => n + i.reste, 0)} sujets attendent ton choix` : "Tout est choisi ✓" }),
+    el("p", { class: "legende", style: "margin:0", text: "Rien n'est créé avant ton choix. Le mercredi, je fabrique seulement les sujets acceptés (et tes idées de remplacement) ; ils arrivent ensuite « À valider »." }),
+    el("div", { class: "puces" }, [...aChoisir, ...choisies].map(i => el("button", { type: "button", class: "puce-semaine" + (i.reste ? " a-faire" : ""),
+      onclick: () => { const d = document.getElementById(ancre(i.p)); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } },
+      el("b", { text: nomSemaine(i.p) }), el("span", { text: i.reste ? `${i.reste} à choisir` : i.passee ? "passée" : "choisie" }))))));
+
+  const semaine = (i, ouvert) => {
+    const { p, principaux } = i;
+    const parDate = l => l.slice().sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+    const enAttente = parDate(principaux.filter(x => !decide(p, x)));
+    const faits = parDate(principaux.filter(x => decide(p, x)));
+    const rechange = p.rechange || [];
+    const corps = el("div", { class: "bloc-propositions" },
+      enAttente.length ? [el("h3", { class: "titre-groupe", text: `À choisir (${enAttente.length})` }),
+        el("div", { class: "liste-sujets" }, enAttente.map(x => carteSujet(p, x)))] : null,
+      rechange.length ? el("details", { class: "repli", open: enAttente.length ? "" : null },
+        el("summary", { text: `Sujets de rechange (${rechange.length})` }),
         el("p", { class: "legende", text: "Un sujet de rechange pris va sur un créneau que tu as refusé." }),
-        el("div", { class: "liste-sujets" }, p.rechange.map(x => carteSujet(p, x, true)))] : null));
-  }
+        el("div", { class: "liste-sujets" }, rechange.map(x => carteSujet(p, x, true)))) : null,
+      faits.length ? el("details", { class: "repli", open: enAttente.length ? null : "" },
+        el("summary", { text: `Déjà choisis (${faits.length})` }),
+        el("div", { class: "liste-sujets" }, faits.map(x => carteSujet(p, x)))) : null,
+      p.constats ? el("details", { class: "repli" }, el("summary", { text: "Ce que disent les chiffres" }),
+        el("div", { class: "constats" }, el("p", { text: p.constats.trim() }))) : null);
+    return el("details", { class: "semaine", id: ancre(p), open: ouvert ? "" : null },
+      el("summary", {}, el("h2", { text: nomSemaine(p) }),
+        el("span", { class: i.reste ? "etat attente" : "etat publie", text: i.reste ? `${i.reste} à choisir` : i.passee ? "semaine passée" : "tout est choisi" })),
+      corps);
+  };
+  aChoisir.forEach((i, k) => zone.append(semaine(i, true)));
+  if (choisies.length) zone.append(el("h3", { class: "titre-groupe", style: "max-width:860px", text: "Semaines choisies ou passées" }),
+    ...choisies.map(i => semaine(i, false)));
 }
 
 // ---------- statistiques ----------
@@ -1400,7 +1456,8 @@ const INTERACTIONS = ["likes", "commentaires", "partages", "enregistrements", "r
 const somme = (st, k) => Object.values(st || {}).reduce((n, m) => n + (m[k] || 0), 0);
 const fmt = n => Math.round(n).toLocaleString("fr-FR");
 const pct = x => `${(x * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
-let statsPeriode = "tout", statsReseau = "tous", statsExceptions = false;
+let statsPeriode = "tout", statsReseau = "tous", statsExceptions = false, statsOnglet = "resume";
+const ONGLETS_STATS = [["resume", "Résumé"], ["evolution", "Évolution"], ["comparer", "Ce qui marche"], ["posts", "Tous les posts"], ["linkedin", "Saisie LinkedIn"]];
 
 // Un post « exceptionnel » : au moins 8 fois la médiane (et 200 vues), rare (un quart des posts au plus).
 // Il est mis à part des moyennes et des échelles, pour que le reste reste lisible.
@@ -1628,6 +1685,11 @@ function vueStats(zone) {
     el("div", { class: "groupe-btn", role: "group", "aria-label": "Réseau" },
       [["tous", "Tous"], ["instagram", "Instagram"], ["threads", "Threads"], ["linkedin", "LinkedIn"]].map(([v, t]) => bouton(v, t, statsReseau, x => { statsReseau = x; }))),
     el("span", { class: "legende", text: releve ? `Dernier relevé : ${new Date(releve + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} · chaque lundi` : "" })));
+  const aSaisir = POSTS.filter(p => p.etat === "publie" && p.reseaux.linkedin && !STATS.get(p.nom)?.linkedin).length;
+  zone.append(el("nav", { class: "onglets-stats", "aria-label": "Parties des statistiques" }, ONGLETS_STATS.map(([v, t]) =>
+    el("button", { type: "button", "aria-pressed": String(v === statsOnglet), onclick: () => { statsOnglet = v; zone.replaceChildren(); vueStats(zone); } },
+      t, v === "linkedin" && aSaisir ? el("span", { class: "pastille", text: String(aSaisir) }) : null))));
+  if (statsOnglet === "linkedin") { saisieLinkedin(zone); return; }
 
   if (!mesures.length) {
     zone.append(el("section", { class: "a-venir" }, el("h2", { text: "Pas encore de chiffres sur cette sélection" }),
@@ -1645,7 +1707,8 @@ function vueStats(zone) {
   const vues = tot("vues"), inter = INTERACTIONS.reduce((n, k) => n + tot(k), 0);
   const parVues = mesures.slice().sort((a, b) => reseaux.reduce((n, r) => n + (STATS.get(b.nom)?.[r]?.vues || 0), 0) - reseaux.reduce((n, r) => n + (STATS.get(a.nom)?.[r]?.vues || 0), 0));
   const meilleur = parVues.find(p => calc.includes(p));
-  zone.append(el("section", { class: "kpis" },
+  const voir = o => statsOnglet === o;
+  if (voir("resume")) zone.append(el("section", { class: "kpis" },
     el("div", { class: "kpi" }, el("span", { class: "etiquette", text: "Vues" }), el("span", { class: "valeur", text: fmt(vues) }),
       el("span", { class: "detail", text: `${fmt(vues / calc.length)} par post en moyenne${exc.size && !statsExceptions ? " (hors exception)" : ""}` })),
     el("div", { class: "kpi" }, el("span", { class: "etiquette", text: "Interactions" }), el("span", { class: "valeur", text: fmt(inter) }),
@@ -1657,7 +1720,7 @@ function vueStats(zone) {
       el("span", { class: "detail", text: `${fmt(reseaux.reduce((n, r) => n + (STATS.get(meilleur.nom)?.[r]?.vues || 0), 0))} vues · ${meilleur.d.getDate()} ${MOIS[meilleur.d.getMonth()].slice(0, 4)}.` }))));
 
   // le post qui a décollé
-  for (const nom of exc) {
+  for (const nom of voir("resume") ? exc : []) {
     const p = mesures.find(x => x.nom === nom), st = STATS.get(nom);
     const autres = mesures.filter(x => !exc.has(x.nom)).map(totalDe);
     const fois = totalDe(p) / Math.max(1, mediane(autres));
@@ -1680,7 +1743,7 @@ function vueStats(zone) {
 
   // ce qu'on en tire
   const c = constats(calc, reseaux);
-  if (c.length) zone.append(el("section", { class: "carte bloc-stats constats-stats" }, el("header", {}, el("h2", { text: "Ce qu'on en tire" }),
+  if (c.length && voir("resume")) zone.append(el("section", { class: "carte bloc-stats constats-stats" }, el("header", {}, el("h2", { text: "Ce qu'on en tire" }),
     el("span", { class: "legende", text: "repris dans mes propositions du dimanche" })),
     el("div", { class: "liste-constats" }, c.map(x => el("article", { class: `constat ${x.ton}` },
       el("b", { text: x.titre }), el("p", { text: x.conseil }))))));
@@ -1691,8 +1754,10 @@ function vueStats(zone) {
     el("span", {}, el("i", { style: `background:${COULEUR_RESEAU[r]}` }), RESEAUX[r][0])));
   const noteGraphe = el("p", { class: "legende", style: "margin:0", text: "Touche une colonne pour le détail. Les chiffres d'un post continuent de monter quelques jours après sa publication." });
   const carteGraphe = el("section", { class: "carte bloc-stats" }, el("header", {}, el("h2", { text: "Vues de chaque post" }), legende), noteGraphe);
-  zone.append(carteGraphe);  // posé d'abord, pour mesurer la place disponible
-  carteGraphe.insertBefore(colonnesPosts(chrono, reseaux, Math.floor(carteGraphe.clientWidth - 34), exc), noteGraphe);
+  if (voir("evolution")) {
+    zone.append(carteGraphe);  // posé d'abord, pour mesurer la place disponible
+    carteGraphe.insertBefore(colonnesPosts(chrono, reseaux, Math.floor(carteGraphe.clientWidth - 34), exc), noteGraphe);
+  }
 
   // répartition par réseau (anneau) et semaine par semaine (courbe)
   const partsReseaux = reseaux.map(r => ({ nom: RESEAUX[r][0], couleur: COULEUR_RESEAU[r], valeur: calc.reduce((n, p) => n + (STATS.get(p.nom)?.[r]?.vues || 0), 0) }))
@@ -1707,7 +1772,7 @@ function vueStats(zone) {
   const carteCourbe = points.length >= 2 ? el("section", { class: "carte bloc-stats" }, el("header", {}, el("h2", { text: "Semaine après semaine" })),
     el("p", { class: "legende", style: "margin:0", text: "Vues des posts publiés chaque semaine. La semaine en cours (pointillé) n'est pas finie : ses posts sont encore jeunes." })) : null;
   if (carteCourbe) duo.append(carteCourbe);
-  if (duo.childNodes.length) {
+  if (duo.childNodes.length && voir("evolution")) {
     if (duo.childNodes.length === 1) duo.classList.add("seule");
     zone.append(duo);
     if (carteCourbe) carteCourbe.append(courbeSemaines(points, Math.floor(carteCourbe.clientWidth - 34)));
@@ -1737,7 +1802,16 @@ function vueStats(zone) {
   const parCreneau = moyennePar(creneau);
   const carteBarres = (titre, sous, donnees, opts) => el("section", { class: "carte bloc-stats" }, el("header", {}, el("h2", { text: titre })),
     sous ? el("p", { class: "legende", style: "margin:0", text: sous }) : null, donnees.length ? barresH(donnees, opts) : el("p", { class: "legende", text: "Pas assez de données." }));
-  zone.append(el("div", { class: "grille-stats" },
+  if (voir("comparer")) zone.append(el("section", { class: "carte bloc-stats" },
+    el("header", {}, el("h2", { text: "Le top 3 de chaque réseau" }), el("span", { class: "legende", text: "touche un post pour l'ouvrir" })),
+    el("div", { class: "grille-top" }, reseaux.map(r => {
+      const top = mesures.filter(p => STATS.get(p.nom)?.[r]?.vues).sort((a, b) => STATS.get(b.nom)[r].vues - STATS.get(a.nom)[r].vues).slice(0, 3);
+      return el("div", { class: "top-reseau" }, el("b", { style: `color:${COULEUR_RESEAU[r]}`, text: RESEAUX[r][0] }),
+        top.length ? top.map((p, k) => el("button", { type: "button", class: "top-ligne", onclick: () => ouvrirPost(p) },
+          el("span", { class: "rang", text: String(k + 1) }), el("span", { class: "t", text: court(p.titre) }),
+          el("span", { class: "legende", text: `${fmt(STATS.get(p.nom)[r].vues)} vues` }))) : el("span", { class: "legende", text: "pas encore de chiffres" }));
+    }))));
+  if (voir("comparer")) zone.append(el("div", { class: "grille-stats" },
     carteBarres("Vues moyennes par réseau", "Pour un post publié sur ce réseau.", parReseau),
     carteBarres("Par type de contenu", "Vues moyennes d'un post, tous réseaux confondus.", parType),
     carteBarres("Par format", "Ce qui marche le mieux, réseau par réseau.", parFormat),
@@ -1756,22 +1830,33 @@ function vueStats(zone) {
       el("td", { text: fmt(v) }), el("td", { text: fmt(s("likes")) }), el("td", { text: fmt(s("partages") + s("reposts")) }),
       el("td", { text: fmt(s("enregistrements")) }), el("td", { text: v ? pct(i / v) : "–" }));
   });
-  zone.append(el("section", { class: "carte bloc-stats" }, el("header", {}, el("h2", { text: "Tous les posts mesurés" }),
+  if (voir("posts")) zone.append(el("section", { class: "carte bloc-stats" }, el("header", {}, el("h2", { text: "Tous les posts mesurés" }),
     el("span", { class: "legende", text: "du plus vu au moins vu · touche une ligne pour ouvrir le post" })),
     el("div", { class: "tableau-defile" }, el("table", { class: "table-stats" }, el("thead", {}, el("tr", {}, tete.map(t => el("th", { text: t })))), el("tbody", {}, lignesT)))));
 
-  // LinkedIn : saisis à la main, et à mettre à jour (les chiffres montent encore après quelques jours)
+}
+
+// Saisie LinkedIn : d'abord les posts à saisir, puis ceux à mettre à jour (les chiffres montent encore quelques jours).
+function saisieLinkedin(zone) {
   const postsLi = POSTS.filter(p => p.etat === "publie" && p.reseaux.linkedin)
     .sort((x, y) => !!STATS.get(x.nom)?.linkedin - !!STATS.get(y.nom)?.linkedin || y.d - x.d);
-  if (postsLi.length && reseaux.includes("linkedin")) zone.append(el("section", { class: "carte bloc-stats" },
-    el("header", {}, el("h2", { text: "Chiffres LinkedIn" }), el("span", { class: "legende", text: "Sous ton post LinkedIn : « Statistiques »" })),
-    el("div", { class: "liste-posts" }, postsLi.map(p => {
-      const li = STATS.get(p.nom)?.linkedin;
-      const etat = li ? `saisis le ${new Date(li.releve + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}` : "à saisir";
-      return el("div", { class: "ligne-reserve" }, lignePost(p),
-        el("div", { class: "saisie-li" }, el("span", { class: li ? "legende" : "legende a-saisir", text: etat }),
-          el("button", { class: "bouton", type: "button", text: li ? "Modifier" : "Saisir", onclick: () => saisirLinkedin(p) })));
-    }))));
+  if (!postsLi.length) { zone.append(el("section", { class: "a-venir" }, el("h2", { text: "Aucun post LinkedIn publié pour l'instant" }))); return; }
+  const ageJours = p => Math.floor((Date.now() - p.d.getTime()) / 864e5);
+  const ligne = p => {
+    const li = STATS.get(p.nom)?.linkedin;
+    const etat = li ? `saisis le ${new Date(li.releve + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}` : `à saisir · publié il y a ${ageJours(p)} j`;
+    return el("div", { class: "ligne-reserve" }, lignePost(p),
+      el("div", { class: "saisie-li" }, el("span", { class: li ? "legende" : "legende a-saisir", text: etat }),
+        el("button", { class: "bouton", type: "button", text: li ? "Modifier" : "Saisir", onclick: () => saisirLinkedin(p) })));
+  };
+  const aFaire = postsLi.filter(p => !STATS.get(p.nom)?.linkedin), faits = postsLi.filter(p => STATS.get(p.nom)?.linkedin);
+  zone.append(el("section", { class: "carte bloc-stats" },
+    el("header", {}, el("h2", { text: aFaire.length ? `${aFaire.length} post${aFaire.length > 1 ? "s" : ""} à saisir` : "Tout est saisi ✓" }),
+      el("span", { class: "legende", text: "Sous ton post LinkedIn : « Statistiques »" })),
+    el("p", { class: "legende", style: "margin:0", text: "Tu peux tout saisir d'un coup, le jour qui t'arrange : la date de saisie est notée avec les chiffres. L'idéal : une fois par semaine, pour les posts d'au moins 7 jours (ils ne bougent presque plus ensuite)." }),
+    aFaire.length ? el("div", { class: "liste-posts" }, aFaire.map(ligne)) : null,
+    faits.length ? el("details", { class: "repli" }, el("summary", { text: `Déjà saisis (${faits.length}) · à mettre à jour si besoin` }),
+      el("div", { class: "liste-posts" }, faits.map(ligne))) : null));
 }
 
 function blocChiffres(p) {
