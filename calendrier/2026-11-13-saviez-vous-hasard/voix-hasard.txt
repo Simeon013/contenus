@@ -1,0 +1,7 @@
+Comment un ordinateur tire-t-il au hasard ? Il le fait des milliards de fois par jour… et pourtant, il ne sait pas vraiment le faire.
+Un ordinateur, ça calcule. Donne-lui le même point de départ : il refait le même calcul… et sort exactement les mêmes nombres. À chaque fois.
+Pour un jeu, ce n'est pas grave. Mais ces nombres servent aussi à fabriquer les clés secrètes qui protègent tes connexions. Si quelqu'un devine le point de départ… il devine la clé.
+Alors l'ordinateur ruse. Il note sans arrêt de minuscules détails : les mouvements de ta souris, l'instant exact où tu tapes une touche, les infimes variations du matériel. Il mélange tout ça… et obtient un point de départ que personne ne peut deviner.
+Certains vont encore plus loin. Cloudflare, une entreprise par laquelle passe près d'un site web sur quatre dans le monde, filme un mur de lampes à lave, dans ses bureaux de San Francisco.
+La cire ne bouge jamais deux fois pareil. Chaque image est mélangée en une suite de nombres que personne ne peut prévoir. Et même un passant devant le mur… ajoute du hasard.
+Alors retiens ça : sur Internet, le cadenas de ton navigateur tient en partie… grâce à des lampes à lave.
