@@ -1,0 +1,50 @@
+date: 2026-11-18 08:44
+titre: Conseil — la règle 3-2-1 pour ne jamais perdre tes photos et tes documents
+pilier: conseil
+sources:
+  - https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf
+  - https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data
+
+linkedin:
+  titre_document: La règle 3-2-1 pour ne jamais perdre tes données
+  medias: [carrousel.pdf]
+  texte: |
+    Ton téléphone te lâche demain : perdu, volé, tombé dans l'eau, écran noir. Tes photos, tes documents, tes factures : ils sont où ?
+
+    Si tout est dans le téléphone, tout part avec lui. La règle 3-2-1, recommandée par l'agence américaine de cybersécurité (CISA), évite ça :
+
+    3 copies : l'original et deux sauvegardes.
+    2 supports différents : par exemple le téléphone et un disque dur. Deux copies au même endroit partent ensemble.
+    1 copie ailleurs : en ligne, ou sur un disque rangé chez un proche. Un vol, un incendie ou une inondation n'emportent pas tout.
+
+    Deux gestes pour ce soir :
+    1. Choisis ta copie « ailleurs » : la sauvegarde automatique de ton téléphone (Google sur Android, iCloud sur iPhone), un autre service en ligne, ou, si tu préfères ne rien confier à une entreprise, un disque chez un proche.
+    2. Une fois par mois, copie tes photos et tes documents sur une clé USB ou un disque dur.
+
+    Et pour une entreprise, c'est encore plus vrai : les fichiers clients, la comptabilité, le site lui-même.
+
+    Source : CISA, « Data Backup Options ».
+
+    #Sauvegarde #Données #ConseilTech #Entrepreneur
+
+instagram:
+  type: carrousel
+  medias: [01-accroche.png, 02-trois.png, 03-deux.png, 04-un.png, 05-ce_soir.png]
+  legende: |
+    Ton téléphone te lâche demain. Tes photos sont où ? 📱
+
+    La règle 3-2-1 : 3 copies, sur 2 supports, dont 1 ailleurs. Et deux gestes à faire ce soir.
+
+    Enregistre ce post et partage-le à tes proches 😉
+
+    Source : CISA.
+
+    #sauvegarde #photos #astuce #conseiltech #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Ton téléphone te lâche demain (perdu, volé, tombé dans l'eau). Tes photos sont où ?
+
+    La règle 3-2-1 : 3 copies (l'original et 2 sauvegardes), sur 2 supports différents, dont 1 ailleurs (en ligne, ou sur un disque chez un proche).
+
+    Ce soir : choisis ta copie « ailleurs ». C'est elle qui te sauve le jour où tout le reste part.

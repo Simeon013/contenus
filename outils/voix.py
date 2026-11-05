@@ -78,7 +78,8 @@ def decouper(wav, textes):
     for n in longueurs[:-1]:
         cumul += n
         estime = cumul / sum(longueurs) * total
-        debut, fin = min(pauses, key=lambda p: abs((p[0] + p[1]) / 2 - estime))
+        # la pause la plus proche, en préférant les longues : entre deux paragraphes, la voix respire
+        debut, fin = min(pauses, key=lambda p: abs((p[0] + p[1]) / 2 - estime) - 1.5 * (p[1] - p[0]))
         fins.append(round((debut + fin) / 2, 2))
     return fins
 
