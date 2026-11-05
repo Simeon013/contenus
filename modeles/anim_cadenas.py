@@ -68,7 +68,7 @@ CUES = dict(s1_q=2.0, s2_g=0.8, s2_d=2.4, s3_g=0.6, s3_d=3.0, s4_g=0.8, s4_d=2.2
 # chaque étape ; les événements tombent sur les mots qui les décrivent.
 VOIX = OUT / "voix-cadenas.wav"
 VOIX_DECALAGE = 0.5
-VOIX_PAUSES = [4.64, 12.36, 22.47, 33.52, 42.92, 58.37]   # fin de l'intro, puis de chaque étape
+VOIX_PAUSES = [4.64, 12.36, 22.47, 33.52, 42.92, 58.37]   # fin de l'intro, puis de chaque étape (voix.decouper)
 VOIX_FIN = 65.2
 VOIX_CUES = dict(s1_q=2.96, s2_g=2.2, s2_d=8.1, s3_g=4.9, s3_d=8.7, s4_g=3.9, s4_d=5.6,
                  s5_sceau=6.6, s5_ok=9.9, s5_bloque=13.1, s6_lignes=(1.4, 3.1, 5.1))
@@ -327,11 +327,8 @@ def bande_son(sortie):
     musique_db = son.MUSIQUE_DB
     if AVEC_VOIX:  # la musique passe sous la voix, les effets aussi
         import numpy as np
-        import wave
-        with wave.open(str(VOIX)) as w:
-            taux, brut = w.getframerate(), w.readframes(w.getnframes())
-        voix = np.frombuffer(brut, dtype=np.int16).astype(np.float64) / 32768
-        voix = np.interp(np.arange(int(len(voix) * son.TAUX / taux)) * taux / son.TAUX, np.arange(len(voix)), voix)
+        import voix as v
+        voix = v.charger(VOIX, son.TAUX)
         voix *= 0.8 / (np.abs(voix).max() or 1) / son.EFFETS
         effets = [(t, e * 0.5) for t, e in effets] + [(VOIX_DECALAGE, voix)]
         son.MUSIQUE_DB = musique_db - 9

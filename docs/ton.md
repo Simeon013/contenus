@@ -47,6 +47,11 @@ Revu avec Siméon le 13 octobre 2026 : trop de conseils, pas assez d'actualité.
 fibre, et aucun développeur ne travaille en 3G. On parle de « mauvaise connexion », de « réseau
 qui lâche », de « coupure », jamais de 3G.
 
+**Francophone d'abord, le Bénin aussi** (5 novembre 2026) : Threads montre surtout Siméon en France (son
+plus grand public francophone). On garde environ 80 % de sujets francophones universels et 20 % de sujets
+béninois et ouest-africains (Mobile Money, PI-SPI, MTN et Moov, la tech à Cotonou), pour se faire
+repérer aussi sur place.
+
 **Grand public d'abord** (demandé par Siméon le 21 octobre 2026) : des sujets qui parlent à
 tout passionné de tech, pas seulement aux développeurs. L'IA, les nouveautés que tout le
 monde utilise, la sécurité du téléphone, les arnaques, le paiement mobile… Les sujets très
@@ -169,7 +174,18 @@ médias qu'on n'a pas créés, **seulement** s'ils sont réutilisables :
 
 ## Animations
 
-De temps à autre (environ un post sur quatre), une animation plutôt qu'une image fixe. Deux sortes :
+**Une ou deux vidéos par semaine, avec voix** (décidé avec Siméon le 5 novembre 2026 : sur Instagram,
+les vidéos font environ 6 fois plus de vues que les carrousels ; la voix rend la vidéo plus facile à suivre
+sans tout lire). Le reste de la semaine garde ses formats : **Instagram n'est pas « que des reels »**, les
+carrousels et les images continuent ; **Threads reste en texte** (les vidéos y font 2 à 10 vues) ; LinkedIn
+reçoit la vidéo en 4:5. Plus tard, les mêmes vidéos 9:16 pourront partir sur TikTok.
+
+**Jamais deux vidéos pareilles** (Siméon, 5 novembre 2026) : seule la mécanique est commune (la voix, le
+calage, le son, le rendu) ; le style change à chaque fois (catalogue « Styles d'animation » plus haut :
+schéma qui se construit, écran partagé, plan-séquence, terminal, compteur, texte révélé… et en inventer
+de nouveaux), comme l'ambiance sonore.
+
+Deux sortes :
 
 1. **Les illustrations animées qui expliquent** (la plus utile) : un schéma dessiné dans la DA qui s'anime pour montrer comment une chose marche. Exemples : un QR code qui se dessine puis se lit, les fichiers d'une page web qui voyagent jusqu'au téléphone, un mot de passe qui passe dans le hachoir, une commande qui va de la table à la cuisine. Idées rangées dans `idees.md` (section 9).
 2. **Le texte animé** : un chiffre qui fond, un titre qui se révèle en brouillage, une liste qui s'écrit. Exemple : `modeles/anim_layers_tec.py`.
@@ -178,4 +194,20 @@ Outils : `outils/animation.py` (rendu image par image, encodage MP4) avec les fo
 - 25 à 40 s pour une explication, avec **au moins 5 s par étape** (le texte apparaît en moins d'une seconde puis ne bouge plus : compter 1 s pour 20 caractères à lire) ; 5 à 8 s pour du texte animé ; habillage sonore maison (`outils/son.py`), jamais de musique empruntée : une musique de fond très en retrait et des effets aux moments clés. **Chaque vidéo a son ambiance**, différente de la précédente : `jeu` (petit jeu vidéo, onde carrée : QR code, reel « 3 réflexes ») ou `reseau` (pulsations électroniques calmes, souffles de caméra, cloches, frappes au clavier : « adresse web ») ou `marimba` (lames boisées, chaleureuses, et une vibration de téléphone : « paiement Mobile Money ») ; en ajouter une nouvelle dans `son.py` plutôt que de réutiliser deux fois de suite la même ; le texte porte toujours le message, la vidéo doit se comprendre sans le son ; MP4 1080 × 1350 (fil) ou 1080 × 1920 (reel, story).
 - La première image se lit seule : c'est la miniature.
 - Une étape à la fois ; chaque étape reste immobile assez longtemps pour être lue ; les étapes s'enchaînent simplement (un fondu, ou rien) ; **pas de glitch à chaque transition** (demandé par Siméon le 27 octobre 2026 : trop régulier, ça fait mécanique). Le glitch reste, mais rare et imprévisible : 3 ou 4 fois par vidéo, 0,1 s, à des moments tirés au hasard au milieu de l'action.
-- Instagram : reel, ou première slide d'un carrousel ; Threads : vidéo ; LinkedIn : vidéo pour un post seul (un carrousel PDF ne peut pas contenir de vidéo).
+- Instagram : reel, ou première slide d'un carrousel ; Threads : texte seul (la vidéo n'y marche pas) ; LinkedIn : vidéo pour un post seul (un carrousel PDF ne peut pas contenir de vidéo).
+
+### La voix
+
+- Générée par l'API Gemini, voix « Puck » (choisie par Siméon le 3 novembre 2026), avec `outils/voix.py` :
+  **un seul appel par vidéo** (le quota gratuit est de 10 appels par jour), un paragraphe par étape.
+- On écrit d'abord le texte parlé (phrases courtes, tutoiement, points de suspension pour les pauses),
+  on génère la voix, puis **la vidéo suit la voix** : chaque étape dure le temps de sa phrase
+  (`voix.decouper`), et chaque événement (un tampon, une alerte, un chiffre) tombe sur le mot qui le dit.
+- N'envoyer que le texte à lire : le modèle lit tout ce qu'on lui envoie, consignes comprises.
+- La musique passe sous la voix (environ -9 dB), les effets aussi ; le texte à l'écran reste, pour ceux
+  qui regardent sans le son.
+- **« Voix générée par IA »** dans la légende Instagram et le texte LinkedIn (règle de Meta pour une voix
+  off IA réaliste ; TikTok demande la même chose). Une voix qui n'est pas celle de Siméon ne dit pas
+  « Moi, c'est Siméon ».
+- Garder le texte (`voix-*.txt`) et le WAV dans le dossier du post, pour pouvoir refaire la vidéo.
+- Exemple : `modeles/anim_cadenas.py` (option `voix`).
