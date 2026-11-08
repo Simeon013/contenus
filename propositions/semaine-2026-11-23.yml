@@ -1,0 +1,109 @@
+semaine: 2026-11-23
+constats: |
+  1. Pas de nouveau relevé cette semaine (le dernier date du 2 novembre ; le prochain tombe demain lundi 9). Les tendances restent : sur Threads, le concret et l'humour (boutons de 44 px : 1 561 vues et 7 commentaires ; humour « solution temporaire » : 273) ; les conseils abstraits restent sous 15 vues.
+  2. Instagram : les vidéos font environ 6 fois plus de vues que les carrousels (adresse web : 120 vues, 105 comptes touchés, contre 4 à 18 pour les carrousels). D'où une vidéo avec voix cette semaine, dans un style encore jamais utilisé, et une deuxième en rechange.
+  3. LinkedIn : vidéos et actus fortes en tête (adresse web 103, Gemini 98). Pense à saisir les chiffres LinkedIn des posts du 3 au 8 novembre dans l'app (onglet « Saisie LinkedIn ») : sans eux, je ne vois pas ce qui marche sur LinkedIn depuis deux semaines.
+sujets:
+  - id: lun
+    date: 2026-11-23
+    reseaux: [linkedin, instagram, threads]
+    type: conseil
+    sujet: "Black Friday vendredi : 4 réflexes pour repérer un faux site avant de payer (l'adresse exacte, le cadenas qui ne prouve rien sur le vendeur, le prix trop beau, le paiement qu'on te demande de faire hors du site)"
+    format: carrousel 5 slides ; mini-fil de 2 posts sur Threads
+    mise_en_page: liste à cocher
+    sources: [https://www.cybermalveillance.gouv.fr/, https://form.douane.gouv.fr/en/actualites/online-shopping-3-tips-avoid-being-scammed-during-sales]
+    note: "Le Black Friday tombe le vendredi 27 novembre : l'astuce sert maintenant. Je reprends chaque réflexe dans la fiche officielle de Cybermalveillance avant de créer. Le 2e réflexe prolonge la vidéo du cadenas du 11/11."
+  - id: mar
+    date: 2026-11-24
+    reseaux: [threads]
+    type: conseil
+    sujet: "Téléphone plein ? Libérer de la place sans rien perdre : les vidéos reçues sur WhatsApp, les applis jamais ouvertes, le cache, et les photos déjà sauvegardées (en écho à la règle 3-2-1 du 18/11)"
+    format: texte seul, mini-fil de 2 posts
+  - id: mer
+    date: 2026-11-25
+    reseaux: [linkedin, instagram, threads]
+    type: guide-client
+    sujet: "L'IA générative, ce n'est pas de la magie : c'est du calcul et des probabilités. Elle devine le mot le plus probable après le précédent, encore et encore. On la regarde écrire une phrase, mot par mot, avec ses probabilités à l'écran"
+    format: vidéo avec voix, 4:5 pour le fil + reel 9:16, environ 45 s (Threads en texte seul, version express en 2 posts)
+    mise_en_page: "barres qui votent (nouveau style : à chaque mot, des barres de probabilités montent, la plus haute gagne et le mot s'écrit)"
+    synopsis: |
+      Style « barres qui votent » (nouveau, rien à voir avec la carte et le globe du 20/11) : un écran de discussion en haut, un petit graphique en barres en bas.
+      1. Une question tapée dans une IA : « Le ciel est… ». La voix : « Quand tu parles à une IA, elle n'a pas la réponse quelque part. Elle la calcule, mot par mot. »
+      2. Sous la phrase, 4 barres montent : « bleu » 62 %, « gris » 18 %, « clair » 11 %, « beau » 9 % (des chiffres d'exemple, annoncés comme tels). « bleu » gagne et s'écrit.
+      3. Le mot suivant : nouvelles barres, nouveau gagnant. La phrase se construit sous nos yeux, de plus en plus vite.
+      4. Le revers : quand aucun mot n'est vraiment sûr, elle choisit quand même le plus probable… et peut affirmer une chose fausse avec aplomb (les « hallucinations »).
+      5. La chute : « Une IA ne sait pas. Elle prédit. C'est pour ça qu'on relit toujours ce qu'elle écrit. »
+      Son : nouvelle ambiance « studio » (nappes douces, petits clics à chaque mot), sous la voix ; ni « jeu », ni « marimba ».
+    sources: [https://platform.openai.com/docs/concepts, https://ai.google.dev/gemini-api/docs/prompting-strategies]
+    note: "Première idée de la nouvelle section « L'IA expliquée simplement » de la banque d'idées. Les pourcentages sont des exemples, dits comme tels à l'écran. Compté avec les conseils (3 cette semaine : lundi, mardi, mercredi)."
+  - id: jeu
+    date: 2026-11-26
+    reseaux: [threads]
+    type: actu
+    sujet: "L'actu de la semaine : choisie dimanche 22 novembre, dans la veille des 7 derniers jours"
+    format: texte seul (et LinkedIn si c'est une actu forte)
+  - id: ven
+    date: 2026-11-27
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Pourquoi un @ dans toutes les adresses e-mail ? En 1971, Ray Tomlinson envoie un message d'un ordinateur à un autre posé juste à côté, et choisit sur son clavier le seul signe qui ne figure dans aucun nom : @, « at », « chez »"
+    format: carrousel 5 slides ; version express en 2 posts sur Threads
+    mise_en_page: archive
+    sources: [https://internethalloffame.org/inductee/raymond-tomlinson/, https://en.wikipedia.org/wiki/Ray_Tomlinson]
+    note: "Je vérifie chaque fait dans une source première (Internet Hall of Fame, récit de Tomlinson lui-même) avant de créer. On ne cite pas le contenu du premier e-mail : Tomlinson disait lui-même ne pas s'en souvenir."
+  - id: sam
+    date: 2026-11-28
+    reseaux: [instagram, threads]
+    type: enigme
+    sujet: "Énigme : « Je suis né en 1973 dans une rue de New York, je pesais plus d'un kilo, et je ne servais qu'à appeler. Qui suis-je ? » Réponse sur la dernière slide : le premier téléphone portable (Motorola, Martin Cooper)"
+    format: carrousel 4 slides (3 indices, puis la réponse) ; sur Threads, la question puis la réponse en suite
+    mise_en_page: question-réponse
+    sources: [https://www.motorolasolutions.com/en_us/about/company-overview/history/explore-motorola-heritage/cell-phone-development.html]
+    note: "Première énigme (prévue à partir de mi-novembre ; celle du 21/11 avait laissé sa place aux onglets). Si tu préfères un post d'humour, prends r2."
+  - id: dim
+    date: 2026-11-29
+    reseaux: [threads]
+    type: coulisses
+    sujet: "Comment je fabrique mes posts : une routine qui propose le dimanche, une IA qui crée le mercredi, et moi qui valide tout depuis une petite app. Ce que l'IA fait bien, et ce que je garde pour moi"
+    format: texte seul, mini-fil de 3 posts
+    note: "Coulisses, pas un projet client : le dernier projet raconté date du 30/10, on peut en proposer un la semaine suivante."
+rechange:
+  - id: r1
+    reseaux: [linkedin, instagram, threads]
+    type: guide-client
+    sujet: "L'écran tactile : ton doigt conduit l'électricité, et une grille invisible sous le verre sent où le courant « fuit »"
+    format: deuxième vidéo de la semaine, avec voix (4:5 + reel 9:16, environ 40 s) ; Threads en texte seul
+    mise_en_page: "plan-séquence en coupe (on zoome à travers le verre jusqu'à la grille, puis on ressort)"
+    synopsis: |
+      1. Un doigt touche l'écran ; la caméra plonge à travers le verre.
+      2. Sous le verre, une grille de fils très fins, chargée d'électricité.
+      3. Le doigt, qui conduit un peu le courant, en « attire » à un croisement : la charge baisse à cet endroit.
+      4. Le téléphone mesure toute la grille des dizaines de fois par seconde, et trouve le croisement qui a changé : c'est là que tu as touché.
+      5. La preuve : avec des gants, rien ne se passe (ils ne conduisent pas le courant).
+      Son : ambiance « reseau » (pas utilisée depuis le 28/10).
+    note: "Je trouve une source technique première (fabricant ou brevet) avant de créer. À prendre en plus de la vidéo du mercredi (deux vidéos cette semaine), à la place du vendredi ou du lundi."
+  - id: r2
+    reseaux: [instagram, threads]
+    type: humour
+    sujet: "« Ça marche sur mon PC. » (BD en 3 cases : le dev, le client, le serveur)"
+    format: une image
+    mise_en_page: BD en 3 cases
+actus:
+  - id: a1
+    date: 2026-11-19
+    reseaux: [threads, linkedin]
+    type: actu
+    force: forte
+    sujet: "Cotonou devient une « micro-ville intelligente » : du 18 au 20 novembre, le Village de l'Innovation (Benin Digital & Innovation Week, ministère du Numérique) fait tester au public des services publics en ligne, des paiements sans espèces et des objets connectés, sur l'esplanade du Palais des Congrès. Ce que j'irais y regarder en tant que développeur"
+    format: texte seul (Threads) et texte développé (LinkedIn), avec un visuel simple (grand chiffre « 18-20 nov. ») ; story Instagram à faire à la main si tu y vas
+    sources: [https://digitalinnovationweek.bj/]
+    note: "Le jeudi 12 a déjà ses deux actus (robots.txt et ChatGPT/Codex) : je propose celle-ci pour le jeudi 19, en plein pendant l'événement. Dates et lieu vérifiés sur le site officiel du ministère ; on n'avance aucun chiffre de fréquentation."
+  - id: a2
+    date: 2026-11-19
+    reseaux: [threads]
+    type: actu
+    force: courte
+    sujet: "WhatsApp : on peut maintenant inviter à un événement (anniversaire, réunion) des personnes qui n'ont pas WhatsApp, avec un simple lien ; l'adresse ne s'affiche qu'après qu'elles ont confirmé. Déploiement progressif"
+    format: texte seul, à midi
+    sources: [https://blog.whatsapp.com/]
+    note: "Annoncé le 5 novembre selon la presse tech ; je ne fais le post que si je retrouve l'annonce sur le blog officiel de WhatsApp (la page n'a pas pu être lue cette fois). Sinon, on la laisse."
