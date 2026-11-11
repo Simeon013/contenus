@@ -1,0 +1,16 @@
+date: 2026-11-24 12:41
+titre: Threads — téléphone plein, libérer de la place sans rien perdre
+pilier: conseil
+
+threads:
+  texte: |
+    « Stockage presque plein. » Avant de supprimer tes photos, regarde d'abord là où la place part vraiment :
+
+    1. WhatsApp : Paramètres › Stockage et données › Gérer le stockage. Les vidéos reçues dans les groupes, les plus lourdes en tête. Souvent plusieurs gigas.
+    2. Les applis jamais ouvertes : le téléphone sait lesquelles. Sur iPhone, il peut les « décharger » en gardant tes données.
+  suite:
+    - |
+      3. Les photos déjà sauvegardées : Google Photos (« Libérer de l'espace ») enlève du téléphone les copies déjà à l'abri ; sur iPhone, « Optimiser le stockage » garde des versions plus légères.
+      4. Sur Android, le cache des applis gourmandes : il se vide sans rien perdre, et se reconstruit tout seul.
+
+      Et avant tout ça : vérifie que ta sauvegarde marche (la règle 3-2-1, postée le 18).

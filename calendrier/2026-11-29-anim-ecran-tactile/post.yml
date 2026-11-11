@@ -1,0 +1,33 @@
+date: 2026-11-29 11:08
+titre: Comment ça marche — l'écran tactile sent ton doigt (vidéo avec voix)
+pilier: guide-client
+sources:
+  - https://www.analog.com/en/resources/technical-articles/projectedcapacitive-touch-systems-from-the-controller-point-of-view.html
+
+instagram:
+  type: reel
+  medias: [tactile-voix-9x16.mp4]
+  legende: |
+    Comment ton écran sait où tu touches ? 👆
+
+    Sous le verre, une grille de fils transparents. Ton doigt conduit un peu l'électricité : au croisement le plus proche, la charge baisse. Le téléphone mesure tous les croisements sans arrêt… et trouve celui qui a changé.
+
+    Et c'est pour ça qu'il ne réagit pas avec des gants 🧤
+
+    Partage-le à tes proches 😉
+
+    Source : Analog Devices (écrans tactiles capacitifs).
+    🎙️ Voix générée par IA.
+
+    #commentcamarche #ecrantactile #smartphone #tech #apprendre #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Pourquoi ton écran ne réagit pas avec des gants ?
+
+    Sous le verre, il y a une grille de fils très fins, transparents : des lignes et des colonnes, avec une petite charge électrique à chaque croisement.
+  suite:
+    - |
+      Ton doigt conduit un peu l'électricité. Quand il s'approche d'un croisement, il en attire une partie : la mesure baisse juste là. Le téléphone mesure tous les croisements, sans arrêt, et trouve celui qui a changé.
+
+      Le tissu d'un gant ne conduit pas l'électricité. Ton doigt, lui, fait partie du circuit.

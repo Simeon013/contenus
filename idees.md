@@ -44,7 +44,7 @@ Des histoires vraies et surprenantes : inventions inattendues, origines d'outils
 Ce que tout le monde utilise chaque jour sans savoir comment ça marche, expliqué simplement, pour quelqu'un qui n'y connaît rien. Une image ou une animation qui montre le vrai mécanisme, jamais une analogie à la place (voir `docs/ton.md`). C'est le meilleur terrain pour les **vidéos avec voix**. Idées de Siméon (5/11/2026).
 
 ### Le téléphone
-- [ ] L'écran tactile : ton doigt conduit l'électricité, et l'écran sent où elle « fuit »
+- [x] L'écran tactile : ton doigt conduit l'électricité, et l'écran sent où elle « fuit » *(29/11/2026, vidéo avec voix)*
 - [ ] La batterie lithium : ce qui se passe quand tu charges, pourquoi elle s'use, les vrais bons gestes (et les mythes, comme « la vider à 0 % »)
 - [ ] La charge sans fil : deux bobines et un champ magnétique, sans aucun contact
 - [ ] Pourquoi ton téléphone chauffe, et quand ça devient un problème
@@ -103,11 +103,11 @@ On l'utilise tous les jours et ça a l'air magique : expliquer ce qu'il y a derr
 - [x] Le code SMS de WhatsApp ne se donne jamais *(16/11/2026)*
 - [x] Le SMS du faux livreur, en 3 indices *(17/11/2026)*
 - [x] La règle 3-2-1 pour ne jamais perdre ses photos *(18/11/2026)*
-- [ ] Repérer un faux site avant de payer, en 4 réflexes (l'adresse exacte, le cadenas ne suffit pas, le prix trop beau, le paiement hors du site)
+- [x] Repérer un faux site avant de payer, en 4 réflexes (l'adresse exacte, le cadenas ne suffit pas, le prix trop beau, le paiement hors du site) *(23/11/2026, avant le Black Friday)*
 - [ ] L'arnaque au faux transfert Mobile Money (« je me suis trompé de numéro, renvoie-moi l'argent »)
 - [ ] Vérifier un lien avant de cliquer (l'appui long, l'adresse réelle)
 - [ ] Le Wi-Fi public : ce qu'on peut y faire, ce qu'on évite
-- [ ] Libérer de la place sur son téléphone sans rien perdre
+- [x] Libérer de la place sur son téléphone sans rien perdre *(24/11/2026)*
 - [ ] La double authentification partout où ça compte (mail, banque, réseaux sociaux)
 
 ### Pour les commerçants et les entrepreneurs
@@ -220,7 +220,7 @@ Une ou deux vidéos avec voix par semaine, jamais deux pareilles (règles dans `
 - [x] Comment un ordinateur tire au hasard, avec voix *(13/11/2026)*
 - [x] Internet passe sous la mer, avec voix *(20/11/2026)*
 - [x] L'IA qui écrit mot par mot : les probabilités à l'écran, avec voix *(25/11/2026)*
-- [ ] L'écran tactile : le doigt, le courant, la grille
+- [x] L'écran tactile : le doigt, le courant, la grille, avec voix *(29/11/2026)*
 - [ ] La batterie lithium : les ions qui font l'aller-retour
 - [ ] Pourquoi on ne garde jamais ton mot de passe en clair : le hachoir (hachage)
 - [ ] Pourquoi un site est lent : les fichiers qui voyagent un par un jusqu'au téléphone

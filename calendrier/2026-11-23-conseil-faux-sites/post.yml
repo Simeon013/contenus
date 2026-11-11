@@ -1,0 +1,58 @@
+date: 2026-11-23 08:14
+titre: Conseil — Black Friday, 4 réflexes pour repérer un faux site avant de payer
+pilier: conseil
+sources:
+  - https://form.douane.gouv.fr/en/actualites/online-shopping-3-tips-avoid-being-scammed-during-sales
+
+linkedin:
+  titre_document: 4 réflexes contre les faux sites
+  medias: [carrousel.pdf]
+  texte: |
+    Vendredi, c'est le Black Friday. Les faux sites de vente le savent aussi : c'est leur meilleure semaine.
+
+    4 réflexes avant de payer :
+
+    1. Lis l'adresse, lettre par lettre. Les faux sites copient le logo, les photos et les couleurs, mais pas l'adresse : une lettre en moins, une en trop, ou « rn » à la place de « m ».
+
+    2. Le cadenas ne prouve rien sur le vendeur. Il dit que la connexion est chiffrée, pas que la boutique est honnête. Un faux site peut avoir le sien.
+
+    3. Un prix trop beau, un vendeur introuvable. Avant de commander : un nom, une adresse, un contact, des avis ailleurs que sur le site lui-même.
+
+    4. Le paiement hors du site : stop. « Envoie le montant par Mobile Money à ce numéro », « fais un virement et envoie la capture sur WhatsApp » : une fois l'argent parti hors du site, le récupérer est très difficile.
+
+    Si tu as une boutique en ligne, c'est aussi le bon moment pour rappeler à tes clients ta vraie adresse.
+
+    Source : douanes françaises (achats en ligne pendant les soldes et le Black Friday).
+
+    #BlackFriday #Arnaque #Cybersécurité #AchatsEnLigne #Ecommerce
+
+instagram:
+  type: carrousel
+  medias: [01-couverture.png, 02-adresse.png, 03-cadenas.png, 04-prix.png, 05-paiement.png]
+  legende: |
+    Black Friday vendredi : 4 réflexes avant de payer 🛒
+
+    ✅ l'adresse, lettre par lettre
+    ✅ le cadenas ne prouve rien sur le vendeur
+    ✅ le prix trop beau, le vendeur introuvable
+    ✅ le paiement hors du site : stop
+
+    Enregistre-le et envoie-le à ceux qui vont faire leurs achats cette semaine.
+
+    Source : douane.gouv.fr
+
+    #blackfriday #arnaque #securite #achatsenligne #conseil #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Black Friday vendredi. Avant de payer sur un site que tu ne connais pas, 4 réflexes :
+
+    1. Lis l'adresse lettre par lettre (« rnaboutique » n'est pas « maboutique »).
+    2. Le cadenas dit que la connexion est chiffrée. Pas que le vendeur est honnête.
+  medias: [01-couverture.png]
+  suite:
+    - |
+      3. Prix trop beau ? Cherche qui vend : un nom, une adresse, des avis ailleurs que sur le site.
+      4. On te demande de payer hors du site (Mobile Money vers un numéro, virement, « envoie la capture sur WhatsApp ») : tu fermes la page.
+
+      Source : douanes françaises.
