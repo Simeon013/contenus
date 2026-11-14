@@ -49,7 +49,6 @@ threads:
 
     1. Lis l'adresse lettre par lettre (« rnaboutique » n'est pas « maboutique »).
     2. Le cadenas dit que la connexion est chiffrée. Pas que le vendeur est honnête.
-  medias: [01-couverture.png]
   suite:
     - |
       3. Prix trop beau ? Cherche qui vend : un nom, une adresse, des avis ailleurs que sur le site.

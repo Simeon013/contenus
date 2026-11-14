@@ -42,7 +42,6 @@ instagram:
 threads:
   texte: |
     Le @ de ton adresse e-mail a 55 ans. L'histoire tient en 2 posts.
-  medias: [01-accroche.png]
   suite:
     - |
       1971 : Ray Tomlinson, ingénieur sur ARPANET (l'ancêtre d'Internet), combine deux programmes pour qu'un message parte vers quelqu'un sur une autre machine. Pour séparer la personne et la machine, il choisit le @ : « at », « chez ». utilisateur@machine.
