@@ -28,7 +28,7 @@ Certaines idées ne vont que sur un seul (une blague va sur Threads, pas sur Lin
 |---|---|---|---|
 | LinkedIn | être repéré par les clients et les recruteurs | le plus pro des trois, mais détendu | texte développé, carrousel PDF, retour d'expérience |
 | Instagram | être vu, donner envie | détente, visuel | carrousels d'astuces, reels, mèmes de dev |
-| Threads | être dans la conversation | spontané, news, avis | texte court (500 caractères), mini-fil, avis tranché, lien vers un outil |
+| Threads | être dans la conversation | spontané, news, avis | texte court (500 caractères), mini-fil, avis tranché, lien vers un outil ; une image seulement quand elle porte le message (voir « Threads : texte, et parfois une image ») |
 
 ## Le mélange (sur une semaine de 7 posts)
 
@@ -151,11 +151,26 @@ questions quand les posts commenceront à recevoir des réponses.
 |---|---|---|
 | LinkedIn | 3 par semaine (lun., mer., ven.) | les posts principaux ; jamais le week-end |
 | Instagram | 4 par semaine + 2 ou 3 stories | les 3 posts principaux + **le samedi**, un post léger (humour, « saviez-vous » express, coulisses) ; les stories se font à la main |
-| Threads | 7 par semaine | les 3 posts principaux + **2 posts propres à Threads** (mar., jeu.) + le post du samedi + **le dimanche**, un avis ou une réflexion de dev. Texte seul, court |
+| Threads | 7 par semaine | les 3 posts principaux + **2 posts propres à Threads** (mar., jeu.) + le post du samedi + **le dimanche**, un avis ou une réflexion de dev. Court ; texte seul, ou une image qui porte le message, jamais de vidéo |
 
 On garde ce rythme au moins 4 semaines, puis on regarde les statistiques (vues de
 profil, prises de contact, réactions) avant d'augmenter. La régularité compte plus
 que la quantité : mieux vaut 3 posts chaque semaine que 7 une semaine puis rien.
+
+## Threads : texte, et parfois une image
+
+Revu avec Siméon le 14 novembre 2026, d'après le relevé du 9 novembre (médiane des vues Threads) :
+vidéo 3 vues, texte seul environ 31, avec une image environ 23. Mais nos plus gros succès Threads
+avaient une image qui *était* le post : les boutons de 44 px (1 562 vues), l'humour « solution
+temporaire » (273), Halloween (194), les images au chargement (161). La couverture d'un carrousel
+reprise telle quelle, elle, fait 2 à 25 vues.
+
+- **Jamais de vidéo** sur Threads.
+- **Une image** quand elle porte le message à elle seule : BD et posts d'humour, fausse interface
+  (une notification, une page d'erreur), un visuel de conseil marquant (avant / après, grand chiffre).
+- **Texte seul** pour le reste : actus, avis, mini-fils, « le saviez-vous » en version express. Pas
+  de couverture de carrousel.
+- Dans tous les cas, le texte se suffit à lui-même : l'image l'illustre, elle ne le remplace pas.
 
 ## Images et vidéos venues d'ailleurs
 
@@ -177,7 +192,7 @@ médias qu'on n'a pas créés, **seulement** s'ils sont réutilisables :
 **Une ou deux vidéos par semaine, avec voix** (décidé avec Siméon le 5 novembre 2026 : sur Instagram,
 les vidéos font environ 6 fois plus de vues que les carrousels ; la voix rend la vidéo plus facile à suivre
 sans tout lire). Le reste de la semaine garde ses formats : **Instagram n'est pas « que des reels »**, les
-carrousels et les images continuent ; **Threads reste en texte** (les vidéos y font 2 à 10 vues) ; LinkedIn
+carrousels et les images continuent ; **pas de vidéo sur Threads** (elles y font 2 à 10 vues ; voir « Threads : texte, et parfois une image ») ; LinkedIn
 reçoit la vidéo en 4:5. Plus tard, les mêmes vidéos 9:16 pourront partir sur TikTok.
 
 **Jamais deux vidéos pareilles** (Siméon, 5 novembre 2026) : seule la mécanique est commune (la voix, le
@@ -194,7 +209,7 @@ Outils : `outils/animation.py` (rendu image par image, encodage MP4) avec les fo
 - 25 à 40 s pour une explication, avec **au moins 5 s par étape** (le texte apparaît en moins d'une seconde puis ne bouge plus : compter 1 s pour 20 caractères à lire) ; 5 à 8 s pour du texte animé ; habillage sonore maison (`outils/son.py`), jamais de musique empruntée : une musique de fond très en retrait et des effets aux moments clés. **Chaque vidéo a son ambiance**, différente de la précédente : `jeu` (petit jeu vidéo, onde carrée : QR code, reel « 3 réflexes ») ou `reseau` (pulsations électroniques calmes, souffles de caméra, cloches, frappes au clavier : « adresse web ») ou `marimba` (lames boisées, chaleureuses, et une vibration de téléphone : « paiement Mobile Money ») ; en ajouter une nouvelle dans `son.py` plutôt que de réutiliser deux fois de suite la même ; le texte porte toujours le message, la vidéo doit se comprendre sans le son ; MP4 1080 × 1350 (fil) ou 1080 × 1920 (reel, story).
 - La première image se lit seule : c'est la miniature.
 - Une étape à la fois ; chaque étape reste immobile assez longtemps pour être lue ; les étapes s'enchaînent simplement (un fondu, ou rien) ; **pas de glitch à chaque transition** (demandé par Siméon le 27 octobre 2026 : trop régulier, ça fait mécanique). Le glitch reste, mais rare et imprévisible : 3 ou 4 fois par vidéo, 0,1 s, à des moments tirés au hasard au milieu de l'action.
-- Instagram : reel, ou première slide d'un carrousel ; Threads : texte seul (la vidéo n'y marche pas) ; LinkedIn : vidéo pour un post seul (un carrousel PDF ne peut pas contenir de vidéo).
+- Instagram : reel, ou première slide d'un carrousel ; Threads : jamais la vidéo (elle n'y marche pas), le texte suffit ; LinkedIn : vidéo pour un post seul (un carrousel PDF ne peut pas contenir de vidéo).
 
 ### La voix
 
