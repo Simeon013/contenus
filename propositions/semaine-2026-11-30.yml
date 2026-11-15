@@ -1,0 +1,101 @@
+semaine: 2026-11-30
+constats: |
+  1. Threads : « le saviez-vous » du micro-ondes, en texte seul, fait 612 vues, notre 2e meilleur post après les boutons de 44 px (1 562, avec une image qui était le post). Les vidéos y restent à 2-10 vues. D'où la charte revue le 14/11 : jamais de vidéo, une image seulement quand elle porte le message.
+  2. Instagram : la vidéo « adresse web » (120 vues) reste loin devant tout le reste ; la vidéo Mobile Money n'en fait que 12. Une vidéo ne suffit pas : il faut une première image qui accroche et un sujet du quotidien. Les vidéos avec voix (cadenas, hasard) seront mesurées au relevé de demain.
+  3. LinkedIn : aucun chiffre depuis le 2 novembre. Pense à saisir ceux des posts du 3 au 13 novembre dans l'app (onglet « Saisie LinkedIn »).
+  (Relevé du 9 novembre.)
+sujets:
+  - id: lun
+    date: 2026-11-30
+    reseaux: [linkedin, instagram, threads]
+    type: guide-client
+    sujet: "Commerçants, avant les fêtes : 3 réglages de WhatsApp Business qui répondent à ta place (le catalogue, les réponses rapides, le message d'absence)"
+    format: carrousel 5 slides ; Threads en texte seul
+    mise_en_page: avant / après
+    sources: [https://business.whatsapp.com/products/business-app]
+    note: "Le mois des commandes de fin d'année. Avant / après : le même client, sans puis avec chaque réglage. Je vérifie le chemin de chaque réglage dans l'aide officielle de WhatsApp avant de créer."
+  - id: mar
+    date: 2026-12-01
+    reseaux: [threads]
+    type: conseil
+    sujet: "Combien pèse une photo prise avec ton téléphone, et pourquoi la mettre telle quelle sur ton site le ralentit (et comment l'alléger en 30 secondes)"
+    format: texte seul, mini-fil de 2 posts
+    note: "Chiffres mesurés sur une vraie photo de téléphone, pas de chiffre général sans source."
+  - id: mer
+    date: 2026-12-02
+    reseaux: [linkedin, instagram, threads]
+    type: guide-client
+    sujet: "La batterie de ton téléphone : ce qui se passe quand tu la charges, pourquoi elle s'use, et les vrais bons gestes (non, il ne faut pas la vider à 0 %)"
+    format: vidéo avec voix, 4:5 pour le fil + reel 9:16, environ 45 s ; Threads en texte seul (mini-fil)
+    mise_en_page: "compteur (le pourcentage de charge qui monte et descend, un compteur de cycles, puis la jauge d'usure)"
+    synopsis: |
+      Style « compteur » (jamais utilisé en vidéo avec voix ; différent des barres de l'IA et du zoom de l'écran tactile) : un grand pourcentage au centre, qui défile, et en dessous la batterie en coupe.
+      1. Le pourcentage monte de 20 à 100 % : « Quand tu charges, des petites particules, les ions lithium, passent d'un côté à l'autre de la batterie. »
+      2. Il redescend en utilisant le téléphone : les ions font le chemin inverse. Un compteur de cycles s'incrémente : 1, 2… 500.
+      3. La jauge d'usure baisse doucement : chaque aller-retour use un peu la batterie, et la chaleur l'use beaucoup plus vite.
+      4. Le mythe, barré : « la vider à 0 % avant de recharger » (vrai pour les vieilles batteries, pas pour celles d'aujourd'hui).
+      5. Les vrais gestes, cochés un par un : éviter la chaleur (pas au soleil, pas sous l'oreiller en chargeant), laisser l'option de charge optimisée, pas besoin de la vider.
+      Son : ambiance « jeu » (pas utilisée depuis le 13/11 ; les deux vidéos d'avant sont en « studio » et « reseau »).
+    sources: [https://www.apple.com/batteries/maximizing-performance/, https://www.apple.com/batteries/why-lithium-ion/]
+    note: "Je vérifie chaque geste dans les pages officielles des fabricants (Apple, Samsung) avant de créer ; aucun chiffre de cycles sans source."
+  - id: jeu
+    date: 2026-12-03
+    reseaux: [threads]
+    type: actu
+    sujet: "L'actu de la semaine : choisie dimanche 29 novembre, dans la veille des 7 derniers jours"
+    format: texte seul (et LinkedIn si c'est une actu forte)
+  - id: ven
+    date: 2026-12-04
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Le premier SMS de l'histoire disait « Merry Christmas » : envoyé le 3 décembre 1992 depuis un ordinateur, vers un téléphone qui ne pouvait pas répondre (Vodafone)"
+    format: carrousel 5 slides ; Threads en texte seul, version express en 2 posts
+    mise_en_page: fausse interface (l'écran du téléphone de 1992 redessiné, puis nos messages d'aujourd'hui)
+    sources: [https://www.vodafone.com/news]
+    note: "Un jour après les 34 ans du premier SMS. Je vérifie chaque fait (date, expéditeur, destinataire, appareil) dans l'annonce de Vodafone avant de créer ; la page exacte sera citée."
+  - id: sam
+    date: 2026-12-05
+    reseaux: [instagram, threads]
+    type: humour
+    sujet: "La batterie à 1 % au moment de payer (fausse interface : l'alerte « batterie faible » par-dessus le bouton « Confirmer le paiement »)"
+    format: une image ; sur Threads, avec l'image (elle porte la blague)
+    mise_en_page: fausse interface
+  - id: dim
+    date: 2026-12-06
+    reseaux: [threads]
+    type: coulisses
+    sujet: "Pourquoi je livre un site par petites étapes plutôt que tout d'un coup : le client voit avancer, on corrige tôt, et personne n'a de mauvaise surprise le dernier jour"
+    format: texte seul, mini-fil de 2 posts
+rechange:
+  - id: r1
+    reseaux: [instagram, threads]
+    type: enigme
+    sujet: "Énigme : « Une colle ratée, trop faible. Un chercheur qui perd les marque-pages de son livre de chants. Du jaune. » Quelle invention ? (le Post-it, 3M)"
+    format: carrousel 4 slides (3 indices, puis la réponse) ; sur Threads, la question puis la réponse en suite
+    mise_en_page: question-réponse
+    sources: [https://www.post-it.com/3M/en_US/post-it/contact-us/about-us/]
+    note: "Si tu veux essayer une énigme à la place de l'humour du samedi."
+  - id: r2
+    reseaux: [linkedin, instagram, threads]
+    type: conseil
+    sujet: "Vérifier un lien avant de cliquer : l'appui long (sur téléphone) qui montre la vraie adresse"
+    format: carrousel 4 slides
+    mise_en_page: schéma
+actus:
+  - id: a1
+    date: 2026-11-26
+    reseaux: [threads, linkedin]
+    type: actu
+    force: forte
+    sujet: "Google a lancé le 10 novembre sa mise à jour de novembre du classement (« core update »), sur toutes les langues ; elle peut durer jusqu'à deux semaines. Si les visites de ton site bougent : pas de panique, Google conseille d'attendre une semaine après la fin avant de juger, et de miser sur un contenu vraiment utile"
+    format: texte seul (Threads) et texte développé (LinkedIn)
+    sources: [https://status.search.google.com/summary, https://developers.google.com/search/docs/appearance/core-updates]
+    note: "Le jeudi 19 a déjà ses deux actus (Village de l'Innovation et WhatsApp) : je propose celle-ci pour le jeudi 26, quand la mise à jour devrait se terminer. Je vérifie sa date de fin sur le tableau de bord officiel avant de créer."
+  - id: a2
+    date: 2026-11-26
+    reseaux: [threads]
+    type: actu
+    force: courte
+    sujet: "Google sort Gemini 4 Carbon, son modèle le plus puissant, au-dessus de Gemini 4 Argon (dont on parlait le 22/10) : pour l'instant réservé aux développeurs qui paient l'API et aux abonnés Ultra"
+    format: texte seul, à midi
+    sources: [https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/]
