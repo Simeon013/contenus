@@ -163,6 +163,10 @@ Un post d'actualité :
 
 ## Règles permanentes
 
+- **Aucun jour sans publication** (Siméon, 18 novembre 2026), le dimanche compris : au moins un post
+  Threads chaque jour. Quand un post est retiré ou refusé, on le remplace tout de suite (sujet de
+  rechange, ou nouveau sujet dans la même PR) ; on ne laisse jamais un créneau vide en attendant.
+
 - Ne dire des produits (QuickEat, ICIBillet…) que ce qu'ils font aujourd'hui :
   aucun nombre de clients, pas de Mobile Money, pas de commande à emporter pour QuickEat.
 - Aucun chiffre sans source.
