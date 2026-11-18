@@ -1,57 +1,56 @@
 date: 2026-11-23 08:14
-titre: Conseil — Black Friday, 4 réflexes pour repérer un faux site avant de payer
+titre: Sécurité — comment les escrocs fabriquent une fausse adresse de site
 pilier: conseil
 sources:
+  - https://chromium.googlesource.com/chromium/src/+/main/docs/idn.md
   - https://form.douane.gouv.fr/en/actualites/online-shopping-3-tips-avoid-being-scammed-during-sales
 
 linkedin:
-  titre_document: 4 réflexes contre les faux sites
+  titre_document: Comment les escrocs fabriquent une fausse adresse
   medias: [carrousel.pdf]
   texte: |
-    Vendredi, c'est le Black Friday. Les faux sites de vente le savent aussi : c'est leur meilleure semaine.
+    Un faux site peut tout copier : le logo, les photos, les couleurs, et même le cadenas. Une seule chose lui est impossible : avoir la même adresse. Alors il en fabrique une qui y ressemble.
 
-    4 réflexes avant de payer :
+    Les 3 ruses les plus courantes :
 
-    1. Lis l'adresse, lettre par lettre. Les faux sites copient le logo, les photos et les couleurs, mais pas l'adresse : une lettre en moins, une en trop, ou « rn » à la place de « m ».
+    1. Une lettre qui en imite une autre. « rn » à la place de « m », un « l » à la place d'un « i », un zéro à la place d'un « o ». Sur un petit écran, l'œil lit ce qu'il s'attend à voir.
 
-    2. Le cadenas ne prouve rien sur le vendeur. Il dit que la connexion est chiffrée, pas que la boutique est honnête. Un faux site peut avoir le sien.
+    2. Une lettre d'un autre alphabet. Les adresses peuvent contenir des lettres du monde entier, et le « o » de l'alphabet russe s'affiche exactement comme le nôtre. « google.com » écrit avec deux « o » russes est une autre adresse, invisible à l'œil. Certains navigateurs la repèrent et l'affichent sous sa vraie forme, « xn--ggle-55da.com ». Pas toujours.
 
-    3. Un prix trop beau, un vendeur introuvable. Avant de commander : un nom, une adresse, un contact, des avis ailleurs que sur le site lui-même.
+    3. Un mot rassurant en plus, ou une autre fin. « maboutique-promo.com », « maboutique-officiel.com », « maboutique.shop » : le vrai nom est là, mais l'adresse est une autre.
 
-    4. Le paiement hors du site : stop. « Envoie le montant par Mobile Money à ce numéro », « fais un virement et envoie la capture sur WhatsApp » : une fois l'argent parti hors du site, le récupérer est très difficile.
+    Pourquoi ça marche : on ne lit pas une adresse, on la reconnaît d'un coup d'œil. Et ce qui ne se trompe pas, c'est un gestionnaire de mots de passe : il ne remplit rien sur une adresse qui n'est pas exactement la bonne.
 
-    Si tu as une boutique en ligne, c'est aussi le bon moment pour rappeler à tes clients ta vraie adresse.
+    (« maboutique » est un nom inventé pour l'exemple.)
 
-    Source : douanes françaises (achats en ligne pendant les soldes et le Black Friday).
+    Sources : documentation de Chrome sur les noms de domaine internationaux ; douanes françaises.
 
-    #BlackFriday #Arnaque #Cybersécurité #AchatsEnLigne #Ecommerce
+    #Cybersécurité #Arnaque #Phishing #SiteWeb
 
 instagram:
   type: carrousel
-  medias: [01-couverture.png, 02-adresse.png, 03-cadenas.png, 04-prix.png, 05-paiement.png]
+  medias: [01-couverture.png, 02-ressemble.png, 03-alphabet.png, 04-ajout.png, 05-pourquoi.png]
   legende: |
-    Black Friday vendredi : 4 réflexes avant de payer 🛒
+    Comment les escrocs fabriquent une fausse adresse 🕵️
 
-    ✅ l'adresse, lettre par lettre
-    ✅ le cadenas ne prouve rien sur le vendeur
-    ✅ le prix trop beau, le vendeur introuvable
-    ✅ le paiement hors du site : stop
+    Une lettre qui en imite une autre, une lettre d'un autre alphabet (invisible à l'œil !), un mot rassurant en plus… Glisse pour voir les 3 ruses.
 
-    Enregistre-le et envoie-le à ceux qui vont faire leurs achats cette semaine.
+    Partage-le à ceux qui achètent en ligne.
 
-    Source : douane.gouv.fr
+    Sources : documentation de Chrome, douanes françaises.
 
-    #blackfriday #arnaque #securite #achatsenligne #conseil #cotonou #benin #tech229
+    #securite #arnaque #phishing #internet #cotonou #benin #tech229
 
 threads:
   texte: |
-    Black Friday vendredi. Avant de payer sur un site que tu ne connais pas, 4 réflexes :
+    Un faux site peut tout copier, même le cadenas. Sauf l'adresse. Alors il en fabrique une qui y ressemble :
 
-    1. Lis l'adresse lettre par lettre (« rnaboutique » n'est pas « maboutique »).
-    2. Le cadenas dit que la connexion est chiffrée. Pas que le vendeur est honnête.
+    1. Une lettre qui en imite une autre : « rnaboutique.com » au lieu de « maboutique.com ».
+    2. Une lettre d'un autre alphabet : le « o » russe s'affiche exactement comme le nôtre.
   suite:
     - |
-      3. Prix trop beau ? Cherche qui vend : un nom, une adresse, des avis ailleurs que sur le site.
-      4. On te demande de payer hors du site (Mobile Money vers un numéro, virement, « envoie la capture sur WhatsApp ») : tu fermes la page.
+      3. Un mot rassurant en plus : « -promo », « -officiel », ou une autre fin (.shop au lieu de .com).
 
-      Source : douanes françaises.
+      Ça marche parce qu'on ne lit pas une adresse : on la reconnaît d'un coup d'œil. Ton gestionnaire de mots de passe, lui, ne se trompe pas : il ne remplit rien sur une fausse adresse.
+
+      Source : documentation de Chrome.

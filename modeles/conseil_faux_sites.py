@@ -1,13 +1,18 @@
-"""Conseil : avant le Black Friday, 4 réflexes pour repérer un faux site avant de payer.
+"""Sécurité : comment les escrocs fabriquent une fausse adresse de site (lettres qui se ressemblent,
+lettres d'un autre alphabet, mot ajouté, autre fin d'adresse).
 
     python modeles/conseil_faux_sites.py
 
 Sortie : 5 slides 1080 × 1350 et un PDF, dans calendrier/2026-11-23-conseil-faux-sites/.
-Mise en page « liste à cocher » : la liste complète en couverture, puis un réflexe par slide,
-qui se coche. Les adresses, la boutique et les montants sont inventés (« maboutique »).
-Source : douane.gouv.fr, « Achats en ligne : 3 conseils pour éviter les arnaques pendant les
-soldes » (vérifier le vendeur et sa réputation, l'offre trop belle, le moyen de paiement,
-l'adresse exacte du site). Le cadenas : voir la vidéo du 11/11 (modeles/anim_cadenas.py).
+Mise en page « comparatif » : à chaque slide, la vraie adresse en vert et les fausses en rouge,
+la différence surlignée. Pas de conseils de Black Friday (demandé par Siméon le 18/11) : on montre
+comment les escrocs s'y prennent, et pourquoi ça marche.
+« maboutique » est inventée. L'exemple Google montre le principe des lettres d'un autre alphabet
+(les « o » cyrilliques) : la police n'a pas ces lettres, mais c'est justement le point, elles
+s'affichent pareil ; la forme « xn--ggle-55da.com » est la vraie traduction de cette fausse adresse.
+Sources : documentation de Chrome sur les noms de domaine internationaux (IDN : lettres qui se
+ressemblent, affichage en « xn-- », gestionnaires de mots de passe) ; douane.gouv.fr (fausses
+adresses qui ne diffèrent que d'un caractère).
 """
 
 import sys
@@ -21,17 +26,11 @@ OUT = ROOT / "calendrier" / "2026-11-23-conseil-faux-sites"
 W, H = 1080, 1350
 TOTAL = 5
 AMBRE = (242, 184, 75)
-REFLEXES = [
-    "L'adresse, lettre par lettre",
-    "Le cadenas ne prouve rien sur le vendeur",
-    "Le prix trop beau, le vendeur introuvable",
-    "Le paiement hors du site",
-]
 
 
 def slide(i):
     c = Canvas(W, H)
-    c.header(70, "CONSEIL · ACHATS EN LIGNE", f"{i:02d}/{TOTAL:02d}")
+    c.header(70, "SÉCURITÉ · ARNAQUES", f"{i:02d}/{TOTAL:02d}")
     return c
 
 
@@ -71,92 +70,87 @@ def encadre(c, y, texte, couleur=GREEN, h=150):
     c.para((c.m + 36, y + 30), texte, c.mono(28, 500), width=W - 2 * c.m - 72, fill=couleur)
 
 
+def entete_ruse(c, n, titre, tag):
+    c.tag((c.m, 170), tag)
+    c.text((W - c.m, 188), f"ruse {n}/3", c.mono(24, 500), RED, anchor="rm")
+    return c.para((c.m, 226), titre, c.display(60), fill=WHITE, leading=1.12, glitch=True, slice=0, width=W - 2 * c.m)
+
+
+def ligne(c, y, etiquette, couleur, **barre_args):
+    c.text((c.m, y), etiquette, c.mono(23, 500), couleur)
+    adresse = barre_args.pop("adresse", None)
+    barre(c, c.m, y + 36, W - c.m, adresse, couleur=couleur, **barre_args)
+    return y + 130
+
+
 def couverture(c):
-    c.tag((c.m, 170), "black_friday")
-    y = c.para((c.m, 226), "Avant de payer vendredi : 4 réflexes contre les faux sites.", c.display(66),
+    c.tag((c.m, 170), "fausses_adresses")
+    y = c.para((c.m, 226), "Comment les escrocs fabriquent une fausse adresse.", c.display(66),
                fill=WHITE, leading=1.12, glitch=True, slice=0, width=W - 2 * c.m)
-    y += 50
-    for k, r in enumerate(REFLEXES):
-        yy = y + k * 104
-        c.box(c.m, yy, W - c.m, yy + 84, fill=SURFACE, outline=LINE)
-        case_a_cocher(c, c.m + 22, yy + 19, taille=46)
-        c.text((c.m + 96, yy + 42), r, c.mono(29, 500), TEXT, anchor="lm")
-        c.protect(c.m, yy, W - c.m, yy + 84, pad=4)
-    c.para((c.m, y + 4 * 104 + 30), "Le Black Friday, c'est le 27 novembre. Les faux sites aussi le savent.",
-           c.mono(26), fill=MUTED, width=W - 2 * c.m)
-    c.tear(y - 30, 14, -24)
+    y = c.para((c.m, y + 30), "Un faux site peut tout copier : le logo, les photos, les couleurs, même le cadenas. Une seule chose lui est impossible : avoir la même adresse. Alors il en fabrique une qui y ressemble.",
+               c.mono(27), fill=TEXT, width=W - 2 * c.m) + 50
+    y = ligne(c, y, "la vraie", GREEN, adresse="maboutique.com")
+    for etiquette, piege in (("une fausse ?", ("", "rn", "aboutique.com")), ("une fausse ?", ("maboutique", "-promo", ".shop"))):
+        y = ligne(c, y, etiquette, RED, surligne=piege)
+    c.para((c.m, 1120), "« maboutique » est un nom inventé pour l'exemple.", c.mono(20), fill=FAINT)
 
 
-def adresse(c):
-    y = entete(c, 1, "Lis l'adresse, lettre par lettre.") + 30
-    y = c.para((c.m, y), "Les faux sites copient tout : le logo, les photos, les couleurs. Mais pas l'adresse. Il leur manque une lettre, ou il y en a une de trop.",
+def ressemble(c):
+    y = entete_ruse(c, 1, "Remplacer une lettre par une autre qui lui ressemble.", "ruse_1") + 30
+    y = c.para((c.m, y), "Sur un petit écran, l'œil lit ce qu'il s'attend à voir. Les escrocs jouent là-dessus :",
                c.mono(27), fill=TEXT, width=W - 2 * c.m) + 40
-    c.text((c.m, y), "la vraie", c.mono(24, 500), GREEN)
-    barre(c, c.m, y + 40, W - c.m, "maboutique.com", couleur=GREEN)
-    y += 150
-    for k, (avant, piege, apres) in enumerate((("", "rn", "aboutique.com"), ("maboutique", "-promo.shop", ""))):
-        c.text((c.m, y + k * 130), "un faux" if k == 0 else "un autre faux", c.mono(24, 500), RED)
-        barre(c, c.m, y + 40 + k * 130, W - c.m, None, couleur=RED, surligne=(avant, piege, apres))
-    y += 2 * 130 + 20
-    c.para((c.m, y), "« rn » ressemble à « m ». Sur un petit écran, on ne voit pas la différence.",
-           c.mono(26, 500), fill=AMBRE, width=W - 2 * c.m)
-    c.para((c.m, 1120), "Adresses inventées pour l'exemple.", c.mono(20), fill=FAINT)
+    y = ligne(c, y, "la vraie", GREEN, adresse="maboutique.com")
+    for etiquette, piege in (("« rn » à la place de « m »", ("", "rn", "aboutique.com")),
+                             ("un « l » à la place du « i »", ("mabout", "l", "que.com")),
+                             ("un zéro à la place du « o »", ("mab", "0", "utique.com"))):
+        y = ligne(c, y, etiquette, RED, surligne=piege)
+    c.para((c.m, y + 10), "Une seule lettre change. Pour l'ordinateur, c'est un tout autre site.", c.mono(26, 500), fill=AMBRE, width=W - 2 * c.m)
 
 
-def cadenas(c):
-    y = entete(c, 2, "Le cadenas ne prouve rien sur le vendeur.") + 30
-    y = c.para((c.m, y), "Il dit une seule chose : la connexion entre toi et le site est chiffrée. Personne ne lit ce que tu tapes en chemin.",
+def alphabet(c):
+    y = entete_ruse(c, 2, "Utiliser une lettre d'un autre alphabet.", "ruse_2") + 30
+    y = c.para((c.m, y), "Les adresses peuvent contenir des lettres du monde entier. Or le « o » de l'alphabet russe (cyrillique) s'affiche exactement comme notre « o ».",
                c.mono(27), fill=TEXT, width=W - 2 * c.m) + 40
-    barre(c, c.m, y, W - c.m, None, couleur=RED, surligne=("", "rn", "aboutique.com"))
-    c.text((c.m + 20, y + 100), "ci-dessus : un faux site, avec son cadenas", c.mono(24, 500), RED)
-    y += 180
-    y = c.para((c.m, y), "Mais un faux site peut avoir un cadenas, lui aussi. Il chiffre très bien… ce que tu envoies à l'escroc.",
+    y = ligne(c, y, "la vraie (o latins)", GREEN, adresse="google.com")
+    y = ligne(c, y, "la fausse : les deux « o » sont cyrilliques", RED, surligne=("g", "oo", "gle.com"))
+    c.para((c.m, y), "À l'écran : impossible de voir la différence. Pour l'ordinateur, deux adresses différentes. Sa vraie forme :",
+           c.mono(26), fill=TEXT, width=W - 2 * c.m)
+    y += 110
+    c.box(c.m, y, W - c.m, y + 80, fill=SURFACE, outline=LINE)
+    c.text((c.m + 30, y + 40), "xn--ggle-55da.com", c.mono(32, 500), AMBRE, anchor="lm")
+    c.protect(c.m, y, W - c.m, y + 80, pad=4)
+    c.para((c.m, y + 110), "Certains navigateurs repèrent la ruse et affichent cette forme en « xn-- ». Pas toujours, et pas dans les messages.",
+           c.mono(24), fill=MUTED, width=W - 2 * c.m)
+    c.para((c.m, 1120), "Source : documentation de Chrome sur les noms de domaine internationaux.", c.mono(20), fill=FAINT)
+
+
+def ajout(c):
+    y = entete_ruse(c, 3, "Ajouter un mot rassurant, ou changer la fin.", "ruse_3") + 30
+    y = c.para((c.m, y), "Le vrai nom est bien là… mais entouré d'autre chose. Et c'est cet ensemble qui fait l'adresse.",
                c.mono(27), fill=TEXT, width=W - 2 * c.m) + 40
-    encadre(c, y, "Cadenas = connexion protégée. Pas « vendeur honnête ».", h=120)
+    y = ligne(c, y, "la vraie", GREEN, adresse="maboutique.com")
+    for etiquette, piege in (("un tiret et un mot « promo »", ("maboutique", "-promo", ".com")),
+                             ("un mot « officiel »", ("maboutique", "-officiel", ".com")),
+                             ("une autre fin d'adresse", ("maboutique", ".shop", ""))):
+        y = ligne(c, y, etiquette, RED, surligne=piege)
+    c.para((c.m, y + 10), "« promo », « officiel », « livraison », « securite » : les mots qui rassurent sont les plus utilisés.",
+           c.mono(25, 500), fill=AMBRE, width=W - 2 * c.m)
 
 
-def prix(c):
-    y = entete(c, 3, "Un prix trop beau, un vendeur introuvable.") + 30
-    # la fausse annonce
-    x0, x1 = c.m, W - c.m
-    c.box(x0, y, x1, y + 250, fill=SURFACE, outline=RED)
-    c.protect(x0, y, x1, y + 250, pad=4)
-    c.text((x0 + 36, y + 40), "Téléphone neuf, dernier modèle", c.mono(28, 500), WHITE)
-    c.text((x0 + 36, y + 118), "450 000 F", c.mono(30), FAINT, anchor="lm")
-    barre_prix = c.d.textlength("450 000 F", font=c.mono(30)) / c.s
-    c.d.line(c._p(x0 + 32, y + 118, x0 + 40 + barre_prix, y + 118), fill=FAINT, width=3 * c.s)
-    c.text((x0 + 36, y + 150), "89 000 F", c.display(66), RED)
-    c.text((x1 - 36, y + 180), "-80 % · plus que 2 !", c.mono(26, 500), AMBRE, anchor="ra")
-    y += 290
-    y = c.para((c.m, y), "Avant de commander, cherche qui vend :", c.mono(28, 500), fill=WHITE, width=W - 2 * c.m) + 20
-    for k, ligne in enumerate(("un nom, une adresse, un contact (les mentions légales)",
-                               "des avis… ailleurs que sur le site lui-même",
-                               "depuis quand le site existe")):
-        case_a_cocher(c, c.m, y + k * 70, taille=40, cochee=True)
-        c.para((c.m + 64, y + k * 70 + 2), ligne, c.mono(26), fill=TEXT, width=W - 2 * c.m - 64)
-    c.para((c.m, 1120), "Annonce inventée pour l'exemple.", c.mono(20), fill=FAINT)
+def pourquoi(c):
+    c.tag((c.m, 170), "pourquoi_ca_marche")
+    y = c.para((c.m, 226), "Pourquoi ça marche aussi bien ?", c.display(64),
+               fill=WHITE, leading=1.12, glitch=True, slice=1, width=W - 2 * c.m)
+    y = c.para((c.m, y + 30), "On ne lit pas une adresse, on la reconnaît d'un coup d'œil. Et le faux site arrive souvent par un lien, dans un message pressant (« dernière chance », « colis bloqué »).",
+               c.mono(27), fill=TEXT, width=W - 2 * c.m) + 50
+    encadre(c, y, "Et le cadenas ? Le faux site a le sien. Il protège la connexion… vers l'escroc.", couleur=RED, h=150)
+    y += 190
+    encadre(c, y, "Ce qui ne se trompe pas : un gestionnaire de mots de passe ne remplit rien sur une adresse qui n'est pas exactement la bonne.", h=190)
+    c.para((c.m, y + 230), "Partage-le à ceux qui achètent en ligne.", c.mono(26), fill=MUTED, width=W - 2 * c.m)
+    c.para((c.m, 1120), "Sources : documentation de Chrome (noms de domaine internationaux) ; douane.gouv.fr.", c.mono(20), fill=FAINT, width=W - 2 * c.m)
 
 
-def paiement(c):
-    y = entete(c, 4, "Le paiement hors du site : stop.") + 30
-    y = c.para((c.m, y), "Un vrai site encaisse sur sa page de paiement. Un faux te demande souvent de payer autrement :",
-               c.mono(27), fill=TEXT, width=W - 2 * c.m) + 40
-    # la conversation qui doit alerter
-    for k, msg in enumerate(("Pour valider ta commande, envoie le montant par Mobile Money au 01 XX XX XX XX.",
-                             "Ou fais un virement, et envoie-moi la capture sur WhatsApp.")):
-        hb = 130
-        c.d.rounded_rectangle(c._p(c.m, y, W - c.m - 120, y + hb), radius=22 * c.s, fill=(24, 14, 44), outline=VIOLET, width=2 * c.s)
-        c.para((c.m + 30, y + 24), msg, c.mono(26, 500), fill=WHITE, width=W - 2 * c.m - 180, leading=1.3)
-        c.protect(c.m, y, W - c.m - 120, y + hb, pad=4)
-        y += hb + 24
-    y += 10
-    encadre(c, y, "Une fois l'argent envoyé hors du site, le récupérer est très difficile. On ferme la page.", couleur=RED, h=150)
-    c.para((c.m, y + 190), "Enregistre ce post et partage-le avant vendredi.", c.mono(26), fill=MUTED, width=W - 2 * c.m)
-    c.para((c.m, 1120), "Source : douane.gouv.fr (achats en ligne pendant les soldes et le Black Friday).",
-           c.mono(20), fill=FAINT, width=W - 2 * c.m)
-
-
-SLIDES = [couverture, adresse, cadenas, prix, paiement]
+SLIDES = [couverture, ressemble, alphabet, ajout, pourquoi]
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)

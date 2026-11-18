@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 from animation import FPS, adoucir, video  # noqa: E402
 from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, VIOLET, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
 
-OUT = ROOT / "calendrier" / "2026-11-29-anim-ecran-tactile"
+OUT = ROOT / "reserve" / "anim-ecran-tactile"
 NOM = "tactile-voix"
 VOIX = OUT / "voix-tactile.wav"
 AMBRE = (242, 184, 75)

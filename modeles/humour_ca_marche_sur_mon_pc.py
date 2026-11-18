@@ -48,8 +48,8 @@ def visuel():
     y = ys[2]
     case(c, y, y + hc, 3)
     tete(c, x0 + 150, y + 130, 62, "grimace", WHITE)
-    c.text((x0 + 150, y + 228), "« bon… »", c.mono(20), MUTED, anchor="mm")
-    ecran(c, ex0, y + 26, x1 - 30, "Livraison", "1 × PC du dev", "Destination : le serveur du client.", VIOLET_SOFT, "Expédier")
+    c.text((x0 + 150, y + 228), "le dev", c.mono(20), MUTED, anchor="mm")
+    ecran(c, ex0, y + 26, x1 - 30, "La solution du dev", "On lui livre mon PC.", "Puisque ça marche dessus…", VIOLET_SOFT, "Emballer")
 
     c.tear(ys[1] - 12, 8, -22)
     c.tear(ys[2] - 12, 8, 22, color=GREEN, alpha=0.2)
