@@ -1,0 +1,14 @@
+date: 2026-12-06 17:18
+titre: Threads — tester un site sur un vieux téléphone, pas seulement sur le dernier modèle
+pilier: coulisses
+
+threads:
+  texte: |
+    Un site qui marche parfaitement sur le téléphone de celui qui l'a fait ne prouve pas grand-chose.
+
+    Le téléphone du développeur est souvent récent, rapide, avec une bonne connexion. Celui de tes clients a peut-être quatre ans, un écran plus petit, une batterie fatiguée et un réseau qui hésite.
+  suite:
+    - |
+      C'est sur ce téléphone-là qu'il faut tester : est-ce que la page s'ouvre vite ? Est-ce que les boutons se touchent bien ? Est-ce que le formulaire ne plante pas ?
+
+      Un site, on le juge sur le téléphone de ceux qui vont s'en servir. Pas sur le plus beau de la maison.
