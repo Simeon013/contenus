@@ -12,9 +12,13 @@ linkedin:
   texte: |
     On la branche tous les jours. Mais que se passe-t-il dans la batterie d'un téléphone ?
 
-    Une batterie lithium-ion a deux côtés. Quand tu charges, les ions lithium passent d'un côté à l'autre ; quand tu utilises ton téléphone, ils font le chemin inverse. C'est cet aller-retour, sans réaction qui abîme les matériaux, qui lui permet d'être rechargée des centaines de fois (l'invention a valu le prix Nobel de chimie 2019).
+    Tout part du lithium, le plus léger des métaux : il lâche très facilement un de ses électrons et devient un ion lithium.
 
-    Pourquoi elle s'use : chaque cycle complet de charge lui fait perdre un tout petit peu de capacité. Et surtout, la chaleur. Apple le dit clairement : au-delà de 35 °C, la capacité est abîmée de façon permanente, et charger au chaud l'abîme encore plus.
+    Une batterie a deux côtés, séparés par un liquide : du carbone d'un côté, un oxyde de métal de l'autre. Les ions traversent le liquide, les électrons non. Quand tu utilises ton téléphone, les ions passent du côté carbone vers l'autre côté, et leurs électrons sont obligés de faire le détour… par ton téléphone. Ce flot d'électrons, c'est le courant qui fait tout fonctionner.
+
+    Quand tu branches le chargeur, il renvoie tout du côté carbone : vite jusqu'à 80 %, puis plus doucement pour finir. Cet aller-retour permet de recharger la batterie des centaines de fois (l'invention a valu le prix Nobel de chimie 2019).
+
+    Pourquoi elle s'use : chaque cycle complet (75 % un jour et 25 % le lendemain, ça fait un cycle) lui fait perdre un tout petit peu de capacité. Et surtout, la chaleur. Apple le dit clairement : au-delà de 35 °C, la capacité est abîmée de façon permanente, et charger au chaud l'abîme encore plus.
 
     Le mythe : « la vider à 0 % avant de recharger ». Inutile avec une batterie lithium-ion : tu peux la recharger quand tu veux.
 
@@ -30,7 +34,7 @@ instagram:
   legende: |
     Ta batterie, de l'intérieur 🔋
 
-    En charge, les ions lithium passent d'un côté à l'autre. Chaque cycle l'use un tout petit peu… et la chaleur bien plus. Et non, pas besoin de la vider à 0 % avant de recharger.
+    D'où vient le courant ? Pourquoi elle charge vite jusqu'à 80 % ? Qu'est-ce qui l'use ? On prend le temps de tout regarder, du lithium jusqu'aux bons gestes.
 
     Enregistre-le pour les bons gestes 😉
 

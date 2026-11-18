@@ -1,9 +1,13 @@
-Ton téléphone est à vingt pour cent. Tu le branches… Mais qu'est-ce qui se passe, vraiment, à l'intérieur de la batterie ?
+Ton téléphone est à vingt pour cent. Tu le branches… Mais qu'est-ce qui se passe, vraiment, à l'intérieur de la batterie ? Prenons le temps de regarder.
 
-Une batterie lithium-ion a deux côtés. Quand tu charges, de toutes petites particules, les ions lithium, passent d'un côté à l'autre. Quand tu utilises ton téléphone, elles font le chemin inverse.
+Tout commence avec un métal : le lithium, le plus léger de tous. Il a une particularité : il lâche très facilement un de ses électrons, une minuscule particule d'électricité. Quand il le perd, il devient un ion lithium.
 
-Chaque aller-retour complet, c'est un cycle. Et à chaque cycle, la batterie perd un tout petit peu de sa capacité. Mais ce qui l'use le plus vite… c'est la chaleur.
+Une batterie a deux côtés, séparés par un liquide. D'un côté, du carbone, comme la mine d'un crayon. De l'autre, un métal mélangé à de l'oxygène. Les ions lithium peuvent traverser le liquide… mais pas les électrons.
 
-Et le vieux conseil, la vider à zéro avant de recharger ? Il valait pour les anciennes batteries. Celle de ton téléphone, tu peux la recharger quand tu veux.
+Quand tu utilises ton téléphone, les ions traversent le liquide, du côté carbone vers l'autre côté. Leurs électrons, eux, sont obligés de faire le tour… en passant par ton téléphone. C'est ce flot d'électrons qui allume l'écran et fait tout fonctionner. C'est ça, le courant.
 
-Les vrais bons gestes : pas de téléphone au soleil, pas sous l'oreiller pendant qu'il charge, et garde l'option de charge optimisée. Ta batterie te dira merci.
+Quand tu branches le chargeur, il fait l'inverse : il renvoie les ions et les électrons du côté carbone. La batterie se remplit à nouveau. Et pour aller vite, ton téléphone charge à fond jusqu'à quatre-vingts pour cent… puis ralentit pour finir en douceur.
+
+Un aller-retour complet, c'est un cycle. Pas forcément d'un coup : soixante-quinze pour cent un jour, vingt-cinq le lendemain, ça fait un cycle. À chaque cycle, la batterie perd un tout petit peu de capacité. Mais ce qui l'abîme le plus vite, c'est la chaleur : au-delà de trente-cinq degrés, la perte est définitive.
+
+Et la vider à zéro avant de recharger ? Inutile, ça valait pour les anciennes batteries. Recharge-la quand tu veux. Les vrais bons gestes : pas au soleil, pas sous l'oreiller pendant la charge, et garde la charge optimisée : elle attend le bon moment pour finir jusqu'à cent pour cent. Ta batterie te dira merci.
