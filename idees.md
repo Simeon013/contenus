@@ -22,6 +22,7 @@ Des histoires vraies et surprenantes : inventions inattendues, origines d'outils
 - [x] Le four à micro-ondes, né d'une barre qui a fondu dans la poche d'un ingénieur radar (Percy Spencer) *(6/11/2026)*
 - [x] Comment un ordinateur tire au hasard, et le mur de lampes à lave de Cloudflare *(13/11/2026)*
 - [x] Internet passe sous la mer : le câble de 1858, et les trois câbles de Cotonou *(20/11/2026)*
+- [x] Le premier SMS : « Merry Christmas », 3 décembre 1992 *(4/12/2026)*
 
 ### En stock
 - [ ] Le Post-it : une colle ratée, trop faible, devenue un produit culte (3M)
@@ -30,7 +31,6 @@ Des histoires vraies et surprenantes : inventions inattendues, origines d'outils
 - [ ] Pourquoi le symbole @ dans les adresses e-mail (Ray Tomlinson, 1971)
 - [ ] JavaScript, créé en une dizaine de jours en 1995
 - [ ] Python ne doit pas son nom au serpent, mais aux Monty Python
-- [ ] Le premier SMS : « Merry Christmas », en 1992
 - [ ] Le mot « robot » vient d'une pièce de théâtre tchèque de 1920
 - [ ] Le premier appareil photo numérique (Kodak, 1975) : 0,01 mégapixel et 23 secondes par photo
 - [ ] Le copier-coller, inventé par Larry Tesler
@@ -45,7 +45,7 @@ Ce que tout le monde utilise chaque jour sans savoir comment ça marche, expliqu
 
 ### Le téléphone
 - [ ] L'écran tactile : ton doigt conduit l'électricité, et l'écran sent où elle « fuit »
-- [ ] La batterie lithium : ce qui se passe quand tu charges, pourquoi elle s'use, les vrais bons gestes (et les mythes, comme « la vider à 0 % »)
+- [x] La batterie lithium : ce qui se passe quand tu charges, pourquoi elle s'use, les vrais bons gestes (et les mythes, comme « la vider à 0 % ») *(2/12/2026, vidéo avec voix)*
 - [ ] La charge sans fil : deux bobines et un champ magnétique, sans aucun contact
 - [ ] Pourquoi ton téléphone chauffe, et quand ça devient un problème
 - [ ] L'empreinte digitale et la reconnaissance du visage : ce que le téléphone garde vraiment (pas une photo de ton doigt)
@@ -105,7 +105,7 @@ On l'utilise tous les jours et ça a l'air magique : expliquer ce qu'il y a derr
 - [x] La règle 3-2-1 pour ne jamais perdre ses photos *(18/11/2026)*
 - [ ] Repérer un faux site avant de payer, en 4 réflexes (l'adresse exacte, le cadenas ne suffit pas, le prix trop beau, le paiement hors du site)
 - [ ] L'arnaque au faux transfert Mobile Money (« je me suis trompé de numéro, renvoie-moi l'argent »)
-- [ ] Vérifier un lien avant de cliquer (l'appui long, l'adresse réelle)
+- [x] Vérifier un lien avant de cliquer (l'appui long, l'adresse réelle) *(30/11/2026)*
 - [ ] Le Wi-Fi public : ce qu'on peut y faire, ce qu'on évite
 - [ ] Libérer de la place sur son téléphone sans rien perdre
 - [ ] La double authentification partout où ça compte (mail, banque, réseaux sociaux)
@@ -116,7 +116,7 @@ On l'utilise tous les jours et ça a l'air magique : expliquer ce qu'il y a derr
 - [ ] Site web, appli mobile ou PWA : lequel pour ton business ?
 - [ ] Ta fiche Google : la mettre à jour en 10 minutes
 - [ ] WhatsApp Business : catalogue, réponses rapides, message d'absence
-- [ ] Combien pèse une photo prise avec ton téléphone, et pourquoi elle ralentit ton site
+- [x] Combien pèse une photo prise avec ton téléphone, et pourquoi elle ralentit ton site *(1/12/2026)*
 
 ### Pour les développeurs
 - [x] Arrête d'écrire tes types d'API à la main (openapi-typescript) *(7 oct. 2026)*
@@ -150,7 +150,7 @@ Préparés chaque dimanche par la routine (veille des 7 derniers jours). Grand p
 - [ ] « Ça marche sur mon PC. »
 - [ ] Le délestage juste avant de sauvegarder
 - [ ] Le client qui veut « juste un logo un peu plus grand »
-- [ ] La batterie à 1 % au moment de payer
+- [x] La batterie à 1 % au moment de payer *(5/12/2026)*
 - [ ] Les notifications du groupe WhatsApp de la famille à 6 h du matin
 
 ## 7. Énigmes et jeux
@@ -221,7 +221,7 @@ Une ou deux vidéos avec voix par semaine, jamais deux pareilles (règles dans `
 - [x] Internet passe sous la mer, avec voix *(20/11/2026)*
 - [ ] L'IA qui écrit mot par mot : les probabilités à l'écran
 - [ ] L'écran tactile : le doigt, le courant, la grille
-- [ ] La batterie lithium : les ions qui font l'aller-retour
+- [x] La batterie lithium : les ions qui font l'aller-retour, avec voix *(2/12/2026)*
 - [ ] Pourquoi on ne garde jamais ton mot de passe en clair : le hachoir (hachage)
 - [ ] Pourquoi un site est lent : les fichiers qui voyagent un par un jusqu'au téléphone
 - [ ] Le Wi-Fi expliqué avec des vagues : les murs, la distance, le micro-ondes

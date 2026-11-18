@@ -1,0 +1,14 @@
+date: 2026-12-01 12:36
+titre: Threads — la photo de téléphone qui ralentit ton site
+pilier: conseil
+
+threads:
+  texte: |
+    Tu mets la photo de ton produit sur ton site directement depuis ton téléphone ? Elle a des millions de pixels (12, 48, parfois plus) et pèse souvent plusieurs mégaoctets.
+
+    Sur une page web, une image de 1 600 pixels de large suffit largement. Le reste, ton client le télécharge pour rien.
+  suite:
+    - |
+      Passer de 4 000 à 1 600 pixels de large, c'est 6 fois moins de pixels à charger.
+
+      En 30 secondes : redimensionne la photo (l'appli Photos, ou un outil gratuit comme Squoosh), et enregistre-la en WebP ou en JPEG qualité 80. Sur le réseau mobile, la différence se voit tout de suite.
