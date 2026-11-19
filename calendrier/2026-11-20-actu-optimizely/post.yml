@@ -1,0 +1,41 @@
+date: 2026-11-20 17:12
+titre: Actu forte — 178 sites piégés sans qu'on touche à leur code (Optimizely)
+pilier: actu
+sources:
+  - https://bleepingcomputer.com/news/security/optimizely-supply-chain-attack-infects-major-brands-sites-with-malware
+  - https://www.helpnetsecurity.com/2026/11/17/optimizely-vulnerability-malicious-javascript/
+  - https://www.stepsecurity.io/blog/optimjack-optimizely-hosted-scripts-crypto-clipper-card-skimmer
+
+linkedin:
+  texte: |
+    178 sites piégés en une fois… sans que personne ne touche à leur code.
+
+    Le 16 novembre, des visiteurs de la BBC, de CNN, de Zoom ou d'HSBC ont reçu, avec la page, un programme malveillant. Pourtant, aucun de ces sites n'avait été modifié.
+
+    Leur point commun : un outil extérieur, Optimizely, qui sert à tester deux versions d'une page pour voir laquelle marche le mieux. Pour fonctionner, il charge son propre code sur chaque site client. Des pirates sont passés par une faille de cet outil (dans l'inscription de nouveaux comptes, selon Optimizely) et ont glissé leur code dans les projets de ses clients.
+
+    Ce code cherchait à copier les numéros de carte bancaire tapés dans les formulaires de paiement, et à remplacer l'adresse d'un portefeuille crypto au moment où le visiteur la copiait. Optimizely dit avoir corrigé la faille, retiré le code et prévenu les clients concernés.
+
+    Ce que j'en retiens, en tant que développeur :
+    · Chaque outil extérieur ajouté à un site (statistiques, chat, publicité, tests) tourne avec les mêmes droits que le code du site lui-même. Si l'outil est piraté, le site l'est aussi.
+    · Moins d'outils, c'est moins de portes. Avant d'en ajouter un, je me demande s'il sert vraiment, et je retire ceux qu'on n'utilise plus.
+    · Les pages sensibles (paiement, connexion) méritent le moins de code extérieur possible.
+
+    Et côté visiteur : si tu envoies de la crypto, relis l'adresse collée avant de valider, pas seulement les premiers caractères.
+
+    Sources : BleepingComputer, Help Net Security, StepSecurity (novembre 2026).
+
+    #Cybersécurité #DéveloppementWeb #SiteWeb #Sécurité
+
+threads:
+  texte: |
+    178 sites piégés d'un coup, dont la BBC, CNN, Zoom et HSBC. Le plus fou : personne n'a touché à leur code.
+  suite:
+    - |
+      Leur point commun : un outil extérieur, Optimizely, qui charge son propre code sur chaque site client (il sert à tester deux versions d'une page). Le 16 novembre, des pirates sont passés par une faille de cet outil.
+
+      Résultat : sur ces sites, un programme cherchait à copier les cartes bancaires tapées et à remplacer les adresses crypto copiées par les visiteurs.
+    - |
+      La leçon pour ton site : chaque outil extérieur que tu ajoutes (statistiques, chat, pub) a les mêmes droits que ton propre code. Moins il y en a, moins il y a de portes.
+
+      Optimizely dit avoir corrigé la faille et retiré le code. Source : BleepingComputer.
