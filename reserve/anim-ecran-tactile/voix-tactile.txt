@@ -1,9 +1,0 @@
-Tu touches ton écran… et il sait exactement où. Pourtant, il n'y a aucun bouton sous ton doigt. Alors, comment fait-il ?
-
-Plongeons sous le verre. Il y a une grille de fils très fins, transparents : des lignes et des colonnes. À chaque croisement, une petite charge électrique.
-
-Ton doigt conduit un peu l'électricité. Quand il s'approche d'un croisement, il attire une partie de cette charge. Juste là, la mesure baisse.
-
-Le téléphone mesure tous les croisements, sans arrêt, très vite. Il trouve celui qui a changé… et il sait que tu as touché là.
-
-C'est pour ça qu'avec des gants, l'écran ne réagit pas : le tissu ne conduit pas l'électricité. Ton doigt, lui, fait partie du circuit.

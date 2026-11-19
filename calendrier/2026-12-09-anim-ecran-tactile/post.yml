@@ -1,0 +1,65 @@
+date: 2026-12-09 08:34
+titre: Comment ça marche — l'écran tactile sent ton doigt (vidéo avec voix)
+pilier: guide-client
+sources:
+  - https://microtouch.com/faq/
+  - https://www.analog.com/en/resources/technical-articles/projectedcapacitive-touch-systems-from-the-controller-point-of-view.html
+  - https://drivers.synaptics.com/sites/default/files/touch-display-integration-smartphones-tablet.pdf
+  - https://www.computerhistory.org/revolution/mobile-computing/18/341/1733
+  - https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/
+
+linkedin:
+  medias: [tactile-voix-4x5.mp4]
+  titre_video: Comment l'écran sent ton doigt
+  texte: |
+    Sous ton doigt, il n'y a aucun bouton. Pourtant, ton téléphone sait exactement où tu as touché. Comment ?
+
+    Ton écran est fait de plusieurs couches. Pour le tactile, trois comptent : la vitre de protection ; juste dessous, une grille de fils invisibles (posée sur une vitre à part sur certains téléphones, directement intégrée à l'écran sur beaucoup de modèles récents) ; et une petite puce, le contrôleur, reliée à l'écran par une nappe souple. Selon le modèle, cette puce est posée sur la nappe, ou fusionnée avec la puce qui gère l'affichage.
+
+    Ces fils sont en oxyde d'indium et d'étain : un matériau qui conduit l'électricité tout en restant transparent. Ils forment une grille, des lignes dans un sens, des colonnes dans l'autre. À chaque croisement, une petite charge électrique.
+
+    Ton corps conduit un peu l'électricité. Quand ton doigt touche la vitre, il attire une partie de la charge des croisements juste en dessous : là, et seulement là, la charge mesurée baisse.
+
+    Le contrôleur mesure chaque croisement, un par un, sans arrêt (sur une petite grille de 10 lignes et 15 colonnes, ça fait déjà 150 croisements). Il repère ceux où la charge a baissé, calcule le centre, et envoie la position au téléphone.
+
+    Comme chaque croisement est mesuré à part, il voit aussi plusieurs doigts à la fois : c'est ce qui permet de zoomer en écartant deux doigts.
+
+    Et avec des gants ? Le tissu ne conduit pas l'électricité : la charge ne bouge pas, l'écran ne voit rien. Ton doigt fait vraiment partie du circuit.
+
+    Et ça n'a pas toujours été comme ça. En 1994, l'IBM Simon, l'un des premiers téléphones à écran tactile, se pilotait surtout avec un stylet : il fallait appuyer sur l'écran, et il ne sentait qu'un seul point à la fois (impossible de zoomer à deux doigts). En 2007, l'iPhone rend populaire l'écran capacitif qu'on vient de décrire : plus besoin d'appuyer, un simple contact du doigt suffit, et il sent plusieurs doigts en même temps. Aujourd'hui, c'est toujours le même principe, mais la grille est souvent cachée directement dans l'écran.
+
+    Sources : MicroTouch et Analog Devices (écrans tactiles capacitifs) ; Synaptics (intégration du tactile à l'écran) ; Computer History Museum (IBM Simon) ; Apple (communiqué du 9 janvier 2007). Voix de la vidéo générée par IA.
+
+    #CommentÇaMarche #Smartphone #ÉcranTactile #Tech
+
+instagram:
+  type: reel
+  medias: [tactile-voix-9x16.mp4]
+  legende: |
+    Comment ton écran sait où tu touches ? 👆
+
+    Sous le verre, une grille de fils transparents, avec une petite charge électrique à chaque croisement. Ton doigt en attire une partie, juste en dessous. Une puce mesure tous les croisements sans arrêt… et trouve où la charge a baissé.
+
+    Et c'est pour ça qu'il ne réagit pas avec des gants 🧤
+
+    Et en bonus : de 1994 à aujourd'hui, comment l'écran tactile a changé.
+
+    Partage-le à tes proches 😉
+
+    Sources : MicroTouch, Analog Devices, Computer History Museum, Apple.
+    🎙️ Voix générée par IA.
+
+    #commentcamarche #ecrantactile #smartphone #tech #apprendre #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Pourquoi ton écran ne réagit pas avec des gants ?
+
+    Sous le verre, il y a une grille de fils très fins, transparents : des lignes et des colonnes, avec une petite charge électrique à chaque croisement.
+  suite:
+    - |
+      Ton doigt conduit un peu l'électricité. Quand il touche la vitre, il attire une partie de la charge des croisements juste en dessous : la mesure baisse là, et seulement là. Une petite puce mesure tous les croisements, sans arrêt, et calcule où tu as touché.
+
+      Le tissu d'un gant ne conduit pas l'électricité. Ton doigt, lui, fait partie du circuit.
+
+      Source : MicroTouch.
