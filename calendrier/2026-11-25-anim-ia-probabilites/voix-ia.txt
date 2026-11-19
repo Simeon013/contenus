@@ -1,0 +1,9 @@
+Quand tu poses une question à une IA… elle n'a pas la réponse rangée quelque part. Elle la calcule. Mot par mot.
+
+Regarde. « Le ciel est… ». Pour le mot suivant, elle donne une note à chaque mot possible. « Bleu » a la meilleure… alors elle écrit « bleu ».
+
+Puis elle recommence. Avec toute la phrase, elle note le mot suivant… et encore… et encore. Jusqu'à la fin de sa réponse.
+
+Et quand aucun mot n'est vraiment sûr ? Elle choisit quand même l'un des plus probables… et elle peut affirmer une chose fausse, avec beaucoup d'aplomb.
+
+Une IA ne sait pas. Elle prédit. C'est pour ça qu'on relit toujours ce qu'elle écrit.

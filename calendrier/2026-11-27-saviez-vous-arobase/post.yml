@@ -1,0 +1,51 @@
+date: 2026-11-27 08:23
+titre: Le saviez-vous — pourquoi un @ dans toutes les adresses e-mail
+pilier: saviez-vous
+sources:
+  - https://www.internethalloffame.org/official-biography-raymond-tomlinson/
+  - https://www.internethalloffame.org/inductee/raymond-tomlinson/
+
+linkedin:
+  titre_document: Pourquoi un @ dans les adresses e-mail
+  medias: [carrousel.pdf]
+  texte: |
+    Tu tapes un @ plusieurs fois par jour. Il est là depuis 1971.
+
+    Cette année-là, Ray Tomlinson, ingénieur chez BBN, travaille sur ARPANET, le réseau ancêtre d'Internet. Il existe déjà un programme pour envoyer un message aux utilisateurs d'un même ordinateur (SNDMSG), et un autre pour copier un fichier d'une machine à l'autre (CPYNET).
+
+    Il les combine. Pour la première fois, un message peut partir vers quelqu'un qui travaille sur une autre machine du réseau.
+
+    Reste un problème : comment écrire à qui il va, et sur quelle machine ? Il choisit un signe pour séparer les deux : le @, « at » en anglais, « chez » en français. utilisateur@machine. Aujourd'hui encore, awa@exemple.bj se lit « Awa, chez exemple.bj ».
+
+    Deux ans plus tard, en 1973, il co-écrit la RFC 561, la première norme sur le format des e-mails. Elle fixe des champs qu'on retrouve dans chaque message : From, Subject, Date. De, Objet, Date.
+
+    Plus de 50 ans après, chaque adresse suit encore son idée : quelqu'un @ quelque part.
+
+    Source : Internet Hall of Fame, biographie officielle de Raymond Tomlinson.
+
+    #LeSaviezVous #Email #HistoireDuWeb #Tech
+
+instagram:
+  type: carrousel
+  medias: [01-accroche.png, 02-programmes.png, 03-arobase.png, 04-regles.png, 05-fin.png]
+  legende: |
+    Pourquoi un @ dans toutes les adresses e-mail ? 📧
+
+    1971 : Ray Tomlinson envoie le premier e-mail d'une machine à une autre, et choisit le @ pour séparer la personne de la machine. « Awa @ exemple.bj », c'est « Awa, chez exemple.bj ».
+
+    Glisse pour l'histoire complète, et enregistre-la pour la ressortir au bon moment.
+
+    Source : Internet Hall of Fame.
+
+    #lesaviezvous #email #arobase #histoire #tech #internet #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Le @ de ton adresse e-mail a 55 ans. L'histoire tient en 2 posts.
+  suite:
+    - |
+      1971 : Ray Tomlinson, ingénieur sur ARPANET (l'ancêtre d'Internet), combine deux programmes pour qu'un message parte vers quelqu'un sur une autre machine. Pour séparer la personne et la machine, il choisit le @ : « at », « chez ». utilisateur@machine.
+    - |
+      En 1973, il co-écrit la première norme sur le format des e-mails, avec des champs qu'on voit toujours : From, Subject, Date.
+
+      Plus de 50 ans après, chaque adresse suit encore son idée. Source : Internet Hall of Fame.

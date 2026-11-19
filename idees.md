@@ -22,12 +22,12 @@ Des histoires vraies et surprenantes : inventions inattendues, origines d'outils
 - [x] Le four à micro-ondes, né d'une barre qui a fondu dans la poche d'un ingénieur radar (Percy Spencer) *(6/11/2026)*
 - [x] Comment un ordinateur tire au hasard, et le mur de lampes à lave de Cloudflare *(13/11/2026)*
 - [x] Internet passe sous la mer : le câble de 1858, et les trois câbles de Cotonou *(20/11/2026)*
+- [x] Pourquoi un @ dans les adresses e-mail (Ray Tomlinson, 1971) *(27/11/2026)*
 
 ### En stock
 - [ ] Le Post-it : une colle ratée, trop faible, devenue un produit culte (3M)
 - [ ] Le Velcro, inspiré des fleurs de bardane accrochées aux poils d'un chien (George de Mestral)
 - [ ] Le Wi-Fi et la radioastronomie : une technique pensée pour détecter des trous noirs (CSIRO, Australie)
-- [ ] Pourquoi le symbole @ dans les adresses e-mail (Ray Tomlinson, 1971)
 - [ ] JavaScript, créé en une dizaine de jours en 1995
 - [ ] Python ne doit pas son nom au serpent, mais aux Monty Python
 - [ ] Le premier SMS : « Merry Christmas », en 1992
@@ -44,7 +44,7 @@ Des histoires vraies et surprenantes : inventions inattendues, origines d'outils
 Ce que tout le monde utilise chaque jour sans savoir comment ça marche, expliqué simplement, pour quelqu'un qui n'y connaît rien. Une image ou une animation qui montre le vrai mécanisme, jamais une analogie à la place (voir `docs/ton.md`). C'est le meilleur terrain pour les **vidéos avec voix**. Idées de Siméon (5/11/2026).
 
 ### Le téléphone
-- [ ] L'écran tactile : ton doigt conduit l'électricité, et l'écran sent où elle « fuit »
+- [ ] L'écran tactile : ton doigt conduit l'électricité, et l'écran sent où elle « fuit » *(vidéo faite, en réserve : à refaire plus détaillée, demande du 18/11)*
 - [ ] La batterie lithium : ce qui se passe quand tu charges, pourquoi elle s'use, les vrais bons gestes (et les mythes, comme « la vider à 0 % »)
 - [ ] La charge sans fil : deux bobines et un champ magnétique, sans aucun contact
 - [ ] Pourquoi ton téléphone chauffe, et quand ça devient un problème
@@ -76,7 +76,7 @@ Ce que tout le monde utilise chaque jour sans savoir comment ça marche, expliqu
 On l'utilise tous les jours et ça a l'air magique : expliquer ce qu'il y a derrière, sans jargon. De temps en temps, pas toutes les semaines. Idées de Siméon (5/11/2026).
 
 ### Comprendre
-- [ ] L'IA générative, ce n'est pas de la magie, c'est du calcul et des probabilités : elle devine le mot le plus probable après le précédent, encore et encore (montrer la phrase qui se construit mot par mot, avec les probabilités à l'écran)
+- [x] L'IA générative, ce n'est pas de la magie, c'est du calcul et des probabilités : elle devine le mot le plus probable après le précédent, encore et encore (montrer la phrase qui se construit mot par mot, avec les probabilités à l'écran) *(25/11/2026, vidéo avec voix)*
 - [ ] Pourquoi une IA « invente » parfois des choses fausses avec aplomb (les hallucinations)
 - [ ] Pourquoi elle ne connaît pas l'actualité (la date où son apprentissage s'arrête)
 - [ ] Une IA qui dessine : partir d'une image pleine de bruit, et la nettoyer petit à petit
@@ -103,11 +103,11 @@ On l'utilise tous les jours et ça a l'air magique : expliquer ce qu'il y a derr
 - [x] Le code SMS de WhatsApp ne se donne jamais *(16/11/2026)*
 - [x] Le SMS du faux livreur, en 3 indices *(17/11/2026)*
 - [x] La règle 3-2-1 pour ne jamais perdre ses photos *(18/11/2026)*
-- [ ] Repérer un faux site avant de payer, en 4 réflexes (l'adresse exacte, le cadenas ne suffit pas, le prix trop beau, le paiement hors du site)
+- [x] Comment les escrocs fabriquent une fausse adresse (lettres qui se ressemblent, autre alphabet, mot ajouté) *(23/11/2026)*
 - [ ] L'arnaque au faux transfert Mobile Money (« je me suis trompé de numéro, renvoie-moi l'argent »)
 - [ ] Vérifier un lien avant de cliquer (l'appui long, l'adresse réelle)
 - [ ] Le Wi-Fi public : ce qu'on peut y faire, ce qu'on évite
-- [ ] Libérer de la place sur son téléphone sans rien perdre
+- [x] Libérer de la place sur son téléphone sans rien perdre *(24/11/2026)*
 - [ ] La double authentification partout où ça compte (mail, banque, réseaux sociaux)
 
 ### Pour les commerçants et les entrepreneurs
@@ -147,7 +147,7 @@ Préparés chaque dimanche par la routine (veille des 7 derniers jours). Grand p
 - [x] Le réseau qui lâche en pleine réunion *(7/11/2026)*
 - [x] Le mot de passe oublié *(14/11/2026)*
 - [x] « Je les lirai plus tard » : les 47 onglets *(21/11/2026)*
-- [ ] « Ça marche sur mon PC. »
+- [x] « Ça marche sur mon PC. » *(28/11/2026)*
 - [ ] Le délestage juste avant de sauvegarder
 - [ ] Le client qui veut « juste un logo un peu plus grand »
 - [ ] La batterie à 1 % au moment de payer
@@ -219,8 +219,8 @@ Une ou deux vidéos avec voix par semaine, jamais deux pareilles (règles dans `
 - [x] Le cadenas de ton navigateur, avec voix *(11/11/2026)*
 - [x] Comment un ordinateur tire au hasard, avec voix *(13/11/2026)*
 - [x] Internet passe sous la mer, avec voix *(20/11/2026)*
-- [ ] L'IA qui écrit mot par mot : les probabilités à l'écran
-- [ ] L'écran tactile : le doigt, le courant, la grille
+- [x] L'IA qui écrit mot par mot : les probabilités à l'écran, avec voix *(25/11/2026)*
+- [ ] L'écran tactile : le doigt, le courant, la grille, avec voix *(en réserve, à refaire plus détaillée)*
 - [ ] La batterie lithium : les ions qui font l'aller-retour
 - [ ] Pourquoi on ne garde jamais ton mot de passe en clair : le hachoir (hachage)
 - [ ] Pourquoi un site est lent : les fichiers qui voyagent un par un jusqu'au téléphone

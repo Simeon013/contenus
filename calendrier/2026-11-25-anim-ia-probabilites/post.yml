@@ -1,0 +1,54 @@
+date: 2026-11-25 08:37
+titre: L'IA expliquée — une IA ne sait pas, elle prédit (vidéo avec voix)
+pilier: guide-client
+sources:
+  - https://developers.google.com/machine-learning/resources/intro-llms
+
+linkedin:
+  medias: [ia-voix-4x5.mp4]
+  titre_video: Comment une IA écrit sa réponse
+  texte: |
+    On utilise l'IA tous les jours. Et pourtant, elle n'a jamais la réponse rangée quelque part : elle la calcule, mot par mot.
+
+    Pour chaque mot suivant, elle donne une note (une probabilité) à tous les mots possibles. « Le ciel est… » : « bleu » a une très bonne note, « gris » une moins bonne. Elle écrit l'un des plus probables, puis recommence avec toute la phrase. Jusqu'à la fin de sa réponse.
+
+    C'est ce qui la rend si fluide. Et c'est aussi son point faible : quand aucun mot n'est vraiment sûr, elle choisit quand même. Elle peut alors affirmer une chose fausse, avec le même aplomb qu'une chose vraie.
+
+    Ce que j'en retiens, pour mon travail comme pour mes clients :
+    · une IA est excellente pour rédiger, résumer, proposer ;
+    · elle ne remplace pas une vérification : les chiffres, les dates et les noms, on les contrôle ;
+    · plus ta demande donne de contexte, plus les mots probables sont les bons.
+
+    Une IA ne sait pas. Elle prédit. Alors on relit toujours ce qu'elle écrit.
+
+    (Dans la vidéo, les pourcentages sont des exemples.)
+
+    Source : Google, cours d'introduction aux grands modèles de langage. Voix de la vidéo générée par IA.
+
+    #IA #IntelligenceArtificielle #ChatGPT #Tech #Numérique
+
+instagram:
+  type: reel
+  medias: [ia-voix-9x16.mp4]
+  legende: |
+    Une IA ne sait pas. Elle prédit. 🤖
+
+    Elle écrit sa réponse mot par mot, en choisissant à chaque fois l'un des mots les plus probables. C'est pour ça qu'elle peut se tromper… avec beaucoup d'aplomb.
+
+    Enregistre-la pour la montrer à ceux qui croient tout ce que dit ChatGPT 😉
+
+    Source : Google (cours sur les grands modèles de langage). Pourcentages de la vidéo : des exemples.
+    🎙️ Voix générée par IA.
+
+    #ia #intelligenceartificielle #chatgpt #tech #apprendre #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Une IA n'a pas la réponse rangée quelque part. Elle la calcule, mot par mot.
+
+    Pour chaque mot suivant, elle note tous les mots possibles. « Le ciel est… » : « bleu » a la meilleure note, elle l'écrit. Puis elle recommence, avec toute la phrase.
+  suite:
+    - |
+      Le revers : quand aucun mot n'est vraiment sûr, elle choisit quand même l'un des plus probables. Et elle peut affirmer une chose fausse, avec le même aplomb qu'une chose vraie.
+
+      Une IA ne sait pas. Elle prédit. Alors on relit toujours ce qu'elle écrit.

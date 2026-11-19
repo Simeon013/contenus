@@ -1,0 +1,14 @@
+date: 2026-11-29 17:12
+titre: Threads — l'IA ne remplace pas le développeur, elle change son travail
+pilier: coulisses
+
+threads:
+  texte: |
+    « Avec l'IA, on n'a plus besoin de développeurs. » Je ne crois pas.
+
+    L'IA écrit vite du code qui a l'air juste. Mais elle prédit, elle ne sait pas (on l'a vu mercredi). Quelqu'un doit encore savoir ce qu'il faut construire, vérifier que ça marche vraiment, et répondre quand ça casse.
+  suite:
+    - |
+      Ce qui change, c'est le travail : moins de temps à taper, plus de temps à comprendre le besoin, à relire, à tester.
+
+      Un bon développeur avec une IA va plus vite. Une IA sans personne pour la relire, c'est un site qui a l'air fini… jusqu'au premier vrai client.
