@@ -1,0 +1,46 @@
+date: 2026-11-30 08:22
+titre: Conseil — vérifier un lien avant de cliquer, avec l'appui long
+pilier: conseil
+
+linkedin:
+  titre_document: Vérifier un lien avant de cliquer
+  medias: [carrousel.pdf]
+  texte: |
+    Un lien peut afficher un nom… et t'emmener ailleurs.
+
+    Le texte d'un lien, c'est juste du texte. N'importe qui peut écrire « livraison.monsite.com » et cacher une tout autre adresse derrière. C'est la base des faux messages de livraison, de banque ou de « cadeau », très nombreux en fin d'année.
+
+    Le geste qui protège :
+    · Sur téléphone : garde le doigt appuyé sur le lien, sans l'ouvrir. L'adresse complète, ou un aperçu, s'affiche. Tu relâches sans cliquer.
+    · Sur ordinateur : passe la souris sur le lien. L'adresse apparaît en bas de la fenêtre.
+
+    Ce que tu regardes : le nom juste avant le premier « / ». « monsite.com.livraison.top/… » mène chez « livraison.top ».
+    Un lien raccourci (du type bit.ly) cache tout : prudence s'il vient d'un inconnu.
+    Dans le doute, ne clique pas : tape toi-même l'adresse du site que tu connais.
+
+    À partager à ton équipe, et à tes parents.
+
+    #Cybersécurité #Arnaque #Phishing #Conseil
+
+instagram:
+  type: carrousel
+  medias: [01-couverture.png, 02-piege.png, 03-geste.png, 04-regarder.png]
+  legende: |
+    Un lien peut afficher un nom… et t'emmener ailleurs 🔗
+
+    Le geste : garde le doigt appuyé sur le lien, sans l'ouvrir. La vraie adresse s'affiche. Regarde le nom juste avant le premier « / ».
+
+    Enregistre-le, et montre le geste à tes proches.
+
+    #securite #arnaque #phishing #conseil #astuce #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Avant de cliquer sur un lien reçu par SMS ou par mail : garde le doigt appuyé dessus, sans l'ouvrir. L'adresse complète s'affiche.
+
+    Le texte d'un lien, c'est juste du texte. « livraison.monsite.com » peut mener n'importe où.
+  suite:
+    - |
+      Ce que tu regardes : le nom juste avant le premier « / ». Un lien raccourci (bit.ly…) venu d'un inconnu : prudence.
+
+      Dans le doute, ne clique pas. Tape toi-même l'adresse du site que tu connais.

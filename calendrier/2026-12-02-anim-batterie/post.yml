@@ -1,0 +1,55 @@
+date: 2026-12-02 08:34
+titre: Comment ça marche — la batterie de ton téléphone (vidéo avec voix)
+pilier: guide-client
+sources:
+  - https://www.nobelprize.org/prizes/chemistry/2019/popular-information/
+  - https://www.apple.com/batteries/why-lithium-ion/
+  - https://www.apple.com/batteries/maximizing-performance/
+
+linkedin:
+  medias: [batterie-voix-4x5.mp4]
+  titre_video: Ta batterie, de l'intérieur
+  texte: |
+    On la branche tous les jours. Mais que se passe-t-il dans la batterie d'un téléphone ?
+
+    Tout part du lithium, le plus léger des métaux : il lâche très facilement un de ses électrons et devient un ion lithium.
+
+    Une batterie a deux côtés, séparés par un liquide : du carbone d'un côté, un oxyde de métal de l'autre. Les ions traversent le liquide, les électrons non. Quand tu utilises ton téléphone, les ions passent du côté carbone vers l'autre côté, et leurs électrons sont obligés de faire le détour… par ton téléphone. Ce flot d'électrons, c'est le courant qui fait tout fonctionner.
+
+    Quand tu branches le chargeur, il renvoie tout du côté carbone : vite jusqu'à 80 %, puis plus doucement pour finir. Cet aller-retour permet de recharger la batterie des centaines de fois (l'invention a valu le prix Nobel de chimie 2019).
+
+    Pourquoi elle s'use : chaque cycle complet (75 % un jour et 25 % le lendemain, ça fait un cycle) lui fait perdre un tout petit peu de capacité. Et surtout, la chaleur. Apple le dit clairement : au-delà de 35 °C, la capacité est abîmée de façon permanente, et charger au chaud l'abîme encore plus.
+
+    Le mythe : « la vider à 0 % avant de recharger ». Inutile avec une batterie lithium-ion : tu peux la recharger quand tu veux.
+
+    Les vrais bons gestes : pas de téléphone au soleil ni sous l'oreiller pendant qu'il charge, et l'option de charge optimisée activée.
+
+    Sources : prix Nobel de chimie 2019 (nobelprize.org) ; Apple. Voix de la vidéo générée par IA.
+
+    #Batterie #Smartphone #CommentÇaMarche #Tech
+
+instagram:
+  type: reel
+  medias: [batterie-voix-9x16.mp4]
+  legende: |
+    Ta batterie, de l'intérieur 🔋
+
+    D'où vient le courant ? Pourquoi elle charge vite jusqu'à 80 % ? Qu'est-ce qui l'use ? On prend le temps de tout regarder, du lithium jusqu'aux bons gestes.
+
+    Enregistre-le pour les bons gestes 😉
+
+    Sources : prix Nobel de chimie 2019, Apple.
+    🎙️ Voix générée par IA.
+
+    #batterie #smartphone #commentcamarche #astuce #tech #cotonou #benin #tech229
+
+threads:
+  texte: |
+    « Il faut vider sa batterie à 0 % avant de la recharger. » Non : ça, c'était pour les anciennes batteries. Celle de ton téléphone (lithium-ion), tu peux la brancher quand tu veux.
+  suite:
+    - |
+      Ce qui l'use vraiment : les cycles de charge (un tout petit peu à chaque fois) et surtout la chaleur. Au-delà de 35 °C, la perte est définitive, et charger au chaud l'abîme encore plus.
+
+      Donc : pas au soleil, pas sous l'oreiller pendant la charge, et la charge optimisée activée.
+
+      Source : Apple.

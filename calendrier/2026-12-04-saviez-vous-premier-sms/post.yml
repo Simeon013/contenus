@@ -1,0 +1,51 @@
+date: 2026-12-04 08:17
+titre: Le saviez-vous — le premier SMS disait « Merry Christmas » (1992)
+pilier: saviez-vous
+sources:
+  - https://www.vodafone.com/news/newsroom/technology/25-anniversary-text-message
+  - https://www.vodafone.co.uk/newscentre/features/merry-christmas-the-30th-anniversary-of-the-first-text-message/
+
+linkedin:
+  titre_document: Le premier SMS disait « Merry Christmas »
+  medias: [carrousel.pdf]
+  texte: |
+    Le premier SMS de l'histoire a 34 ans depuis hier. Il disait : « Merry Christmas ».
+
+    Le 3 décembre 1992, Neil Papworth, 22 ans, développe le service de messages courts pour Vodafone. Il tape ces deux mots sur un ordinateur et les envoie à Richard Jarvis, de Vodafone, qui les reçoit sur un Orbitel 901, un téléphone « portable » de 2,1 kg.
+
+    La suite :
+    · 160 caractères au plus. D'où les raccourcis, et les visages faits avec des signes du clavier, les ancêtres des emojis.
+    · 1993 : Nokia ajoute un « bip » reconnaissable à l'arrivée d'un message.
+    · 1999 : on peut enfin envoyer un SMS à quelqu'un qui est chez un autre opérateur.
+    · Aujourd'hui, environ 5 milliards de personnes en envoient encore (Vodafone, 2022) : codes de connexion, colis, rendez-vous.
+
+    Petit détail honnête : pendant les essais, des messages « test » avaient déjà circulé. Mais la version officielle, c'est un vœu de Noël.
+
+    Sources : Vodafone (2017, 2022).
+
+    #LeSaviezVous #SMS #Histoire #Tech
+
+instagram:
+  type: carrousel
+  medias: [01-accroche.png, 02-envoi.png, 03-limite.png, 04-ensuite.png, 05-fin.png]
+  legende: |
+    Le premier SMS de l'histoire disait… « Merry Christmas » 🎄
+
+    3 décembre 1992 : envoyé depuis un ordinateur, reçu sur un téléphone de 2,1 kg. Glisse pour la suite (160 caractères, le « bip », et ce qui s'est passé avant).
+
+    Sources : Vodafone.
+
+    #lesaviezvous #sms #histoire #noel #tech #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Le premier SMS de l'histoire a 34 ans depuis hier. Il disait : « Merry Christmas ».
+
+    3 décembre 1992 : Neil Papworth, 22 ans, l'envoie depuis un ordinateur. Richard Jarvis, de Vodafone, le reçoit sur un téléphone de 2,1 kg.
+  suite:
+    - |
+      160 caractères au plus. Le « bip » de Nokia arrive en 1993, les SMS entre opérateurs en 1999.
+
+      Et avant ? Des messages « test », pendant les essais. Mais la version officielle reste un vœu de Noël.
+
+      Source : Vodafone.

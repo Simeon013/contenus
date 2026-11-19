@@ -1,0 +1,18 @@
+date: 2026-12-01 12:36
+titre: Threads — pourquoi la photo de ton téléphone peut ralentir ton site (expliqué pas à pas)
+pilier: conseil
+
+threads:
+  texte: |
+    Pourquoi une photo prise avec ton téléphone peut ralentir ton site, expliqué simplement.
+
+    Une photo, c'est une grille de minuscules points de couleur : les pixels. Ton téléphone en met des millions dans chaque photo (12 millions, parfois 48 millions). C'est ce qui permet de zoomer, ou d'imprimer en grand.
+  suite:
+    - |
+      Sur ton site, cette photo s'affiche dans un petit cadre, souvent moins de 1 000 points de large sur un téléphone.
+
+      Mais si tu mets la photo telle quelle, chaque visiteur télécharge quand même tous les millions de points… pour n'en voir qu'une petite partie. Sur un réseau un peu lent, c'est autant d'attente pour rien.
+    - |
+      La solution, avant de la mettre en ligne : réduire la photo à la taille dont le site a besoin (environ 1 600 points de large suffisent, même sur un grand écran), et l'enregistrer dans un format léger (WebP ou JPEG).
+
+      À l'œil, c'est la même photo. Pour ton visiteur, c'est plusieurs fois moins à télécharger.
