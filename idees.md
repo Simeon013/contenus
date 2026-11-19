@@ -44,7 +44,7 @@ Des histoires vraies et surprenantes : inventions inattendues, origines d'outils
 Ce que tout le monde utilise chaque jour sans savoir comment ça marche, expliqué simplement, pour quelqu'un qui n'y connaît rien. Une image ou une animation qui montre le vrai mécanisme, jamais une analogie à la place (voir `docs/ton.md`). C'est le meilleur terrain pour les **vidéos avec voix**. Idées de Siméon (5/11/2026).
 
 ### Le téléphone
-- [ ] L'écran tactile : ton doigt conduit l'électricité, et l'écran sent où elle « fuit » *(vidéo faite, en réserve : à refaire plus détaillée, demande du 18/11)*
+- [x] L'écran tactile : ton doigt conduit l'électricité, et l'écran sent où elle « fuit » *(refaite plus détaillée le 19/11, 80 s en 6 étapes ; publiée le 09/12)*
 - [x] La batterie lithium : ce qui se passe quand tu charges, pourquoi elle s'use, les vrais bons gestes (et les mythes, comme « la vider à 0 % ») *(2/12/2026, vidéo avec voix)*
 - [ ] La charge sans fil : deux bobines et un champ magnétique, sans aucun contact
 - [ ] Pourquoi ton téléphone chauffe, et quand ça devient un problème
@@ -220,7 +220,7 @@ Une ou deux vidéos avec voix par semaine, jamais deux pareilles (règles dans `
 - [x] Comment un ordinateur tire au hasard, avec voix *(13/11/2026)*
 - [x] Internet passe sous la mer, avec voix *(20/11/2026)*
 - [x] L'IA qui écrit mot par mot : les probabilités à l'écran, avec voix *(25/11/2026)*
-- [ ] L'écran tactile : le doigt, le courant, la grille, avec voix *(en réserve, à refaire plus détaillée)*
+- [x] L'écran tactile : le doigt, le courant, la grille, avec voix *(refaite le 19/11 ; publiée le 09/12)*
 - [x] La batterie lithium : les ions qui font l'aller-retour, avec voix *(2/12/2026)*
 - [ ] Pourquoi on ne garde jamais ton mot de passe en clair : le hachoir (hachage)
 - [ ] Pourquoi un site est lent : les fichiers qui voyagent un par un jusqu'au téléphone

@@ -1,0 +1,15 @@
+Tu touches ton écran… et il sait exactement où. Pourtant, sous ton doigt, il n'y a aucun bouton. Alors, comment fait-il ? On va regarder ça de très près.
+
+Ton écran est fait de plusieurs couches. Pour le tactile, trois comptent. En haut, la vitre de protection. Juste dessous, une grille de fils invisibles : sur certains téléphones, elle est posée sur une vitre à part ; sur beaucoup de modèles récents, elle est directement dans l'écran. Et une petite puce, le contrôleur, reliée à l'écran par une nappe souple. C'est elle qui fait les calculs.
+
+Ces fils sont faits d'un matériau qui conduit l'électricité tout en restant transparent : de l'oxyde d'indium et d'étain. Ils forment une grille : des lignes dans un sens, des colonnes dans l'autre. Et là où une ligne croise une colonne, une petite charge électrique se tient prête.
+
+Ton corps conduit un peu l'électricité. Quand ton doigt touche la vitre, il attire une partie de la charge des croisements juste en dessous. Là, et seulement là, la charge mesurée baisse.
+
+Le contrôleur mesure chaque croisement, un par un, sans arrêt. Sur une petite grille de dix lignes et quinze colonnes, ça fait déjà cent cinquante croisements. Il repère ceux où la charge a baissé, calcule le centre… et envoie la position au téléphone.
+
+Et comme il mesure chaque croisement séparément, il voit aussi plusieurs doigts à la fois. C'est comme ça que tu peux écarter deux doigts pour zoomer sur une photo.
+
+Avec des gants, c'est différent : le tissu ne conduit pas l'électricité. La charge ne bouge pas, et l'écran ne voit rien. Ton doigt, lui, fait vraiment partie du circuit.
+
+Et ça n'a pas toujours été comme ça. En 1994, l'IBM Simon, l'un des premiers téléphones à écran tactile, se pilotait surtout avec un stylet : il fallait appuyer sur l'écran, et il ne sentait qu'un seul point à la fois. Impossible de zoomer à deux doigts. En 2007, l'iPhone rend populaire l'écran qu'on vient de voir : plus besoin d'appuyer, un simple contact du doigt suffit, et il sent plusieurs doigts en même temps. Aujourd'hui, c'est toujours le même principe… mais la grille est souvent cachée directement dans l'écran.

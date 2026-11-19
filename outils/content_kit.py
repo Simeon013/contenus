@@ -246,6 +246,44 @@ class Canvas:
     def strike(self, x0, x1, y, fill=RED):
         self.d.line(self._p(x0, y, x1, y), fill=fill, width=4 * self.s)
 
+    # --- le téléphone (toujours le même dessin, sur tous les visuels) ---
+    TELEPHONE_RATIO = 2.1          # hauteur / largeur d'un smartphone d'aujourd'hui (format 19,5:9 environ)
+
+    def telephone(self, cx, cy, hauteur, contenu=None, q=1.0, ecran=(6, 22, 15)):
+        """Le smartphone de référence, centré en (cx, cy) : à utiliser pour TOUT téléphone d'aujourd'hui.
+
+        Siméon, 19/11/2026 : « respecte une bonne forme… sois cohérent dans tout ce que tu présentes » ;
+        chaque visuel dessinait son propre téléphone, aux proportions différentes. Ici tout se déduit de
+        la hauteur : largeur = hauteur / 2,1 ; coins arrondis (14 % de la largeur) ; bordure fine et
+        égale tout autour (4,5 % de la largeur) ; écran aux coins arrondis ; une caméra ronde en haut
+        au centre ; un bouton sur chaque tranche. `contenu(ex0, ey0, ex1, ey1)` dessine dans l'écran ;
+        `q` (0 à 1) fait apparaître le tout. Renvoie le rectangle de l'écran.
+        Un vieux téléphone (années 1990, à clapet, à touches) reste un dessin à part : il doit ressembler
+        à son époque."""
+        def fondu(couleur):
+            return tuple(int(v * max(0.0, min(1.0, q))) for v in couleur)
+
+        largeur = hauteur / self.TELEPHONE_RATIO
+        x0, y0, x1, y1 = cx - largeur / 2, cy - hauteur / 2, cx + largeur / 2, cy + hauteur / 2
+        trait = max(2, round(largeur / 110))
+        bouton = max(3, largeur * 0.022)
+        # les boutons sur les tranches (sous la coque) : volume à gauche, marche/arrêt à droite
+        self.d.rounded_rectangle(self._p(x0 - bouton, y0 + hauteur * 0.2, x0 + 2, y0 + hauteur * 0.3),
+                                 radius=int(bouton * self.s / 2), fill=fondu(MUTED))
+        self.d.rounded_rectangle(self._p(x1 - 2, y0 + hauteur * 0.24, x1 + bouton, y0 + hauteur * 0.33),
+                                 radius=int(bouton * self.s / 2), fill=fondu(MUTED))
+        self.d.rounded_rectangle(self._p(x0, y0, x1, y1), radius=int(largeur * 0.14 * self.s),
+                                 fill=(10, 16, 13), outline=fondu(MUTED), width=trait * self.s)
+        bord = largeur * 0.045
+        ex0, ey0, ex1, ey1 = x0 + bord, y0 + bord, x1 - bord, y1 - bord
+        self.d.rounded_rectangle(self._p(ex0, ey0, ex1, ey1), radius=int(largeur * 0.1 * self.s), fill=fondu(ecran))
+        if contenu:
+            contenu(ex0, ey0 + largeur * 0.08, ex1, ey1 - largeur * 0.05)   # sous la caméra, au-dessus du bas arrondi
+        r = largeur * 0.028
+        self.d.ellipse(self._p(cx - r, ey0 + largeur * 0.04, cx + r, ey0 + largeur * 0.04 + 2 * r), fill=(0, 0, 0))
+        self.protect(x0 - bouton, y0, x1 + bouton, y1, pad=6)
+        return ex0, ey0 + largeur * 0.08, ex1, ey1 - largeur * 0.05
+
     # --- code ---
     KEYWORDS = r"\b(?:type|interface|const|export|import|from|await|return|function|string|number)\b"
 
