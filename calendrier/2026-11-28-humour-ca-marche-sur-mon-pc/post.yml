@@ -1,0 +1,27 @@
+date: 2026-11-28 10:16
+titre: Humour — « Ça marche sur mon PC. » (BD en 3 cases)
+pilier: humour
+
+instagram:
+  type: image
+  medias: [visuel.png]
+  legende: |
+    « Ça marche sur mon PC. » 💻
+
+    1. Sur le PC du dev : tous les tests passent. On livre.
+    2. Chez le client, le jour de la mise en ligne : « Erreur 500 ».
+    3. Solution évidente : on lui envoie le PC.
+
+    (C'est un peu pour ça qu'on a inventé les conteneurs.) Tag le dev qui l'a déjà dit.
+
+    #humour #developpeur #viededev #code #tech #cotonou #benin #tech229
+
+threads:
+  medias: [visuel.png]
+  texte: |
+    « Ça marche sur mon PC. »
+
+    Sur le PC du dev : 48 tests sur 48, tout est vert.
+    Chez le client, le jour de la mise en ligne : « Erreur 500 ».
+
+    Solution évidente : on expédie le PC chez le client. (C'est un peu pour ça qu'on a inventé les conteneurs : livrer le programme avec tout ce qu'il lui faut pour tourner, partout pareil.)

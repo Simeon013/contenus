@@ -2,7 +2,8 @@
 donc aucun droit à vérifier.
 
 - `musique(duree, ambiance=…)` : une boucle très en retrait ; « jeu » (petit jeu vidéo),
-  « reseau » (pulsations électroniques calmes) ou « marimba » (lames boisées, chaleureuses) ;
+  « reseau » (pulsations électroniques calmes), « marimba » (lames boisées, chaleureuses)
+  ou « studio » (piano électrique feutré, accords de septième, très posé) ;
 - les effets : `glitch()` aux transitions, `tic()` quand le texte s'écrit, `blip()` pour
   un élément qui s'allume, `reussite()` à la fin ;
 - `mixer(...)` assemble le tout et `ajouter_son(video, pistes)` remplace la piste muette.
@@ -61,7 +62,7 @@ def carre_doux(f, duree, cycle=0.25):
 
 
 # Ambiances : une par vidéo, pour qu'elles ne se ressemblent pas (docs/ton.md, « Animations »).
-AMBIANCES = ("jeu", "reseau", "marimba")
+AMBIANCES = ("jeu", "reseau", "marimba", "studio")
 
 
 def musique(duree, tempo=84, ambiance="jeu"):
@@ -71,6 +72,8 @@ def musique(duree, tempo=84, ambiance="jeu"):
         return musique_reseau(duree)
     if ambiance == "marimba":
         return musique_marimba(duree)
+    if ambiance == "studio":
+        return musique_studio(duree)
     temps = 60 / tempo
     mesure = 4 * temps
     accords = [(57, [69, 72, 76]), (53, [65, 69, 72]), (48, [64, 67, 72]), (55, [62, 67, 71])]
@@ -177,6 +180,51 @@ def musique_marimba(duree, tempo=96):
         k += 1
     piste = adoucir(piste[:int(duree * TAUX)], 2600)
     fondu = int(1.5 * TAUX)
+    piste[:fondu] *= np.linspace(0, 1, fondu)
+    piste[-fondu:] *= np.linspace(1, 0, fondu)
+    return piste
+
+
+def electrique(f, duree):
+    """Une note de piano électrique : sinus modulé en fréquence (une petite cloche à l'attaque),
+    léger trémolo, déclin lent."""
+    t = _t(duree)
+    mod = np.sin(2 * np.pi * f * 2 * t) * 1.2 * np.exp(-t * 6)
+    s = np.sin(2 * np.pi * f * t + mod) * np.exp(-t * 1.6) * (1 + 0.12 * np.sin(2 * np.pi * 4.5 * t))
+    return s * enveloppe(len(t), 0.004, 0.2)
+
+
+def musique_studio(duree, tempo=78):
+    """Ambiance « studio » : piano électrique feutré sur des accords de septième (do majeur 7,
+    la mineur 7, fa majeur 7, sol 6), accords plaqués en blanches, une note de mélodie de temps
+    en temps, basse très douce. Plus lente et plus « réfléchie » que les autres : pour les
+    sujets qui expliquent (l'IA)."""
+    temps = 60 / tempo
+    mesure = 4 * temps
+    accords = [(48, [64, 67, 71, 74]), (45, [60, 64, 67, 72]), (41, [60, 64, 69, 72]), (43, [62, 64, 67, 71])]
+    melodie = [76, None, 74, None, 72, None, 71, 74]
+    piste = np.zeros(int((duree + 2 * mesure) * TAUX))
+    debut, k = 0.0, 0
+    while debut < duree:
+        basse, notes = accords[k % 4]
+        i0 = int(debut * TAUX)
+        for j in (0, 2):  # l'accord, plaqué deux fois par mesure
+            for n in notes:
+                a = electrique(note(n), temps * 2) * 0.075
+                j0 = i0 + int((j * temps + 0.012 * notes.index(n)) * TAUX)
+                piste[j0:j0 + len(a)] += a
+            b = np.sin(2 * np.pi * note(basse - 12) * _t(temps * 2)) * enveloppe(int(temps * 2 * TAUX), 0.02, 0.6) * 0.26
+            j0 = i0 + int(j * temps * TAUX)
+            piste[j0:j0 + len(b)] += b
+        m = melodie[k % len(melodie)]
+        if m is not None and k >= 2:  # le début respire
+            a = electrique(note(m), temps * 3) * 0.11
+            j0 = i0 + int(1.5 * temps * TAUX)
+            piste[j0:j0 + len(a)] += a
+        debut += mesure
+        k += 1
+    piste = adoucir(piste[:int(duree * TAUX)], 2400)
+    fondu = int(1.8 * TAUX)
     piste[:fondu] *= np.linspace(0, 1, fondu)
     piste[-fondu:] *= np.linspace(1, 0, fondu)
     return piste

@@ -1,0 +1,56 @@
+date: 2026-11-23 08:14
+titre: Sécurité — comment les escrocs fabriquent une fausse adresse de site
+pilier: conseil
+sources:
+  - https://chromium.googlesource.com/chromium/src/+/main/docs/idn.md
+  - https://form.douane.gouv.fr/en/actualites/online-shopping-3-tips-avoid-being-scammed-during-sales
+
+linkedin:
+  titre_document: Comment les escrocs fabriquent une fausse adresse
+  medias: [carrousel.pdf]
+  texte: |
+    Un faux site peut tout copier : le logo, les photos, les couleurs, et même le cadenas. Une seule chose lui est impossible : avoir la même adresse. Alors il en fabrique une qui y ressemble.
+
+    Les 3 ruses les plus courantes :
+
+    1. Une lettre qui en imite une autre. « rn » à la place de « m », un « l » à la place d'un « i », un zéro à la place d'un « o ». Sur un petit écran, l'œil lit ce qu'il s'attend à voir.
+
+    2. Une lettre d'un autre alphabet. Les adresses peuvent contenir des lettres du monde entier, et le « o » de l'alphabet russe s'affiche exactement comme le nôtre. « google.com » écrit avec deux « o » russes est une autre adresse, invisible à l'œil. Certains navigateurs la repèrent et l'affichent sous sa vraie forme, « xn--ggle-55da.com ». Pas toujours.
+
+    3. Un mot rassurant en plus, ou une autre fin. « maboutique-promo.com », « maboutique-officiel.com », « maboutique.shop » : le vrai nom est là, mais l'adresse est une autre.
+
+    Pourquoi ça marche : on ne lit pas une adresse, on la reconnaît d'un coup d'œil. Et ce qui ne se trompe pas, c'est un gestionnaire de mots de passe : il ne remplit rien sur une adresse qui n'est pas exactement la bonne.
+
+    (« maboutique » est un nom inventé pour l'exemple.)
+
+    Sources : documentation de Chrome sur les noms de domaine internationaux ; douanes françaises.
+
+    #Cybersécurité #Arnaque #Phishing #SiteWeb
+
+instagram:
+  type: carrousel
+  medias: [01-couverture.png, 02-ressemble.png, 03-alphabet.png, 04-ajout.png, 05-pourquoi.png]
+  legende: |
+    Comment les escrocs fabriquent une fausse adresse 🕵️
+
+    Une lettre qui en imite une autre, une lettre d'un autre alphabet (invisible à l'œil !), un mot rassurant en plus… Glisse pour voir les 3 ruses.
+
+    Partage-le à ceux qui achètent en ligne.
+
+    Sources : documentation de Chrome, douanes françaises.
+
+    #securite #arnaque #phishing #internet #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Un faux site peut tout copier, même le cadenas. Sauf l'adresse. Alors il en fabrique une qui y ressemble :
+
+    1. Une lettre qui en imite une autre : « rnaboutique.com » au lieu de « maboutique.com ».
+    2. Une lettre d'un autre alphabet : le « o » russe s'affiche exactement comme le nôtre.
+  suite:
+    - |
+      3. Un mot rassurant en plus : « -promo », « -officiel », ou une autre fin (.shop au lieu de .com).
+
+      Ça marche parce qu'on ne lit pas une adresse : on la reconnaît d'un coup d'œil. Ton gestionnaire de mots de passe, lui, ne se trompe pas : il ne remplit rien sur une fausse adresse.
+
+      Source : documentation de Chrome.

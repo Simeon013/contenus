@@ -1,0 +1,34 @@
+date: 2026-11-26 12:19
+titre: "Actu forte — Google change son classement (mise à jour de novembre) : que faire si tes visites bougent"
+pilier: actu
+sources:
+- https://status.search.google.com/summary
+- https://developers.google.com/search/docs/appearance/core-updates
+
+linkedin:
+  texte: |
+    Si les visites de ton site venues de Google ont bougé ces derniers jours, ce n'est peut-être pas toi.
+
+    Le 10 novembre, Google a lancé sa mise à jour de novembre du classement (une « core update »). Elle touche toutes les langues et peut prendre jusqu'à deux semaines pour se déployer. Pendant ce temps, des sites montent, d'autres descendent.
+
+    Ce que je conseille à mes clients :
+    · Ne rien casser dans la panique. Google recommande d'attendre au moins une semaine après la fin du déploiement avant d'analyser ses chiffres (dans la Search Console).
+    · Comparer des périodes comparables : la semaine d'avant contre la semaine d'après, pas un jour contre un autre.
+    · Si la baisse se confirme, se poser les questions que Google pose lui-même : mes pages répondent-elles vraiment à ce que les gens cherchent ? Sont-elles à jour, claires, écrites pour des humains ?
+
+    Il n'y a pas de « réglage » magique à changer après une telle mise à jour. Un contenu utile, c'est ce qui tient sur la durée.
+
+    Sources : tableau de bord de Google Search ; documentation Google sur les mises à jour du classement.
+
+    #Google #SEO #SiteWeb #Référencement #Entrepreneur
+
+threads:
+  texte: |
+    Les visites de ton site venues de Google bougent depuis quelques jours ? Google a lancé le 10 novembre sa mise à jour de novembre du classement, sur toutes les langues. Elle peut durer jusqu'à deux semaines.
+  suite:
+  - |
+    Le conseil de Google lui-même : attendre au moins une semaine après la fin avant d'analyser ses chiffres, et comparer des semaines entières.
+
+    Pas de réglage magique : des pages vraiment utiles, à jour, écrites pour des humains.
+
+    Source : Google Search.

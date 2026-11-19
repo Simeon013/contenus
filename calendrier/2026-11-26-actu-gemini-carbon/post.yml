@@ -1,0 +1,16 @@
+date: 2026-11-26 13:27
+titre: Actu — Gemini 4 Carbon, le nouveau modèle le plus puissant de Google
+pilier: actu
+sources:
+- https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/
+
+threads:
+  texte: |
+    Google a sorti le 10 novembre Gemini 4 Carbon, son modèle d'IA le plus puissant, un cran au-dessus de Gemini 4 Argon (dont je parlais le 22 octobre).
+
+    Il vise les tâches longues et difficiles : du code en plusieurs étapes, du débogage, de la recherche.
+  suite:
+  - |
+    Pour l'instant, il est réservé aux développeurs qui paient l'API (Google AI Studio) et aux abonnés Google AI Ultra. Pour la plupart des usages, Google recommande toujours Argon.
+
+    Source : blog de Google.
