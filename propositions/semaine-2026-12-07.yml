@@ -1,0 +1,94 @@
+semaine: 2026-12-07
+constats: |
+  1. Threads : les conseils de sécurité concrets, en texte seul, marchent très bien (gestionnaire de mots de passe 517 vues, code WhatsApp 516, à côté du micro-ondes 614) ; les sujets « de développeur » restent bas (messages d'erreur 44, formulaire de contact 28, mises à jour 16). D'où un mardi sécurité / IA pour tous, en texte seul.
+  2. Instagram : les vidéos avec voix sont les seules à dépasser 100 vues (le hasard 157, le cadenas 133) ; les carrousels restent entre 4 et 18. Cette semaine, la vidéo du mercredi est déjà prête (l'écran tactile, 115 s).
+  3. LinkedIn : toujours aucun chiffre depuis le 2 novembre. Pense à saisir ceux des posts depuis le 3 novembre dans l'app (onglet « Saisie LinkedIn »).
+  (Relevé du 16 novembre.) Rappel : en décembre, le calendrier de l'Avent ajoute chaque jour un post Threads et une story Instagram ; les sujets ci-dessous ne reprennent pas ses astuces.
+sujets:
+  - id: lun
+    date: 2026-12-07
+    reseaux: [linkedin, instagram, threads]
+    type: projet
+    sujet: "Le calendrier de l'Avent du site : comment je l'ai construit (24 cases qui s'ouvrent à l'heure de Cotonou, une page légère qui marche bien sur téléphone, les mini-démos), et ce qu'il m'a appris"
+    format: carrousel 5 slides ; Threads en texte seul (mini-fil de 2 posts)
+    mise_en_page: schéma
+    note: "Projet de démonstration de décembre (le dernier projet raconté date du 30/10). On raconte la démarche et les choix, sans jargon ; le lien vers la page fait venir du monde sur le portfolio en plein Avent."
+  - id: mar
+    date: 2026-12-08
+    reseaux: [threads]
+    type: conseil
+    sujet: "Ce qu'il ne faut jamais donner à une IA : mots de passe, codes reçus par SMS, données de tes clients, pièces d'identité. Pourquoi : ce que tu tapes peut être gardé, relu ou servir à l'entraîner"
+    format: texte seul, mini-fil de 2 posts
+    note: "Section « L'IA expliquée simplement » de la banque d'idées, dans le registre sécurité qui marche sur Threads. Je vérifie dans les pages d'aide officielles (OpenAI, Google) ce qui est gardé et comment le désactiver avant de créer."
+  - id: mer
+    date: 2026-12-09
+    reseaux: [linkedin, instagram, threads]
+    type: guide-client
+    sujet: "Déjà prêt : la vidéo « Comment l'écran sent ton doigt » (115 s, 7 étapes), validée le 19/11"
+    format: vidéo avec voix, 4:5 et reel 9:16 ; Threads en texte seul
+    note: "Rien à créer : le post est déjà dans le calendrier (PR 44 fusionnée)."
+  - id: jeu
+    date: 2026-12-10
+    reseaux: [threads]
+    type: actu
+    sujet: "L'actu de la semaine : choisie dimanche 6 décembre, dans la veille des 7 derniers jours"
+    format: texte seul (et LinkedIn si c'est une actu forte)
+  - id: ven
+    date: 2026-12-11
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Le Wi-Fi vient de l'astronomie : des chercheurs australiens (CSIRO) qui cherchaient les traces de trous noirs ont mis au point la technique qui rend le Wi-Fi rapide malgré les échos dans une maison"
+    format: carrousel 5 slides ; Threads en texte seul, version express en 2 posts
+    mise_en_page: archive
+    note: "Je vérifie chaque fait (dates, équipe, brevet) dans les pages du CSIRO avant de créer, et je n'utilise qu'une photo d'époque libre de droits (la photothèque du CSIRO est sous licence CC BY, à confirmer pour l'image choisie)."
+  - id: sam
+    date: 2026-12-12
+    reseaux: [instagram, threads]
+    type: enigme
+    sujet: "Énigme : « Une colle ratée, trop faible. Un chercheur qui perd les marque-pages de son livre de chants. Du jaune. » Quelle invention ? (le Post-it, 3M)"
+    format: carrousel 4 slides (3 indices, puis la réponse) ; sur Threads, la question puis la réponse en suite
+    mise_en_page: question-réponse
+    sources: [https://www.post-it.com/3M/en_US/post-it/contact-us/about-us/]
+    note: "Première vraie énigme (celle du 28/11 a laissé sa place à la BD). Si tu préfères de l'humour, prends r1."
+  - id: dim
+    date: 2026-12-13
+    reseaux: [linkedin, instagram]
+    type: conseil
+    sujet: "Calendrier de l'Avent : le récap de la semaine (les astuces des cases 7 à 13 en un carrousel à enregistrer)"
+    format: carrousel 8 slides (une par case, plus la couverture) ; sur Threads, la case du jour comme chaque jour
+    mise_en_page: liste à cocher
+    note: "Prévu par le plan de l'Avent (un récap chaque dimanche) ; son contenu dépend des cases validées dans le lot 2."
+rechange:
+  - id: r1
+    reseaux: [instagram, threads]
+    type: humour
+    sujet: "Le délestage juste avant de sauvegarder (BD en 3 cases : le travail presque fini, la coupure, l'écran noir)"
+    format: une image ; sur Threads, avec l'image (elle porte la blague)
+    mise_en_page: BD en 3 cases
+    note: "À la place de l'énigme du samedi si tu préfères. On en rit sans accuser personne."
+  - id: r2
+    reseaux: [linkedin, instagram, threads]
+    type: conseil
+    sujet: "L'arnaque au faux transfert Mobile Money : « je me suis trompé de numéro, renvoie-moi l'argent » ; comment la reconnaître (vérifier son vrai solde, jamais le SMS) et quoi faire"
+    format: carrousel 5 slides ; Threads en texte seul
+    mise_en_page: fausse interface
+    note: "Sujet béninois (la part de 20 %). Je vérifie la marche à suivre dans les pages officielles de MTN et Moov avant de créer."
+actus:
+  - id: a1
+    date: 2026-12-03
+    reseaux: [threads, linkedin]
+    type: actu
+    force: forte
+    sujet: "Cybersécurité : l'Assemblée nationale a adopté le 17 novembre la loi « Résilience » (464 voix contre 64), qui transpose la directive européenne NIS 2. Des milliers d'entreprises et de collectivités françaises vont devoir mieux se protéger et déclarer leurs incidents ; députés et sénateurs doivent encore s'accorder sur un texte commun"
+    format: "texte seul (Threads) et texte développé (LinkedIn) : ce qui change, qui est concerné, ce qu'une petite entreprise peut faire dès maintenant"
+    sources: [https://lcp.fr/actualites/l-assemblee-nationale-approuve-le-projet-de-loi-renforcant-la-cybersecurite-445246, https://www.journaldunet.com/cybersecurite/1557881-nis2-l-assemblee-adopte-enfin-la-transposition-et-la-reecrit-contre-l-avis-du-gouvernement/]
+    note: "Pour ton public en France. Je vérifie le vote et la suite de la procédure (commission mixte paritaire) sur assemblee-nationale.fr avant de créer, et je reste sur les grandes lignes : pas de conseil juridique."
+  - id: a2
+    date: 2026-12-03
+    reseaux: [threads]
+    type: actu
+    force: courte
+    sujet: "OpenAI sort deux nouveaux modèles (17 novembre) : GPT-6.2 Astra pour les gros projets, GPT-6.2 Sol pour le quotidien. Pourquoi les entreprises d'IA sortent maintenant deux modèles à la fois (un puissant mais cher, un rapide et économique)"
+    format: texte seul, à midi
+    sources: [https://openai.com/id-ID/index/introducing-gpt-6-2-astra-sol/, https://www.digitaltrends.com/computing/openai-gpt-6-2-astra-sol-launch/]
+    note: "Je relis l'annonce sur le blog officiel d'OpenAI avant de créer ; on ne reprend aucun score de test non confirmé de façon indépendante."
