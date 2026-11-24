@@ -25,6 +25,15 @@ jeudi, entre 12 h et 13 h 45) ; **samedi**, un post léger Instagram + Threads (
 **dimanche**, un post Threads seul (17 h – 18 h 40) ; jamais LinkedIn le week-end. Jamais
 d'heure ronde (:00, :30). Supabase ne lance la publication que dans ces créneaux.
 
+**Choisir l'heure d'un post en plus** (24 novembre 2026, après un post programmé à 17 h 12 un vendredi, parti
+le samedi à 10 h : hors créneau, un post attend le créneau suivant) :
+- toujours **dans un créneau** : lun.–ven. 7 h–9 h 50 et 12 h–13 h 50, samedi 10 h–11 h 50, dimanche 17 h–18 h 50
+  (heure du Bénin, la même que la France en hiver) ;
+- **LinkedIn** : le matin (7 h 30–9 h 45) en priorité, du mardi au jeudi c'est encore mieux ; le midi (12 h–13 h 45)
+  en second choix ; **jamais deux posts LinkedIn le même jour** (ils se font concurrence), jamais le week-end ;
+- **Threads** : le matin ou le midi, et au moins une heure entre deux posts Threads ;
+- **Instagram** (post ou story) : le midi ou le matin ; le samedi et le dimanche dans leur créneau.
+
 **Trois semaines d'avance** : chaque dimanche, on propose la semaine qui commence **dans
 15 jours**. **L'actu, elle, reste fraîche** : chaque dimanche, 1 ou 2 sujets d'actu
 candidats pour le **jeudi qui vient** (créneau Threads), écrits le mercredi une fois choisis.

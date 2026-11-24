@@ -3,7 +3,7 @@ en public » avant le lancement du 30 novembre.
 
     python modeles/avent_coulisses.py
 
-25/11 · en chantier : la vraie capture du jeu (grille du jour 14, en cours) dans le téléphone de référence.
+24/11 · en chantier : la vraie capture du jeu (grille du jour 14, en cours) dans le téléphone de référence.
 27/11 · une seule solution : à gauche une grille impossible (une case enfermée), à droite une grille juste et son fil.
 29/11 · la règle a changé : avant (des numéros à suivre, trop proche d'un jeu existant, remarqué par Siméon en testant), après (les boules de Noël).
 Chaque visuel en 4:5 (fil) ; les 27 et 29 aussi en 9:16 (story Instagram).
@@ -129,13 +129,13 @@ def entete(c, etiquette, titre, sous_titre, y_titre=200, taille_titre=58):
 def chantier():
     c = Canvas(1080, 1350)
     entete(c, "projet", "Je construis un jeu pour décembre", None)
-    capture_dans_telephone(c, 540, 815, 840, CAL / "2026-11-25-avent-chantier" / "capture-jeu.png")
+    capture_dans_telephone(c, 540, 815, 840, CAL / "2026-11-24-avent-chantier" / "capture-jeu.png")
     for k, (texte, couleur) in enumerate([("24 grilles", GREEN), ("une par jour", MUTED)]):
         c.text((c.m, 560 + k * 40), texte, c.mono(26, 500), couleur)
     for k, (texte, couleur) in enumerate([("un chrono", GREEN), ("un classement", MUTED)]):
         c.text((c.w - c.m, 960 + k * 40), texte, c.mono(26, 500), couleur, anchor="ra")
     c.footer(1290, right="lancement le 30 novembre")
-    c.save(CAL / "2026-11-25-avent-chantier" / "visuel.png")
+    c.save(CAL / "2026-11-24-avent-chantier" / "visuel.png")
 
 
 # ---------- 27/11 : une seule solution ----------
