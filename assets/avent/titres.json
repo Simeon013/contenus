@@ -1,0 +1,170 @@
+[
+{
+"jour": 1,
+"titre": "Premier circuit",
+"w": 4,
+"h": 4,
+"etoiles": 1
+},
+{
+"jour": 2,
+"titre": "Les premières boules",
+"w": 4,
+"h": 4,
+"etoiles": 1
+},
+{
+"jour": 3,
+"titre": "La guirlande du salon",
+"w": 5,
+"h": 5,
+"etoiles": 2
+},
+{
+"jour": 4,
+"titre": "Le fil du balcon",
+"w": 5,
+"h": 5,
+"etoiles": 2
+},
+{
+"jour": 5,
+"titre": "Les boules du sapin",
+"w": 5,
+"h": 5,
+"etoiles": 2
+},
+{
+"jour": 6,
+"titre": "Dimanche en lumière",
+"w": 5,
+"h": 5,
+"etoiles": 2
+},
+{
+"jour": 7,
+"titre": "Six sur six",
+"w": 6,
+"h": 6,
+"etoiles": 3
+},
+{
+"jour": 8,
+"titre": "La vitrine",
+"w": 6,
+"h": 6,
+"etoiles": 3
+},
+{
+"jour": 9,
+"titre": "Les cadeaux au milieu",
+"w": 6,
+"h": 6,
+"etoiles": 3
+},
+{
+"jour": 10,
+"titre": "Le marché de Noël",
+"w": 6,
+"h": 6,
+"etoiles": 3
+},
+{
+"jour": 11,
+"titre": "Le grand salon",
+"w": 6,
+"h": 6,
+"etoiles": 3
+},
+{
+"jour": 12,
+"titre": "La rue illuminée",
+"w": 6,
+"h": 6,
+"etoiles": 3
+},
+{
+"jour": 13,
+"titre": "Dimanche au chaud",
+"w": 6,
+"h": 6,
+"etoiles": 3
+},
+{
+"jour": 14,
+"titre": "Sept sur sept",
+"w": 7,
+"h": 7,
+"etoiles": 4
+},
+{
+"jour": 15,
+"titre": "Le grand sapin",
+"w": 7,
+"h": 7,
+"etoiles": 4
+},
+{
+"jour": 16,
+"titre": "Les lumières de la ville",
+"w": 7,
+"h": 7,
+"etoiles": 4
+},
+{
+"jour": 17,
+"titre": "La place du marché",
+"w": 7,
+"h": 7,
+"etoiles": 4
+},
+{
+"jour": 18,
+"titre": "La nuit étoilée",
+"w": 7,
+"h": 7,
+"etoiles": 4
+},
+{
+"jour": 19,
+"titre": "Tout ensemble",
+"w": 7,
+"h": 7,
+"etoiles": 4
+},
+{
+"jour": 20,
+"titre": "Dimanche des lutins",
+"w": 7,
+"h": 7,
+"etoiles": 4
+},
+{
+"jour": 21,
+"titre": "La veille de la veille",
+"w": 7,
+"h": 7,
+"etoiles": 5
+},
+{
+"jour": 22,
+"titre": "Les derniers paquets",
+"w": 7,
+"h": 7,
+"etoiles": 5
+},
+{
+"jour": 23,
+"titre": "La veillée",
+"w": 7,
+"h": 7,
+"etoiles": 5
+},
+{
+"jour": 24,
+"titre": "Le sapin de Noël",
+"w": 7,
+"h": 7,
+"etoiles": 5
+}
+]

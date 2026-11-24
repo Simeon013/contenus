@@ -16,8 +16,18 @@ linkedin:
     #DéveloppementWeb #Projet #JeuVidéo #Coulisses
 
 instagram:
-  type: story
-  medias: [story.png]
+  type: image
+  medias: [visuel.png]
+  legende: |
+    Journal de bord, épisode 1/4 : je construis un petit jeu pour décembre 🎄
+
+    Une grille par jour, du 1er au 24 décembre. On relie l'éclair à l'étoile d'un seul trait, au doigt, en passant par toutes les cases. Chaque case allume une ampoule de la guirlande.
+
+    Il y aura un chrono, un classement du jour, et une grille un peu plus dure chaque jour.
+
+    Je raconte tout ce qu'il y a derrière en 4 épisodes : aujourd'hui, jeudi, samedi et lundi. Le jeu sera en ligne lundi 30.
+
+    #JeuDeLAvent #Noël #DéveloppementWeb #Coulisses #Cotonou
 
 threads:
   medias: [visuel.png]

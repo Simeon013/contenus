@@ -3,8 +3,16 @@ titre: Journal de bord du jeu de l'Avent, épisode 3/4 — un jeu agréable sur 
 pilier: coulisses
 
 instagram:
-  type: story
-  medias: [story.png]
+  type: image
+  medias: [visuel.png]
+  legende: |
+    Journal de bord de mon jeu de l'Avent, épisode 3/4 : le rendre agréable sur n'importe quel téléphone 📱
+
+    Tout tient sur l'écran, rien à faire défiler. La musique et les sons sont créés en code, sans aucun fichier : la page reste légère, même avec une connexion moyenne. Les indices sont illimités, mais chacun ajoute 5 secondes. Et la règle se comprend en cinq secondes.
+
+    Dernier épisode lundi : tout ce qu'on ne voit pas. Et le jeu sera en ligne.
+
+    #JeuDeLAvent #Noël #DéveloppementWeb #Coulisses
 
 threads:
   medias: [visuel.png]

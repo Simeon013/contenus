@@ -287,6 +287,29 @@ def idees():
     return sections
 
 
+def posts_avent(deja):
+    """Les posts quotidiens du jeu de l'Avent (1er au 25 décembre, 7 h). Ils sont créés chaque matin à 6 h 07 par la
+    routine (les grilles sont secrètes et le dépôt est public) ; d'ici là, l'app montre leur aperçu sans aucune
+    grille, pour que le calendrier soit complet. Dès que le vrai post existe sur main, il remplace l'aperçu."""
+    import sys
+    import tempfile
+    sys.path.insert(0, str(ROOT / "modeles"))
+    import avent_quotidien as q
+    sortie = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for j, dossier, texte in q.apercus_secrets(tmp):
+            nom = f"2026-12-{j:02d}-avent-jour-{j:02d}"
+            if nom in deja:
+                continue
+            donnees = {"date": f"2026-12-{j:02d} {q.HEURE}", "pilier": "coulisses",
+                       "titre": f"Jeu de l'Avent — jour {j}/24 (créé à 6 h 07, avec la vraie grille)" if j <= 24 else "Jeu de l'Avent — c'est fini (créé à 6 h 07)",
+                       "instagram": {"type": "story", "medias": ["story.png"]},
+                       "threads": {"medias": ["visuel.png"], "texte": texte}}
+            lire = lambda m, d=dossier: (d / m).read_bytes() if (d / m).exists() else None  # noqa: E731
+            sortie.append(lire_post(nom, donnees, lire, ["visuel.png", "story.png"], "valide"))
+    return sortie
+
+
 def construire():
     if SORTIE.exists():
         shutil.rmtree(SORTIE)
@@ -295,6 +318,7 @@ def construire():
     attente, remplaces = posts_en_attente({p["nom"] for p in principaux}, {p["nom"] for p in principaux if p["etat"] == "publie"})
     principaux = [p for p in principaux if p["nom"] not in remplaces]
     tous = sorted(principaux + attente, key=lambda p: p["date"])
+    tous = sorted(tous + posts_avent({p["nom"] for p in tous}), key=lambda p: p["date"])
     donnees = {"posts": tous, "idees": idees(), "propositions": propositions(), "reserve": posts_en_reserve(), "genere": datetime.now(posts.FUSEAU).isoformat(),
                "depot": DEPOT}
     gabarit = (ROOT / "outils" / "tableau.html").read_text(encoding="utf-8")

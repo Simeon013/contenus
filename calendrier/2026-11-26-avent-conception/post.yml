@@ -3,8 +3,18 @@ titre: Journal de bord du jeu de l'Avent, épisode 2/4 — la conception (la rè
 pilier: coulisses
 
 instagram:
-  type: story
-  medias: [story.png]
+  type: carrousel
+  medias: [visuel.png, visuel-2.png]
+  legende: |
+    Journal de bord de mon jeu de l'Avent, épisode 2/4 : la conception.
+
+    Ma première version avait des numéros à suivre dans l'ordre. En la testant, je me suis rendu compte qu'elle ressemblait trop à un jeu qui existe déjà. Alors j'ai changé la règle : sur une boule rouge, le fil tourne ; sur une boule dorée, il va tout droit.
+
+    Deuxième défi : chaque grille doit avoir une solution, et une seule. J'ai écrit un programme qui essaie tous les chemins possibles et ne garde que les grilles justes. (Les grilles montrées ici ne sont pas celles du jeu 😉)
+
+    Épisode 3 samedi.
+
+    #JeuDeLAvent #Noël #DéveloppementWeb #Coulisses
 
 threads:
   medias: [visuel.png, visuel-2.png]
