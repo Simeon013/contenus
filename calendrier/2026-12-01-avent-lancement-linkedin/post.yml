@@ -1,0 +1,23 @@
+date: 2026-12-01 08:13
+titre: Jeu de l'Avent — lancement sur LinkedIn (vidéo du jeu, 1er décembre)
+pilier: coulisses
+
+linkedin:
+  medias: [video.mp4]
+  titre_video: Le jeu de l'Avent est en ligne
+  texte: |
+    C'est en ligne : mon jeu de l'Avent.
+
+    Le principe : une grille par jour, du 1er au 24 décembre. On relie l'éclair à l'étoile d'un seul fil, au doigt, en passant par toutes les cases. Sur une boule rouge, le fil tourne ; sur une dorée, il va tout droit. Un seul essai compte, et le plus rapide du jour gagne.
+
+    Il y a une semaine, je vous disais que je le construisais. Ce que ce petit projet m'a obligé à soigner :
+    → une interface qui tient sur n'importe quel téléphone, sans rien faire défiler ;
+    → des grilles vérifiées par un programme, chacune avec une seule solution ;
+    → un classement qu'on ne peut pas truquer : c'est le serveur qui mesure le temps, et les solutions ne quittent jamais le serveur ;
+    → des statistiques anonymes, pour voir ce que les joueurs font vraiment.
+
+    La première grille est ouverte depuis minuit. Elle se joue en une minute sur votre téléphone, sans compte : simeon013.github.io/avent
+
+    Je reviens chaque semaine avec ce que les chiffres m'apprennent.
+
+    #DéveloppementWeb #JeuVidéo #Projet #Noël

@@ -195,3 +195,10 @@ Un post d'actualité :
 - Le podium n'apparaît qu'avec au moins 3 vrais joueurs classés. Jamais de lutins, jamais l'organisateur (Siméon).
 - La routine du soir (21 h 13) vérifie la grille du lendemain, la page et la base, fait le bilan de la journée et
   résume les avis. Elle ne publie rien.
+- **LinkedIn pendant le jeu** : un post par semaine, le mardi matin (jour sans autre post LinkedIn), avec une
+  vraie leçon ou de vrais chiffres et le lien : mar. 1er déc. (lancement, vidéo), mar. 8 (une semaine de
+  chiffres), mar. 15 (coulisses techniques : la triche, expliquée en principe), mar. 22 (ce que je referais
+  autrement), lun. 28 (récap de A à Z, podium final). Les posts des 8, 15 et 22 s'écrivent la veille avec les
+  vrais chiffres de l'admin.
+- **Instagram pendant le jeu** : la story quotidienne, plus un carrousel le dimanche (6, 13 et 20 déc. : la
+  semaine en grilles, le podium, un chiffre marquant) et le récap final le 28.
