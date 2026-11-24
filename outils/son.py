@@ -3,7 +3,8 @@ donc aucun droit à vérifier.
 
 - `musique(duree, ambiance=…)` : une boucle très en retrait ; « jeu » (petit jeu vidéo),
   « reseau » (pulsations électroniques calmes), « marimba » (lames boisées, chaleureuses)
-  ou « studio » (piano électrique feutré, accords de septième, très posé) ;
+  « studio » (piano électrique feutré, accords de septième, très posé) ou « boite_a_musique » (valse de boîte
+  à musique et grelots de traîneau, pour les fêtes) ;
 - les effets : `glitch()` aux transitions, `tic()` quand le texte s'écrit, `blip()` pour
   un élément qui s'allume, `reussite()` à la fin ;
 - `mixer(...)` assemble le tout et `ajouter_son(video, pistes)` remplace la piste muette.
@@ -62,7 +63,7 @@ def carre_doux(f, duree, cycle=0.25):
 
 
 # Ambiances : une par vidéo, pour qu'elles ne se ressemblent pas (docs/ton.md, « Animations »).
-AMBIANCES = ("jeu", "reseau", "marimba", "studio")
+AMBIANCES = ("jeu", "reseau", "marimba", "studio", "boite_a_musique")
 
 
 def musique(duree, tempo=84, ambiance="jeu"):
@@ -74,6 +75,8 @@ def musique(duree, tempo=84, ambiance="jeu"):
         return musique_marimba(duree)
     if ambiance == "studio":
         return musique_studio(duree)
+    if ambiance == "boite_a_musique":
+        return musique_boite(duree)
     temps = 60 / tempo
     mesure = 4 * temps
     accords = [(57, [69, 72, 76]), (53, [65, 69, 72]), (48, [64, 67, 72]), (55, [62, 67, 71])]
@@ -340,3 +343,100 @@ def ajouter_son(video, wav):
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                     "-shortest", "-movflags", "+faststart", str(tmp)], check=True)
     tmp.replace(video)
+
+
+# ---------- ambiance « boîte à musique » (les fêtes) ----------
+def peigne(f, duree=1.6):
+    """Une lame de boîte à musique : partiels légèrement inharmoniques, attaque nette, longue extinction."""
+    t = _t(duree)
+    son = (np.sin(2 * np.pi * f * t) * np.exp(-t * 2.2)
+           + 0.35 * np.sin(2 * np.pi * f * 2.0 * t) * np.exp(-t * 4.5)
+           + 0.18 * np.sin(2 * np.pi * f * 3.01 * t) * np.exp(-t * 7.0)
+           + 0.08 * np.sin(2 * np.pi * f * 5.43 * t) * np.exp(-t * 12.0))
+    a = int(0.003 * TAUX)
+    son[:a] *= np.linspace(0, 1, a)
+    return son
+
+
+def grelot(graine=0, duree=0.22):
+    """Un coup de grelots de traîneau : bruit très aigu, filtré par quelques résonances, qui s'éteint vite."""
+    rnd = np.random.default_rng(graine)
+    t = _t(duree)
+    bruit = rnd.standard_normal(len(t))
+    tintement = sum(np.sin(2 * np.pi * f * t + rnd.uniform(0, 6)) for f in (5200, 6300, 7400, 8900)) / 4
+    return (0.35 * bruit * np.exp(-t * 40) + tintement * np.exp(-t * 16)) * 0.5
+
+
+def musique_boite(duree, tempo=138):
+    """Une valse originale à trois temps jouée par une boîte à musique, une basse douce sur le premier temps,
+    une nappe d'orgue très loin, et des grelots légers sur les deuxième et troisième temps (une mesure sur deux)."""
+    temps = 60 / tempo
+    mesure = 3 * temps
+    # mélodie originale (MIDI), une note par temps ; 0 = silence ; huit mesures qui bouclent
+    melodie = [79, 0, 76, 77, 79, 84, 83, 0, 79, 81, 79, 76, 74, 0, 77, 76, 74, 71,
+               72, 0, 0, 76, 79, 84, 86, 84, 83, 81, 79, 77, 76, 74, 71, 72, 0, 0]
+    basses = [48, 53, 55, 48, 45, 50, 55, 48]                      # do, fa, sol, do, la, ré, sol, do
+    accords = [(60, 64, 67), (60, 65, 69), (59, 62, 67), (60, 64, 67), (57, 60, 64), (57, 62, 65), (59, 62, 67), (60, 64, 67)]
+    piste = np.zeros(int((duree + 3 * mesure) * TAUX))
+    k, debut = 0, 0.0
+    while debut < duree:
+        m = k % 8
+        i0 = int(debut * TAUX)
+        # nappe d'orgue lointaine
+        nappe = sum(np.sin(2 * np.pi * note(n) * _t(mesure)) for n in accords[m]) / 3
+        nappe *= enveloppe(len(nappe), attaque=0.25, relache=0.3) * 0.07
+        piste[i0:i0 + len(nappe)] += nappe
+        # basse sur le premier temps, accord en peigne sur les deux autres
+        b = peigne(note(basses[m]), 1.4) * 0.45
+        piste[i0:i0 + len(b)] += b
+        for j in (1, 2):
+            for n in accords[m][1:]:
+                a = peigne(note(n), 0.9) * 0.10
+                j0 = i0 + int(j * temps * TAUX)
+                piste[j0:j0 + len(a)] += a
+        # la mélodie
+        for j in range(3):
+            n = melodie[(m * 3 + j) % len(melodie)]
+            if n:
+                a = peigne(note(n), 1.6) * 0.34
+                j0 = i0 + int(j * temps * TAUX)
+                piste[j0:j0 + len(a)] += a
+        # grelots, une mesure sur deux
+        if k % 2 == 1:
+            for j in (1, 2):
+                g = grelot(k * 3 + j) * 0.22
+                j0 = i0 + int(j * temps * TAUX)
+                piste[j0:j0 + len(g)] += g
+        debut += mesure
+        k += 1
+    piste = piste[:int(duree * TAUX)]
+    fondu = int(1.5 * TAUX)
+    piste[:fondu] *= np.linspace(0, 1, fondu)
+    piste[-fondu:] *= np.linspace(1, 0, fondu)
+    return piste
+
+
+def clochette(n=88, duree=0.45):
+    """Une petite clochette de verre (une ampoule qui s'allume) : partiels inharmoniques, très brève."""
+    f = note(n)
+    t = _t(duree)
+    return (np.sin(2 * np.pi * f * t) * np.exp(-t * 9) + 0.5 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 14)
+            + 0.25 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * 22)) * 0.45
+
+
+def etincelles(duree=1.2, graine=7):
+    """Une pluie d'étincelles : des clochettes aiguës très rapides qui montent, puis un accord de cloches."""
+    rnd = np.random.default_rng(graine)
+    sortie = np.zeros(int((duree + 2.0) * TAUX))
+    gamme = [84, 86, 88, 91, 93, 96, 98, 100, 103]                  # pentatonique, de plus en plus haut
+    for i in range(22):
+        instant = duree * (i / 22) ** 1.3
+        n = gamme[min(len(gamme) - 1, int(i / 22 * len(gamme) + rnd.integers(0, 2)))]
+        c = clochette(n, 0.35) * 0.35
+        j0 = int(instant * TAUX)
+        sortie[j0:j0 + len(c)] += c
+    for n in (72, 76, 79, 84):                                     # l'accord final, en cloches
+        c = peigne(note(n), 2.0) * 0.32
+        j0 = int(duree * TAUX)
+        sortie[j0:j0 + len(c)] += c
+    return sortie
