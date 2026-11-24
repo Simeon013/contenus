@@ -1,0 +1,32 @@
+date: 2026-11-24 13:41
+titre: Journal de bord du jeu de l'Avent, épisode 1/4 — je construis un jeu pour décembre
+pilier: coulisses
+
+linkedin:
+  medias: [visuel.png]
+  texte: |
+    En ce moment, en plus des projets clients, je construis un petit jeu pour décembre.
+
+    Le principe : une grille par jour, du 1er au 24 décembre. On relie l'éclair à l'étoile d'un seul trait, au doigt, sur son téléphone, en passant par toutes les cases. Chaque case traversée allume une ampoule de la guirlande. Il y a un chrono, un classement du jour, et une grille un peu plus dure chaque jour.
+
+    Pourquoi je fais ça ? Parce que c'est le genre de projet qui oblige à tout soigner : une interface qui tient sur n'importe quel téléphone, des règles comprises en cinq secondes, un son agréable, des grilles justes, et des chiffres pour voir ce que les joueurs font vraiment.
+
+    Je vous le montre en vrai le 1er décembre, le jour de la première grille.
+
+    #DéveloppementWeb #Projet #JeuVidéo #Coulisses
+
+instagram:
+  type: story
+  medias: [story.png]
+
+threads:
+  medias: [visuel.png]
+  texte: |
+    Journal de bord, épisode 1/4 : je construis un petit jeu pour décembre. Une grille par jour, du 1er au 24.
+
+    On relie l'éclair à l'étoile d'un seul trait, au doigt, en passant par toutes les cases. Chaque case allume une ampoule de la guirlande.
+  suite:
+    - |
+      Il y aura un chrono, un classement du jour, et une grille un peu plus dure chaque jour.
+
+      Je raconte tout ce qu'il y a derrière en 4 épisodes : aujourd'hui, jeudi, samedi et lundi. Le jeu sera en ligne lundi 30, la première grille s'ouvre le 1er décembre.

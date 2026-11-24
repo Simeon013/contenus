@@ -1,0 +1,25 @@
+date: 2026-11-26 07:43
+titre: Journal de bord du jeu de l'Avent, épisode 2/4 — la conception (la règle, une seule solution)
+pilier: coulisses
+
+instagram:
+  type: story
+  medias: [story.png]
+
+threads:
+  medias: [visuel.png, visuel-2.png]
+  texte: |
+    Journal de bord de mon jeu de l'Avent, épisode 2/4. Mardi, je vous présentais le projet : une grille par jour en décembre, à relier d'un seul trait.
+
+    Aujourd'hui, la conception. Et le premier problème est arrivé vite.
+  suite:
+    - |
+      Ma première version avait des numéros à suivre dans l'ordre. En la testant, je me suis rendu compte qu'elle ressemblait trop à un jeu qui existe déjà. Alors j'ai changé la règle.
+
+      Maintenant, il y a des boules de Noël : sur une rouge, le fil doit tourner ; sur une dorée, il va tout droit. On réfléchit à la forme du fil, plus à un ordre.
+    - |
+      Deuxième défi : être sûr que chaque grille a une solution. Et une seule. Sans solution, le joueur s'acharne pour rien ; avec plusieurs, le classement devient injuste.
+
+      J'ai écrit un programme qui essaie tous les chemins possibles et ne garde que les grilles qui ont exactement une solution.
+    - |
+      Épisode 3 samedi : tout ce qui rend le jeu agréable sur un téléphone.

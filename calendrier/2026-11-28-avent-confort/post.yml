@@ -1,0 +1,23 @@
+date: 2026-11-28 11:21
+titre: Journal de bord du jeu de l'Avent, épisode 3/4 — un jeu agréable sur n'importe quel téléphone
+pilier: coulisses
+
+instagram:
+  type: story
+  medias: [story.png]
+
+threads:
+  medias: [visuel.png]
+  texte: |
+    Journal de bord de mon jeu de l'Avent, épisode 3/4 : rendre le jeu agréable, sur n'importe quel téléphone.
+
+    Tout tient sur l'écran, du petit Android au grand iPhone : rien à faire défiler pendant qu'on trace le fil.
+  suite:
+    - |
+      La musique et les sons sont créés directement en code, sans aucun fichier audio : la page reste légère, même avec une connexion moyenne.
+
+      Les indices sont illimités, mais chacun ajoute 5 secondes au chrono. Personne ne reste bloqué, et le classement reste juste.
+    - |
+      Quand il y a encore peu de joueurs, trois lutins donnent un temps à battre. Et la règle tient en une phrase, qu'on comprend en cinq secondes.
+
+      Dernier épisode lundi : tout ce qu'on ne voit pas. Et le jeu sera en ligne.

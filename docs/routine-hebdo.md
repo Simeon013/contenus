@@ -25,6 +25,18 @@ jeudi, entre 12 h et 13 h 45) ; **samedi**, un post léger Instagram + Threads (
 **dimanche**, un post Threads seul (17 h – 18 h 40) ; jamais LinkedIn le week-end. Jamais
 d'heure ronde (:00, :30). Supabase ne lance la publication que dans ces créneaux.
 
+**Choisir l'heure d'un post en plus** (24 novembre 2026, après un post programmé à 17 h 12 un vendredi, parti
+le samedi à 10 h : hors créneau, un post attend le créneau suivant) :
+- toujours **dans un créneau** : lun.–ven. 7 h–9 h 50 et 12 h–13 h 50, samedi 10 h–11 h 50, dimanche 17 h–18 h 50
+  (heure du Bénin, la même que la France en hiver) ;
+- **LinkedIn** : le matin (7 h 30–9 h 45) en priorité, du mardi au jeudi c'est encore mieux ; le midi (12 h–13 h 45)
+  en second choix ; **jamais deux posts LinkedIn le même jour** (ils se font concurrence), jamais le week-end ;
+- **Threads** : le matin ou le midi, et au moins une heure entre deux posts Threads ;
+- **Instagram** (post ou story) : le midi ou le matin ; le samedi et le dimanche dans leur créneau.
+- **Un post déjà programmé ne bouge jamais** (Siméon, 24 novembre 2026) : ni son jour, ni son heure. Un post en plus
+  (un projet, une actu chaude) se place autour des posts existants, jamais à leur place ; les posts habituels
+  continuent, on ne parle pas que du projet.
+
 **Trois semaines d'avance** : chaque dimanche, on propose la semaine qui commence **dans
 15 jours**. **L'actu, elle, reste fraîche** : chaque dimanche, 1 ou 2 sujets d'actu
 candidats pour le **jeudi qui vient** (créneau Threads), écrits le mercredi une fois choisis.
@@ -172,3 +184,14 @@ Un post d'actualité :
 - Aucun chiffre sans source.
 - Tutoiement, phrases courtes, un appel à l'action par post.
 - Ne jamais fusionner la PR soi-même.
+
+## Jeu de l'Avent (du 30 novembre au 25 décembre 2026)
+
+- **Un post par jour à 7 h 00**, tous les jours, week-end compris (un créneau de publication à 7 h existe le samedi
+  et le dimanche pour ça). Threads + story Instagram, modèle `modeles/avent_quotidien.py`.
+- Il est créé chaque matin à 6 h 07 par la routine du matin, **après** la fermeture du classement de la veille
+  (6 h) : il montre la solution d'hier, qu'on ne publie jamais avant. Les vraies grilles sont secrètes (table
+  privée `avent_grilles`) : on ne les écrit jamais dans un dépôt, ni dans un post avant leur jour.
+- Le podium n'apparaît qu'avec au moins 3 vrais joueurs classés. Jamais de lutins, jamais l'organisateur (Siméon).
+- La routine du soir (21 h 13) vérifie la grille du lendemain, la page et la base, fait le bilan de la journée et
+  résume les avis. Elle ne publie rien.
