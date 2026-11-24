@@ -1,0 +1,28 @@
+date: 2026-11-25 18:42
+titre: Projet — je construis un jeu pour décembre (coulisses du jeu de l'Avent, 1/3)
+pilier: coulisses
+
+linkedin:
+  medias: [visuel.png]
+  texte: |
+    En ce moment, en plus des projets clients, je construis un petit jeu pour décembre.
+
+    Le principe : une grille par jour, du 1er au 24 décembre. On relie un point de départ à une étoile d'un seul trait, en passant par toutes les cases, au doigt, sur son téléphone. Chaque case traversée allume une ampoule de la guirlande. Il y a un chrono, un classement du jour, et une grille un peu plus dure chaque jour.
+
+    Pourquoi je fais ça ? Parce que c'est le genre de projet qui oblige à tout soigner : une interface qui tient sur n'importe quel téléphone, des règles comprises en cinq secondes, un son agréable, des grilles justes, et des chiffres pour voir ce que les joueurs font vraiment.
+
+    Je vous raconte les coulisses cette semaine. Lancement le 30 novembre.
+
+    #DéveloppementWeb #Projet #JeuVidéo #Coulisses
+
+threads:
+  medias: [visuel.png]
+  texte: |
+    En ce moment, je construis un petit jeu pour décembre : une grille par jour, du 1er au 24.
+
+    On relie l'éclair à l'étoile d'un seul trait, au doigt, en passant par toutes les cases. Chaque case allume une ampoule de la guirlande.
+  suite:
+    - |
+      Il y aura un chrono, un classement du jour, et une grille un peu plus dure chaque jour.
+
+      Je vous montre les coulisses cette semaine. Lancement le 30 novembre.
