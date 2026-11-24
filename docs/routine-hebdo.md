@@ -33,6 +33,9 @@ le samedi à 10 h : hors créneau, un post attend le créneau suivant) :
   en second choix ; **jamais deux posts LinkedIn le même jour** (ils se font concurrence), jamais le week-end ;
 - **Threads** : le matin ou le midi, et au moins une heure entre deux posts Threads ;
 - **Instagram** (post ou story) : le midi ou le matin ; le samedi et le dimanche dans leur créneau.
+- **Un post déjà programmé ne bouge jamais** (Siméon, 24 novembre 2026) : ni son jour, ni son heure. Un post en plus
+  (un projet, une actu chaude) se place autour des posts existants, jamais à leur place ; les posts habituels
+  continuent, on ne parle pas que du projet.
 
 **Trois semaines d'avance** : chaque dimanche, on propose la semaine qui commence **dans
 15 jours**. **L'actu, elle, reste fraîche** : chaque dimanche, 1 ou 2 sujets d'actu
