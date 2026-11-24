@@ -3,7 +3,8 @@
 
     python modeles/avent_coulisses.py
 
-24/11 · épisode 1, je construis un jeu : la vraie capture du jeu dans le téléphone de référence.
+24/11 · épisode 1, je construis un jeu : une capture du jeu sur une grille de démonstration (une ancienne grille
+        retirée, qui n'existe ni dans le jeu ni dans l'entraînement), dans le téléphone de référence.
 26/11 · épisode 2, la conception : la règle a changé (avant : des numéros, trop proche d'un jeu existant ; après :
         les boules de Noël) et chaque grille a une seule solution (une grille impossible, une grille juste).
 28/11 · épisode 3, le confort de jeu : tout tient sur l'écran, le son, les indices, les lutins, la règle.
