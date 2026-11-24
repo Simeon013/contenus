@@ -110,10 +110,14 @@ def video():
     sortie = DOSSIER / "video.mp4"
     encoder(image, DUREE, sortie, fps=FPS)
     # le son : la musique du jeu, un petit son à chaque case tracée, et la victoire
-    effets = [(6.2 + 5.2 * i / (len(trace) * 1.08), son.blip(76 + (i % 8), 0.07) * 0.5) for i in range(0, len(trace), 2)]
-    effets += [(11.4, son.reussite()), (17.4, son.ping(88, 0.6))]
+    # ambiance « boîte à musique », propre au jeu : une clochette de verre par case allumée, de plus en plus
+    # aiguë à mesure que la guirlande avance ; une pluie d'étincelles à la victoire ; un grelot sur l'appel final
+    gamme = [72, 74, 76, 79, 81, 84, 86, 88, 91, 93, 96]
+    effets = [(6.2 + 5.2 * i / (len(trace) * 1.08), son.clochette(gamme[min(len(gamme) - 1, i * len(gamme) // len(trace))], 0.35) * 0.2)
+              for i in range(0, len(trace), 2)]
+    effets += [(11.4, son.etincelles() * 0.4), (17.4, son.grelot(99, 0.5) * 0.35), (17.45, son.peigne(son.note(84), 1.8) * 0.2)]
     wav = tmp / "son.wav"
-    son.ecrire_wav(wav, son.mixer(DUREE, son.musique(DUREE + 1, ambiance="jeu"), effets))
+    son.ecrire_wav(wav, son.mixer(DUREE, son.musique(DUREE + 1, ambiance="boite_a_musique"), effets))
     son.ajouter_son(sortie, wav)
     print(sortie, len(cache), "images")
 
