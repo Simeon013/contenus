@@ -1,0 +1,31 @@
+date: 2026-11-30 12:43
+titre: Journal de bord du jeu de l'Avent, épisode 4/4 — ce qu'on ne voit pas, et le jeu est en ligne
+pilier: coulisses
+
+instagram:
+  type: image
+  medias: [visuel.png]
+  legende: |
+    Journal de bord de mon jeu de l'Avent, épisode 4/4 : ce qu'on ne voit pas.
+
+    Les solutions ne sont jamais envoyées au téléphone. C'est le serveur qui mesure le temps, pas le navigateur. Seuls les temps faits le jour même comptent. Les pseudos sont uniques. Les statistiques sont anonymes. Et chaque soir, je vérifie que la grille du lendemain est prête.
+
+    Le jeu est en ligne : tu peux t'entraîner dès maintenant. La première grille s'ouvre demain à minuit, puis une nouvelle chaque matin jusqu'au 24 décembre. Amusez-vous bien !
+
+    simeon013.github.io/avent
+
+    #JeuDeLAvent #Noël #DéveloppementWeb #Coulisses
+
+threads:
+  medias: [visuel.png]
+  texte: |
+    Journal de bord de mon jeu de l'Avent, épisode 4/4 : ce qu'on ne voit pas.
+
+    Un jeu avec un classement public, ça attire les tricheurs. Alors les solutions ne sont jamais envoyées au téléphone, et c'est le serveur qui mesure le temps, pas le navigateur.
+  suite:
+    - |
+      Seuls les temps faits le jour même comptent. Les pseudos sont uniques. Les statistiques sont anonymes, juste pour améliorer le jeu. Et chaque soir, je vérifie que la grille du lendemain est prête.
+    - |
+      Le jeu est en ligne : tu peux t'entraîner dès maintenant. La première grille s'ouvre demain à minuit, puis une nouvelle chaque matin jusqu'au 24.
+
+      Amusez-vous bien : simeon013.github.io/avent
