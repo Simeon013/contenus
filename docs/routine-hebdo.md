@@ -184,3 +184,14 @@ Un post d'actualité :
 - Aucun chiffre sans source.
 - Tutoiement, phrases courtes, un appel à l'action par post.
 - Ne jamais fusionner la PR soi-même.
+
+## Jeu de l'Avent (du 30 novembre au 25 décembre 2026)
+
+- **Un post par jour à 7 h 00**, tous les jours, week-end compris (un créneau de publication à 7 h existe le samedi
+  et le dimanche pour ça). Threads + story Instagram, modèle `modeles/avent_quotidien.py`.
+- Il est créé chaque matin à 6 h 07 par la routine du matin, **après** la fermeture du classement de la veille
+  (6 h) : il montre la solution d'hier, qu'on ne publie jamais avant. Les vraies grilles sont secrètes (table
+  privée `avent_grilles`) : on ne les écrit jamais dans un dépôt, ni dans un post avant leur jour.
+- Le podium n'apparaît qu'avec au moins 3 vrais joueurs classés. Jamais de lutins, jamais l'organisateur (Siméon).
+- La routine du soir (21 h 13) vérifie la grille du lendemain, la page et la base, fait le bilan de la journée et
+  résume les avis. Elle ne publie rien.

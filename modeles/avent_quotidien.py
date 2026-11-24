@@ -1,7 +1,11 @@
 """Le post quotidien du jeu de l'Avent « Les guirlandes » (simeon013.github.io/avent), du 1er au 25 décembre.
 
-    python modeles/avent_quotidien.py 4                     # crée calendrier/2026-12-04-avent-jour-04/
-    python modeles/avent_quotidien.py 4 --podium podium.json
+    python modeles/avent_quotidien.py 4 --grilles /hors/du/depot/grilles.json [--podium podium.json]
+    # crée calendrier/2026-12-04-avent-jour-04/
+
+Les vraies grilles sont secrètes (table privée avent_grilles de Supabase) : la routine du matin les exporte dans un
+fichier HORS du dépôt et le passe avec --grilles. Le post ne montre que la solution d'hier, une fois son classement
+fermé (6 h), et la grille du jour, vide.
 
 Toujours le même modèle, pour qu'on le reconnaisse au premier coup d'œil :
 - en haut, le bandeau « LE JEU DE L'AVENT · JOUR n/24 » ;
@@ -10,8 +14,8 @@ Toujours le même modèle, pour qu'on le reconnaisse au premier coup d'œil :
   Siméon : le classement les écarte déjà). Sinon, on montre seulement la solution, sans parler de classement.
 Le 1er décembre, pas de veille : la grille du jour seule, avec la règle. Le 25 : la solution du 24 et le mot de fin.
 
-Le podium vient de la routine du soir (21 h) : un fichier JSON [{"nom": "Awa", "temps_ms": 38200}, ...] et le
-nombre de joueurs classés. Le post part à 7 h, tous les jours à la même heure.
+Le podium vient de la routine du matin (6 h 07, juste après la fermeture du classement de la veille) : un fichier
+JSON [{"nom": "Awa", "temps_ms": 38200}, ...]. Le post part à 7 h, tous les jours à la même heure.
 """
 
 import argparse
@@ -21,13 +25,20 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
-from avent_coulisses import OR, ROUGE_BOULE, charger_grilles, grille  # noqa: E402
+from avent_coulisses import OR, ROUGE_BOULE, grille  # noqa: E402
 from content_kit import GREEN, MUTED, ROOT, TEXT, WHITE, Canvas  # noqa: E402
 
 CAL = ROOT / "calendrier"
 LIEN = "simeon013.github.io/avent"
 HEURE = "07:00"
 PODIUM_MINIMUM = 3          # en dessous, on ne parle pas de classement
+
+
+GRILLES = {}
+
+
+def charger_grilles():
+    return GRILLES
 
 
 def fmt(ms):
@@ -127,8 +138,12 @@ def creer(jour, podium=None):
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("jours", nargs="+", type=int)
+    a.add_argument("--grilles", required=True, help="JSON secret hors du dépôt : [{jour, grille…, solution}, …]")
     a.add_argument("--podium", help="JSON : [{nom, temps_ms}, …] des vrais joueurs classés de la veille")
     args = a.parse_args()
+    if Path(args.grilles).resolve().is_relative_to(ROOT.resolve()):
+        sys.exit("les grilles secrètes ne doivent jamais être dans le dépôt")
+    GRILLES.update({n["jour"]: n for n in json.loads(Path(args.grilles).read_text())})
     podium = json.loads(Path(args.podium).read_text()) if args.podium else None
     for j in args.jours:
         print(creer(j, podium))
