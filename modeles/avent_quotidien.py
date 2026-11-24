@@ -54,7 +54,33 @@ def podium_valable(podium):
     return podium if podium and len(podium) >= PODIUM_MINIMUM else None
 
 
-def visuel(jour, podium=None, format_story=False):
+def grille_cachee(c, x0, y0, taille, w, h, jour):
+    """Aperçu sans rien dévoiler : la taille de la grille, des cases vides, et la date d'ouverture."""
+    from avent_coulisses import CASE
+    pas = taille / max(w, h)
+    ox, oy = x0 + (taille - pas * w) / 2, y0 + (taille - pas * h) / 2
+    for y in range(h):
+        for x in range(w):
+            c.d.rounded_rectangle(c._p(ox + x * pas + pas * .05, oy + y * pas + pas * .05, ox + (x + 1) * pas - pas * .05, oy + (y + 1) * pas - pas * .05),
+                                  radius=int(pas * .15 * c.s), fill=CASE)
+    c.d.rounded_rectangle(c._p(x0 + taille * .12, y0 + taille * .4, x0 + taille * .88, y0 + taille * .6), radius=14 * c.s, fill=(5, 11, 14))
+    c.text((x0 + taille / 2, y0 + taille / 2), f"secrète jusqu'au {jour} déc.", c.mono(20, 500), MUTED, anchor="mm")
+
+
+def appel(c, y, jour):
+    """Le bandeau d'appel en bas du visuel : où jouer et la règle du classement."""
+    W = c.w
+    c.d.rounded_rectangle(c._p(c.m, y, W - c.m, y + 96), radius=16 * c.s, outline=GREEN, width=2 * c.s)
+    if jour <= 24:
+        l1, l2 = "Un seul essai compte, classé jusqu'à demain 6 h", "Joue sur " + LIEN
+    else:
+        l1, l2 = "Les 24 grilles restent jouables pour le plaisir", LIEN
+    c.text((c.m + 28, y + 22), l1, c.mono(24, 500), WHITE)
+    c.text((c.m + 28, y + 56), l2, c.mono(24, 500), GREEN)
+
+
+def visuel(jour, podium=None, format_story=False, secret=False):
+    """`secret` : aperçu pour l'app de calendrier, sans aucune grille (elles restent secrètes jusqu'à leur jour)."""
     G = charger_grilles()
     W, H = (1080, 1920) if format_story else (1080, 1350)
     c = Canvas(W, H)
@@ -66,20 +92,24 @@ def visuel(jour, podium=None, format_story=False):
         niv = G[1]
         c.tag((c.m, 150 + dy), "jour 1")
         c.para((c.m, 200 + dy), "La première grille est ouverte", c.display(58), fill=WHITE, leading=1.08, glitch=True, slice=0, width=W - 2 * c.m)
-        taille = 600
+        taille = 520 if not format_story else 600
         y0 = 400 + dy * 2
-        grille(c, (W - taille) / 2, y0, taille, niv)
+        if secret:
+            grille_cachee(c, (W - taille) / 2, y0, taille, niv["w"], niv["h"], 1)
+        else:
+            grille(c, (W - taille) / 2, y0, taille, niv)
         y = y0 + taille + 50
         for i, texte in enumerate(["Relie l'éclair à l'étoile d'un seul trait,", "en passant par toutes les cases.",
                                    "Demain, les boules de Noël arrivent."]):
             c.text((c.m, y + i * 40), texte, c.mono(25), TEXT if i < 2 else MUTED)
+        fin = y + 3 * 40
     else:
         hier, auj = G[jour - 1], (G[jour] if jour <= 24 else None)
         c.tag((c.m, 150 + dy), f"jour {jour}" if auj else "c'est fini")
         titre = auj["titre"] if auj else "Merci d'avoir joué"
         c.para((c.m, 200 + dy), titre, c.display(58), fill=WHITE, leading=1.08, glitch=True, slice=0, width=W - 2 * c.m)
         y0 = (700 if format_story else 470)
-        taille = (440 if format_story else 420) if auj else 560
+        taille = (440 if format_story else 420) if auj else (560 if format_story else 400)
         colonnes = [("Hier", f"la solution du jour {jour - 1}", MUTED, hier, True)]
         if auj:
             colonnes.append(("Aujourd'hui", f"{auj['w']} × {auj['h']}, à toi", GREEN, auj, False))
@@ -87,20 +117,44 @@ def visuel(jour, podium=None, format_story=False):
             x0 = c.m + k * (W - 2 * c.m - taille) if auj else (W - taille) / 2
             c.text((x0, y0 - 74), t, c.display(34, 700), couleur)
             c.text((x0, y0 - 32), sous, c.mono(21), MUTED)
-            grille(c, x0, y0, taille, niv, chemin=niv["solution"] if solution else None)
+            if secret:
+                grille_cachee(c, x0, y0, taille, niv["w"], niv["h"], niv["jour"])
+            else:
+                grille(c, x0, y0, taille, niv, chemin=niv["solution"] if solution else None)
         y = y0 + taille + 60
+        fin = y - 20
         if podium:
             c.text((c.m, y), "Le podium d'hier", c.display(30, 700), WHITE)
             for i, p in enumerate(podium[:3]):
                 c.text((c.m, y + 52 + i * 42), f"{i + 1}.  {p['nom']}", c.mono(26, 500), [OR, TEXT, TEXT][i])
                 c.text((W - c.m, y + 52 + i * 42), fmt(p["temps_ms"]), c.mono(26, 500), MUTED, anchor="ra")
             y += 52 + 3 * 42 + 50
+            fin = y - 30
         if (not podium or format_story) and auj:      # la règle en rappel, là où il reste de la place
             for i, (rond, t) in enumerate([(ROUGE_BOULE, "boule rouge : le fil tourne"), (OR, "boule dorée : le fil va tout droit")]):
                 c.d.ellipse(c._p(c.m, y + i * 46 + 4, c.m + 26, y + i * 46 + 30), fill=rond)
                 c.text((c.m + 44, y + i * 46), t, c.mono(25), TEXT)
+            fin = y + 2 * 46
+    appel(c, min(fin + 40, H - 205), jour)       # juste sous le contenu, jamais sur le pied de page
     c.footer(H - 60, left=LIEN, right="à toi de jouer" if jour <= 24 else "à l'année prochaine")
     c.save(dossier(jour) / ("story.png" if format_story else "visuel.png"))
+
+
+def apercus_secrets(dest_dir):
+    """Les 25 posts tels qu'ils seront, mais sans aucune grille : pour l'app de calendrier (dépôt public)."""
+    import json as _j
+    titres = {n["jour"]: dict(n) for n in _j.loads((ROOT / "assets" / "avent" / "titres.json").read_text())}
+    GRILLES.clear(); GRILLES.update(titres)
+    global dossier
+    ancien = dossier
+    dossier = lambda j: Path(dest_dir) / f"jour-{j:02d}"  # noqa: E731
+    try:
+        for j in range(1, 26):
+            dossier(j).mkdir(parents=True, exist_ok=True)
+            visuel(j, secret=True); visuel(j, format_story=True, secret=True)
+            yield j, dossier(j), texte(j)
+    finally:
+        dossier = ancien
 
 
 def texte(jour, podium=None):
