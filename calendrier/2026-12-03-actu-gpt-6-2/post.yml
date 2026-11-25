@@ -1,0 +1,18 @@
+date: 2026-12-03 12:36
+titre: Actu — GPT-6.2 Astra et Sol, ou pourquoi les IA sortent maintenant par deux
+pilier: actu
+sources:
+- https://openai.com/index/introducing-gpt-6-2-astra-sol/
+
+threads:
+  texte: |
+    Mi-novembre, OpenAI a sorti deux modèles d'un coup : GPT-6.2 Astra, « pour les projets les plus difficiles », et GPT-6.2 Sol, « pour le travail de tous les jours ».
+
+    Ce n'est plus une exception : Google fait pareil avec ses Gemini.
+  suite:
+  - |
+    La raison est simple : un modèle très puissant coûte cher à faire tourner. Dans l'API, Astra coûte 4 fois plus que Sol.
+
+    Pour écrire un mail ou résumer un document, le modèle rapide suffit. Le gros modèle, c'est pour le code, l'analyse, les tâches longues.
+
+    Source : annonce d'OpenAI.
