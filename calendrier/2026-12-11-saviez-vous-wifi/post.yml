@@ -25,7 +25,7 @@ linkedin:
 
 instagram:
   type: carrousel
-  medias: [01-accroche.png, 02-chercheurs.png, 03-probleme.png, 04-solution.png, 05-fin.png]
+  medias: [01-accroche.png, 02-probleme.png, 03-solution.png, 04-brevet.png, 05-fin.png]
   legende: |
     Ton Wi-Fi doit beaucoup à des astronomes 📡
 
