@@ -1,0 +1,38 @@
+date: 2026-12-03 08:24
+titre: "Actu forte — loi « Résilience » : la cybersécurité devient une obligation pour des milliers d'organisations en France"
+pilier: actu
+sources:
+- https://lcp.fr/actualites/l-assemblee-nationale-approuve-le-projet-de-loi-renforcant-la-cybersecurite-445246
+
+linkedin:
+  texte: |
+    La cybersécurité va devenir une obligation légale pour des milliers d'entreprises et d'organisations en France.
+
+    Le 17 novembre, l'Assemblée nationale a adopté le projet de loi « relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité », par 464 voix contre 64. Il transpose notamment la directive européenne NIS 2, que la France aurait dû appliquer depuis octobre 2024.
+
+    Ce qui change : le nombre d'organisations soumises à des obligations de sécurité renforcées devrait passer d'environ 500 à 15 000 – 18 000, dans 18 secteurs jugés critiques, publics comme privés. En cas de manquement, entreprises, agences et collectivités pourront être sanctionnées.
+
+    Ce n'est pas encore fini : députés et sénateurs doivent maintenant s'accorder sur un texte commun, avant l'adoption définitive.
+
+    Sans attendre la loi, ce qu'une petite structure peut faire dès maintenant :
+    · savoir où sont ses données et qui y a accès ;
+    · activer la double authentification sur les comptes importants (messagerie, banque, hébergement du site) ;
+    · faire des sauvegardes régulières, dont une hors ligne ;
+    · savoir qui appeler le jour où quelque chose tourne mal.
+
+    Ce post résume l'actualité, ce n'est pas un conseil juridique : pour savoir si votre organisation est concernée, voyez avec un spécialiste.
+
+    Source : LCP, la chaîne de l'Assemblée nationale (17 novembre).
+
+    #Cybersécurité #NIS2 #Entreprise #Sécurité #Numérique
+
+threads:
+  texte: |
+    Le 17 novembre, l'Assemblée nationale a adopté la loi « Résilience » (464 voix contre 64). Elle transpose la directive européenne NIS 2 : en France, les organisations obligées de renforcer leur cybersécurité passeraient d'environ 500 à 15 000 – 18 000.
+  suite:
+  - |
+    Publiques comme privées, dans 18 secteurs critiques, avec des sanctions en cas de manquement. Députés et sénateurs doivent encore s'accorder sur un texte commun.
+
+    Même sans être concerné, le minimum reste le même : double authentification, sauvegardes, savoir qui a accès à quoi.
+
+    Source : LCP.
