@@ -1,0 +1,49 @@
+date: 2026-12-11 08:19
+titre: Le saviez-vous — une technique clé du Wi-Fi rapide vient de radioastronomes australiens
+pilier: saviez-vous
+sources:
+  - https://www.csiro.au/en/about/achievements/Top-10
+  - https://worldwide.espacenet.com/patent/search?q=pn%3DUS5487069
+
+linkedin:
+  titre_document: Ton Wi-Fi doit beaucoup à des astronomes
+  medias: [carrousel.pdf]
+  texte: |
+    Ton Wi-Fi doit beaucoup à des astronomes.
+
+    Dans les années 1990, une équipe du CSIRO, l'organisme public de recherche australien, cherche à faire passer beaucoup de données, vite et sans fil, à l'intérieur d'un bâtiment. Le problème : dans une pièce, les ondes rebondissent sur les murs. Le récepteur reçoit le signal direct, puis ses échos, en retard, qui brouillent tout.
+
+    Ces chercheurs (John O'Sullivan, Graham Daniels, Terence Percival, Diethelm Ostry, John Deane) venaient de la radioastronomie : leur métier, c'était de démêler des ondes radio très faibles venues de l'espace. Ils ont repris leurs outils de calcul, dont la transformée de Fourier rapide, pour découper l'envoi en petits morceaux qui résistent aux échos.
+
+    Leur brevet « Wireless LAN » est publié aux États-Unis le 23 janvier 1996. Le CSIRO en a tiré plus de 400 millions de dollars de redevances et de procès auprès des fabricants.
+
+    Le Wi-Fi n'a pas un seul inventeur : d'autres pays revendiquent aussi des morceaux de l'invention. Mais cette idée-là a changé notre façon de nous connecter.
+
+    Sources : CSIRO ; brevet US 5 487 069.
+
+    #LeSaviezVous #WiFi #Science #Histoire #Tech
+
+instagram:
+  type: carrousel
+  medias: [01-accroche.png, 02-probleme.png, 03-solution.png, 04-brevet.png, 05-fin.png]
+  legende: |
+    Ton Wi-Fi doit beaucoup à des astronomes 📡
+
+    Des chercheurs australiens, habitués à démêler les ondes radio venues de l'espace, ont trouvé comment faire passer le Wi-Fi malgré les échos dans une maison. Glisse pour l'histoire.
+
+    Sources : CSIRO ; brevet US 5 487 069.
+
+    #lesaviezvous #wifi #science #histoire #tech #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Ton Wi-Fi doit beaucoup à des astronomes.
+
+    Dans une maison, les ondes rebondissent sur les murs : ton téléphone reçoit le signal, puis ses échos en retard, qui brouillent tout.
+  suite:
+    - |
+      Dans les années 1990, des chercheurs australiens du CSIRO, venus de la radioastronomie, ont repris leurs maths pour démêler les signaux du ciel et les ont appliquées au Wi-Fi.
+
+      Brevet publié en 1996, plus de 400 millions de dollars de redevances.
+
+      Source : CSIRO.
