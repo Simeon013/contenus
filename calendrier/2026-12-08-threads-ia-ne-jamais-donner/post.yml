@@ -1,0 +1,22 @@
+date: 2026-12-08 12:27
+titre: Threads — ce qu'il ne faut jamais donner à une IA
+pilier: conseil
+sources:
+- https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+- https://help.openai.com/en/articles/7039943-how-openai-handles-data-in-consumer-services
+- https://support.google.com/gemini/answer/13594961
+
+threads:
+  texte: |
+    4 choses à ne jamais taper dans ChatGPT, Gemini ou une autre IA :
+    · un mot de passe ;
+    · un code reçu par SMS ;
+    · les données de tes clients ;
+    · une pièce d'identité (photo ou numéro).
+
+    Pourquoi ? Ce n'est pas moi qui le dis, ce sont leurs propres pages d'aide.
+  suite:
+  - |
+    Google le demande en toutes lettres : ne pas saisir d'informations confidentielles que tu ne voudrais pas voir lues par un relecteur. Des humains relisent une partie des conversations, gardées jusqu'à 3 ans.
+
+    Chez OpenAI, ce que tu tapes peut servir à entraîner le modèle, sauf si tu coupes « Améliorer le modèle pour tous » (Paramètres › Contrôles des données). Même coupé, la règle reste : rien de confidentiel.
