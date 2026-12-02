@@ -1,0 +1,48 @@
+date: 2026-12-16 08:26
+titre: Le bug de la semaine — des sections « cachées » qui s'affichent quand même (hidden et display)
+pilier: conseil
+sources:
+- https://developer.mozilla.org/fr/docs/Web/HTML/Global_attributes/hidden
+
+linkedin:
+  titre_document: Le bug de la semaine — hidden ne cachait rien
+  medias: [carrousel.pdf]
+  texte: |
+    Le bug de la semaine : j'avais caché 6 sections. Elles s'affichaient quand même.
+
+    En construisant l'admin du jeu de l'Avent, j'ai fait 7 onglets. Les sections inactives portaient l'attribut hidden, qui sert justement à cacher un élément. Résultat : les 7 s'empilaient à l'écran.
+
+    La cause tient en une ligne. L'attribut hidden ne fait qu'appliquer display: none, dans la feuille de style du navigateur, la plus faible de toutes. Or j'avais écrit .contenu { display: grid; }. Le style du site gagne toujours sur celui du navigateur : display: grid effaçait le display: none.
+
+    Le correctif, une ligne aussi : [hidden] { display: none !important; }. Ici, !important est voulu : un élément marqué hidden ne doit jamais s'afficher.
+
+    Le réflexe à garder : quand un élément « caché » reste visible, ouvre l'inspecteur et cherche qui fixe display dessus.
+
+    Et toi, ton bug CSS le plus bête ?
+
+    #CSS #HTML #DevWeb #Debug #BugDeLaSemaine
+
+instagram:
+  type: carrousel
+  medias: [01-couverture.png, 02-symptome.png, 03-cause.png, 04-correctif.png, 05-lecon.png]
+  legende: |
+    J'avais caché 6 sections. Elles s'affichaient quand même 🐛
+
+    Le bug de la semaine, rencontré en construisant l'admin du jeu de l'Avent : le symptôme, la cause et le correctif en une ligne. Glisse.
+
+    Et toi, ton bug CSS le plus bête ?
+
+    #css #html #devweb #debug #developpeur #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Le bug de la semaine : des sections marquées hidden qui s'affichaient quand même.
+
+    La cause : hidden, c'est juste display: none… dans le style du navigateur, le plus faible. Mon .contenu { display: grid; } passait devant.
+  suite:
+  - |
+    Le correctif : [hidden] { display: none !important; }
+
+    Le réflexe : un élément « caché » reste visible ? Inspecteur, et cherche qui fixe display dessus.
+
+    Ton bug CSS le plus bête, c'était quoi ?

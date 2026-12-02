@@ -1,0 +1,45 @@
+date: 2026-12-18 08:14
+titre: Le saviez-vous — le premier appareil photo numérique (Kodak, 1975)
+pilier: saviez-vous
+sources:
+- https://en.wikipedia.org/wiki/Steven_Sasson
+- https://www.bbc.com/future/article/20251205-how-the-handheld-digital-camera-was-born
+
+linkedin:
+  titre_document: 0,01 mégapixel — le premier appareil photo numérique
+  medias: [carrousel.pdf]
+  texte: |
+    0,01 mégapixel. C'est la définition du premier appareil photo numérique portable.
+
+    En 1975, chez Kodak, un jeune ingénieur, Steven Sasson, construit un appareil sur batterie qui enregistre des images sans pellicule. Son capteur fait 100 × 100 points : 10 000 en tout, en noir et blanc.
+
+    Chaque photo met 23 secondes à s'enregistrer sur une cassette. L'ensemble pèse 3,6 kg.
+
+    Un téléphone de 50 mégapixels compte aujourd'hui 5 000 fois plus de points, en couleur, en un clin d'œil.
+
+    Tout a commencé avec 10 000 points et 23 secondes de patience.
+
+    Sources : Wikipédia (« Steven Sasson ») ; BBC Future.
+
+    #LeSaviezVous #Photo #Histoire #Tech #Innovation
+
+instagram:
+  type: carrousel
+  medias: [01-couverture.png, 02-definition.png, 03-lenteur.png, 04-poids.png, 05-fin.png]
+  legende: |
+    0,01 mégapixel 📷 Le tout premier appareil photo numérique portable (Kodak, 1975) : 100 × 100 points, 23 secondes par photo, 3,6 kg. Glisse.
+
+    Sources : Wikipédia ; BBC Future.
+
+    #lesaviezvous #photo #histoire #tech #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Le premier appareil photo numérique portable (Kodak, 1975) faisait 0,01 mégapixel : 100 × 100 points, en noir et blanc.
+
+    Et il fallait 23 secondes pour enregistrer une photo… sur une cassette.
+  suite:
+  - |
+    Il pesait 3,6 kg. Ton téléphone de 50 mégapixels a 5 000 fois plus de points, en couleur, et pèse autour de 200 g.
+
+    Source : Wikipédia (« Steven Sasson »), d'après BBC Future.
