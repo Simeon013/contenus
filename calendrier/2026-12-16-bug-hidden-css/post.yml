@@ -1,12 +1,12 @@
 date: 2026-12-16 08:26
-titre: Le bug de la semaine — des sections « cachées » qui s'affichent quand même (hidden et display)
+titre: Le bug de la semaine — des sections « cachées » qui s'affichent quand même (hidden et display) (vidéo avec voix)
 pilier: conseil
 sources:
 - https://developer.mozilla.org/fr/docs/Web/HTML/Global_attributes/hidden
 
 linkedin:
-  titre_document: Le bug de la semaine — hidden ne cachait rien
-  medias: [carrousel.pdf]
+  medias: [bug-voix-4x5.mp4]
+  titre_video: hidden ne cachait rien
   texte: |
     Le bug de la semaine : j'avais caché 6 sections. Elles s'affichaient quand même.
 
@@ -20,17 +20,21 @@ linkedin:
 
     Et toi, ton bug CSS le plus bête ?
 
+    Voix de la vidéo générée par IA.
+
     #CSS #HTML #DevWeb #Debug #BugDeLaSemaine
 
 instagram:
-  type: carrousel
-  medias: [01-couverture.png, 02-symptome.png, 03-cause.png, 04-correctif.png, 05-lecon.png]
+  type: reel
+  medias: [bug-voix-9x16.mp4]
   legende: |
     J'avais caché 6 sections. Elles s'affichaient quand même 🐛
 
-    Le bug de la semaine, rencontré en construisant l'admin du jeu de l'Avent : le symptôme, la cause et le correctif en une ligne. Glisse.
+    Le bug de la semaine, rencontré en construisant l'admin du jeu de l'Avent : le symptôme, la cause et le correctif en une ligne.
 
     Et toi, ton bug CSS le plus bête ?
+
+    Voix générée par IA.
 
     #css #html #devweb #debug #developpeur #cotonou #benin #tech229
 

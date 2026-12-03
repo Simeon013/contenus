@@ -1,13 +1,13 @@
 date: 2026-12-18 08:14
-titre: Le saviez-vous — le premier appareil photo numérique (Kodak, 1975)
+titre: Le saviez-vous — le premier appareil photo numérique (Kodak, 1975) (vidéo avec voix)
 pilier: saviez-vous
 sources:
 - https://en.wikipedia.org/wiki/Steven_Sasson
 - https://www.bbc.com/future/article/20251205-how-the-handheld-digital-camera-was-born
 
 linkedin:
-  titre_document: 0,01 mégapixel — le premier appareil photo numérique
-  medias: [carrousel.pdf]
+  medias: [photo-voix-4x5.mp4]
+  titre_video: La toute première photo numérique
   texte: |
     0,01 mégapixel. C'est la définition du premier appareil photo numérique portable.
 
@@ -19,17 +19,17 @@ linkedin:
 
     Tout a commencé avec 10 000 points et 23 secondes de patience.
 
-    Sources : Wikipédia (« Steven Sasson ») ; BBC Future.
+    Sources : Wikipédia (« Steven Sasson ») ; BBC Future. Voix de la vidéo générée par IA.
 
     #LeSaviezVous #Photo #Histoire #Tech #Innovation
 
 instagram:
-  type: carrousel
-  medias: [01-couverture.png, 02-definition.png, 03-lenteur.png, 04-poids.png, 05-fin.png]
+  type: reel
+  medias: [photo-voix-9x16.mp4]
   legende: |
-    0,01 mégapixel 📷 Le tout premier appareil photo numérique portable (Kodak, 1975) : 100 × 100 points, 23 secondes par photo, 3,6 kg. Glisse.
+    0,01 mégapixel 📷 Le tout premier appareil photo numérique portable (Kodak, 1975) : 100 × 100 points, 23 secondes par photo, 3,6 kg.
 
-    Sources : Wikipédia ; BBC Future.
+    Sources : Wikipédia ; BBC Future. Voix générée par IA.
 
     #lesaviezvous #photo #histoire #tech #cotonou #benin #tech229
 
