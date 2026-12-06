@@ -37,7 +37,7 @@ def generer(textes, sortie, voix=VOIX, modele=MODELE):
     corps = {"contents": [{"role": "user", "parts": [{"text": "\n\n".join(t.strip() for t in textes)}]}],
              "generationConfig": {"responseModalities": ["AUDIO"],
                                   "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voix}}}}}
-    r = requests.post(URL.format(modele), json=corps, timeout=180)
+    r = requests.post(URL.format(modele), json=corps, timeout=480)
     if r.status_code == 429:
         raise RuntimeError("quota gratuit de la voix atteint (10 appels par jour) : réessayer après 8 h, heure de Cotonou")
     r.raise_for_status()
@@ -90,3 +90,74 @@ def charger(wav, taux):
         origine, brut = w.getframerate(), w.readframes(w.getnframes())
     v = np.frombuffer(brut, dtype=np.int16).astype(np.float64) / 32768
     return np.interp(np.arange(int(len(v) * taux / origine)) * origine / taux, np.arange(len(v)), v)
+
+
+def _lettres(texte):
+    """Les lettres et chiffres du texte, en minuscules, avec leur position d'origine."""
+    import unicodedata
+    sortie = []
+    for i, ch in enumerate(texte):
+        base = unicodedata.normalize("NFD", ch.lower())[0]
+        if base.isalnum():
+            sortie.append((base, i))
+    return sortie
+
+
+def transcrire(wav, sortie_json):
+    """Les mots réellement prononcés, avec leur instant (début, fin, mot), écrits en JSON.
+
+    Siméon (03/12) : « la voix et la vidéo sont souvent en décalé ». Estimer la place d'un mot d'après
+    sa position dans le texte ne suffit pas : le débit de la voix varie. On transcrit donc la voix
+    (faster-whisper, modèle « small », sur la machine) pour connaître l'instant de chaque mot.
+    pip install faster-whisper ; le modèle se télécharge une fois depuis huggingface.co."""
+    import json
+    from faster_whisper import WhisperModel
+    modele = WhisperModel("small", device="cpu", compute_type="int8")
+    segments, _ = modele.transcribe(str(wav), language="fr", word_timestamps=True)
+    mots = [(round(float(m.start), 3), round(float(m.end), 3), m.word.strip()) for s in segments for m in s.words]
+    Path(sortie_json).write_text(json.dumps(mots, ensure_ascii=False), encoding="utf-8")
+    return mots
+
+
+def instants(textes, mots):
+    """Pour chaque paragraphe, une fonction position (indice de caractère) -> instant (s) dans la voix.
+
+    On aligne, lettre à lettre, le texte envoyé à la voix et la transcription ; les passages non
+    reconnus (les nombres écrits en lettres, transcrits en chiffres) sont interpolés entre leurs voisins."""
+    from difflib import SequenceMatcher
+    script = []                                     # (lettre, paragraphe, position)
+    for k, t in enumerate(textes):
+        script += [(ch, k, i) for ch, i in _lettres(t.strip())]
+    dit = []                                        # (lettre, instant)
+    for debut, fin, mot in mots:
+        lettres = [ch for ch, _ in _lettres(mot)]
+        for n, ch in enumerate(lettres):
+            dit.append((ch, debut + (fin - debut) * n / max(1, len(lettres))))
+    a, b = "".join(x[0] for x in script), "".join(x[0] for x in dit)
+    temps = [None] * len(script)
+    for bloc in SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for n in range(bloc.size):
+            temps[bloc.a + n] = dit[bloc.b + n][1]
+    connus = [n for n, v in enumerate(temps) if v is not None]
+    for n in range(len(temps)):                     # interpolation des trous
+        if temps[n] is None:
+            avant = max((m for m in connus if m < n), default=None)
+            apres = min((m for m in connus if m > n), default=None)
+            if avant is None:
+                temps[n] = temps[apres]
+            elif apres is None:
+                temps[n] = temps[avant]
+            else:
+                temps[n] = temps[avant] + (temps[apres] - temps[avant]) * (n - avant) / (apres - avant)
+    par_paragraphe = {}
+    for (ch, k, i), v in zip(script, temps):
+        par_paragraphe.setdefault(k, []).append((i, v))
+
+    def fabrique(liste):
+        def instant(position):
+            for i, v in liste:
+                if i >= position:
+                    return v
+            return liste[-1][1]
+        return instant
+    return [fabrique(par_paragraphe[k]) for k in range(len(textes))]

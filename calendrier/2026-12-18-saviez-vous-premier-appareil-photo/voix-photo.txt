@@ -1,13 +1,27 @@
-Ton téléphone prend une photo en un éclair. Mais la toute première photo numérique… a demandé un peu plus de patience.
+Tu prends une photo, et elle s'affiche en une fraction de seconde. Mais que se passe-t-il vraiment dans ton téléphone ? Pour bien le comprendre, il faut remonter avant le numérique… à l'époque de la pellicule.
 
-En mille neuf cent soixante-quinze, chez Kodak, un jeune ingénieur, Steven Sasson, construit un appareil photo… sans pellicule. Un prototype portable, qui marche sur batterie.
+Un appareil photo contenait alors un film : une bande de plastique couverte de minuscules cristaux d'argent, sensibles à la lumière. Quand tu déclenches, la lumière entre une fraction de seconde et modifie ces cristaux. Mais rien ne se voit encore : l'image est là… invisible.
 
-Son capteur fait cent points sur cent. Dix mille points en tout. Soit… zéro virgule zéro un mégapixel. Et en noir et blanc.
+Pour la faire apparaître, on développe le film dans des bains chimiques, à l'abri de la lumière. Les cristaux éclairés noircissent. On obtient un négatif, où tout est inversé. Puis on tire la photo sur du papier. Un rouleau, c'est vingt-quatre ou trente-six photos, pas une de plus. Et il faut souvent des jours pour savoir si elles sont réussies… ou floues.
 
-Pour enregistrer une seule photo, il faut vingt-trois secondes. L'image est gravée… sur une cassette.
+En mille neuf cent soixante-neuf, un nouveau composant est inventé : le capteur CCD. Il sait capter une image… mais pas la garder. Quelques années plus tard, chez Kodak, un jeune ingénieur, Steven Sasson, est chargé de voir ce qu'on peut en faire.
 
-Et l'appareil pèse trois kilos six. Plus lourd que deux grandes bouteilles d'eau.
+Son idée : remplacer la pellicule par ce capteur. Imagine une grille de cent cases sur cent : dix mille cases en tout. Chaque case transforme la lumière qu'elle reçoit en charge électrique. Beaucoup de lumière : beaucoup de charge. Peu de lumière : presque rien.
 
-Aujourd'hui, un téléphone de cinquante mégapixels compte cinq mille fois plus de points. En couleur, en un clin d'œil… et dans ta poche.
+Un convertisseur mesure ensuite chaque charge, et la change en nombre. Un petit nombre pour une case sombre, un grand nombre pour une case claire. La photo n'est plus une trace chimique. C'est une liste de dix mille nombres.
 
-Tout a commencé avec dix mille points… et vingt-trois secondes de patience.
+Pour construire l'appareil, il récupère l'objectif d'une caméra Kodak, et ajoute des circuits, des puces de mémoire… et seize piles. Le tout pèse trois kilos six. À peu près la taille d'un grille-pain.
+
+Au déclenchement, le capteur saisit l'image en cinquante millièmes de seconde. Les nombres passent dans la mémoire, puis sont copiés sur une cassette magnétique. Et là, il faut patienter : vingt-trois secondes pour une seule photo. Une cassette en garde trente.
+
+Et pour voir la photo ? L'appareil n'a pas d'écran. On sort la cassette, on la glisse dans un lecteur construit exprès, branché sur une télévision. Le lecteur relit les nombres et reforme l'image. Une trentaine de secondes plus tard, elle apparaît. En noir et blanc.
+
+Décembre mille neuf cent soixante-quinze : la toute première photo montre une technicienne du labo, Joy Marshall. L'image est si grossière que son visage ne se distingue pas. Mais le principe marche. Pourtant, les dirigeants de Kodak n'y voient pas de marché. Un brevet est accordé en mille neuf cent soixante-dix-huit… mais l'appareil ne sera jamais vendu.
+
+Aujourd'hui, ton téléphone suit exactement le même chemin : lumière, charge électrique, nombre, mémoire. Mais son capteur compte des dizaines de millions de cases. Cinquante mégapixels, c'est cinq mille fois plus qu'en mille neuf cent soixante-quinze.
+
+Et la couleur ? Une case ne mesure que la quantité de lumière, pas sa couleur. Alors on pose devant chacune un filtre rouge, vert ou bleu, avec deux fois plus de vert, car notre œil y est plus sensible. Cette mosaïque a été inventée… chez Kodak aussi, par Bryce Bayer, brevetée en mille neuf cent soixante-seize.
+
+Chaque case ne connaît donc qu'une seule couleur : le téléphone devine les deux autres grâce à ses voisines. Puis une puce affine l'image, la compresse, et l'enregistre dans une mémoire sans aucune pièce qui bouge. Le tout, en une fraction de seconde.
+
+Lumière, charge, nombre, mémoire : c'est le chemin inventé en mille neuf cent soixante-quinze, avec dix mille cases et vingt-trois secondes de patience. Il est toujours là… dans ta poche.

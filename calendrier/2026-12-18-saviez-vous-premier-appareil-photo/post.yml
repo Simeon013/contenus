@@ -1,25 +1,26 @@
 date: 2026-12-18 08:14
-titre: Le saviez-vous — le premier appareil photo numérique (Kodak, 1975) (vidéo avec voix)
+titre: Le saviez-vous — de la pellicule à ton téléphone, comment marche une photo numérique (vidéo explicative avec voix, 3 min)
 pilier: saviez-vous
 sources:
+- https://spectrum.ieee.org/first-digital-camera-history
 - https://en.wikipedia.org/wiki/Steven_Sasson
-- https://www.bbc.com/future/article/20251205-how-the-handheld-digital-camera-was-born
+- https://patents.google.com/patent/US3971065A
 
 linkedin:
   medias: [photo-voix-4x5.mp4]
-  titre_video: La toute première photo numérique
+  titre_video: De la pellicule à ton téléphone
   texte: |
-    0,01 mégapixel. C'est la définition du premier appareil photo numérique portable.
+    Que se passe-t-il vraiment quand ton téléphone prend une photo ? Le chemin a été inventé en 1975. En 3 minutes, de la pellicule à aujourd'hui.
 
-    En 1975, chez Kodak, un jeune ingénieur, Steven Sasson, construit un appareil sur batterie qui enregistre des images sans pellicule. Son capteur fait 100 × 100 points : 10 000 en tout, en noir et blanc.
+    Avant : un film couvert de cristaux d'argent. La lumière les modifie, mais l'image reste invisible jusqu'au développement en bains chimiques. 24 ou 36 photos par rouleau, et des jours d'attente.
 
-    Chaque photo met 23 secondes à s'enregistrer sur une cassette. L'ensemble pèse 3,6 kg.
+    1975, chez Kodak : Steven Sasson remplace la pellicule par un capteur CCD de 100 × 100 cases. Chaque case change la lumière en charge électrique, un convertisseur change chaque charge en nombre. La photo devient une liste de 10 000 nombres, écrite sur cassette en 23 secondes, puis affichée sur une télé par un lecteur fait exprès. Kodak n'y voit pas de marché : l'appareil ne sera jamais vendu.
 
-    Un téléphone de 50 mégapixels compte aujourd'hui 5 000 fois plus de points, en couleur, en un clin d'œil.
+    Aujourd'hui : le même chemin (lumière, charge, nombre, mémoire), avec des dizaines de millions de cases et une mosaïque de filtres rouges, verts et bleus… inventée chez Kodak aussi, par Bryce Bayer, en 1976.
 
-    Tout a commencé avec 10 000 points et 23 secondes de patience.
+    Tu savais comment ça marchait ?
 
-    Sources : Wikipédia (« Steven Sasson ») ; BBC Future. Voix de la vidéo générée par IA.
+    Sources : IEEE Spectrum (2022) ; Wikipédia (« Steven Sasson ») ; brevet US 3 971 065. Photo : Angélique Kidjo par Shawn Miller, Library of Congress, 2023 (domaine public, CC0) ; le rendu de 1975 est une reconstitution. Voix de la vidéo générée par IA.
 
     #LeSaviezVous #Photo #Histoire #Tech #Innovation
 
@@ -27,19 +28,21 @@ instagram:
   type: reel
   medias: [photo-voix-9x16.mp4]
   legende: |
-    0,01 mégapixel 📷 Le tout premier appareil photo numérique portable (Kodak, 1975) : 100 × 100 points, 23 secondes par photo, 3,6 kg.
+    Ce qui se passe vraiment quand ton téléphone prend une photo 📷 De la pellicule au capteur, en passant par le tout premier appareil numérique (Kodak, 1975) : 10 000 cases, 23 secondes par photo… et une cassette.
 
-    Sources : Wikipédia ; BBC Future. Voix générée par IA.
+    Tu savais comment ça marchait ?
+
+    Sources : IEEE Spectrum ; Wikipédia ; brevet de Bryce Bayer. Photo : Shawn Miller, Library of Congress, 2023 (CC0) ; rendu de 1975 reconstitué. Voix générée par IA.
 
     #lesaviezvous #photo #histoire #tech #cotonou #benin #tech229
 
 threads:
   texte: |
-    Le premier appareil photo numérique portable (Kodak, 1975) faisait 0,01 mégapixel : 100 × 100 points, en noir et blanc.
+    Quand ton téléphone prend une photo, il suit un chemin inventé en 1975 chez Kodak : lumière → charge électrique → nombre → mémoire.
 
-    Et il fallait 23 secondes pour enregistrer une photo… sur une cassette.
+    Le premier appareil (Steven Sasson) avait 100 × 100 cases, en noir et blanc, et mettait 23 secondes à écrire une photo… sur une cassette.
   suite:
   - |
-    Il pesait 3,6 kg. Ton téléphone de 50 mégapixels a 5 000 fois plus de points, en couleur, et pèse autour de 200 g.
+    La couleur ? Un filtre rouge, vert ou bleu sur chaque case, avec deux fois plus de vert, car l'œil y est plus sensible. Cette mosaïque aussi vient de Kodak (Bryce Bayer, 1976).
 
-    Source : Wikipédia (« Steven Sasson »), d'après BBC Future.
+    Sources : IEEE Spectrum ; Wikipédia (« Steven Sasson »).
