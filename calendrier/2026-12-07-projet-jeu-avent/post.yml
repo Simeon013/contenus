@@ -1,0 +1,54 @@
+date: 2026-12-07 08:37
+titre: Projet — le jeu de l'Avent, comment je l'ai construit (4 choix, 4 leçons)
+pilier: coulisses
+
+linkedin:
+  titre_document: Mon jeu de l'Avent, comment je l'ai construit
+  medias: [carrousel.pdf]
+  texte: |
+    Depuis le 1er décembre, mon site propose un jeu de l'Avent : une grille par jour jusqu'au 24, à relier d'un seul trait, avec un classement du jour.
+
+    Une semaine après l'ouverture, voici les 4 choix qui ont compté, et ce que chacun m'a appris.
+
+    1. Une règle qui se comprend tout de suite. Ma première version avait des numéros à suivre dans l'ordre : trop proche d'un jeu existant. Je l'ai remplacée par des boules de Noël : sur une rouge, le fil tourne ; sur une dorée, il va tout droit.
+    → Si une règle demande plus d'une phrase, elle est trop compliquée.
+
+    2. Chaque grille a une seule solution. Sans solution, on s'acharne pour rien ; avec plusieurs, le classement devient injuste. Un programme essaie tous les chemins et ne garde que les grilles justes.
+    → Un programme vérifie en une seconde ce que mes yeux rateraient en une heure.
+
+    3. Le téléphone ne décide de rien. Il trace le fil et l'envoie ; c'est le serveur qui garde la solution, mesure le temps et classe.
+    → Ce qui compte se vérifie côté serveur, jamais seulement à l'écran.
+
+    4. Le quotidien tourne tout seul. Chaque matin, le visuel du jour est fabriqué à partir de la grille et publié ; chaque soir, la grille du lendemain est vérifiée.
+    → Automatiser ce qui se répète, pour garder du temps pour ce qui demande de réfléchir.
+
+    Le jeu est ouvert à tous, sur téléphone : simeon013.github.io/avent
+
+    Et toi, sur ton dernier projet, quel choix a tout changé ?
+
+    #DéveloppementWeb #Projet #JeuDeLAvent #Freelance #Cotonou
+
+instagram:
+  type: carrousel
+  medias: [01-couverture.png, 02-regle.png, 03-grilles.png, 04-serveur.png, 05-quotidien.png]
+  legende: |
+    Mon jeu de l'Avent, une semaine après l'ouverture : les 4 choix qui ont compté, et ce qu'ils m'ont appris 🎄
+
+    Une règle qui se comprend tout de suite, des grilles avec une seule solution, un téléphone qui ne décide de rien, et un quotidien qui tourne tout seul. Glisse.
+
+    Joue sur simeon013.github.io/avent (lien en bio).
+
+    #JeuDeLAvent #DéveloppementWeb #Projet #Coulisses #Cotonou #Benin #Tech229
+
+threads:
+  texte: |
+    Mon jeu de l'Avent est en ligne depuis une semaine. Les 4 choix qui ont compté :
+
+    1. Une règle qui se comprend tout de suite (sur une boule rouge le fil tourne, sur une dorée il va tout droit).
+    2. Chaque grille a une seule solution : un programme essaie tous les chemins.
+  suite:
+  - |
+    3. Le téléphone ne décide de rien : c'est le serveur qui garde la solution et mesure le temps.
+    4. Le quotidien tourne tout seul : le visuel du jour est fabriqué chaque matin, la grille du lendemain vérifiée chaque soir.
+
+    Le jeu : simeon013.github.io/avent
