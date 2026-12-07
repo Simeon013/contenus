@@ -189,9 +189,11 @@ médias qu'on n'a pas créés, **seulement** s'ils sont réutilisables :
 
 ## Animations
 
-**Une ou deux vidéos par semaine, avec voix** (décidé avec Siméon le 5 novembre 2026 : sur Instagram,
-les vidéos font environ 6 fois plus de vues que les carrousels ; la voix rend la vidéo plus facile à suivre
-sans tout lire). Le reste de la semaine garde ses formats : **Instagram n'est pas « que des reels »**, les
+**Trois vidéos par semaine, avec voix** (décidé avec Siméon le 3 décembre 2026, après « une ou deux » le 5 novembre :
+sur Instagram, les vidéos avec voix font 130 à 160 vues, les carrousels et les images moins de 10 ; la voix rend la vidéo
+plus facile à suivre sans tout lire). En pratique : le mercredi (« comment ça marche » ou « bug de la semaine »), le
+vendredi (« saviez-vous » raconté) et une troisième, souvent un reel court (15 à 30 s : un conseil ou la blague du samedi
+quand elle s'y prête). Chaque vidéo garde son ambiance sonore et son style d'animation, différents de la précédente. Le reste de la semaine garde ses formats : **Instagram n'est pas « que des reels »**, les
 carrousels et les images continuent ; **pas de vidéo sur Threads** (elles y font 2 à 10 vues ; voir « Threads : texte, et parfois une image ») ; LinkedIn
 reçoit la vidéo en 4:5. Plus tard, les mêmes vidéos 9:16 pourront partir sur TikTok.
 

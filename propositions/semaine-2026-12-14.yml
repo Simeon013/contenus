@@ -1,0 +1,85 @@
+semaine: 2026-12-14
+constats: |
+  1. Threads : les conseils de sécurité en texte seul restent en tête (code WhatsApp 604 vues, gestionnaire de mots de passe 530, règle 3-2-1 273, fausses adresses 268) ; l'humour y marche aussi (mot de passe oublié 226, onglets 165). D'où un lundi sécurité en texte seul et la BD du samedi.
+  2. Instagram : seules les vidéos avec voix dépassent 100 vues (le hasard 158, les câbles sous la mer 134, le cadenas 133) ; images et carrousels restent sous 10. D'où une vidéo avec voix le mercredi.
+  3. LinkedIn : toujours aucun chiffre depuis le 2 novembre ; pense à les saisir dans l'app (onglet « Saisie LinkedIn »).
+  (Relevé du 23 novembre.) Semaine en plein jeu de l'Avent : le post du jour à 7 h (Threads + story), le post LinkedIn du mardi 15 et le carrousel du dimanche 20 sont déjà au plan ; les sujets ci-dessous viennent en plus, sans reprendre les astuces du jeu. Pas d'actu proposée pour jeudi 3 : elle est déjà prête (loi Résilience et GPT-6.2, PR 50 fusionnée).
+sujets:
+  - id: lun
+    date: 2026-12-14
+    reseaux: [threads]
+    type: conseil
+    sujet: "La double authentification, là où ça compte vraiment : ta boîte mail d'abord (elle sert à récupérer tous tes autres comptes), puis la banque et les réseaux sociaux. Ce que c'est, en une image : un deuxième verrou qu'un voleur de mot de passe n'a pas"
+    format: texte seul, mini-fil de 2 posts
+    note: "Registre sécurité qui marche le mieux sur Threads. Je vérifie les noms exacts des réglages (Gmail, Facebook, WhatsApp) dans leurs pages d'aide avant de créer."
+  - id: mar
+    date: 2026-12-15
+    reseaux: [linkedin]
+    type: coulisses
+    sujet: "Jeu de l'Avent, coulisses techniques : comment empêcher la triche dans un jeu sur navigateur (la grille n'arrive qu'avec le chrono, le temps est compté par le serveur, un seul essai classé), expliqué en principe, sans mode d'emploi"
+    format: texte développé, avec une image (schéma) et le lien du jeu
+    mise_en_page: schéma
+    note: "Déjà au plan de l'Avent : écrit la veille (lundi 14) avec les vrais chiffres de l'admin (tentatives refusées, joueurs). Rien à valider de plus maintenant."
+  - id: mer
+    date: 2026-12-16
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "La charge sans fil : deux bobines, un champ magnétique et aucun contact. Pourquoi il faut bien centrer le téléphone, pourquoi c'est plus lent et pourquoi ça chauffe un peu"
+    format: vidéo avec voix (4:5 et reel 9:16), 70 à 80 s ; Threads en texte seul
+    synopsis: |
+      Style : schéma qui se construit ; ambiance sonore nouvelle « atelier » (bourdonnement doux, petits clics métalliques), différente de la boîte à musique de l'Avent.
+      1. Un téléphone (Canvas.telephone) posé sur un socle rond : « Pas de câble… et pourtant, il charge. »
+      2. Coupe du socle : une bobine de fil de cuivre ; le courant de la prise y fait des allers-retours très rapides.
+      3. Ces allers-retours créent un champ magnétique qui change sans arrêt (lignes de champ animées).
+      4. Dans le dos du téléphone, une seconde bobine : le champ qui change y fait naître un courant, qui recharge la batterie.
+      5. Pourquoi bien centrer : les deux bobines doivent être face à face ; décalées, presque rien ne passe.
+      6. Le revers : une partie de l'énergie part en chaleur, d'où une charge un peu plus lente et un téléphone tiède.
+      7. Fin : « La même idée que dans les plaques à induction. »
+    note: "Idée de la banque (le téléphone). Je vérifie chaque fait (norme Qi, Wireless Power Consortium) avant de créer ; aucune marque citée. Bon timing avant les cadeaux de fin d'année."
+    sources: [https://www.wirelesspowerconsortium.com/]
+  - id: jeu
+    date: 2026-12-17
+    reseaux: [threads]
+    type: actu
+    sujet: "L'actu de la semaine : choisie dimanche 13 décembre, dans la veille des 7 derniers jours"
+    format: texte seul (et LinkedIn si c'est une actu forte)
+  - id: ven
+    date: 2026-12-18
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Le premier appareil photo numérique (Kodak, 1975) : 0,01 mégapixel, 23 secondes pour enregistrer une photo sur une cassette, et une image en noir et blanc. Aujourd'hui, ton téléphone en fait 50 millions de fois plus en un clin d'œil"
+    format: carrousel 5 slides ; Threads en texte seul, version express en 2 posts
+    mise_en_page: grand chiffre
+    note: "Le vendredi d'avant était en « archive » (Wi-Fi) : ici un grand chiffre par slide (0,01 MP, 23 s, 3,6 kg). Je vérifie chaque chiffre dans une source première (Kodak, Steven Sasson) avant de créer, et je recalcule le « fois plus » à partir du capteur cité."
+  - id: sam
+    date: 2026-12-19
+    reseaux: [instagram, threads]
+    type: humour
+    sujet: "Le groupe WhatsApp de la famille, 6 h du matin, en période de fêtes : 47 notifications, des photos de bonne année envoyées deux fois, un message vocal de 8 minutes"
+    format: une image ; sur Threads, avec l'image (elle porte la blague)
+    mise_en_page: fausse interface
+    note: "Nouveau format pour l'humour du samedi (après la BD de la coupure) : un écran de notifications recréé dans la DA, sans personnage, avec une phrase claire qui raconte la scène. Aucun vrai nom ni vraie photo."
+  - id: dim
+    date: 2026-12-20
+    reseaux: [instagram]
+    type: coulisses
+    sujet: "Jeu de l'Avent : la semaine en grilles (cases 14 à 20, solutions déjà publiées), le podium s'il y a au moins 3 vrais joueurs, et un chiffre marquant"
+    format: carrousel 6 slides
+    mise_en_page: grand chiffre
+    note: "Déjà au plan de l'Avent ; créé le samedi 19 avec les vrais chiffres. Aucune grille d'un jour à venir."
+rechange:
+  - id: r1
+    reseaux: [linkedin, instagram, threads]
+    type: conseil
+    sujet: "L'arnaque au faux transfert Mobile Money : « je me suis trompé de numéro, renvoie-moi l'argent ». Comment la reconnaître (vérifier son vrai solde, jamais le SMS) et quoi faire"
+    format: carrousel 5 slides ; Threads en texte seul
+    mise_en_page: fausse interface
+    note: "Sujet béninois. Je vérifie la marche à suivre dans les pages officielles de MTN et Moov avant de créer. À la place du lundi ou du vendredi."
+  - id: r2
+    reseaux: [instagram, threads]
+    type: enigme
+    sujet: "Énigme : « Je suis né en 1973, je pesais plus d'un kilo et je ne servais qu'à appeler. » Qui suis-je ? (le premier téléphone portable, Motorola DynaTAC)"
+    format: carrousel 4 slides (3 indices, puis la réponse) ; sur Threads, la question puis la réponse en suite
+    mise_en_page: question-réponse
+    note: "À la place de l'humour du samedi si tu préfères. Je vérifie poids et date dans une source première."
+actus: []

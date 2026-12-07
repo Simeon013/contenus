@@ -84,7 +84,7 @@ candidats pour le **jeudi qui vient** (créneau Threads), écrits le mercredi un
    ```
 
    Mélange de la semaine : **3 conseils au plus**, au moins **une actu** (le jeudi), un
-   « saviez-vous », un post léger le samedi ; jamais deux fois de suite la même mise en page
+   « saviez-vous », un post léger le samedi, et **3 vidéos avec voix** (mercredi, vendredi, plus un reel court) ; jamais deux fois de suite la même mise en page
    ni le même style d'animation (voir le catalogue dans `docs/ton.md`).
 6. Pousser ce seul fichier sur `main` (commit « Propositions de la semaine du JJ/MM »),
    régénérer et republier le tableau de bord (étape « Tableau de bord » plus bas), puis
@@ -112,7 +112,7 @@ semaine, id du sujet, `accepte` / `refuse` / `remplace`, et sa note ou son idée
    - les visuels avec `outils/content_kit.py`, dans un modèle de `modeles/`
      (en créer un nouveau si besoin, sur le modèle des existants) ;
    - respecter les règles du glitch (docstring de `content_kit.py`) ;
-   - une ou deux vidéos par semaine, **avec voix** (voir « Animations » et « La voix » dans
+   - **trois vidéos par semaine**, **avec voix** (voir « Animations » et « La voix » dans
      `docs/ton.md`) : écrire le texte parlé, le générer en un seul appel (`outils/voix.py`),
      puis caler la vidéo sur la voix ; un style d'animation différent à chaque fois ;
      « Voix générée par IA » dans la légende Instagram et le texte LinkedIn ;

@@ -1,0 +1,23 @@
+date: 2026-12-14 12:41
+titre: Threads — la double authentification, là où ça compte vraiment
+pilier: conseil
+sources:
+- https://support.google.com/accounts/answer/185839?hl=fr
+- https://www.facebook.com/help/148233965247823?locale=fr_FR
+- https://faq.whatsapp.com/1920866721452534?locale=fr_FR
+
+threads:
+  texte: |
+    Si tu n'actives la double authentification qu'à un seul endroit, fais-le sur ta boîte mail.
+
+    Pourquoi ? Parce que c'est elle qui reçoit les liens « mot de passe oublié » de tous tes autres comptes. Celui qui entre dans ta boîte mail peut ouvrir tout le reste.
+  suite:
+  - |
+    Le principe : en plus du mot de passe, un deuxième verrou (un code, une clé, une validation sur ton téléphone). Un voleur qui a ton mot de passe reste bloqué dehors.
+
+    Où l'activer, dans cet ordre :
+    · Google : « Validation en deux étapes » (Compte Google › Sécurité)
+    · Facebook : « Authentification à deux facteurs » (Espace Comptes › Mot de passe et sécurité)
+    · WhatsApp : « Vérification en deux étapes »
+
+    10 minutes, une fois pour toutes.
