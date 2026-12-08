@@ -1,0 +1,114 @@
+semaine: 2026-12-21
+constats: |
+  1. Instagram : les vidéos avec voix restent les seules à dépasser 100 vues (les câbles sous la mer 135, l'IA et les probabilités 135) ; les carrousels et les images restent entre 1 et 11. D'où 3 vidéos cette semaine (mercredi, vendredi, et un reel court samedi), dont deux longues qui expliquent vraiment, comme demandé le 3/12.
+  2. Threads : les conseils de sécurité en texte seul dominent toujours (le code WhatsApp 604 vues, les fausses adresses 358, la règle 3-2-1 273) ; les posts de coulisses du jeu de l'Avent y font 5 à 18 vues. Pas de coulisses de l'Avent cette semaine, et deux conseils sécurité pour Threads.
+  3. LinkedIn : toujours aucun chiffre ; et les statistiques automatiques n'ont pas été relevées depuis le 30/11 (relevé du lundi 7 attendu). Pense à saisir les chiffres LinkedIn dans l'app.
+  Semaine de Noël : le jeu de l'Avent se termine le jeudi 24 (dernière grille) et le post du 25 clôt la série ; les sujets ci-dessous ne parlent pas du jeu.
+sujets:
+  - id: lun
+    date: 2026-12-21
+    reseaux: [linkedin, instagram, threads]
+    type: conseil
+    sujet: "L'arnaque au faux transfert Mobile Money : « je me suis trompé de numéro, renvoie-moi l'argent ». Le faux SMS de dépôt, la vraie vérification (ton solde, jamais le SMS), et quoi faire"
+    format: carrousel 5 slides ; Threads en texte seul, mini-fil de 2 posts
+    mise_en_page: fausse interface
+    note: "Sujet béninois (la part de 20 %), en stock depuis novembre. Je vérifie la marche à suivre dans les pages officielles de MTN et Moov avant de créer ; aucun mode d'emploi pour l'arnaqueur, seulement les signes et le bon réflexe."
+  - id: mar
+    date: 2026-12-22
+    reseaux: [threads]
+    type: conseil
+    sujet: "Le Wi-Fi public pendant les fêtes (aéroport, hôtel, café) : ce qu'on peut y faire tranquillement, ce qu'on évite, et pourquoi le cadenas du navigateur change tout"
+    format: texte seul, mini-fil de 2 posts
+    note: "Conseil sécurité concret, le registre qui marche sur Threads ; tombe au moment des voyages de fin d'année."
+  - id: mer
+    date: 2026-12-23
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Comment ton téléphone sait où tu es : le GPS expliqué en détail (des satellites qui ne font que donner l'heure, la vitesse de la lumière, au moins 4 satellites, l'horloge atomique, et pourquoi ça marche moins bien en ville et à l'intérieur)"
+    format: vidéo explicative avec voix, 2 à 3 min, 4:5 et reel 9:16 ; Threads en texte seul
+    synopsis: |
+      Style : plan-séquence (une seule scène qui dézoome : du téléphone dans la main jusqu'aux satellites autour de la Terre, puis qui revient).
+      1. Le point bleu sur la carte : le téléphone n'envoie rien aux satellites, il écoute seulement.
+      2. Un satellite GPS dit en boucle : « je suis ici, et il est telle heure » (horloges atomiques à bord).
+      3. Le message met un peu de temps à arriver : à la vitesse de la lumière, chaque microseconde de retard compte, d'où une distance.
+      4. Une distance = une sphère ; deux = un cercle ; trois = deux points ; un quatrième satellite règle l'horloge du téléphone.
+      5. Pourquoi c'est moins précis entre les immeubles (les échos) et dans une maison (le signal ne passe pas), et l'aide du Wi-Fi et des antennes.
+      6. Fin : le GPS sert aussi à donner l'heure exacte au monde entier (banques, réseaux).
+    sources: [https://www.gps.gov/systems/gps/]
+    note: "Remplace un carrousel par une vidéo longue qui explique jusqu'au détail. Chaque chiffre (nombre de satellites, altitude, précision) vérifié sur gps.gov avant d'écrire la voix ; je te montre les images avant de générer la voix."
+  - id: jeu
+    date: 2026-12-24
+    reseaux: [threads]
+    type: actu
+    sujet: "L'actu de la semaine : choisie le dimanche 20 décembre, dans la veille des 7 derniers jours"
+    format: texte seul (et LinkedIn si c'est une actu forte)
+  - id: ven
+    date: 2026-12-25
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Depuis 1955, l'armée de l'air américaine « suit » le Père Noël : tout est parti d'une publicité avec un mauvais numéro de téléphone, tombé sur la ligne d'un centre de défense aérienne. Ce qu'est devenu NORAD Tracks Santa aujourd'hui"
+    format: vidéo avec voix, 1 min 30 à 2 min, 4:5 et reel 9:16 ; Threads en texte seul, version express en 2 posts
+    synopsis: |
+      Style : schéma qui se construit (une carte, une ligne de téléphone, un radar, puis le site d'aujourd'hui).
+      1. 1955, une publicité de magasin invite les enfants à appeler le Père Noël… avec un numéro erroné.
+      2. Le téléphone sonne dans un centre de défense aérienne ; le colonel de garde joue le jeu.
+      3. La tradition s'installe : chaque 24 décembre, le centre « suit » le traîneau.
+      4. Aujourd'hui : un site, une application, des bénévoles qui répondent au téléphone.
+      5. Fin : une erreur d'impression devenue une tradition mondiale.
+    sources: [https://www.noradsanta.org/]
+    note: "Le jour de Noël. Chaque fait vérifié dans la source officielle (NORAD) et une archive ; si un détail n'est pas confirmé, il disparaît de la voix. Dessins dans la DA, pas de logo officiel."
+  - id: sam
+    date: 2026-12-26
+    reseaux: [instagram, threads]
+    type: humour
+    sujet: "Le client qui veut « juste un logo un peu plus grand » : le logo grossit à chaque demande, jusqu'à manger toute la page"
+    format: reel court de 15 à 20 s, sans voix, musique et sons ; sur Threads, la blague en texte seul
+    mise_en_page: fausse interface
+    synopsis: |
+      Style : compteur (« taille du logo : 100 % », puis 150 %, 300 %, 800 %), sur une page de site recréée dans la DA.
+      1. Une page de site propre, un petit logo. Message du client : « juste un peu plus grand ».
+      2. Le logo grossit, le compteur monte ; les messages s'enchaînent.
+      3. Le logo remplit tout l'écran ; dernier message : « parfait, et maintenant on peut ajouter le menu ? »
+    note: "La troisième vidéo de la semaine, courte. Pas de personnage, une fausse interface et des messages, comme demandé pour l'humour."
+  - id: dim
+    date: 2026-12-27
+    reseaux: [threads]
+    type: conseil
+    sujet: "Pourquoi je relis toujours ce que l'IA écrit pour moi : elle répond avec aplomb, même quand elle se trompe. Trois réflexes simples : demander les sources, vérifier les chiffres, relire avant de copier-coller"
+    format: texte seul, mini-fil de 2 posts
+    note: "Le post Threads du dimanche, un avis de dev ; section « L'IA expliquée simplement » de la banque d'idées."
+rechange:
+  - id: r1
+    reseaux: [instagram, threads]
+    type: enigme
+    sujet: "Énigme : « Je suis né en 1973, je pesais plus d'un kilo et je ne servais qu'à appeler. » Qui suis-je ? (le premier téléphone portable, Motorola)"
+    format: carrousel 4 slides (3 indices, puis la réponse) ; sur Threads, la question puis la réponse en suite
+    mise_en_page: question-réponse
+    note: "À la place du samedi si tu préfères une énigme à l'humour ; chaque fait vérifié avant de créer."
+  - id: r2
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Comment WhatsApp chiffre tes messages « de bout en bout » : les clés, ce que WhatsApp voit et ne voit pas, expliqué en détail"
+    format: vidéo explicative avec voix, 2 min, 4:5 et reel 9:16 ; Threads en texte seul
+    synopsis: |
+      Style : écran partagé (ton téléphone d'un côté, celui de ton ami de l'autre, le serveur au milieu qui ne voit que du charabia).
+    note: "À la place du mercredi ou du vendredi si tu préfères."
+actus:
+  - id: a1
+    date: 2026-12-10
+    reseaux: [threads, linkedin]
+    type: actu
+    force: forte
+    sujet: "WhatsApp ouvre ses groupes à d'autres messageries en Europe (annonce de Meta du 4 décembre) : avec l'option « discussions tierces », on peut créer ou rejoindre un groupe avec des gens qui n'ont pas WhatsApp (Balsio d'abord). C'est l'effet de la loi européenne sur les marchés numériques (DMA). Ce que ça change, et les limites (option à activer, Android et iPhone seulement)"
+    format: Threads en texte seul ; LinkedIn en texte développé (« ce que ça change pour toi »)
+    sources: [https://about.fb.com/news/2026/12/messaging-interoperability-whatsapp-brings-group-messaging-to-third-party-chats-in-europe/]
+    note: "Ton public Threads est surtout en France : directement concerné. Au Bénin, rien ne change (l'option ne concerne que l'Europe) : je le dirai clairement. Story Instagram possible : la capture du réglage."
+  - id: a2
+    date: 2026-12-10
+    reseaux: [threads]
+    type: actu
+    force: courte
+    sujet: "Administration numérique : le Bénin gagne 4 places au classement 2026 des Nations unies (142e sur 193, 146e en 2024), présenté le 3 décembre ; et depuis le 1er novembre, le casier judiciaire se demande en ligne"
+    format: texte seul
+    sources: [https://publicadministration.un.org/egovkb/en-us/Data/Country-Information/id/19-Benin]
+    note: "Sujet béninois (la part de 20 %). Le rang 2026 n'est pour l'instant confirmé que par la presse béninoise : je le vérifie dans les données officielles de l'ONU avant d'écrire ; sinon, je ne le publie pas."
