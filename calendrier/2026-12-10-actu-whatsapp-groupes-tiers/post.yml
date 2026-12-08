@@ -1,0 +1,41 @@
+date: 2026-12-10 08:41
+titre: "Actu forte — WhatsApp ouvre ses groupes à d'autres messageries en Europe"
+pilier: actu
+sources:
+- https://about.fb.com/news/2026/12/messaging-interoperability-whatsapp-brings-group-messaging-to-third-party-chats-in-europe/
+
+linkedin:
+  texte: |
+    WhatsApp n'est plus tout à fait une maison fermée, du moins en Europe.
+
+    Le 4 décembre, Meta a annoncé que les utilisateurs européens de WhatsApp peuvent désormais créer ou rejoindre un groupe avec des personnes qui utilisent une autre messagerie. La première application compatible s'appelle Balsio (anciennement BirdyChat) ; Meta dit attendre d'autres partenaires.
+
+    Pourquoi maintenant ? C'est une obligation de la loi européenne sur les marchés numériques (le DMA) : les très grandes messageries doivent pouvoir échanger avec les autres. Les discussions à deux étaient déjà possibles depuis l'an dernier ; les groupes arrivent maintenant.
+
+    Ce qu'il faut savoir :
+    · c'est optionnel : il faut activer les « discussions tierces », et on peut les couper à tout moment ;
+    · on peut y partager du texte, des photos, des vidéos, des fichiers et des messages vocaux ;
+    · les applications partenaires doivent chiffrer les messages au même niveau que WhatsApp ;
+    · dans les prochaines semaines, un message expliquera comment choisir qui peut t'ajouter à un groupe venu d'une autre application ;
+    · on peut bloquer et signaler ces contacts comme n'importe qui sur WhatsApp.
+
+    Et hors d'Europe, au Bénin par exemple ? Rien ne change : l'option est réservée à la « région Europe ».
+
+    Ce que ça change pour une entreprise : à terme, joindre un client ne voudra plus forcément dire « il doit avoir WhatsApp ». Pour l'instant, c'est un début, avec une seule application partenaire.
+
+    Source : Meta, 4 décembre 2026.
+
+    #WhatsApp #Numérique #DMA #Europe #Messagerie
+
+threads:
+  texte: |
+    En Europe, WhatsApp s'ouvre aux autres messageries : depuis le 4 décembre, on peut créer ou rejoindre un groupe avec des gens qui n'ont pas WhatsApp. Première appli compatible : Balsio.
+
+    C'est l'effet du DMA, la loi européenne qui oblige les grandes messageries à échanger avec les autres.
+  suite:
+  - |
+    C'est optionnel : il faut activer les « discussions tierces », et on peut les couper quand on veut. Textes, photos, vidéos, fichiers et vocaux passent ; les applis partenaires doivent chiffrer comme WhatsApp.
+
+    Hors d'Europe, rien ne change pour l'instant.
+
+    Source : Meta.
