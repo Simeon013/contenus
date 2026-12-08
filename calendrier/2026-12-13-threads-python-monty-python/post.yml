@@ -1,0 +1,18 @@
+date: 2026-12-13 17:43
+titre: "Threads — le saviez-vous : Python doit son nom aux Monty Python, pas au serpent"
+pilier: saviez-vous
+sources:
+- https://docs.python.org/3/faq/general.html
+
+threads:
+  texte: |
+    Le saviez-vous : Python, l'un des langages de programmation les plus utilisés au monde, ne doit pas son nom au serpent.
+
+    Son créateur, Guido van Rossum, lisait les scripts des « Monty Python », une série comique de la BBC des années 1970. Il voulait un nom court, unique et un peu mystérieux : ce sera Python.
+  suite:
+  - |
+    Et le projet est né… pendant des vacances de Noël. Fin 1989, avec du temps libre, il se lance dans ce langage « pour s'occuper ». Il le publie en février 1991.
+
+    La FAQ officielle de Python le dit elle-même : faut-il aimer les Monty Python pour coder en Python ? « Non, mais ça aide. »
+
+    Source : la FAQ officielle de Python.
