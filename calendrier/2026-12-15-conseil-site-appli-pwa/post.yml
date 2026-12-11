@@ -1,0 +1,52 @@
+date: 2026-12-15 08:23
+titre: Conseil — site web, appli mobile ou PWA, lequel pour ton business ?
+pilier: guide-client
+sources:
+- https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/
+
+linkedin:
+  titre_document: Site web, appli ou PWA, lequel pour ton business ?
+  medias: [carrousel.pdf]
+  texte: |
+    « Il me faut une appli. » C'est souvent la première phrase d'un client. Pas toujours la bonne réponse.
+
+    Il y a trois façons d'être sur le téléphone de tes clients :
+
+    Le site web : on le trouve sur Google, il se partage avec un seul lien, et c'est le moins cher. Mais il n'a pas d'icône sur le téléphone : il faut penser à y revenir.
+
+    L'appli mobile : elle a accès à tout le téléphone (appareil photo, GPS, notifications) et marche bien sans connexion. Mais c'est la plus chère (souvent deux versions, Android et iPhone), et il faut convaincre les gens de la télécharger.
+
+    La PWA, le site qui s'installe : un seul code pour tous les téléphones, une icône sur l'écran d'accueil, une partie qui marche hors connexion, et des notifications, y compris sur iPhone une fois installée. Sa limite : moins d'accès au téléphone qu'une vraie appli, et beaucoup de gens ne savent pas qu'on peut l'installer.
+
+    Ma règle simple :
+    · tu veux être trouvé et présenter ton activité → le site web ;
+    · tes clients reviennent souvent (commandes, fidélité) → la PWA d'abord ;
+    · il te faut le GPS en continu, une caméra avancée ou une place dans les stores → l'appli.
+
+    Le comparatif complet est dans le carrousel. Si tu as un projet en tête, mes contacts sont sur simeon013.github.io
+
+    #DéveloppementWeb #ApplicationMobile #PWA #Entrepreneur #Cotonou
+
+instagram:
+  type: carrousel
+  medias: [01-couverture.png, 02-site.png, 03-appli.png, 04-pwa.png, 05-choisir.png]
+  legende: |
+    Site web, appli ou PWA : lequel pour ton business ? 📱
+
+    Trois façons d'être sur le téléphone de tes clients, qui ne coûtent pas pareil et ne servent pas à la même chose. Le comparatif, et comment choisir. Enregistre-le pour ton prochain projet.
+
+    #développementweb #applicationmobile #pwa #entrepreneur #cotonou #benin #tech229
+
+threads:
+  texte: |
+    « Il me faut une appli. » Pas toujours.
+
+    Le site web : trouvé sur Google, un seul lien, le moins cher.
+    L'appli : tout le téléphone, hors connexion, mais la plus chère et il faut la faire télécharger.
+    La PWA : un site qui s'installe, avec son icône et ses notifications (même sur iPhone une fois installée).
+  suite:
+  - |
+    Ma règle :
+    tu veux être trouvé → le site ;
+    tes clients reviennent souvent → la PWA d'abord ;
+    il te faut le GPS en continu ou une place dans les stores → l'appli.
