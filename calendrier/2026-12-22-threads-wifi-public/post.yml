@@ -1,0 +1,21 @@
+date: 2026-12-22 12:33
+titre: Threads — le Wi-Fi public pendant les fêtes
+pilier: conseil
+sources:
+- https://www.cnil.fr/fr/utiliser-un-wi-fi-public-voici-5-precautions-prendre
+
+threads:
+  texte: |
+    Aéroport, hôtel, café : le Wi-Fi gratuit des fêtes, oui, mais pas pour tout.
+
+    Regarder une vidéo, lire l'actu, chercher un itinéraire : aucun souci.
+    Ouvrir ta banque, payer, taper un mot de passe important : passe plutôt sur ta 4G.
+  suite:
+  - |
+    Pourquoi ? N'importe qui peut créer un réseau qui s'appelle « Hotel_WiFi_Gratuit ». Si tu t'y connectes, tout passe par son appareil.
+
+    Les bons réflexes, selon la CNIL :
+    · demande le nom exact du réseau à l'accueil ;
+    · si tu dois quand même te connecter à un compte, vérifie que l'adresse commence par https (le cadenas) : ce qui circule est alors chiffré ;
+    · donne le moins d'infos possible au formulaire de connexion ;
+    · coupe la connexion automatique aux réseaux inconnus.

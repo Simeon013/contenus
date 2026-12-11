@@ -1,0 +1,60 @@
+date: 2026-12-21 08:29
+titre: "Sécurité — l'arnaque au faux transfert Mobile Money : « je me suis trompé de numéro »"
+pilier: conseil
+sources:
+- https://africaho.bj/article/cybercriminalite-au-benin-le-cnin-alerte-sur-une-nouvelle-forme-descroquerie/
+- https://www.actusdubenin.com/politique-societe/arnaques-aux-transferts-dargent-mobile-le-cnin-alerte-les-citoyens-beninois/
+- https://www.mtn.bj/momo/
+
+linkedin:
+  titre_document: L'arnaque au faux transfert Mobile Money
+  medias: [carrousel.pdf]
+  texte: |
+    « Pardon, je me suis trompé de numéro. Renvoie-moi l'argent. »
+
+    Au Bénin, cette arnaque revient régulièrement, et le Centre national d'investigations numériques (CNIN) a déjà alerté dessus. Elle se joue en 3 temps :
+
+    1. Un SMS t'annonce un transfert : 25 000 FCFA reçus, un nom, un « nouveau solde », une référence. Il imite une vraie notification… mais il vient d'un numéro ordinaire. N'importe qui peut écrire ce texte.
+
+    2. Une minute après, le même numéro appelle, paniqué : c'était une erreur, l'argent de l'hôpital, il faut le rendre vite.
+
+    3. Si tu renvoies 25 000, c'est ton argent qui part. Les 25 000 annoncés n'ont jamais existé.
+
+    Le réflexe qui fait tout tomber : vérifier ton vrai solde, en ouvrant toi-même ton appli Mobile Money ou le menu de ton opérateur. Jamais le SMS.
+
+    Ce que rappelle le CNIN : seuls les messages envoyés par l'opérateur prouvent un transfert ; en cas de vraie erreur, c'est à l'expéditeur de contacter son opérateur pour annuler ; on ne rembourse jamais après l'appel d'un inconnu.
+
+    Et si tu reçois vraiment de l'argent par erreur : ne le garde pas, passe par l'opérateur (service client MTN : 111).
+
+    Partage-le à ta famille : ce sont souvent les parents qu'on vise.
+
+    Sources : alerte du CNIN relayée par la presse béninoise ; mtn.bj.
+
+    #Bénin #MobileMoney #Arnaque #Cybersécurité
+
+instagram:
+  type: carrousel
+  medias: [01-couverture.png, 02-faux_sms.png, 03-appel.png, 04-reflexe.png, 05-quoi_faire.png]
+  legende: |
+    « Je me suis trompé de numéro, renvoie-moi l'argent » 📱
+
+    Un faux SMS, un appel qui presse… et c'est ton argent qui part. Glisse pour voir l'arnaque en 3 temps, et le réflexe qui la fait tomber : vérifie ton vrai solde, jamais le SMS.
+
+    Partage-le à ta famille.
+
+    Sources : alerte du CNIN ; mtn.bj.
+
+    #mobilemoney #momo #arnaque #securite #cotonou #benin #tech229
+
+threads:
+  texte: |
+    « Pardon, je me suis trompé de numéro, renvoie-moi les 25 000. »
+
+    L'arnaque Mobile Money la plus simple : un faux SMS de transfert (envoyé depuis un numéro ordinaire), puis un appel paniqué. Si tu renvoies, c'est ton argent qui part : les 25 000 n'ont jamais existé.
+  suite:
+  - |
+    Le réflexe : ouvre toi-même ton appli Mobile Money ou le menu de ton opérateur, et regarde ton vrai solde. Jamais le SMS.
+
+    Le CNIN le rappelle : seuls les messages de l'opérateur prouvent un transfert, et une vraie erreur se règle entre l'expéditeur et son opérateur. On ne rembourse jamais un inconnu.
+
+    Source : alerte du CNIN, relayée par la presse béninoise.
