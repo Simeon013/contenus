@@ -1,0 +1,20 @@
+date: 2026-12-27 17:47
+titre: Threads — pourquoi je relis toujours ce que l'IA écrit pour moi
+pilier: conseil
+sources:
+- https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth
+- https://support.google.com/gemini/answer/13594961
+
+threads:
+  texte: |
+    J'utilise l'IA tous les jours pour coder. Et je relis tout ce qu'elle écrit.
+
+    Le problème n'est pas qu'elle se trompe. C'est qu'elle se trompe avec exactement le même aplomb que quand elle a raison.
+  suite:
+  - |
+    Ce n'est pas moi qui le dis : la page d'aide d'OpenAI écrit que ChatGPT peut sembler sûr de lui « même quand il a tort », et qu'il peut inventer des citations et des sources. Google prévient aussi que Gemini peut présenter des infos fausses comme des faits.
+
+    Mes 3 réflexes :
+    · demander les sources, puis ouvrir les liens (certains n'existent pas) ;
+    · revérifier chaque chiffre, chaque date ;
+    · relire avant de copier-coller, surtout ce qui part chez un client.
