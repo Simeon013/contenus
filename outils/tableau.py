@@ -301,7 +301,7 @@ def posts_avent(deja):
             nom = f"2026-12-{j:02d}-avent-jour-{j:02d}"
             if nom in deja:
                 continue
-            donnees = {"date": f"2026-12-{j:02d} {q.HEURE}", "pilier": "coulisses",
+            donnees = {"date": f"2026-12-{j:02d} {q.heure(j)}", "pilier": "coulisses",
                        "titre": f"Jeu de l'Avent — jour {j}/24 (créé à 6 h 07, avec la vraie grille)" if j <= 24 else "Jeu de l'Avent — c'est fini (créé à 6 h 07)",
                        "instagram": {"type": "story", "medias": ["story.png"]},
                        "threads": {"medias": ["visuel.png"], "texte": texte}}
