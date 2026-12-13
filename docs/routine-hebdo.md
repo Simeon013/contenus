@@ -187,8 +187,10 @@ Un post d'actualité :
 
 ## Jeu de l'Avent (du 30 novembre au 25 décembre 2026)
 
-- **Un post par jour à 7 h 00**, tous les jours, week-end compris (un créneau de publication à 7 h existe le samedi
-  et le dimanche pour ça). Threads + story Instagram, modèle `modeles/avent_quotidien.py`.
+- **Un post par jour**, week-end compris : à 7 h 00 jusqu'au 13 décembre ; à partir du lundi 14, à **8 h 30 en
+  semaine** (test décidé par Siméon le 13 décembre, les posts du jeu à 7 h faisant très peu de vues), sauf les
+  jours où un autre post part déjà à moins d'une heure de 8 h 30 (alors 7 h 00), et toujours à 7 h 00 le samedi et le
+  dimanche (seul créneau de publication du matin le week-end). Threads + story Instagram, modèle `modeles/avent_quotidien.py`.
 - Il est créé chaque matin à 6 h 07 par la routine du matin, **après** la fermeture du classement de la veille
   (6 h) : il montre la solution d'hier, qu'on ne publie jamais avant. Les vraies grilles sont secrètes (table
   privée `avent_grilles`) : on ne les écrit jamais dans un dépôt, ni dans un post avant leur jour.

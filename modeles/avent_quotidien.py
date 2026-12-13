@@ -15,12 +15,16 @@ Toujours le même modèle, pour qu'on le reconnaisse au premier coup d'œil :
 Le 1er décembre, pas de veille : la grille du jour seule, avec la règle. Le 25 : la solution du 24 et le mot de fin.
 
 Le podium vient de la routine du matin (6 h 07, juste après la fermeture du classement de la veille) : un fichier
-JSON [{"nom": "Awa", "temps_ms": 38200}, ...]. Le post part à 7 h, tous les jours à la même heure.
+JSON [{"nom": "Awa", "temps_ms": 38200}, ...]. Le post part à 7 h jusqu'au 13 décembre ; à partir du lundi 14, il part à
+8 h 30 en semaine (test demandé par Siméon le 13/12), sauf si le post principal du matin part déjà vers 8 h 30 ;
+il reste à 7 h le week-end, seul créneau du matin ce jour-là.
 """
 
 import argparse
 import json
+import re
 import sys
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -30,8 +34,24 @@ from content_kit import GREEN, MUTED, ROOT, TEXT, WHITE, Canvas  # noqa: E402
 
 CAL = ROOT / "calendrier"
 LIEN = "simeon013.github.io/avent"
-HEURE = "07:00"
-PODIUM_MINIMUM = 3          # en dessous, on ne parle pas de classement
+HEURE = "07:00"            # week-end, et tous les jours jusqu'au 13 décembre
+HEURE_SEMAINE = "08:30"    # du lundi au vendredi, à partir du 14 décembre (test de Siméon, 13/12)
+
+
+def heure(jour: int) -> str:
+    """L'heure du post du jour : 8 h 30 en semaine à partir du 14 décembre, 7 h sinon.
+
+    Si un autre post part déjà à moins d'une heure de 8 h 30 ce jour-là (le post principal du matin), on garde 7 h :
+    deux posts Threads à quelques minutes d'écart se font concurrence (docs/routine-hebdo.md)."""
+    if jour < 14 or date(2026, 12, jour).weekday() >= 5:
+        return HEURE
+    for autre in (ROOT / "calendrier").glob(f"2026-12-{jour:02d}-*/post.yml"):
+        if "avent-jour" in autre.parent.name:
+            continue
+        m = re.search(r"^date:\s*\S+\s+(\d{1,2}):(\d{2})", autre.read_text(encoding="utf-8"), re.M)
+        if m and abs(int(m[1]) * 60 + int(m[2]) - (8 * 60 + 30)) < 60:
+            return HEURE
+    return HEURE_SEMAINE
 
 
 GRILLES = {}
@@ -181,7 +201,7 @@ def creer(jour, podium=None):
     corps = texte(jour, podium).replace("\n", "\n    ")
     titre = "c'est fini (solution du jour 24)" if jour == 25 else f"jour {jour}/24"
     (d / "post.yml").write_text(
-        f"date: 2026-12-{jour:02d} {HEURE}\n"
+        f"date: 2026-12-{jour:02d} {heure(jour)}\n"
         f"titre: Jeu de l'Avent — {titre}\n"
         f"pilier: coulisses\n\n"
         f"instagram:\n  type: story\n  medias: [story.png]\n\n"
