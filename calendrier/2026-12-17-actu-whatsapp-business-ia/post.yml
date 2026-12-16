@@ -1,0 +1,41 @@
+date: 2026-12-17 08:43
+titre: Actu — WhatsApp Business ferme la porte aux assistants IA « généralistes »
+pilier: actu
+sources:
+- https://www.facebook.com/legal/Meta-Terms-for-WhatsApp-Business-Platform
+- https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/ai-providers
+- https://thebayareabrief.com/articles/meta-whatsapp-business-api-bans-general-purpose-ai-assistants-dec-14-2026-instinct-muse-europe-brazil-turkey-exempt
+
+linkedin:
+  texte: |
+    Tu as un chatbot sur WhatsApp pour ton entreprise ? Une règle de Meta vient de produire ses effets, et elle mérite d'être comprise.
+
+    Ce que disent les conditions officielles de WhatsApp Business : les entreprises dont le produit principal est un assistant IA « généraliste » (le genre de ChatGPT, qui répond à tout) n'ont plus le droit d'utiliser la plateforme. Meta n'autorise ces assistants que là où la loi l'y oblige : l'Union européenne, le Brésil et la Turquie.
+
+    Cette semaine, selon la presse, des assistants IA indépendants ont été coupés de WhatsApp dans les autres pays, dont l'Inde et les États-Unis. Au Bénin aussi, la règle s'applique.
+
+    Ce que ça ne change pas : l'IA reste permise quand elle n'est qu'un outil au service de ton activité. Un bot qui répond aux questions sur tes horaires, tes commandes ou tes livraisons n'est pas visé. C'est l'assistant « qui répond à tout », vendu comme produit, qui l'est.
+
+    Ce que j'en retiens pour un projet client :
+    · un bot WhatsApp doit avoir un rôle précis (commandes, suivi, prise de rendez-vous) ;
+    · c'est Meta qui décide, « à sa seule discrétion », de ce qui est généraliste : mieux vaut rester clairement du côté du service client ;
+    · ne pas bâtir tout un produit sur une plateforme dont on ne maîtrise pas les règles.
+
+    Sources : conditions de la plateforme WhatsApp Business (Meta) ; page développeurs de Meta sur les fournisseurs d'IA ; presse (CNET, relayé par The Bay Area Brief).
+
+    #WhatsApp #IA #Chatbot #Entrepreneur
+
+threads:
+  texte: |
+    WhatsApp Business ferme la porte aux assistants IA « généralistes » (ceux qui répondent à tout, façon ChatGPT).
+
+    C'est écrit dans les conditions de Meta : seulement là où la loi l'y oblige, soit l'Union européenne, le Brésil et la Turquie. Cette semaine, selon la presse, des assistants indépendants ont été coupés ailleurs.
+  suite:
+  - |
+    Ce qui reste permis : l'IA au service d'une entreprise. Le bot qui gère tes commandes ou tes rendez-vous n'est pas visé.
+
+    Au Bénin, la règle s'applique.
+
+    Mon avis : un bot WhatsApp doit faire une chose précise. Et ne jamais bâtir tout un produit sur une plateforme dont on ne fixe pas les règles.
+
+    Sources : conditions de WhatsApp Business (Meta) ; presse.

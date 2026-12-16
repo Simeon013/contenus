@@ -1,0 +1,22 @@
+date: 2026-12-17 12:39
+titre: Actu — WhatsApp déconnecte les iPhone qui ne sont pas à jour
+pilier: actu
+sources:
+- https://www.helpnetsecurity.com/2026/12/02/whatsapp-ios-update-iphone-malware/
+- https://wabetainfo.com/whatsapp-sends-a-security-alert-for-users-on-older-ios-versions/
+
+threads:
+  texte: |
+    WhatsApp déconnecte en ce moment des utilisateurs d'iPhone. Pour se reconnecter : mettre iOS à jour, sinon rien à faire.
+
+    La raison : un logiciel espion exploite une faille des anciennes versions d'iOS. WhatsApp insiste : ce n'est pas une faille de WhatsApp, c'est le système du téléphone.
+  suite:
+  - |
+    Concrètement :
+    · les comptes qui montrent des signes de piratage sont déconnectés en premier ;
+    · bientôt, tout iPhone avec un iOS vulnérable devra être mis à jour, même sans attaque ;
+    · mettre à jour l'appli ne suffit pas : c'est iOS qu'il faut mettre à jour (Réglages › Général › Mise à jour logicielle).
+
+    Mon avis : la meilleure pub possible pour les mises à jour.
+
+    Source : WhatsApp, via Help Net Security.
