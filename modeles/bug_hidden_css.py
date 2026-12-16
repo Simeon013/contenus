@@ -2,7 +2,7 @@
 
     python modeles/bug_hidden_css.py
 
-Sortie : 5 slides 1080 × 1350 et un PDF, dans calendrier/2026-12-16-bug-hidden-css/.
+Sortie : 5 slides 1080 × 1350 et un PDF, dans calendrier/2026-12-23-bug-hidden-css/.
 Remplace la vidéo de la charge sans fil (Siméon : « parlons d'autres choses qui ont plus à voir avec la
 programmation »). Un vrai bug rencontré en construisant l'admin du jeu de l'Avent : les 7 onglets
 s'affichaient tous en même temps. Cause : l'attribut `hidden` ne fait que `display: none` dans la feuille
@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
 
-OUT = ROOT / "calendrier" / "2026-12-16-bug-hidden-css"
+OUT = ROOT / "calendrier" / "2026-12-23-bug-hidden-css"
 W, H = 1080, 1350
 TOTAL = 5
 ONGLETS = ["Ensemble", "Joueurs", "Rétention", "Grilles", "Entraînement", "Classement", "Avis"]
