@@ -104,3 +104,23 @@ forfait gratuit des dépôts privés en compte 2 000).
 Pour changer les créneaux : `select cron.unschedule('publier-matin');` (et
 `publier-midi`), puis relancer les deux `cron.schedule` du script avec d'autres heures.
 Heures en UTC (Bénin = UTC+1, toute l'année).
+
+## Runner sur le PC (quand le quota GitHub est épuisé)
+
+Les dépôts privés ont 2 000 minutes d'Actions gratuites par mois. Quand elles sont épuisées,
+les workflows peuvent tourner sur un PC Windows : ses minutes ne comptent pas.
+
+1. **Outils** (PowerShell) : `winget install Git.Git Python.Python.3.12 GitHub.cli`, puis
+   dans un nouveau terminal : `pip install -r requirements.txt` depuis une copie du dépôt.
+2. **Runner** : GitHub › `contenus` › Settings › Actions › Runners › New self-hosted runner ›
+   Windows, et suivre les commandes affichées (dans `C:\actions-runner`, chemin court).
+   À `config.cmd`, répondre **Y** pour l'installer comme service et donner **son propre compte
+   Windows** (celui qui a Python et Git), pas NETWORK SERVICE.
+3. **Aiguillage** : Settings › Secrets and variables › Actions › Variables › New repository
+   variable : `RUNNER` = `self-hosted`. Tous les workflows partent alors sur le PC.
+4. **Essai** : Actions › Publier › Run workflow (essai coché) : le rapport doit lister ce qui
+   partirait, sans rien publier.
+
+Le PC doit être allumé et connecté pendant les créneaux (7 h-9 h 50 et 12 h-13 h 50) ; sinon
+les posts attendent et partent au prochain lancement. Quand le quota revient (le 1er du mois),
+supprimer la variable `RUNNER` : tout repart chez GitHub.

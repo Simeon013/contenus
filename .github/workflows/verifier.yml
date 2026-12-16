@@ -5,12 +5,22 @@ name: Vérifier le calendrier
 on:
   pull_request:
 
+# Le quota GitHub épuisé : la variable de dépôt RUNNER (« self-hosted ») envoie les jobs
+# sur le runner auto-hébergé (PC Windows). Sans elle, tout repart chez GitHub.
+env:
+  PYTHONUTF8: '1'  # Windows : lire et écrire en UTF-8
+
+defaults:
+  run:
+    shell: bash -e {0}  # Windows : Git Bash, comme sur Ubuntu
+
 jobs:
   verifier:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
+        if: runner.environment == 'github-hosted'  # sur ton PC : le Python installé
         with:
           python-version: '3.12'
           cache: pip
