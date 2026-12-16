@@ -1,0 +1,19 @@
+date: 2027-01-03 17:41
+titre: "Threads — le saviez-vous : le premier site web existe toujours"
+pilier: saviez-vous
+sources:
+- https://home.cern/science/computing/the-birth-of-the-web/where-web-was-born/
+- https://www.w3.org/community/webhistory/2013/04/03/restoring-the-first-website
+
+threads:
+  texte: |
+    Le saviez-vous : le premier site web de l'histoire existe toujours, et tu peux le visiter.
+
+    Il a été créé au CERN, près de Genève, par Tim Berners-Lee, sur son ordinateur NeXT. Son sujet ? Le Web lui-même : ce que c'est, et comment s'en servir.
+  suite:
+  - |
+    En 2013, le CERN l'a remis en ligne à son adresse d'origine, info.cern.ch, à partir d'une copie de 1992 (la toute première version n'a pas été retrouvée).
+
+    Pas d'image, pas de couleur : du texte et des liens bleus. Tout ce qu'on utilise aujourd'hui part de là.
+
+    Sources : CERN ; W3C.
