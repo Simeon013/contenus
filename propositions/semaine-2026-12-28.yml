@@ -1,0 +1,115 @@
+semaine: 2026-12-28
+constats: |
+  1. Les statistiques n'ont pas été relevées depuis le 7/12 : la semaine du 7 au 13 n'est pas encore mesurée (pense au relevé, et aux chiffres LinkedIn dans l'app). Les constats ci-dessous s'appuient donc sur le relevé du 7/12.
+  2. Threads : le « saviez-vous » en texte reste le plus lu (le premier SMS 506 vues, la loi résilience 178, « ça marche sur mon PC » 205) ; les posts du jeu de l'Avent y font 1 à 36 vues. Instagram : seules les vidéos avec voix passent 100 vues (la batterie 140). D'où un « saviez-vous » en texte le dimanche et deux vidéos qui expliquent (mercredi, vendredi).
+  3. Jeu de l'Avent : aucun joueur depuis le 5/12. La série se termine le 25 ; cette semaine n'en parle plus (un bilan est proposé en rechange, à toi de voir). Semaine entre Noël et le Nouvel An : sujets de fin d'année (arnaques aux vœux, bug de l'an 2000, résolutions).
+sujets:
+  - id: lun
+    date: 2026-12-28
+    reseaux: [linkedin, instagram, threads]
+    type: conseil
+    sujet: "Ta fiche Google (Google Business Profile) à jour avant janvier, en 10 minutes : horaires des fêtes, photos récentes, numéro WhatsApp, réponses aux avis. Pour les commerçants : c'est souvent elle qu'on voit avant ton site"
+    format: carrousel 5 slides ; Threads en texte seul, mini-fil de 2 posts
+    mise_en_page: liste à cocher
+    sources: [https://support.google.com/business/]
+    note: "Pour les commerçants et entrepreneurs (banque d'idées, section 4) ; chaque réglage vérifié dans l'aide officielle de Google avant de créer."
+  - id: mar
+    date: 2026-12-29
+    reseaux: [threads]
+    type: conseil
+    sujet: "Les fausses cartes de vœux : « quelqu'un t'a envoyé une carte de bonne année, clique pour la voir ». Le piège (le lien, puis l'appli ou le code demandé) et le réflexe : une vraie carte n'exige jamais d'installer quoi que ce soit"
+    format: texte seul, mini-fil de 2 posts
+    sources: [https://www.cybermalveillance.gouv.fr/]
+    note: "Arnaque de saison ; je vérifie qu'une source officielle (Cybermalveillance, police) décrit bien ce piège, sinon je le remplace par un autre conseil sécurité."
+  - id: mer
+    date: 2026-12-30
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Les codes USSD (*880#, *855#…) : comment un menu marche sur n'importe quel téléphone, même sans Internet. Le message part sur le réseau GSM, l'opérateur répond en direct, la session se ferme"
+    format: vidéo explicative avec voix, 90 s à 2 min, 4:5 et reel 9:16 ; Threads en texte seul
+    synopsis: |
+      Style : écran partagé (le téléphone à gauche, le serveur de l'opérateur à droite ; les messages passent de l'un à l'autre).
+      1. Tu tapes *880# : pas d'appli, pas de données, et pourtant un menu s'affiche.
+      2. Le code part sur le même réseau que les appels et les SMS (le canal de signalisation du GSM).
+      3. Le serveur de l'opérateur reçoit le code et renvoie un menu, en direct : une vraie conversation, pas un SMS stocké.
+      4. Tu réponds « 1 », il renvoie l'écran suivant ; la session reste ouverte quelques dizaines de secondes.
+      5. Pourquoi c'est si utilisé en Afrique de l'Ouest : ça marche sur un téléphone à touches, partout où il y a du réseau.
+      6. Fin : le Mobile Money a commencé comme ça (et la règle : on ne tape jamais un code qu'un inconnu te dicte).
+    sources: [https://www.3gpp.org/, https://www.gsma.com/]
+    note: "Sujet béninois (la part de 20 %), prolonge le post Mobile Money du 21/12. Chaque détail technique (durée de session, canal) vérifié dans la norme 3GPP ou une source d'opérateur ; images et texte montrés avant la voix."
+  - id: jeu
+    date: 2026-12-31
+    reseaux: [threads]
+    type: actu
+    sujet: "L'actu de la semaine : choisie le dimanche 27 décembre, dans la veille des 7 derniers jours"
+    format: texte seul (et LinkedIn si c'est une actu forte)
+  - id: ven
+    date: 2027-01-01
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Le bug de l'an 2000 : pourquoi des programmes allaient croire qu'on était en 1900, et pourquoi presque rien n'a planté le 1er janvier 2000 (des années de travail en amont, pas un faux problème)"
+    format: vidéo avec voix, 90 s à 2 min, 4:5 et reel 9:16 ; Threads en texte seul, version express en 2 posts
+    synopsis: |
+      Style : terminal (les dates s'écrivent à l'écran ; « 99 » devient « 00 », et le calcul se trompe).
+      1. Les années 60-70 : la mémoire coûte cher, on écrit l'année sur 2 chiffres (« 75 » pour 1975).
+      2. 31 décembre 1999 à minuit : « 99 » + 1 = « 00 »… 1900 pour la machine. Un calcul d'âge ou d'intérêts part de travers.
+      3. Les années 90 : des milliers de développeurs relisent et corrigent le code (banques, avions, électricité).
+      4. Le 1er janvier 2000 : quelques pannes mineures, pas de catastrophe ; parce que le travail avait été fait.
+      5. Et ce n'est pas fini : le « bug de 2038 » qui attend certains vieux systèmes (expliqué en une phrase).
+    sources: [https://www.nist.gov/, https://www.britannica.com/]
+    note: "Le jour de l'an. Chaque chiffre (coûts, pannes réelles du 1/1/2000) vérifié dans une source première (rapport officiel, archive) ; si un détail n'est pas confirmé, il disparaît de la voix."
+  - id: sam
+    date: 2027-01-02
+    reseaux: [instagram, threads]
+    type: humour
+    sujet: "Mes bonnes résolutions de dev pour 2027… au 2 janvier : « commenter mon code », « ne plus pousser le vendredi », « faire des sauvegardes »… décochées une à une"
+    format: reel court de 15 à 20 s, sans voix, musique et sons ; sur Threads, la blague en texte seul
+    mise_en_page: liste à cocher
+    synopsis: |
+      Style : liste qui se coche puis se décoche (nouveau style : une checklist animée).
+      1. « Résolutions 2027 » : cinq cases cochées, fièrement.
+      2. « 2 janvier, 9 h » : les cases se décochent une à une, un petit son à chaque fois.
+      3. La dernière reste cochée : « dormir ». Fin.
+    note: "Le post léger du samedi ; pas de personnage, une liste et des sons."
+  - id: dim
+    date: 2027-01-03
+    reseaux: [threads]
+    type: saviez-vous
+    sujet: "Le premier site web existe toujours : mis en ligne au CERN en 1991 par Tim Berners-Lee, il explique… ce qu'est le Web. On peut encore le visiter"
+    format: texte seul, mini-fil de 2 posts
+    sources: [https://home.cern/science/computing/birth-web]
+    note: "Le « saviez-vous » en texte du dimanche, le format qui marche le mieux sur Threads ; banque d'idées, section 1."
+rechange:
+  - id: r1
+    reseaux: [instagram, threads]
+    type: enigme
+    sujet: "Énigme : quelle invention se cache derrière ces 3 indices ? Une colle ratée, un chercheur qui chante à la chorale, du jaune (le Post-it, 3M)"
+    format: carrousel 4 slides (3 indices, puis la réponse) ; sur Threads, la question puis la réponse en suite
+    mise_en_page: question-réponse
+    note: "À la place du dimanche ou du samedi ; faits vérifiés chez 3M avant de créer."
+  - id: r2
+    reseaux: [linkedin, instagram, threads]
+    type: coulisses
+    sujet: "Le bilan du jeu de l'Avent : ce que j'ai construit en 25 jours, ce qui a marché techniquement, et ce que j'en retiens (honnêtement, y compris sur le nombre de joueurs)"
+    format: carrousel 5 slides ; Threads en texte seul
+    mise_en_page: grand chiffre
+    note: "À la place du lundi si tu veux clore la série ; chiffres tirés de la base, sans aucun nom de joueur."
+actus:
+  - id: a1
+    date: 2026-12-17
+    reseaux: [threads]
+    type: actu
+    force: courte
+    sujet: "WhatsApp déconnecte des utilisateurs d'iPhone dont le système n'est pas à jour, à cause d'une faille d'iOS exploitée par un logiciel espion ; pour se reconnecter, il faut mettre iOS à jour. Ce n'est pas une faille de WhatsApp, et être déconnecté ne veut pas dire qu'on a été piraté"
+    format: texte seul
+    sources: [https://faq.whatsapp.com/, https://www.helpnetsecurity.com/2026/12/02/whatsapp-ios-update-iphone-malware/]
+    note: "Annoncé le 2/12 (un peu avant la fenêtre de 7 jours), mais toujours en cours et très concret : le conseil « mets ton iPhone à jour » touche tout le monde. Je vérifie la note du centre d'aide de WhatsApp avant d'écrire."
+  - id: a2
+    date: 2026-12-17
+    reseaux: [threads, linkedin]
+    type: actu
+    force: forte
+    sujet: "Depuis le 14 décembre, Meta ferme l'API WhatsApp Business aux assistants IA « généralistes » venus d'ailleurs (sauf en Europe, au Brésil et en Turquie), et garde la place pour sa propre IA. Ce que ça change pour les entreprises qui utilisent un chatbot sur WhatsApp (les bots de service client restent autorisés)"
+    format: Threads en texte seul ; LinkedIn en texte développé (« ce que ça change pour toi »)
+    sources: [https://business.whatsapp.com/policy]
+    note: "Pour l'instant, seulement de la presse secondaire, avec des dates qui se contredisent : je ne l'écris que si les conditions officielles de WhatsApp Business confirment la date et les pays ; sinon, a1 seule."
