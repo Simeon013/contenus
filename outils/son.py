@@ -63,7 +63,7 @@ def carre_doux(f, duree, cycle=0.25):
 
 
 # Ambiances : une par vidéo, pour qu'elles ne se ressemblent pas (docs/ton.md, « Animations »).
-AMBIANCES = ("jeu", "reseau", "marimba", "studio", "boite_a_musique")
+AMBIANCES = ("jeu", "reseau", "marimba", "studio", "boite_a_musique", "contrebasse")
 
 
 def musique(duree, tempo=84, ambiance="jeu"):
@@ -77,6 +77,8 @@ def musique(duree, tempo=84, ambiance="jeu"):
         return musique_studio(duree)
     if ambiance == "boite_a_musique":
         return musique_boite(duree)
+    if ambiance == "contrebasse":
+        return musique_contrebasse(duree)
     temps = 60 / tempo
     mesure = 4 * temps
     accords = [(57, [69, 72, 76]), (53, [65, 69, 72]), (48, [64, 67, 72]), (55, [62, 67, 71])]
@@ -440,3 +442,110 @@ def etincelles(duree=1.2, graine=7):
         j0 = int(duree * TAUX)
         sortie[j0:j0 + len(c)] += c
     return sortie
+
+
+# ---------- ambiance « contrebasse » (les petites histoires drôles) ----------
+def pincee(f, duree=0.7):
+    """Une corde de contrebasse pincée au doigt : attaque sourde, corps rond, extinction rapide."""
+    t = _t(duree)
+    s = sum(np.sin(2 * np.pi * f * k * t) * np.exp(-t * (3.2 + 2.6 * k)) / k for k in (1, 2, 3, 4, 5))
+    rnd = np.random.default_rng(int(f))
+    doigt = adoucir(rnd.uniform(-1, 1, len(t)) * np.exp(-t * 90), 1200) * 0.8
+    return (s + doigt) * enveloppe(len(t), 0.003, 0.08)
+
+
+def claquement(graine=0):
+    """Un claquement de doigts : deux petits éclats de bruit très rapprochés."""
+    rnd = np.random.default_rng(graine)
+    t = _t(0.09)
+    b = rnd.uniform(-1, 1, len(t))
+    b = b - adoucir(b, 1500)
+    return b * (np.exp(-t * 90) + 0.6 * np.exp(-np.abs(t - 0.012) * 260)) * 0.5
+
+
+def musique_contrebasse(duree, tempo=112):
+    """Une contrebasse qui marche sur la pointe des pieds et des doigts qui claquent sur 2 et 4 :
+    l'ambiance « il se trame quelque chose », pour l'humour."""
+    temps = 60 / tempo
+    marche = [n + 12 for n in (38, 41, 43, 44, 45, 44, 43, 41, 36, 40, 43, 45, 46, 45, 43, 40)]   # audible sur un téléphone
+    piste = np.zeros(int((duree + 2) * TAUX))
+    k = 0
+    while k * temps < duree:
+        j = int(k * temps * TAUX)
+        a = pincee(note(marche[k % len(marche)]), 0.6) * 0.5
+        piste[j:j + len(a)] += a
+        if k % 8 == 7:                                   # une note de passage, en croche
+            a = pincee(note(marche[k % len(marche)] + 1), 0.4) * 0.35
+            j2 = j + int(temps * 0.66 * TAUX)
+            piste[j2:j2 + len(a)] += a
+        if k % 2:
+            a = claquement(k) * 0.5
+            piste[j:j + len(a)] += a
+        k += 1
+    piste = piste[:int(duree * TAUX)]
+    f = int(0.8 * TAUX)
+    piste[-f:] *= np.linspace(1, 0, f)
+    return piste
+
+
+# ---------- bruitages d'objets : un par idée, plutôt que toujours le même bip ----------
+def rature(graine=0, duree=0.42):
+    """Un feutre qui barre une ligne : deux allers de frottement."""
+    rnd = np.random.default_rng(graine)
+    t = _t(duree)
+    b = rnd.uniform(-1, 1, len(t))
+    b = adoucir(b, 5200) - adoucir(b, 1100)
+    return b * np.abs(np.sin(np.pi * 2 * t / duree)) ** 0.6 * enveloppe(len(t), 0.01, 0.05) * 0.5
+
+
+def papier(graine=0, duree=0.8):
+    """Une feuille qu'on froisse : une pluie de petits craquements."""
+    rnd = np.random.default_rng(graine)
+    n = int(duree * TAUX)
+    s = np.zeros(n + 2000)
+    for i in rnd.integers(0, n, 90):
+        m = int(rnd.integers(150, 1100))
+        s[i:i + m] += rnd.uniform(-1, 1, m) * np.linspace(1, 0, m) ** 2 * rnd.uniform(0.1, 0.5)
+    s = s[:n]
+    return (s - adoucir(s, 900)) * np.sin(np.linspace(0.15, np.pi, n)) * 0.55
+
+
+def clic_souris(graine=0):
+    """Un clic de souris : appui et relâche."""
+    rnd = np.random.default_rng(graine)
+    s = np.zeros(int(0.11 * TAUX))
+    for d, g in ((0, 1.0), (0.065, 0.6)):
+        t = _t(0.02)
+        c = (np.sin(2 * np.pi * 2600 * t) * 0.5 + rnd.uniform(-1, 1, len(t))) * np.exp(-t * 420) * g
+        i = int(d * TAUX)
+        s[i:i + len(c)] += c
+    return s * 0.35
+
+
+def buzzer(duree=0.6):
+    """Mauvaise réponse : un grésillement grave de jeu télévisé."""
+    t = _t(duree)
+    s = np.sign(np.sin(2 * np.pi * 98 * t)) * 0.5 + np.sign(np.sin(2 * np.pi * 103 * t)) * 0.5
+    return adoucir(s, 1300) * enveloppe(len(t), 0.005, 0.06) * 0.3
+
+
+def fusee(duree=1.5):
+    """Un départ en production : ça monte… puis ça tombe par terre."""
+    m = int(duree * 0.62 * TAUX)
+    f = np.concatenate([np.linspace(260, 1300, m // 2) , np.linspace(1300, 180, m - m // 2)])
+    siffle = np.sin(2 * np.pi * np.cumsum(f) / TAUX) * enveloppe(m, 0.02, 0.03) * 0.18
+    t = _t(duree * 0.38)
+    rnd = np.random.default_rng(3)
+    boum = (np.sin(2 * np.pi * 62 * t) + adoucir(rnd.uniform(-1, 1, len(t)), 700) * 2) * np.exp(-t * 11) * 0.5
+    return np.concatenate([siffle, boum])
+
+
+def ronflement(duree=1.9):
+    """Quelqu'un dort : l'inspiration qui râpe, puis l'expiration qui siffle."""
+    a, b = int(duree * 0.55 * TAUX), int(duree * 0.45 * TAUX)
+    rnd = np.random.default_rng(8)
+    t = np.arange(a) / TAUX
+    rale = adoucir(rnd.uniform(-1, 1, a), 650) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 27 * t))) * np.sin(np.linspace(0, np.pi, a)) ** 0.8 * 2.2
+    t = np.arange(b) / TAUX
+    siffle = np.sin(2 * np.pi * (900 - 260 * t / t[-1]) * t) * np.sin(np.linspace(0, np.pi, b)) * 0.10
+    return np.concatenate([adoucir(rale, 900), siffle]) * 0.6
