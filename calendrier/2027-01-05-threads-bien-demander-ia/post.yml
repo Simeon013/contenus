@@ -1,0 +1,20 @@
+date: 2027-01-05 12:36
+titre: Threads — bien demander à une IA, avant et après
+pilier: conseil
+
+threads:
+  texte: |
+    La même demande à une IA, deux fois.
+
+    Avant : « Écris un message pour mes clients. »
+
+    Après : « Je tiens une boutique de pagnes à Cotonou. Écris un message WhatsApp de 3 lignes pour annoncer nos horaires de janvier, ton chaleureux, sans emoji. Exemple du ton que j'aime : … »
+  suite:
+  - |
+    Ce qui change tout, ce sont 4 ajouts :
+    · le contexte (qui tu es, pour qui c'est) ;
+    · le rôle ou le but (annoncer, convaincre, expliquer) ;
+    · le format (WhatsApp, 3 lignes, une liste…) ;
+    · un exemple de ce que tu aimes.
+
+    Une demande vague donne une réponse moyenne. Et dans tous les cas : tu relis avant d'envoyer.

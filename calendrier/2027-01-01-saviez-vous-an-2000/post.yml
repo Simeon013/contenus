@@ -1,0 +1,50 @@
+date: 2027-01-01 10:14
+titre: "Le saviez-vous du jour de l'an — le bug de l'an 2000, et pourquoi presque rien n'a planté"
+pilier: saviez-vous
+sources:
+- https://www.govinfo.gov/content/pkg/GPO-CPRT-106sprt10/pdf/GPO-CPRT-106sprt10-6-1.pdf
+- https://en.wikipedia.org/wiki/Year_2000_problem
+- https://en.wikipedia.org/wiki/Year_2038_problem
+
+linkedin:
+  titre_document: Le bug de l'an 2000
+  medias: [carrousel.pdf]
+  texte: |
+    Bonne année. Il y a 27 ans, à minuit, le monde retenait son souffle.
+
+    Dans les années 60 et 70, la mémoire coûtait très cher : on écrivait l'année sur deux chiffres. « 1975 » devenait « 75 ». Pendant 30 ans, aucun problème. Puis 99 + 1 = 00… et pour beaucoup de programmes, 00, c'était 1900. Un âge négatif, des intérêts faux, des dates d'un autre siècle, dans les banques, les avions, l'électricité.
+
+    Le 1er janvier 2000 : quelques pannes mineures, pas de catastrophe. Pas parce que le problème était faux, mais parce que des milliers de développeurs avaient passé les années 90 à relire et corriger le code. Rien qu'aux États-Unis, environ 100 milliards de dollars, dont le Sénat américain a conclu qu'ils avaient été bien dépensés.
+
+    Un bug évité, ça ne se voit pas. C'est souvent le meilleur travail d'un développeur.
+
+    Et le prochain rendez-vous est déjà pris : le 19 janvier 2038, certains vieux systèmes qui comptent les secondes depuis 1970 sur 32 bits arriveront au bout de leur compteur.
+
+    Sources : commission du Sénat américain sur l'an 2000 ; Wikipédia.
+
+    #NouvelAn #Bug #DéveloppeurWeb #Histoire #Tech
+
+instagram:
+  type: carrousel
+  medias: [01-couverture.png, 02-deux_chiffres.png, 03-minuit.png, 04-travail.png, 05-an_2038.png]
+  legende: |
+    31/12/99 23:59:59… 01/01/00 00:00:00. Et pour la machine : 1900 ? 💥
+
+    Le bug de l'an 2000 : ce qui aurait pu arriver, pourquoi presque rien n'est arrivé, et le prochain rendez-vous (2038). Glisse.
+
+    Bonne année ! 🎉
+
+    #bonneannee #nouvelan #bug #lesaviezvous #developpeur #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Bonne année. Le saviez-vous : il y a 27 ans, le monde avait peur de minuit.
+
+    Pour économiser de la mémoire, les vieux programmes écrivaient l'année sur 2 chiffres. Et 99 + 1 = 00… soit 1900 pour la machine.
+  suite:
+  - |
+    Le 1er janvier 2000, presque rien n'a planté. Parce que des milliers de développeurs avaient corrigé le code pendant des années (environ 100 milliards de dollars rien qu'aux États-Unis).
+
+    Un bug évité, ça ne se voit pas. Prochain rendez-vous : le 19 janvier 2038.
+
+    Sources : Sénat américain ; Wikipédia.

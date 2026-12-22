@@ -1,0 +1,19 @@
+date: 2027-01-10 17:42
+titre: "Threads — le saviez-vous : JavaScript a été écrit en dix jours"
+pilier: saviez-vous
+sources:
+- https://developers.redhat.com/blog/2019/07/23/the-browser-wars-and-the-birth-of-javascript
+- https://en.wikipedia.org/wiki/Brendan_Eich
+
+threads:
+  texte: |
+    Le saviez-vous : JavaScript, le langage qui fait tourner presque tous les sites, a été écrit en une dizaine de jours.
+
+    En 1995, chez Netscape (le navigateur star de l'époque), Brendan Eich doit livrer un petit langage pour rendre les pages web interactives, avant la sortie de la version suivante.
+  suite:
+  - |
+    Il s'appelle d'abord LiveScript, puis JavaScript, en décembre 1995. Et malgré le nom, ce n'est pas Java : ce sont deux langages différents.
+
+    Trente ans plus tard, le prototype de dix jours tourne sur des milliards d'écrans.
+
+    Sources : Red Hat Developer ; biographie de Brendan Eich.
