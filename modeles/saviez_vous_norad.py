@@ -21,7 +21,7 @@ from PIL import Image, ImageChops, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, WHITE, Canvas  # noqa: E402
 from carte import Carte  # noqa: E402
-from photos_da import etiquette, lueur, pointilles, poser  # noqa: E402
+from dessins_da import etiquette, lueur, pointilles, telephone_1951  # noqa: E402
 
 OUT = ROOT / "calendrier" / "2026-12-25-saviez-vous-norad"
 W, H = 1080, 1350
@@ -53,17 +53,17 @@ def texte(c, y, s, couleur=TEXT, taille=27, poids=400):
     return c.para((c.m, y), nb(s), c.mono(taille, poids), fill=couleur, width=W - 2 * c.m)
 
 
-def vieux_telephone(c, cx, cy, largeur, couleur=RED, angle=0):
-    """Une vraie photo d'un téléphone américain de 1951 (domaine public), détourée, sur un halo de couleur."""
-    lueur(c, cx, cy, largeur * 0.82, couleur, 0.8)
-    poser(c, "telephone-1951", cx, cy, largeur, angle)
+def vieux_telephone(c, cx, cy, largeur, couleur=RED):
+    """Un téléphone américain de 1951, redessiné d'après une vraie photo, sur un halo discret."""
+    lueur(c, cx, cy, largeur * 0.75, couleur, 0.22)
+    telephone_1951(c, cx, cy, largeur, couleur)
 
 
 def couverture(c):
     y = titre(c, "le_saviez_vous", "« Allô, le Père Noël ? » L'armée américaine a décroché.")
     texte(c, y + 24, "Un numéro mal imprimé dans un journal, en 1955. Et un colonel qui aurait pu raccrocher.", MUTED)
     vieux_telephone(c, W / 2, 855, 800)
-    c.text((c.m, 1206), "Photo : un téléphone américain de 1951 (domaine public).", c.mono(19), FAINT)
+    c.text((c.m, 1206), "Dessin : un téléphone américain de 1951.", c.mono(19), FAINT)
 
 
 def annonce(c):

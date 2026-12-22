@@ -187,11 +187,12 @@ médias qu'on n'a pas créés, **seulement** s'ils sont réutilisables :
 - Dans le `post.yml`, la clé `credits:` liste chaque média externe : fichier, auteur,
   licence, lien.
 
-- **Un objet réel se montre avec une vraie image** (Siméon, 22 décembre 2026 : « on n'arrive même pas à comprendre que
-  c'est vraiment un globe… on dirait même pas que c'est un téléphone ») : satellite, planète, vieux téléphone, machine…
-  on prend une photo libre de droits, détourée et posée dans la DA (`modeles/photos_da.py`), et **chaque objet porte son
-  nom** à l'écran. On ne dessine à la main que ce qui se reconnaît au premier coup d'œil (smartphone de référence,
-  carte, immeuble). Test : sans lire le texte, est-ce qu'on sait ce qu'on regarde ?
+- **Un objet réel se redessine dans la DA, d'après sa vraie forme** (Siméon, 22 décembre 2026). Deux essais ratés l'ont appris :
+  un dessin approximatif (« on dirait même pas que c'est un téléphone »), puis de vraies photos partout (« on est trop sorti de
+  notre DA ; la carte du monde en restant dans notre DA, c'est beaucoup mieux »). On part donc d'une vraie référence (une photo
+  libre qu'on décalque, de vraies côtes) et on dessine en traits et aplats aux couleurs du site : `modeles/dessins_da.py` (globe,
+  satellite, téléphone de 1951). **Chaque objet porte son nom** à l'écran. Une vraie photo reste possible, petite et rare.
+  Test : sans lire le texte, est-ce qu'on sait ce qu'on regarde, et est-ce que ça ressemble au site ?
 
 ## Animations
 

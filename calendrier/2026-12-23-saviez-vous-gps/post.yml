@@ -6,16 +6,6 @@ sources:
 - https://archive.gps.gov/systems/gps/performance/accuracy/
 - https://archive.gps.gov/applications/timing/
 
-credits:
-  - fichier: 01-couverture.png
-    auteur: gouvernement des États-Unis (satellite GPS III)
-    licence: domaine public
-    lien: https://archive.gps.gov/multimedia/images/
-  - fichier: 02-constellation.png
-    auteur: NASA (la Terre, Apollo 17, AS17-148-22727)
-    licence: domaine public
-    lien: https://images.nasa.gov/details/as17-148-22727
-
 linkedin:
   titre_document: Comment ton téléphone sait où tu es
   medias: [carrousel.pdf]

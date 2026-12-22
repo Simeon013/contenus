@@ -5,7 +5,7 @@
 Sortie : 5 slides 1080 × 1350 et un PDF, dans calendrier/2026-12-23-saviez-vous-gps/.
 Remplace la vidéo avec voix prévue le 23/12 (pas eu le temps de valider images et voix avant Noël ;
 Siméon, 22/12 : « combler 23 et 25 » avec des posts sans voix). Refait le 22/12 au soir (Siméon : « on n'arrive même pas à comprendre que c'est
-vraiment un globe ») : vraies images de la NASA et de gps.gov, chaque objet porte son nom, et le calcul se
+vraiment un globe ») : objets redessinés dans la DA d'après leur vraie forme (dessins_da.py), chacun porte son nom, et le calcul se
 montre sur une vraie carte (Lomé, Abomey, Lagos → Cotonou).
 Faits (gps.gov, page « Space Segment », archive officielle) : 31 satellites en service (le minimum garanti est 24),
 orbite d'environ 20 200 km (31 en service au 3 juillet 2023), deux tours de la Terre par jour, horloges atomiques à bord ; il faut au moins
@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, WHITE, Canvas  # noqa: E402
-from photos_da import etiquette, lueur, pointe, pointilles, poser  # noqa: E402
+from dessins_da import etiquette, globe_terre, lueur, pointe, pointilles, satellite  # noqa: E402
 
 OUT = ROOT / "calendrier" / "2026-12-23-saviez-vous-gps"
 W, H = 1080, 1350
@@ -60,15 +60,15 @@ def plan(c, ex0, ey0, ex1, ey1):
     def poly(pts, coul):
         c.d.polygon([tuple(v * c.s for v in p(*q)) for q in pts], fill=coul)
     def rue(a, b, l):
-        c.d.line([tuple(v * c.s for v in p(*a)), tuple(v * c.s for v in p(*b))], fill=(196, 206, 200), width=int(l * w * c.s))
-    poly([(0.02, 0.0), (0.98, 0.0), (0.98, 0.97), (0.02, 0.97)], (52, 66, 60))
-    poly([(0.02, 0.80), (0.98, 0.70), (0.98, 0.97), (0.02, 0.97)], (38, 104, 168))
-    poly([(0.60, 0.08), (0.96, 0.08), (0.96, 0.27), (0.60, 0.30)], (36, 124, 84))
+        c.d.line([tuple(v * c.s for v in p(*a)), tuple(v * c.s for v in p(*b))], fill=(46, 120, 90), width=int(l * w * c.s))
+    poly([(0.02, 0.0), (0.98, 0.0), (0.98, 0.97), (0.02, 0.97)], (8, 32, 23))
+    poly([(0.02, 0.80), (0.98, 0.70), (0.98, 0.97), (0.02, 0.97)], (10, 58, 74))
+    poly([(0.60, 0.08), (0.96, 0.08), (0.96, 0.27), (0.60, 0.30)], (16, 78, 54))
     rue((0.02, 0.36), (0.98, 0.31), 0.06); rue((0.02, 0.60), (0.98, 0.53), 0.06)
     rue((0.30, 0.0), (0.36, 0.76), 0.06); rue((0.70, 0.31), (0.74, 0.72), 0.05); rue((0.02, 0.14), (0.31, 0.12), 0.04)
     x, y = p(0.345, 0.575)
     r = w * 0.17
-    c.d.ellipse(c._p(x - r, y - r, x + r, y + r), fill=(96, 140, 186))
+    c.d.ellipse(c._p(x - r, y - r, x + r, y + r), fill=(28, 70, 110))
     r = w * 0.085
     c.d.ellipse(c._p(x - r, y - r, x + r, y + r), fill=(255, 255, 255))
     r = w * 0.06
@@ -92,14 +92,14 @@ def ondes(c, a, b, couleur, ts=(0.3, 0.5, 0.7), r=34):
 def couverture(c):
     y = titre(c, "le_saviez_vous", "Ton téléphone n'envoie rien aux satellites GPS. Il les écoute.", taille=60) + 14
     texte(c, y, "Une radio, le ciel, et un calcul.", MUTED)
-    lueur(c, W / 2, 1010, 420, (20, 90, 160), 0.5)
+    lueur(c, W / 2, 1010, 420, (10, 70, 48), 0.5)
     for a, b in (((235, 640), (440, 860)), ((540, 610), (540, 790)), ((850, 640), (640, 860))):
         ondes(c, a, b, GREEN)
-    poser(c, "satellite-gps-iii", 205, 590, 250, 8)
-    poser(c, "satellite-gps-iii", 545, 545, 250, -4)
-    poser(c, "satellite-gps-iii", 880, 590, 250, -14)
+    satellite(c, 205, 590, 250, 8)
+    satellite(c, 545, 545, 250, -4)
+    satellite(c, 880, 590, 250, -14)
     smartphone(c, W / 2, 1015, 410)
-    etiquette(c, 203, 482, "satellites GPS", BLEU)
+    etiquette(c, 203, 482, "satellites GPS", GREEN)
     etiquette(c, 800, 1010, "ton téléphone", WHITE)
 
 
@@ -107,7 +107,7 @@ def constellation(c):
     y = titre(c, "dans_le_ciel", "Une trentaine de satellites, à 20 200 km.") + 20
     texte(c, y, "31 en service en 2023. Chacun fait deux fois le tour de la Terre par jour, avec des horloges atomiques à bord.")
     cx, cy, r = W / 2, 830, 185
-    lueur(c, cx, cy, 380, (30, 90, 190), 0.55)
+    lueur(c, cx, cy, 380, (12, 90, 60), 0.55)
     devant, sats = [], []
     for rot, phases in ((-28, (0.35, 2.75)), (28, (0.2, 3.6)), (90, (0.35, 3.0))):
         a0, A, B = math.radians(rot), (400 if rot != 90 else 300), 105
@@ -118,25 +118,25 @@ def constellation(c):
             if math.sin(t + 0.017) > 0:
                 devant.append((pos(t), pos(t2)))
             else:                                   # la moitié arrière passe derrière la Terre
-                c.d.line(c._p(*pos(t), *pos(t2)), fill=(50, 96, 130), width=2 * c.s)
+                c.d.line(c._p(*pos(t), *pos(t2)), fill=(24, 90, 66), width=2 * c.s)
         sats += [pos(t) for t in phases]
-    poser(c, "terre-apollo-17", cx, cy, 2 * r, protege=False)
+    globe_terre(c, cx, cy, r, point=COTONOU)
     for a, b in devant:
-        c.d.line(c._p(*a, *b), fill=(120, 190, 235), width=3 * c.s)
+        c.d.line(c._p(*a, *b), fill=(150, 220, 190), width=3 * c.s)
     for i, (x, yy) in enumerate(sats):
-        poser(c, "satellite-gps-iii", x, yy, 150, (-10, 12, 4, -16, 8, -6)[i], protege=False)
+        satellite(c, x, yy, 150, (-10, 12, 4, -16, 8, -6)[i])
     c.protect(c.m, cy - 320, W - c.m, cy + 330, pad=0)
-    etiquette(c, cx, cy + 40, "la Terre", WHITE)
-    etiquette(c, 232, 528, "un satellite GPS", BLEU)
-    c.para((c.m, 1168), nb("Tailles et distances non respectées, pour que ça se voie. Terre : NASA (Apollo 17). Satellite : gps.gov."), c.mono(19), fill=FAINT, width=W - 2 * c.m)
+    etiquette(c, cx + 85, cy + 222, "la Terre", WHITE)
+    etiquette(c, 232, 528, "un satellite GPS", GREEN)
+    c.para((c.m, 1168), nb("Tailles et distances non respectées, pour que ça se voie. Source : gps.gov."), c.mono(19), fill=FAINT, width=W - 2 * c.m)
 
 
 def message(c):
     y = titre(c, "le_message", "« Je suis ici, et il est telle heure. »") + 20
     texte(c, y, "C'est tout ce que dit un satellite, en boucle.")
-    lueur(c, 860, 830, 300, (20, 90, 160), 0.5)
+    lueur(c, 860, 830, 300, (10, 70, 48), 0.5)
     ondes(c, (330, 680), (740, 830), GREEN, (0.25, 0.75), 40)
-    poser(c, "satellite-gps-iii", 230, 610, 330, 4)
+    satellite(c, 230, 610, 330, 4)
     smartphone(c, 860, 830, 400)
     # ce qu'il dit, et quand le téléphone l'entend
     for x0, x1, yy, lab, heure, coul in ((c.m, 460, 810, "part à", "12:00:00,000", WHITE), (640, W - c.m, 480, "arrive à", "12:00:00,067", GREEN)):
@@ -165,7 +165,7 @@ def cercles(c):
     x0, y0, x1, y1 = c.m, 490, W - c.m, 1030
     lon0, lon1, lat0 = -0.3, 4.7, 5.3
     k = Carte(c, (lon0, lat0, lon1, lat0 + (lon1 - lon0) * (y1 - y0) / (x1 - x0) * 0.993), (x0, y0, x1, y1))
-    k.mer((8, 40, 66)); k.terres((38, 66, 52), (120, 160, 140), 2); k.frontieres((96, 128, 112))
+    k.mer((3, 20, 24)); k.terres((12, 58, 41), (40, 170, 120), 2); k.frontieres((34, 116, 84))
     ix, iy = k.xy(*COTONOU)
     with k.decoupe():
         for nom, lo, la, coul, _ in VILLES:
@@ -186,15 +186,15 @@ def cercles(c):
     c.text((c.m, 1190), "Distances à vol d'oiseau. Fond de carte : Natural Earth.", c.mono(19), FAINT)
 
 
-def immeuble(c, x0, y0, x1, y1, coul=(30, 44, 40)):
-    c.d.rectangle(c._p(x0, y0, x1, y1), fill=coul, outline=(110, 140, 126), width=3 * c.s)
+def immeuble(c, x0, y0, x1, y1, coul=(7, 28, 20)):
+    c.d.rectangle(c._p(x0, y0, x1, y1), fill=coul, outline=(34, 130, 94), width=3 * c.s)
     n = max(2, int((x1 - x0) // 62))
     pas = (x1 - x0) / n
     yy, k = y0 + 26, 0
     while yy + 34 < y1 - 60:
         for i in range(n):
             k += 1
-            c.d.rectangle(c._p(x0 + i * pas + pas * 0.27, yy, x0 + i * pas + pas * 0.73, yy + 34), fill=(236, 200, 110) if k * 7 % 5 < 2 else (58, 80, 74))
+            c.d.rectangle(c._p(x0 + i * pas + pas * 0.27, yy, x0 + i * pas + pas * 0.73, yy + 34), fill=AMBRE if k * 7 % 5 < 2 else (16, 62, 45))
         yy += 62
 
 
@@ -204,7 +204,7 @@ def limites(c):
     sol = 1050
     immeuble(c, c.m, 720, 360, sol)
     immeuble(c, 760, 620, W - c.m, sol)
-    c.d.rectangle(c._p(c.m, sol, W - c.m, sol + 10), fill=(110, 140, 126))
+    c.d.rectangle(c._p(c.m, sol, W - c.m, sol + 6), fill=(34, 130, 94))
     sat, tel, mur, toit = (330, 572), (500, 950), (757, 770), (352, 716)
     pointilles(c, (296, 625), (262, 716), RED, 5)
     c.cross(246, 700, 34)
@@ -213,11 +213,11 @@ def limites(c):
     pointilles(c, mur, (562, 900), AMBRE, 5)
     pointe(c, mur, (562, 900), AMBRE, 26)
     etiquette(c, 610, 790, "rebond = retard", AMBRE)
-    poser(c, "satellite-gps-iii", *sat, 225)
+    satellite(c, *sat, 225)
     smartphone(c, tel[0], tel[1], 190)
     c.protect(c.m, 620, W - c.m, sol + 10, pad=4)
     y = texte(c, 1082, "En plein air : environ 5 m près. En ville, il s'aide du Wi-Fi et des antennes du réseau.", WHITE, 26, 500)
-    c.para((c.m, 1190), SOURCE + " Image du satellite : gps.gov.", c.mono(19), fill=FAINT, width=W - 2 * c.m)
+    c.para((c.m, 1190), SOURCE, c.mono(19), fill=FAINT, width=W - 2 * c.m)
 
 
 SLIDES = [couverture, constellation, message, cercles, limites]
