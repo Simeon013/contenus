@@ -187,6 +187,12 @@ médias qu'on n'a pas créés, **seulement** s'ils sont réutilisables :
 - Dans le `post.yml`, la clé `credits:` liste chaque média externe : fichier, auteur,
   licence, lien.
 
+- **Un objet réel se montre avec une vraie image** (Siméon, 22 décembre 2026 : « on n'arrive même pas à comprendre que
+  c'est vraiment un globe… on dirait même pas que c'est un téléphone ») : satellite, planète, vieux téléphone, machine…
+  on prend une photo libre de droits, détourée et posée dans la DA (`modeles/photos_da.py`), et **chaque objet porte son
+  nom** à l'écran. On ne dessine à la main que ce qui se reconnaît au premier coup d'œil (smartphone de référence,
+  carte, immeuble). Test : sans lire le texte, est-ce qu'on sait ce qu'on regarde ?
+
 ## Animations
 
 **Trois vidéos par semaine, avec voix** (décidé avec Siméon le 3 décembre 2026, après « une ou deux » le 5 novembre :

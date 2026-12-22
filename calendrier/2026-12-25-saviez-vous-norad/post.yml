@@ -5,6 +5,12 @@ sources:
 - https://www.af.mil/News/Article-Display/Article/2046895/norad-tracks-santa/
 - https://www.nationalguard.mil/News/Article-View/Article/1718698/santa-tracking-all-began-as-a-newspaper-ad-error/
 
+credits:
+  - fichier: 01-couverture.png
+    auteur: ProhibitOnions (téléphone américain modèle 500, de 1951)
+    licence: domaine public
+    lien: https://commons.wikimedia.org/wiki/File:Model500Telephone1951.jpg
+
 linkedin:
   titre_document: Un numéro mal imprimé, et l'armée qui suit le Père Noël
   medias: [carrousel.pdf]
