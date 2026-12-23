@@ -1,11 +1,16 @@
 """Vidéo avec voix du 6 janvier 2027 : pourquoi ton téléphone chauffe, et comment il se défend.
 
+    python modeles/anim_telephone_chaud.py                            # les deux vidéos (ou un format : 4x5, 9x16)
+    python modeles/anim_telephone_chaud.py son                        # refait seulement la bande-son
     python modeles/anim_telephone_chaud.py planche sortie.png [4x5]   # une image par moment clé
     python modeles/anim_telephone_chaud.py maquette sortie.mp4        # 9:16 muette, le texte de la voix en bas
 
 Style « caméra thermique » (nouveau) : le même téléphone du début à la fin, vu de l'extérieur puis aux rayons X ;
 sa couleur suit sa chaleur (vert, ambre, rouge) et un thermomètre monte à chaque cause, puis redescend.
 Le thermomètre n'a pas de chiffres (une illustration), sauf dans l'étape qui cite Apple.
+La vidéo suit la voix (voix-telephone-chaud-mots.json ; « assombrit l'écran, ralentit les applis », sauté par la
+transcription, a été relu à part). Ambiance sonore « braise » (nouvelle), plus dense quand le thermomètre monte.
+Remplace le carrousel du même sujet (Siméon, 22/12 : plus de vidéos avec voix).
 Faits : Apple, 118431 (0 à 35 °C ambiants ; recharge sans fil, jeux, caméra, vidéo ; recharge ralentie ou arrêtée,
 écran assombri, performances réduites, flash coupé ; éteindre, mettre à l'ombre, attendre ; réduction permanente de
 l'autonomie) ; Google Pixel 3333708 (processeur, charge, flash, appareil photo ; voiture, plein soleil ; arrêter les
@@ -579,6 +584,31 @@ def image(t, sous_titre=False):
     return c.render()
 
 
+def bande_son(sortie):
+    """Ambiance « braise », pilotée par le thermomètre, et un bruitage par idée."""
+    import son
+    q = quand
+    e = [(0.15, son.alerte_douce() * 0.6), (q(0, "Pas forcément"), son.ping(84, 0.6)), (q(0, "Regardons"), son.souffle(1.2, 1))]
+    e += [(DEBUTS[1] + 0.2, son.blip(76, 0.10))]
+    e += [(q(1, m), son.blip(n, 0.11)) for m, n in (("Un jeu", 64), ("une longue", 67), ("l'appareil", 71))]
+    e += [(q(2, "Pendant"), son.vibre(0.45) * 0.8), (q(2, "Surtout"), son.ping(69, 0.9))]
+    e += [(DEBUTS[3], son.souffle_ventilateur(q(3, "Ton téléphone, non") - DEBUTS[3] + 0.4) * 0.4), (q(3, "Ton téléphone, non") + 0.5, son.blip(50, 0.22) * 0.8),
+          (q(3, "Sa chaleur"), son.souffle(1.1, 5) * 0.8)]
+    e += [(q(4, m), son.blip(n, 0.13)) for m, n in (("un jeu", 64), ("pendant la", 69), ("en plein", 74))] + [(q(4, "en plein") + 0.6, son.vapeur())]
+    e += [(q(5, "entre zéro") + i * 0.1, son.tic(i)) for i in range(9)] + [(q(5, "En plein soleil") + 0.7, son.alerte_douce() * 0.7)]
+    e += [(q(6, "Il ralentit la charge"), son.blip(62, 0.12)), (q(6, "Il assombrit"), son.souffle(0.8, 7, monte=False) * 0.6),
+          (q(6, "Il ralentit les applis"), son.blip(57, 0.20)), (q(6, "Il peut même"), son.touche(4) * 1.6), (q(6, "Ce n'est pas"), son.ping(81, 0.8))]
+    e += [(q(7, m), son.touche(10 + i) * 1.6) for i, m in enumerate(("débranche", "ferme le jeu", "pose-le", "et attends"))]
+    e += [(q(7, "débranche") + 0.3, son.vapeur(1.8) * 0.7), (q(7, "et attends") + 0.3, son.descente() * 0.6), (DUREE - 1.9, son.ping(76, 1.0))]
+    e = [(t, x * 0.45) for t, x in e]
+    v = _voix.charger(WAV, son.TAUX)
+    e.append((AVANT, v * 0.8 / (np.abs(v).max() or 1) / son.EFFETS))
+    db, son.MUSIQUE_DB = son.MUSIQUE_DB, son.MUSIQUE_DB - 9
+    piste = son.mixer(DUREE, son.musique_braise(DUREE, niveau), e)
+    son.MUSIQUE_DB = db
+    son.ecrire_wav(sortie, piste)
+
+
 INSTANTS = [(0, None, 0), (0, "Regardons", 0.6), (1, "la puce", 0.3), (1, "un peu de", 0.4), (1, "et elle", 0.5), (2, "se perd", 0.5), (2, "sans fil", 0.4),
             (3, "dehors", 0.2), (3, "dans ta", 0.4), (4, "pendant la", 0.6), (4, "soleil", 0.6), (5, "trente", 0.6), (5, "dépasse", 0.6),
             (6, "Il ralentit les", 0.6), (6, "il se protège", 0.4), (7, "Parce", 0.8)]
@@ -597,4 +627,14 @@ if __name__ == "__main__":
         video(lambda t: image(t, True).resize((720, 1280)), DUREE, Path(mode[1]), fps=15)
         print(f"{DUREE:.0f} s")
     else:
-        sys.exit("La voix n'est pas encore générée : planche ou maquette seulement.")
+        import son
+        seul = mode[:1] == ["son"]
+        for nom in mode[seul:] or list(FORMATS):
+            regler(nom)
+            sortie, wav = OUT / f"telephone-chaud-voix-{nom}.mp4", OUT / f"bande-{nom}.wav"
+            if not seul:
+                video(image, DUREE, sortie)
+            bande_son(wav)
+            son.ajouter_son(sortie, wav)
+            wav.unlink()
+            print(f"{sortie.relative_to(ROOT)} ({DUREE:.0f} s)")

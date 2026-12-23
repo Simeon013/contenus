@@ -423,6 +423,85 @@ def feu_artifice(graine=0):
     return s * 0.35
 
 
+# ---------- ambiance « braise » (quelque chose qui chauffe) ----------
+def musique_braise(duree, chaleur=None, tempo=92):
+    """Une basse ronde syncopée, une grosse caisse feutrée et un shaker ; `chaleur(t)` (0 à 1) fait monter le shaker
+    et une nappe épaisse : plus il fait chaud, plus la musique est dense."""
+    chaleur = chaleur or (lambda t: 0.4)
+    double = 60 / tempo / 4
+    piste = np.zeros(int((duree + 3) * TAUX))
+    lignes = [(45, 0, 45, 0, 0, 48, 0, 0, 50, 0, 0, 48, 45, 0, 43, 0), (41, 0, 41, 0, 0, 45, 0, 0, 48, 0, 0, 45, 43, 0, 40, 0)]
+    rnd = np.random.default_rng(6)
+
+    def pose(s, instant):
+        i = int(instant * TAUX)
+        piste[i:i + len(s)] += s
+
+    k = 0
+    while k * double < duree:
+        instant, pas = k * double, k % 16
+        n = lignes[(k // 32) % 2][pas]
+        q = chaleur(instant)
+        if n:
+            t = _t(0.42)
+            f = note(n)
+            s = np.sin(2 * np.pi * f * t + 0.9 * np.exp(-t * 9) * np.sin(2 * np.pi * f * t)) + 0.5 * np.sin(4 * np.pi * f * t) + 0.25 * np.sin(6 * np.pi * f * t)
+            pose(s * np.exp(-t * 5) * enveloppe(len(t), 0.006, 0.06) * 0.30, instant)
+        if pas in (0, 8, 10):
+            t = _t(0.22)
+            pose(np.sin(2 * np.pi * (52 * t + 9 * (1 - np.exp(-t * 30)))) * np.exp(-t * 15) * 0.5, instant)
+        if k % 2 == 0 or q > 0.6:                            # le shaker, plus serré quand ça chauffe
+            t = _t(0.05)
+            b = rnd.uniform(-1, 1, len(t))
+            pose((b - adoucir(b, 5000)) * np.sin(np.linspace(0, np.pi, len(t))) * (0.03 + 0.13 * q), instant)
+        if pas == 0:                                         # la nappe : un accord tenu, plus présent à chaud
+            t = _t(16 * double + 0.5)
+            acc = (57, 60, 64, 67) if (k // 32) % 2 == 0 else (53, 57, 60, 64)
+            s = sum(np.sin(2 * np.pi * note(x) * (1 + d) * t) for x in acc for d in (-0.002, 0.002))
+            pose(s * enveloppe(len(t), 0.6, 0.6) * (0.010 + 0.045 * q), instant)
+        k += 1
+    piste = piste[:int(duree * TAUX)]
+    f = int(1.6 * TAUX)
+    piste[-f:] *= np.linspace(1, 0, f)
+    return piste
+
+
+def souffle_ventilateur(duree=3.0):
+    """Un ventilateur : du bruit filtré qui bat, il démarre puis s'arrête en douceur."""
+    t = _t(duree)
+    rnd = np.random.default_rng(2)
+    b = adoucir(rnd.uniform(-1, 1, len(t)), 900) * 2.4
+    return b * (0.75 + 0.25 * np.sin(2 * np.pi * 21 * t)) * enveloppe(len(t), 0.5, 0.9) * 0.35
+
+
+def vapeur(duree=1.4):
+    """De l'eau sur une plaque chaude : un sifflement qui retombe."""
+    t = _t(duree)
+    rnd = np.random.default_rng(4)
+    b = rnd.uniform(-1, 1, len(t))
+    return (b - adoucir(b, 3500)) * np.exp(-t * 2.6) * enveloppe(len(t), 0.03, 0.4) * 0.30
+
+
+def alerte_douce():
+    """Une alerte d'appareil : deux notes, deux fois."""
+    s = np.zeros(int(0.8 * TAUX))
+    for i, n in enumerate((79, 74, 79, 74)):
+        a = blip(n, 0.13) * 0.9
+        j = int(i * 0.17 * TAUX)
+        s[j:j + len(a)] += a
+    return s
+
+
+def descente(n=5):
+    """Ça refroidit : quelques notes de verre qui descendent."""
+    s = np.zeros(int((0.16 * n + 0.8) * TAUX))
+    for i, k in enumerate((88, 84, 81, 76, 72)[:n]):
+        a = ping(k, 0.7)
+        j = int(i * 0.16 * TAUX)
+        s[j:j + len(a)] += a
+    return s
+
+
 # ---------- ambiance « boîte à musique » (les fêtes) ----------
 def peigne(f, duree=1.6):
     """Une lame de boîte à musique : partiels légèrement inharmoniques, attaque nette, longue extinction."""
