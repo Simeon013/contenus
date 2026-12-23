@@ -1,0 +1,52 @@
+date: 2026-12-23 08:26
+titre: "Le saviez-vous — ton téléphone n'envoie rien aux satellites GPS : il les écoute"
+pilier: saviez-vous
+sources:
+- https://archive.gps.gov/systems/gps/space/
+- https://archive.gps.gov/systems/gps/performance/accuracy/
+- https://archive.gps.gov/applications/timing/
+
+linkedin:
+  titre_document: Comment ton téléphone sait où tu es
+  medias: [carrousel.pdf]
+  texte: |
+    Ton téléphone n'envoie rien aux satellites GPS. Il les écoute.
+
+    Le GPS américain compte une trentaine de satellites (31 en service en 2023), à environ 20 200 km d'altitude. Chacun fait deux fois le tour de la Terre par jour, avec des horloges atomiques à bord, et répète en boucle un message tout simple : « je suis ici, et il est telle heure ».
+
+    Le téléphone note l'heure à laquelle le message arrive. Le retard, multiplié par la vitesse de la lumière, donne sa distance au satellite. Avec trois distances, un seul point colle ; un quatrième satellite sert à corriger l'horloge du téléphone, bien moins précise. D'où l'importance de l'heure exacte : un millionième de seconde d'erreur, c'est 300 m d'écart.
+
+    En plein air, un téléphone se place à environ 5 m près. Entre les immeubles, le signal rebondit sur les murs et arrive en retard ; dans une maison, il est en partie bloqué. Le téléphone s'aide alors du Wi-Fi et des antennes du réseau.
+
+    Et le GPS sert aussi à autre chose : les banques, les réseaux de téléphone et l'électricité s'en servent pour avoir l'heure exacte.
+
+    Source : gps.gov (gouvernement des États-Unis).
+
+    #LeSaviezVous #GPS #Smartphone #CommentÇaMarche #Tech
+
+instagram:
+  type: carrousel
+  medias: [01-couverture.png, 02-constellation.png, 03-message.png, 04-cercles.png, 05-limites.png]
+  legende: |
+    Ton téléphone n'envoie rien aux satellites GPS. Il les écoute 🛰️
+
+    Une trentaine de satellites, des horloges atomiques, la vitesse de la lumière et une carte : glisse pour voir comment ton téléphone sait où tu es (et pourquoi le point bleu saute en ville).
+
+    Enregistre-le pour la prochaine fois que ton GPS fait des siennes 😉
+
+    Source : gps.gov.
+
+    #gps #smartphone #lesaviezvous #science #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Le saviez-vous : ton téléphone n'envoie rien aux satellites GPS. Il les écoute.
+
+    Une trentaine de satellites, à 20 200 km, répètent en boucle « je suis ici, et il est telle heure ». Le téléphone mesure le retard du message : avec la vitesse de la lumière, ça donne une distance.
+  suite:
+  - |
+    Trois distances, un seul point possible. Un 4e satellite corrige l'horloge du téléphone : un millionième de seconde d'erreur, c'est 300 m d'écart.
+
+    En ville, le signal rebondit sur les immeubles : d'où le point bleu qui saute.
+
+    Source : gps.gov.
