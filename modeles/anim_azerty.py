@@ -3,7 +3,7 @@
     python modeles/anim_azerty.py planche sortie.png [4x5]   # une image par moment clé
     python modeles/anim_azerty.py maquette sortie.mp4        # 9:16 muette, le texte de la voix en bas
 
-Style « les touches déménagent » (nouveau) : les 26 mêmes touches du début à la fin ; elles glissent d'un clavier à
+Style « les touches déménagent » (nouveau) : les 26 mêmes touches du début à la fin ; elles changent de place d'un clavier à
 l'autre (téléphone, première machine, QWERTY, AZERTY, téléphone). Au milieu, la mécanique : une tige, puis deux qui se
 coincent, puis le morse.
 La machine est redessinée d'après une gravure d'époque (Siméon, 23/12 : « un peu mal modélisée, on peut mieux faire »).
@@ -148,54 +148,89 @@ class Reduit:
         return [((W / 2 + (x - W / 2) * self.k) if i % 2 == 0 else (y0 + (x - y0) * self.k)) * self.s for i, x in enumerate(v)]
 
 
+# Les rangées sont centrées et au même pas, comme sur un clavier de téléphone : tout reste aligné.
+ESSAI_1870 = ("AEIYUO", "BCDFGHJKLM", "ZXWVTSRQPN")       # les lettres de l'essai d'avril 1870 (Yasuoka, via Wikipédia)
+
+
+def sur_machine(rangees, y=(488, 556, 624), pas=69, taille=60):
+    k, sortie = echelle(), {}
+    for r, ligne in enumerate(rangees):
+        for i, l in enumerate(ligne):
+            sortie[l] = (W / 2 + (i - (len(ligne) - 1) / 2) * pas * k, machine_y() + y[r] * k, taille * k, 0.5)
+    return sortie
+
+
 def clavier_alphabet():
     """Deux rangées, comme un piano : la seconde moitié de l'alphabet en haut, la première en bas."""
-    return {**rangee_machine("NOPQRSTUVWXYZ", 532, 47, decale=0.25), **rangee_machine("ABCDEFGHIJKLM", 616, 51)}
+    return sur_machine(("NOPQRSTUVWXYZ", "ABCDEFGHIJKLM"), (518, 590), 54, 48)
+
+
+def clavier_1870():
+    return sur_machine(ESSAI_1870)
 
 
 def clavier_qwerty():
-    return {**rangee_machine(QWERTY[0], 490, 58), **rangee_machine(QWERTY[1], 560, 62, decale=0.3), **rangee_machine(QWERTY[2], 634, 66, decale=0.75)}
+    return sur_machine(QWERTY)
 
 
 def clavier_azerty():
-    """Le QWERTY, où seules cinq lettres bougent : A et Q s'échangent, Z et W aussi, et M va au bout de la ligne du milieu."""
-    q = clavier_qwerty()
-    s = dict(q)
-    s["A"], s["Q"], s["Z"], s["W"] = q["Q"], q["A"], q["W"], q["Z"]
-    s["M"] = (2 * q["L"][0] - q["K"][0], q["L"][1]) + q["L"][2:]
-    return s
+    return sur_machine(AZERTY)
 
 
 def clavier_ordi():
     return disposer(AZERTY, W / 2 - 18, Y(0.60) if F["H"] > 1400 else Y(0.56), 74, 10, 0.16, decale=20)
 
 
-def entre(a, b, q, vague=0.35):
-    """Le déménagement de a vers b ; chaque touche part à son tour et passe par un petit arc."""
-    sortie = {}
-    for i, l in enumerate(LETTRES):
-        u = doux(q * (1 + vague) - vague * i / 25)
-        (x0, y0, t0, r0), (x1, y1, t1, r1) = a[l], b[l]
-        d = math.hypot(x1 - x0, y1 - y0)
-        arc = math.sin(math.pi * u) * min(90, d * 0.28)
-        sortie[l] = (x0 + (x1 - x0) * u, y0 + (y1 - y0) * u - arc, t0 + (t1 - t0) * u, r0 + (r1 - r0) * u)
+def entre(a, b, q):
+    """Le même clavier qui glisse d'un endroit à un autre, d'un bloc."""
+    g = doux(q)
+    return {l: tuple(x + (y - x) * g for x, y in zip(a[l], b[l])) for l in LETTRES}
+
+
+def balayage(c, a, b, q):
+    """D'une disposition à l'autre sans désordre : une ligne de lumière traverse le clavier de la machine ; devant elle,
+    l'ancien clavier ; derrière elle, le nouveau, dont les touches se lèvent une à une. Rien ne bouge, rien ne se croise."""
+    if q <= 0 or q >= 1:
+        return a if q <= 0 else b
+    k, sortie = echelle(), []
+    front = W / 2 + (-440 + 880 * q) * k
+    for clavier, sens in ((a, 1), (b, -1)):
+        for l, (x, y, t, r) in clavier.items():
+            s = max(0.0, min(1.0, (x - front) * sens / (56 * k)))
+            if s > 0.06:
+                sortie.append((l, (x, y, t * (s * s * (3 - 2 * s)), r), 1.0))
+    y0, d = machine_y(), (front - W / 2) / k
+    for larg, f in ((26, 0.10), (12, 0.25), (3, 1.0)):
+        haut, bas = 446, 664
+        while haut < bas and abs(d) > lit(haut) - 8:             # la ligne reste dans le lit du clavier
+            haut += 6
+        if haut < bas:
+            c.d.rectangle(c._p(front - larg * k / 2, y0 + haut * k, front + larg * k / 2, y0 + bas * k), fill=fondu(GREEN, f))
     return sortie
 
 
 def touches(c, clavier, vedettes=None, q=1.0, couleur=GREEN, enfonce=None):
-    """Dessine les 26 touches ; `vedettes` = {lettre: couleur}."""
+    """Dessine les touches. Rondes sur la machine (une pastille bombée, cerclée de métal), carrées ailleurs."""
     vedettes = vedettes or {}
-    leviers(c, clavier, q)
-    for l in sorted(LETTRES, key=lambda x: x in vedettes):       # les vedettes par-dessus
-        x, y, t, r = clavier[l]
-        coul = vedettes.get(l, couleur)
-        bas = 6 if enfonce == l else 0
-        a = t / 2
-        boite = c._p(x - a, y - a + bas, x + a, y + a + bas)
-        fort = l in vedettes
-        c.d.rounded_rectangle(boite, radius=max(1, int(t * r * c.s)), fill=fondu(mix((6, 24, 17), coul, 0.22 if fort else 0.05), q),
-                              outline=fondu(coul if fort else mix((36, 116, 85), coul, 0.25), q), width=max(1, int((3 if fort else 2) * c.s)))
-        c.text((x, y + bas), l, c.display(max(10, int(t * 0.52))), fondu(coul if fort else WHITE, q), anchor="mm")
+    liste = [(l, g, 1.0) for l, g in clavier.items()] if isinstance(clavier, dict) else clavier
+    for l, (x, y, t, r), larg in sorted(liste, key=lambda e: e[0] in vedettes):       # les vedettes par-dessus
+        coul, fort, a = vedettes.get(l, couleur), l in vedettes, t / 2
+        w = a * larg
+        if r > 0.42:
+            ep = 0 if enfonce == l else t * 0.15                                     # l'épaisseur visible sous la pastille
+            yy = y + (t * 0.12 if enfonce == l else 0)
+            c.d.ellipse(c._p(x - w * 1.06, yy - a * 0.80 + ep + t * 0.10, x + w * 1.06, yy + a * 1.02 + ep + t * 0.06), fill=(0, 0, 0))
+            c.d.ellipse(c._p(x - w, yy - a * 0.94 + ep, x + w, yy + a * 0.94 + ep), fill=fondu(mix((18, 66, 48), coul, 0.25 if fort else 0), q))
+            c.d.ellipse(c._p(x - w, yy - a * 0.94, x + w, yy + a * 0.94), fill=fondu(coul if fort else (112, 206, 166), q))
+            b = max(2.2, t * 0.055)
+            if w > b * 1.5:
+                c.d.ellipse(c._p(x - w + b, yy - a * 0.94 + b, x + w - b, yy + a * 0.94 - b), fill=fondu(mix((8, 34, 24), coul, 0.20 if fort else 0.02), q))
+        else:
+            yy = y + (6 if enfonce == l else 0)
+            c.d.rounded_rectangle(c._p(x - w, yy - a, x + w, yy + a), radius=max(1, int(min(t * r, w) * c.s)), fill=fondu(mix((6, 24, 17), coul, 0.22 if fort else 0.05), q),
+                                  outline=fondu(coul if fort else mix((36, 116, 85), coul, 0.25), q), width=max(1, int((3 if fort else 2) * c.s)))
+        if larg > 0.55:
+            c.text((x, yy), l, c.display(max(10, int(t * 0.52))), fondu(coul if fort else WHITE, q), anchor="mm")
 
 
 # ---------- la machine à écrire ----------
@@ -205,14 +240,6 @@ OR = (196, 158, 84)                              # les filets dorés du coffre
 def lit(y):
     """La demi-largeur du clavier à la hauteur y (dans le repère de la machine) : il s'élargit en venant vers nous."""
     return 338 + (y - 440) / 250 * 92
-
-
-def rangee_machine(lettres, y, taille, part=0.93, decale=0.0):
-    """Une rangée de touches posée dans le lit du clavier, à l'échelle du format."""
-    k, y0 = echelle(), machine_y()
-    pas = 2 * lit(y) * part / 10 if len(lettres) <= 10 else 2 * lit(y) * part / 13.3
-    x0 = -lit(y) * part + pas * (0.5 + decale)
-    return {l: (W / 2 + (x0 + i * pas) * k, y0 + y * k, taille * k, 0.5) for i, l in enumerate(lettres)}
 
 
 def volute(c, x, y, r, sx, sy, coul):
@@ -292,8 +319,10 @@ def machine(c, q=1.0, papier="", tape=None):
     c.d.ellipse(B(424, 220, 448, 272), fill=face, outline=vif, width=moyen)
     # --- le clavier : le lit en gradins, les joues, puis le bandeau de devant
     poly(c, P((-338, 440), (334, 440), (428, 690), (-430, 690)), noir, trait, 3)
-    for y in (494, 556, 622):
-        c.d.line(B(-lit(y) + 6, y, lit(y) - 6, y), fill=v((14, 52, 37)), width=moyen)
+    for i in range(12):                                       # il s'éclaircit en venant vers nous
+        y = 444 + i * 20.5
+        poly(c, P((-lit(y) + 5, y), (lit(y) - 5, y), (lit(y + 20.5) - 5, y + 20.5), (-lit(y + 20.5) + 5, y + 20.5)), v(mix((2, 8, 6), (7, 28, 20), i / 11)))
+    c.d.rounded_rectangle(B(-206, 668, 206, 688), radius=9 * c.s, fill=v((18, 66, 48)), outline=v((112, 206, 166)), width=fin)
     for s in (-1, 1):
         poly(c, P((s * 352, 424), (s * 334, 440), (s * 428, 690), (s * 474, 690), (s * 460, 640)), v((16, 60, 43)), vif, 3)
     poly(c, P((-478, 690), (478, 690), (478, 752), (-478, 752)), face, vif, 4)
@@ -302,13 +331,6 @@ def machine(c, q=1.0, papier="", tape=None):
         volute(c, X + s * 462, y0 + 706, 15, -s, 1, dore)
     c.d.rounded_rectangle(B(-488, 752, 488, 768), radius=5 * c.s, fill=dessus, outline=trait, width=fin)
     vrai.protect(X - 488 * echelle(), y0 - 100 * echelle(), X + 488 * echelle(), y0 + 768 * echelle(), pad=4)
-
-
-def leviers(c, clavier, q=1.0):
-    """La petite tige sous chaque touche, et son ombre : les touches sont posées sur des leviers, pas collées."""
-    for x, y, taille, r in clavier.values():
-        if r > 0.45:
-            c.d.line(c._p(x, y + taille * 0.4, x, y + taille * 0.86), fill=fondu((44, 128, 94), q), width=max(1, int(4 * c.s)))
 
 
 # ---------- les scènes ----------
@@ -356,7 +378,7 @@ def scene_alphabet(c, t):
     q = p(t, d, 0.8)
     machine(c, q, "abcdefgh"[:0])
     b = quand(1, "les lettres se suivent")
-    k = entre(clavier_telephone(), clavier_alphabet(), doux((t - d) / 2.4))
+    k = balayage(c, {}, clavier_alphabet(), (t - d - 0.4) / 1.5)
     ved = {}
     if t > b:                                                  # l'alphabet s'allume, lettre après lettre
         n = int((t - b) / 0.085)
@@ -503,20 +525,21 @@ def scene_coince(c, t):
 
 
 def scene_qwerty(c, t):
-    d = quand(4, "d'essai en essai")
+    d, r = quand(4, "d'essai en essai"), quand(4, "Dans les années")
     machine(c, p(t, DEBUTS[4] - PAUSE / 2, 0.5), "")
-    fin = quand(4, "Dans les années") + 0.6
-    k = entre(clavier_alphabet(), clavier_qwerty(), (t - d) / max(1.2, fin - d), vague=0.8)
+    k = balayage(c, clavier_alphabet(), clavier_1870(), (t - d) / 1.5) if t < r else balayage(c, clavier_1870(), clavier_qwerty(), (t - r) / 1.5)
     lettres = "QWERTY"
     inst = [quand(4, x) for x in ("Q, W", "W, E", "E, R", "R, T", "T, Y", "Y.")]
     n = sum(t >= x for x in inst)
     touches(c, k, {l: AMBRE for l in lettres[:n]}, enfonce=lettres[n - 1] if n and t < inst[n - 1] + 0.15 else None)
     if n:
         c.text((W / 2 - 112 * echelle(), machine_y() - 78 * echelle()), lettres[:n], c.mono(int(56 * echelle()), 500), PAPIER)
-    q = p(t, quand(4, "Dans les années"))
-    if q:
-        y = machine_y() + 800 * echelle()
-        c.text((W / 2, y), "années 1870 : Remington la vend", c.display(46), fondu(WHITE, q), anchor="ma")
+    y = machine_y() + 800 * echelle()                          # la date, sous la machine, change avec le clavier
+    for debut, fin, an, lab in ((DEBUTS[4], d + 0.5, "1868", "l'alphabet"), (d + 0.6, r + 0.5, "1870", "un essai parmi d'autres"), (r + 0.6, 1e9, "1874", "Remington la vend")):
+        q = p(t, debut) * (1 - p(t, fin, 0.15))
+        if q > 0.02:
+            c.text((W / 2, y), an, c.display(66), fondu(GREEN if fin > 1e8 else WHITE, q), anchor="ma")
+            c.text((W / 2, y + 82), lab, c.mono(32, 500), fondu(TEXT, q), anchor="ma")
 
 
 def scene_azerty(c, t):
@@ -524,14 +547,19 @@ def scene_azerty(c, t):
     qw, az = clavier_qwerty(), clavier_azerty()
     a, b, d = quand(5, "Le A et le Z"), quand(5, "Le Q et le W"), quand(5, "Et le M")
     f = quand(5, "Voilà")
-    k = {}
-    # les échanges : A↔Q, Z↔W, puis M ; A et Z montent, Q et W descendent en même temps, chacun mis en avant à son tour
+    # A et Q, puis Z et W, s'échangent en se retournant sur place ; ensuite M s'en va et les rangées se recentrent
+    k, paires = [], {"Q": ("A", a), "A": ("Q", a), "W": ("Z", a + 0.45), "Z": ("W", a + 0.45)}
+    g, m = p(t, d, 0.7), doux((t - d - 0.2) / 0.8)
     for l in LETTRES:
-        debut = {"A": a, "Z": a + 0.25, "Q": a + 0.1, "W": a + 0.35, "M": d}.get(l, b + 0.3)
-        u = p(t, debut, 1.0)
-        (x0, y0, t0, r0), (x1, y1, t1, r1) = qw[l], az[l]
-        arc = math.sin(math.pi * u) * (46 if l in "AZM" else -46 if l in "QW" else 0)
-        k[l] = (x0 + (x1 - x0) * u + (arc * 0.5 if l in "AZQW" else 0), y0 + (y1 - y0) * u - (arc if l == "M" else 0), t0, r0)
+        vue, larg = l, 1.0
+        if l in paires:
+            u = max(0.0, min(1.0, (t - paires[l][1]) / 0.5))
+            vue, larg = (paires[l][0] if u >= 0.5 else l), max(0.05, abs(math.cos(math.pi * u)))
+        x0, y0, t0, r0 = qw[l]
+        x1, y1 = az[paires[l][0] if l in paires else l][:2]
+        u = m if l == "M" else g
+        gros = 1 + 0.15 * math.sin(math.pi * m) if l == "M" else 1
+        k.append((vue, (x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, t0 * gros, r0), larg))
     ved = {}
     if a < t < f:
         ved.update({"A": AMBRE, "Z": AMBRE})
