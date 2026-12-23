@@ -1,11 +1,15 @@
 """Vidéo avec voix du 8 janvier 2027 : pourquoi le clavier commence par A Z E R T Y.
 
+    python modeles/anim_azerty.py                            # les deux vidéos (ou un format : 4x5, 9x16)
+    python modeles/anim_azerty.py son                        # refait seulement la bande-son
     python modeles/anim_azerty.py planche sortie.png [4x5]   # une image par moment clé
     python modeles/anim_azerty.py maquette sortie.mp4        # 9:16 muette, le texte de la voix en bas
 
 Style « les touches déménagent » (nouveau) : les 26 mêmes touches du début à la fin ; elles changent de place d'un clavier à
 l'autre (téléphone, première machine, QWERTY, AZERTY, téléphone). Au milieu, la mécanique : une tige, puis deux qui se
 coincent, puis le morse.
+La vidéo suit la voix (voix-azerty-mots.json). Ambiance sonore « saloon » (nouvelle) et bruits de machine à écrire.
+Remplace le carrousel du même sujet (Siméon, 22/12 : plus de vidéos avec voix).
 La machine est redessinée d'après une gravure d'époque (Siméon, 23/12 : « un peu mal modélisée, on peut mieux faire »).
 Faits : Smithsonian Magazine (« Fact or Fiction? The Legend of the QWERTY Keyboard » : brevet de 1868, clavier
 alphabétique, Remington en 1874 ; la thèse des tiges coincées est contestée ; Yasuoka, université de Kyoto, 2011 :
@@ -16,7 +20,6 @@ XIXe siècle, « son auteur et les raisons de sa création sont inconnus ») ; A
 
 import json
 import math
-import random
 import sys
 from pathlib import Path
 
@@ -525,7 +528,7 @@ def scene_coince(c, t):
 
 
 def scene_qwerty(c, t):
-    d, r = quand(4, "d'essai en essai"), quand(4, "Dans les années")
+    d, r = quand(4, "d'essai en essai"), quand(4, "la machine est")
     machine(c, p(t, DEBUTS[4] - PAUSE / 2, 0.5), "")
     k = balayage(c, clavier_alphabet(), clavier_1870(), (t - d) / 1.5) if t < r else balayage(c, clavier_1870(), clavier_qwerty(), (t - r) / 1.5)
     lettres = "QWERTY"
@@ -663,6 +666,39 @@ def image(t, sous_titre=False):
     return c.render()
 
 
+def bande_son(sortie):
+    """Ambiance « saloon », et la machine à écrire comme instrument."""
+    import numpy as np
+    import son
+    q = quand
+    e = [(q(0, x), son.touche(i) * 1.7) for i, x in enumerate(("A, Z", "Z, E", "E, R", "R, T", "T, Y", "Y. P"))]
+    e += [(q(0, "A, B, C"), son.blip(64, 0.14))]
+    e += [(DEBUTS[1] + 0.05 + 0.115 * i, son.frappe_machine(i) * 0.7) for i in range(13)]                 # le clavier se pose
+    e += [(q(1, "les lettres se suivent") + 0.085 * 2 * i, son.tic(i)) for i in range(13)]
+    e += [(q(2, "Tu appuies"), son.touche(7) * 1.6), (q(2, "Elle tape"), son.frappe_machine(3) * 1.6), (q(2, "et elle retombe"), son.touche(9))]
+    e += [(q(3, "se coinçaient"), son.metal_coince()), (q(3, "On aurait"), son.souffle(0.8, 2) * 0.6), (q(3, "mais des chercheurs"), son.blip(57, 0.2) * 0.8)]
+    e += [(q(3, "le Z ressemblait"), son.morse("... .") * 0.6), (q(3, "à S, E"), son.morse("...  .") * 0.6)]
+    e += [(q(3, "Alors on aurait mis") + 0.18 * i, son.frappe_machine(20 + i)) for i in range(3)]
+    for debut in (q(4, "d'essai en essai"), q(4, "la machine est")):                                      # les deux balayages
+        e += [(debut + 0.12 + 0.13 * i, son.frappe_machine(30 + i) * 0.6) for i in range(10)]
+        e += [(debut + 1.5, son.clochette(88) * 0.8)]
+    e += [(q(4, x), son.frappe_machine(50 + i)) for i, x in enumerate(("Q, W", "W, E", "E, R", "R, T", "T, Y", "Y."))]
+    a, d = q(5, "Le A et le Z"), q(5, "Et le M")
+    e += [(a + 0.2, son.frappe_machine(60)), (a + 0.65, son.frappe_machine(61)), (d + 0.1, son.retour_chariot() * 0.65)]
+    e += [(q(5, "Voilà"), son.clochette(91)), (q(5, "Qui l'a"), son.blip(62, 0.15) * 0.8)]
+    e += [(q(6, "et les téléphones"), son.souffle(1.0, 5) * 0.7)]
+    e += [(q(6, "Mais tout le") + 0.2 * i, son.touche(70 + i) * 1.3) for i in range(7)] + [(q(6, "Alors on l'a"), son.ping(81, 0.7))]
+    e += [(q(7, "pour taper") + 0.25 * i, son.blip(67 + 2 * i, 0.10) * 0.7) for i in range(6)]
+    e += [(q(7, "Une vieille"), son.retour_chariot() * 0.65), (DUREE - 2.0, son.clochette(88))]
+    e = [(t, x * 0.5) for t, x in e]
+    v = _voix.charger(WAV, son.TAUX)
+    e.append((AVANT, v * 0.8 / (np.abs(v).max() or 1) / son.EFFETS))
+    db, son.MUSIQUE_DB = son.MUSIQUE_DB, son.MUSIQUE_DB - 9
+    piste = son.mixer(DUREE, son.musique_saloon(DUREE), e)
+    son.MUSIQUE_DB = db
+    son.ecrire_wav(sortie, piste)
+
+
 INSTANTS = [(0, None, 0), (0, "A, B, C", 0.8), (1, "Fin", 0.7), (1, "de l'alphabet", 0.9), (2, "une tige", 0.5), (2, "Elle tape", 0.35),
             (3, "se coinçaient", 0.4), (3, "éloigné", 0.7), (3, "en doutent", 0.2), (3, "côte à côte", 0.6), (4, "les lettres", 0.4), (4, "Y.", 0.3),
             (5, "descendent", 0.3), (5, "Personne", 0.8), (6, "téléphones", -0.5), (7, "en un jour", 0.5)]
@@ -681,4 +717,14 @@ if __name__ == "__main__":
         video(lambda t: image(t, True).resize((720, 1280)), DUREE, Path(mode[1]), fps=15)
         print(f"{DUREE:.0f} s")
     else:
-        sys.exit("La voix n'est pas encore générée : planche ou maquette seulement.")
+        import son
+        seul = mode[:1] == ["son"]
+        for nom in mode[seul:] or list(FORMATS):
+            regler(nom)
+            sortie, wav = OUT / f"azerty-voix-{nom}.mp4", OUT / f"bande-{nom}.wav"
+            if not seul:
+                video(image, DUREE, sortie)
+            bande_son(wav)
+            son.ajouter_son(sortie, wav)
+            wav.unlink()
+            print(f"{sortie.relative_to(ROOT)} ({DUREE:.0f} s)")

@@ -3,35 +3,38 @@ titre: "Le saviez-vous — pourquoi le clavier est en AZERTY et pas dans l'ordre
 pilier: saviez-vous
 sources:
 - https://www.smithsonianmag.com/arts-culture/fact-of-fiction-the-legend-of-the-qwerty-keyboard-49863249/
+- https://en.wikipedia.org/wiki/Sholes_and_Glidden_typewriter
+- https://fr.wikipedia.org/wiki/AZERTY
 - https://www.afnor.org/en/news/electrotechnologies/french-keyboard-voluntary-standard/
 
 linkedin:
-  titre_document: Pourquoi ton clavier est en AZERTY
-  medias: [carrousel.pdf]
+  medias: [azerty-voix-4x5.mp4]
+  titre_video: Pourquoi ton clavier commence par AZERTY
   texte: |
     Pourquoi ton clavier ne commence pas par A B C D ?
 
-    En 1868, l'Américain Christopher Latham Sholes fait breveter une machine à écrire… avec un clavier dans l'ordre alphabétique. Au fil des essais, les lettres changent de place, et le fabricant Remington commence à vendre la machine en 1874 avec un clavier qui commence par QWERTY. La France l'adapte : AZERTY.
+    En 1868, l'Américain Christopher Latham Sholes fait breveter une machine à écrire… avec un clavier dans l'ordre alphabétique. Au fil des essais, les lettres changent de place, et le fabricant Remington commence à vendre la machine en 1874 avec un clavier qui commence par QWERTY. À la fin du siècle, la France l'adapte : AZERTY. Par qui, et pourquoi ? Personne ne le sait.
 
-    Pourquoi cet ordre ? L'explication la plus connue : les tiges des lettres voisines se coinçaient. Mais elle est contestée : des chercheurs de l'université de Kyoto y voient plutôt l'influence des opérateurs du télégraphe. On ne sait pas tout.
+    Pourquoi cet ordre ? L'explication la plus connue : les tiges des lettres voisines se coinçaient. Mais elle est contestée : des chercheurs de l'université de Kyoto y voient plutôt l'influence des télégraphistes. En morse américain, le Z ressemblait à « S E », et ces trois touches se retrouvent voisines.
 
     Ensuite, les ordinateurs puis les téléphones ont gardé la disposition : tout le monde l'avait dans les doigts.
 
     Le saviez-vous aussi : depuis 2019, il existe une norme française (AFNOR NF Z71-300) avec un « AZERTY amélioré » pour taper facilement É, À, Ç, « » et Œ. Elle est volontaire… et presque personne ne l'utilise.
 
-    Sources : Smithsonian Magazine ; AFNOR.
+    Sources : Smithsonian Magazine ; Wikipédia ; AFNOR. Voix de la vidéo générée par IA.
 
     #LeSaviezVous #Clavier #Histoire #Tech
 
 instagram:
-  type: carrousel
-  medias: [01-couverture.png, 02-machine.png, 03-pourquoi.png, 04-azerty.png, 05-norme.png]
+  type: reel
+  medias: [azerty-voix-9x16.mp4]
   legende: |
     Pourquoi ton clavier ne commence pas par A B C D ? ⌨️
 
-    Une machine à écrire de 1868, un ordre qui fait encore débat, et un « AZERTY amélioré » que presque personne n'utilise. Glisse.
+    Une machine à écrire de 1868, un ordre qui fait encore débat, et un « AZERTY amélioré » que presque personne n'utilise.
 
-    Sources : Smithsonian Magazine ; AFNOR.
+    Sources : Smithsonian Magazine ; Wikipédia ; AFNOR.
+    🎙️ Voix générée par IA.
 
     #clavier #azerty #lesaviezvous #histoire #cotonou #benin #tech229
 
@@ -42,7 +45,7 @@ threads:
     Les lettres ont bougé au fil des essais, jusqu'au QWERTY vendu par Remington en 1874. La France l'a adapté : AZERTY.
   suite:
   - |
-    Pourquoi cet ordre ? On dit souvent que les tiges se coinçaient. C'est contesté : d'autres y voient l'influence des opérateurs du télégraphe.
+    Pourquoi cet ordre ? On dit souvent que les tiges se coinçaient. C'est contesté : d'autres y voient l'influence des télégraphistes. Et l'AZERTY ? Personne ne sait qui l'a créé.
 
     Et depuis 2019, il existe un « AZERTY amélioré » officiel. Presque personne ne l'utilise.
 

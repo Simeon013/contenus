@@ -2,8 +2,7 @@
 paragraphes, encadré, ligne de source, rendu des PNG et du PDF.
 
 Créé le 22/12/2026 pour prendre de l'avance (Siméon : « prends-moi une certaine marge ») : les modèles
-saviez_vous_ussd, conseil_autorisations_applis et
-saviez_vous_azerty s'en servent et ne gardent que leurs dessins.
+saviez_vous_ussd et conseil_autorisations_applis s'en servent et ne gardent que leurs dessins.
 """
 
 import sys

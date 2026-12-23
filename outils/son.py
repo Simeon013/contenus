@@ -502,6 +502,103 @@ def descente(n=5):
     return s
 
 
+# ---------- ambiance « saloon » (une histoire du XIXe siècle) ----------
+def piano_droit(f, duree=0.5):
+    """Un vieux piano droit : deux cordes un peu désaccordées, marteau sec, extinction rapide."""
+    t = _t(duree)
+    s = np.zeros(len(t))
+    for d in (0.9975, 1.0035):
+        for k, g in ((1, 1.0), (2, 0.55), (3, 0.32), (4, 0.16), (5, 0.08)):
+            s += g * np.sin(2 * np.pi * f * d * k * t) * np.exp(-t * (3.6 + 1.7 * k))
+    marteau = np.random.default_rng(int(f)).uniform(-1, 1, len(t)) * np.exp(-t * 260) * 0.25
+    return (s * 0.5 + marteau) * enveloppe(len(t), 0.002, 0.05)
+
+
+def musique_saloon(duree, tempo=96):
+    """Un ragtime original, tout doux : la main gauche alterne basse et accord, la droite syncope."""
+    croche = 60 / tempo / 2
+    accords = [(48, (60, 64, 67)), (45, (57, 61, 64)), (50, (57, 62, 65)), (43, (59, 62, 65)), (48, (60, 64, 67)), (41, (57, 60, 65)), (50, (60, 62, 66)), (43, (59, 62, 65))]
+    droite = [(0, 76), (3, 79), (4, 76), (6, 72), None, (1, 73), (3, 76), (6, 69), None, (0, 74), (3, 77), (5, 74), None, (1, 71), (4, 74), (6, 67),
+              None, (0, 72), (3, 76), (4, 79), None, (1, 81), (3, 77), (6, 72), None, (0, 74), (2, 78), (5, 81), None, (1, 79), (3, 77), (4, 74)]
+    phrases, courante = [], []
+    for n in droite:
+        if n is None:
+            phrases.append(courante)
+            courante = []
+        else:
+            courante.append(n)
+    phrases.append(courante)
+    piste = np.zeros(int((duree + 6) * TAUX))
+
+    def pose(s, instant):
+        i = int(instant * TAUX)
+        piste[i:i + len(s)] += s
+
+    mesure = 0
+    while mesure * 8 * croche < duree:
+        d = mesure * 8 * croche
+        basse, accord = accords[mesure % 8]
+        for k in range(4):                                   # basse, accord, basse, accord
+            if k % 2 == 0:
+                pose(piano_droit(note(basse if k == 0 else basse + 7 - 12 * (basse > 45)), 0.55) * 0.34, d + k * 2 * croche)
+            else:
+                for n in accord:
+                    pose(piano_droit(note(n), 0.30) * 0.11, d + k * 2 * croche)
+        for c, n in phrases[mesure % len(phrases)]:
+            pose(piano_droit(note(n), 0.5) * 0.17, d + c * croche)
+        mesure += 1
+    piste = adoucir(piste[:int(duree * TAUX)], 3000)
+    f = int(1.8 * TAUX)
+    piste[-f:] *= np.linspace(1, 0, f)
+    return piste
+
+
+def frappe_machine(graine=0):
+    """Une touche de machine à écrire : le levier, puis le caractère qui claque sur le rouleau."""
+    rnd = np.random.default_rng(graine)
+    t = _t(0.12)
+    levier = rnd.uniform(-1, 1, len(t)) * np.exp(-t * 300) * 0.25
+    u = np.clip(t - 0.028, 0, None)
+    actif = t >= 0.028
+    claque = (rnd.uniform(-1, 1, len(t)) * np.exp(-u * 210) + 0.7 * np.sin(2 * np.pi * (310 + rnd.integers(0, 90)) * u) * np.exp(-u * 85)
+              + 0.35 * np.sin(2 * np.pi * 2350 * u) * np.exp(-u * 140)) * actif
+    return (levier + claque) * 0.42
+
+
+def retour_chariot(duree=0.75):
+    """Le chariot qui revient : un cliquetis de crémaillère, puis la butée."""
+    n = int(duree * TAUX)
+    s = np.zeros(n + 6000)
+    for i in range(26):
+        c = tic(i) * (0.5 + 0.5 * i / 26)
+        j = int(n * (i / 26) ** 0.85)
+        s[j:j + len(c)] += c
+    f = frappe_machine(99)
+    s[n - 200:n - 200 + len(f)] += f[:len(s) - n + 200]
+    return s
+
+
+def metal_coince():
+    """Deux tiges de métal qui s'accrochent."""
+    t = _t(0.7)
+    s = sum(g * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, g, d in ((820, 1, 9), (1317, 0.8, 11), (2093, 0.6, 15), (3170, 0.4, 20)))
+    u = np.clip(t - 0.09, 0, None)
+    s += (t >= 0.09) * sum(g * np.sin(2 * np.pi * f * u) * np.exp(-u * d) for f, g, d in ((760, 0.8, 8), (1490, 0.6, 12)))
+    return s * 0.14
+
+
+def morse(code, point=0.075):
+    """Un message en morse : « . » bref, « - » long, espace = silence."""
+    morceaux = []
+    for ch in code:
+        d = point if ch == "." else 3 * point if ch == "-" else 0
+        if d:
+            t = _t(d)
+            morceaux.append(np.sin(2 * np.pi * 640 * t) * enveloppe(len(t), 0.004, 0.006) * 0.22)
+        morceaux.append(np.zeros(int((point if d else 2 * point) * TAUX)))
+    return np.concatenate(morceaux)
+
+
 # ---------- ambiance « boîte à musique » (les fêtes) ----------
 def peigne(f, duree=1.6):
     """Une lame de boîte à musique : partiels légèrement inharmoniques, attaque nette, longue extinction."""
