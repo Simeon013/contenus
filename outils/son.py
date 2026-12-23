@@ -345,6 +345,84 @@ def ajouter_son(video, wav):
     tmp.replace(video)
 
 
+# ---------- ambiance « horloge » (l'attente, puis le soulagement) ----------
+def musique_horloge(duree, bascule=None):
+    """Un tic-tac régulier (une seconde), une nappe grave en mineur et une note qui insiste ; après `bascule`
+    (en s), le tic-tac s'efface et la nappe passe en majeur, plus haute et plus claire."""
+    bascule = duree if bascule is None else bascule
+    n = int(duree * TAUX)
+    piste = np.zeros(n + 6 * TAUX)
+
+    def nappe(notes, debut, long, force):
+        t = _t(long)
+        s = sum(np.sin(2 * np.pi * note(k) * t + 0.6 * np.sin(2 * np.pi * 0.19 * t + k)) + 0.35 * np.sin(4 * np.pi * note(k) * 1.002 * t)
+                for k in notes)
+        i = int(debut * TAUX)
+        piste[i:i + len(s)] += s * enveloppe(len(s), min(1.2, long / 3), min(1.4, long / 3)) * force
+
+    mineur = [(50, 57, 60, 65), (46, 53, 58, 62), (48, 55, 60, 63), (45, 52, 57, 61)]
+    majeur = [(53, 60, 65, 69), (55, 62, 67, 71), (57, 64, 67, 72), (53, 60, 65, 72)]
+    x, k = 0.0, 0
+    while x < bascule - 0.05:
+        long = min(4.6, bascule - x + 0.3)
+        nappe(mineur[k % 4], x, long, 0.055)
+        x, k = x + 4.0, k + 1
+    x, k = bascule, 0
+    while x < duree:
+        nappe(majeur[k % 4], x, 4.6, 0.055)
+        for j, m in enumerate(majeur[k % 4]):                # un arpège clair, au piano électrique
+            a = electrique(note(m + 12), 1.6) * 0.10
+            i = int((x + j * 0.5) * TAUX)
+            piste[i:i + len(a)] += a
+        x, k = x + 4.0, k + 1
+    for s in range(int(bascule)):                            # tic… tac…
+        t = _t(0.05)
+        f = 1900 if s % 2 else 1450
+        a = np.sin(2 * np.pi * f * t) * np.exp(-t * 130) * 0.30
+        piste[int(s * TAUX):int(s * TAUX) + len(a)] += a
+        if s % 4 == 2:                                       # la note qui insiste
+            b = electrique(note(81 if s % 8 == 2 else 77), 1.4) * 0.07
+            piste[int((s + 0.5) * TAUX):int((s + 0.5) * TAUX) + len(b)] += b
+    piste = piste[:n]
+    f = int(1.6 * TAUX)
+    piste[-f:] *= np.linspace(1, 0, f)
+    return piste
+
+
+def volet_tombe(graine=0):
+    """Un volet d'horloge qui bascule : un petit claquement mat."""
+    rnd = np.random.default_rng(graine)
+    t = _t(0.05)
+    return (adoucir(rnd.uniform(-1, 1, len(t)), 3200) * 1.6 + np.sin(2 * np.pi * 420 * t) * 0.5) * np.exp(-t * 130) * 0.4
+
+
+def extinction(duree=1.3):
+    """Le courant qui se coupe : un ronronnement qui descend et s'éteint."""
+    t = _t(duree)
+    f = 240 * np.exp(-t * 1.9) + 34
+    ph = 2 * np.pi * np.cumsum(f) / TAUX
+    return (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph)) * enveloppe(len(t), 0.02, 0.5) * 0.35
+
+
+def cloche(n=64, duree=2.6):
+    """Une cloche de minuit : partiels inharmoniques, longue résonance."""
+    t = _t(duree)
+    f = note(n)
+    s = sum(g * np.sin(2 * np.pi * f * r * t) * np.exp(-t * d) for r, g, d in ((0.5, 0.5, 0.9), (1, 1, 1.2), (1.19, 0.5, 1.7), (2, 0.6, 2.2), (2.74, 0.35, 3.2), (3.76, 0.2, 4.5)))
+    return s * enveloppe(len(t), 0.003, 0.3) * 0.22
+
+
+def feu_artifice(graine=0):
+    """Un feu d'artifice au loin : un coup sourd, puis des crépitements."""
+    rnd = np.random.default_rng(graine)
+    t = _t(1.3)
+    s = adoucir(rnd.uniform(-1, 1, len(t)), 260) * np.exp(-t * 9) * 5
+    for i in rnd.integers(int(0.18 * TAUX), int(1.0 * TAUX), 40):
+        m = int(rnd.integers(60, 300))
+        s[i:i + m] += rnd.uniform(-1, 1, m) * np.linspace(1, 0, m) * 0.25 * (1 - i / len(t))
+    return s * 0.35
+
+
 # ---------- ambiance « boîte à musique » (les fêtes) ----------
 def peigne(f, duree=1.6):
     """Une lame de boîte à musique : partiels légèrement inharmoniques, attaque nette, longue extinction."""

@@ -1,0 +1,15 @@
+Trente et un décembre 1999, vingt-trois heures cinquante-neuf. Tout le monde fait la fête… sauf beaucoup d'informaticiens. Eux, ils attendent minuit devant leurs écrans.
+
+Pour comprendre, il faut remonter aux années soixante. La mémoire coûte très cher : chaque caractère compte. Alors on n'écrit pas 1975… mais juste 75. Et le programme ajoute 19 devant.
+
+Pendant trente ans, ça marche très bien. On est en 99, tu es né en 75 : 99 moins 75… tu as vingt-quatre ans.
+
+Mais après 99… il y a zéro zéro. Et pour la machine, zéro zéro, ce n'est pas l'an 2000 : c'est 1900. Ton âge ? Moins soixante-quinze ans.
+
+Et ces vieux programmes tournent partout : dans les banques, dans l'électricité, dans les transports. À minuit… tout pourrait s'arrêter.
+
+Alors, pendant des années, des milliers de développeurs relisent le code, ligne par ligne, et corrigent les dates. Rien qu'aux États-Unis, ça coûte environ cent milliards de dollars.
+
+Minuit sonne. Et là… presque rien. Quelques pannes, aucune catastrophe. Certains ont dit : tout ça pour rien. Mais un bug évité… ça ne se voit pas.
+
+Le prochain rendez-vous est déjà pris : le 19 janvier 2038. Mais ça, c'est une autre histoire.

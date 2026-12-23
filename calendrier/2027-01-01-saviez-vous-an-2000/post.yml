@@ -7,8 +7,8 @@ sources:
 - https://en.wikipedia.org/wiki/Year_2038_problem
 
 linkedin:
-  titre_document: Le bug de l'an 2000
-  medias: [carrousel.pdf]
+  medias: [an-2000-voix-4x5.mp4]
+  titre_video: Le bug de l'an 2000, et pourquoi presque rien n'a planté
   texte: |
     Bonne année. Il y a 27 ans, à minuit, le monde retenait son souffle.
 
@@ -20,19 +20,22 @@ linkedin:
 
     Et le prochain rendez-vous est déjà pris : le 19 janvier 2038, certains vieux systèmes qui comptent les secondes depuis 1970 sur 32 bits arriveront au bout de leur compteur.
 
-    Sources : commission du Sénat américain sur l'an 2000 ; Wikipédia.
+    Sources : commission du Sénat américain sur l'an 2000 ; Wikipédia. Voix de la vidéo générée par IA.
 
     #NouvelAn #Bug #DéveloppeurWeb #Histoire #Tech
 
 instagram:
-  type: carrousel
-  medias: [01-couverture.png, 02-deux_chiffres.png, 03-minuit.png, 04-travail.png, 05-an_2038.png]
+  type: reel
+  medias: [an-2000-voix-9x16.mp4]
   legende: |
     31/12/99 23:59:59… 01/01/00 00:00:00. Et pour la machine : 1900 ? 💥
 
-    Le bug de l'an 2000 : ce qui aurait pu arriver, pourquoi presque rien n'est arrivé, et le prochain rendez-vous (2038). Glisse.
+    Le bug de l'an 2000 : ce qui aurait pu arriver, pourquoi presque rien n'est arrivé, et le prochain rendez-vous (2038).
 
     Bonne année ! 🎉
+
+    Sources : Sénat américain ; Wikipédia.
+    🎙️ Voix générée par IA.
 
     #bonneannee #nouvelan #bug #lesaviezvous #developpeur #cotonou #benin #tech229
 

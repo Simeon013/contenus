@@ -1,17 +1,20 @@
 """Vidéo avec voix du 1er janvier 2027 : le bug de l'an 2000, et pourquoi presque rien n'a planté.
 
     python modeles/anim_an_2000.py planche sortie.png [4x5]   # une image par moment clé
-    python modeles/anim_an_2000.py maquette sortie.mp4        # 9:16 muette, le texte de la voix en bas
-    python modeles/anim_an_2000.py                            # les deux vidéos finales (une fois la voix là)
+    python modeles/anim_an_2000.py                            # les deux vidéos (ou un format : 4x5, 9x16)
 
 Style « une ville, une horloge » (nouveau) : la même ville la nuit et la même horloge à volets du début à la fin ;
 entre les deux, une carte perforée, un calcul d'âge, une frise où le temps repart en arrière, un mur de code corrigé.
-La vidéo suit la voix : chaque événement est accroché à un extrait du texte (fonction `quand`). Sans voix, les
-instants sont estimés à 14,5 caractères par seconde ; avec la voix, ils viendront de voix.transcrire / voix.instants.
-Faits et sources : voir modeles/saviez_vous_an_2000.py (Sénat américain, GPO-CPRT-106sprt10 ; 2038 : Wikipédia).
+La vidéo suit la voix : chaque événement est accroché à un extrait du texte (fonction `quand`). Les instants
+viennent de la voix elle-même (voix-an-2000-mots.json, voix.transcrire). Ambiance sonore « horloge » (nouvelle).
+Faits : rapport final de la commission spéciale du Sénat américain sur l'an 2000 (GPO-CPRT-106sprt10 : environ
+100 milliards de dollars dépensés aux États-Unis, « bien dépensés » ; peu de pannes graves) ; années sur deux chiffres
+pour économiser une mémoire chère ; 2038 : un compteur de secondes sur 32 bits, parti du 1er janvier 1970, déborde le
+19 janvier 2038 à 03:14:07 UTC (Wikipédia). Remplace le carrousel du même sujet (Siméon, 22/12 : plus de vidéos avec voix).
 La carte perforée de 80 colonnes est le format standard d'IBM. L'exemple d'âge est inventé.
 """
 
+import json
 import math
 import random
 import sys
@@ -20,6 +23,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
+import voix as _voix  # noqa: E402
 from animation import adoucir, video  # noqa: E402
 from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, VIOLET, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
 
@@ -38,10 +42,11 @@ VOIX = [
 ]
 TITRES = ["Le soir où le monde a eu peur de minuit", "Deux chiffres pour gagner de la place", "Pendant 30 ans, ça marche",
           "Et après 99 ?", "Ces programmes sont partout", "Alors, on corrige tout", "Un bug évité, ça ne se voit pas", "Prochain rendez-vous : 2038"]
-AVANT, PAUSE = 0.5, 0.75
-DUREES = [len(t) / 14.5 + 0.6 for t in VOIX]
-DEBUTS = [AVANT + sum(DUREES[:i]) + PAUSE * i for i in range(len(VOIX))]
-DUREE = DEBUTS[-1] + DUREES[-1] + 1.6
+WAV, MOTS = OUT / "voix-an-2000.wav", OUT / "voix-an-2000-mots.json"
+AVANT, PAUSE = 0.5, 0.75                         # la voix commence à 0,5 s ; la scène change un peu avant la phrase
+_INSTANTS = _voix.instants(VOIX, json.loads(MOTS.read_text(encoding="utf-8")))
+DEBUTS = [AVANT + f(0) for f in _INSTANTS]
+DUREE = AVANT + _voix.duree(WAV) + 2.0
 
 FORMATS = {"4x5": dict(W=1080, H=1350, tag=140, titre=186, px=58, haut=350, bas=1190),
            "9x16": dict(W=1080, H=1920, tag=250, titre=300, px=70, haut=530, bas=1650)}
@@ -58,8 +63,7 @@ regler("9x16")
 
 def quand(k, extrait):
     """L'instant où la voix dit `extrait` dans le paragraphe k."""
-    i = VOIX[k].index(extrait)
-    return DEBUTS[k] + i / len(VOIX[k]) * (DUREES[k] - 0.3)
+    return AVANT + _INSTANTS[k](VOIX[k].index(extrait))
 
 
 def p(t, debut, duree=0.45):
@@ -384,7 +388,7 @@ def scene_code(c, t):
     q = p(t, quand(5, "Rien qu'aux"))
     if q:
         y = Y(0.75)
-        v = int(100 * p(t, quand(5, "Rien qu'aux") + 0.2, 2.6))
+        v = int(100 * p(t, quand(5, "Rien qu'aux") + 0.2, 1.8))
         c.text((c.m, y), f"{v} milliards de $", c.display(100), fondu(AMBRE, q))
         c.text((c.m, y + 124), "aux États-Unis seulement (environ)", c.mono(29), fondu(MUTED, q))
 
@@ -422,19 +426,43 @@ def scene_2038(c, t):
 SCENES = [scene_reveillon, scene_carte, scene_calcul, scene_minuit, scene_partout, scene_code, scene_apres, scene_2038]
 
 
-def image(t, sous_titre=False):
+def image(t):
     k = max([0] + [i for i, d in enumerate(DEBUTS) if t >= d - PAUSE / 2])
-    c = Canvas(W, H, s=1 if sous_titre else 2)
+    c = Canvas(W, H)
     c.header(70, "LE SAVIEZ-VOUS", f"{k + 1:02d}/{len(VOIX):02d}")
     c.tag((c.m, F["tag"]), "an_2000")
     c.para((c.m, F["titre"]), nb(TITRES[k]), c.display(F["px"]), fill=WHITE, leading=1.1, glitch=True, slice=0, width=W - 2 * c.m)
     SCENES[k](c, t)
-    if sous_titre:
-        c.d.rectangle(c._p(0, 1668, W, 1880), fill=(0, 0, 0))
-        c.para((c.m, 1688), "voix : " + VOIX[k], c.mono(25), fill=AMBRE, width=W - 2 * c.m, leading=1.35)
-        return c.render()
     c.footer(H - 70, right="voix générée par IA" if k == len(VOIX) - 1 else "")
     return c.render()
+
+
+def bande_son(sortie):
+    """Ambiance « horloge » : le tic-tac jusqu'à minuit, puis les cloches et une nappe claire."""
+    import numpy as np
+    import son
+    minuit = quand(6, "Minuit sonne") + 0.35
+    e = [(float(s), son.volet_tombe(s) * 0.7) for s in range(1, 11)]                                     # les secondes qui tombent
+    e += [(DEBUTS[1] + 0.3 + i * 0.08, son.tic(i) * 0.9) for i in range(25)]                              # la carte se perfore
+    e += [(quand(1, "mais juste 75"), son.glitch(0.3, 1)), (quand(1, "Et le programme"), son.blip(76, 0.12))]
+    e += [(quand(2, "On est en 99"), son.touche(1)), (quand(2, "tu es né en 75"), son.touche(2)), (quand(2, "tu as vingt-quatre"), son.ping(84, 0.6))]
+    e += [(quand(3, "il y a zéro"), son.volet_tombe(3) * 1.8), (quand(3, "c'est 1900"), son.souffle(1.1, 4, monte=False) * 1.4),
+          (quand(3, "Moins soixante"), son.blip(41, 0.5) * 0.7)]
+    e += [(quand(4, m), son.blip(n, 0.10)) for m, n in (("dans les banques", 64), ("dans l'électricité", 67), ("dans les transports", 71))]
+    e += [(quand(4, "tout pourrait") - 0.2, son.extinction() * 0.4)]
+    e += [(quand(5, "relisent le code") + 0.32 * i, son.touche(20 + i)) for i in range(6)]
+    e += [(quand(5, "relisent le code") + 1.92 + 0.19 * i, son.touche(30 + i) * 0.7) for i in range(18)]
+    e += [(quand(5, "Rien qu'aux") + 0.2 + 0.1 * i, son.tic(60 + i)) for i in range(18)]
+    e += [(minuit + 0.9 * i, son.cloche(64) * (0.7 - 0.2 * i)) for i in range(3)]
+    e += [(minuit + 1.0, son.feu_artifice(1)), (minuit + 2.3, son.feu_artifice(2) * 0.7), (minuit + 4.4, son.feu_artifice(3) * 0.5)]
+    e += [(quand(6, "Mais un bug"), son.ping(79, 0.8)), (quand(7, "le 19 janvier"), son.volet_tombe(9) * 1.5), (DUREE - 2.2, son.cloche(57) * 0.5)]
+    e = [(t, x * 0.55) for t, x in e]
+    v = _voix.charger(WAV, son.TAUX)
+    e.append((AVANT, v * 0.8 / (np.abs(v).max() or 1) / son.EFFETS))
+    db, son.MUSIQUE_DB = son.MUSIQUE_DB, son.MUSIQUE_DB - 9
+    piste = son.mixer(DUREE, son.musique_horloge(DUREE, minuit), e)
+    son.MUSIQUE_DB = db
+    son.ecrire_wav(sortie, piste)
 
 
 INSTANTS = [(0, None, 0.0), (0, "Eux", 1.5), (1, "Alors on", -0.3), (1, "mais juste 75", 1.0), (1, "19 devant", 0.8), (2, "ans.", 0.2),
@@ -451,8 +479,15 @@ if __name__ == "__main__":
             t = 0 if mot is None else quand(k, mot) + plus
             planche.paste(image(t).resize((540, h)), (540 * (i % 4), h * (i // 4)))
         planche.save(mode[1])
-    elif mode[:1] == ["maquette"]:
-        video(lambda t: image(t, True).resize((720, 1280)), DUREE, Path(mode[1]), fps=15)
-        print(f"{DUREE:.0f} s")
-    else:
-        sys.exit("La voix n'est pas encore générée : planche ou maquette seulement.")
+    else:                                        # un format (« 4x5 » ou « 9x16 »), ou les deux
+        import son
+        seul = mode[:1] == ["son"]                  # « son » : refait seulement la bande-son
+        for nom in mode[seul:] or list(FORMATS):
+            regler(nom)
+            sortie, wav = OUT / f"an-2000-voix-{nom}.mp4", OUT / f"bande-{nom}.wav"
+            if not seul:
+                video(image, DUREE, sortie)
+            bande_son(wav)
+            son.ajouter_son(sortie, wav)
+            wav.unlink()
+            print(f"{sortie.relative_to(ROOT)} ({DUREE:.0f} s)")
