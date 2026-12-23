@@ -6,6 +6,7 @@
 Style « les touches déménagent » (nouveau) : les 26 mêmes touches du début à la fin ; elles glissent d'un clavier à
 l'autre (téléphone, première machine, QWERTY, AZERTY, téléphone). Au milieu, la mécanique : une tige, puis deux qui se
 coincent, puis le morse.
+La machine est redessinée d'après une gravure d'époque (Siméon, 23/12 : « un peu mal modélisée, on peut mieux faire »).
 Faits : Smithsonian Magazine (« Fact or Fiction? The Legend of the QWERTY Keyboard » : brevet de 1868, clavier
 alphabétique, Remington en 1874 ; la thèse des tiges coincées est contestée ; Yasuoka, université de Kyoto, 2011 :
 l'influence des télégraphistes, le Z du morse américain « ··· · » se confondait avec SE) ; Wikipédia (Sholes and
@@ -128,7 +129,7 @@ def clavier_telephone(rangees=AZERTY):
 
 
 def machine_y():
-    return Y(0.16) if F["H"] > 1400 else Y(0.07)
+    return Y(0.15) if F["H"] > 1400 else Y(0.10)
 
 
 def echelle():
@@ -149,18 +150,11 @@ class Reduit:
 
 def clavier_alphabet():
     """Deux rangées, comme un piano : la seconde moitié de l'alphabet en haut, la première en bas."""
-    k, y = echelle(), machine_y() + 520 * echelle()
-    haut, bas = "NOPQRSTUVWXYZ", "ABCDEFGHIJKLM"
-    return {**disposer((haut,), W / 2 + 14 * k, y, 54 * k, 10 * k, 0.5), **disposer((bas,), W / 2 - 14 * k, y + 82 * k, 54 * k, 10 * k, 0.5)}
+    return {**rangee_machine("NOPQRSTUVWXYZ", 532, 47, decale=0.25), **rangee_machine("ABCDEFGHIJKLM", 616, 51)}
 
 
 def clavier_qwerty():
-    k = echelle()
-    x0, pas, sortie = W / 2 - 382 * k, 78 * k, {}
-    for r, ligne in enumerate(QWERTY):
-        for i, l in enumerate(ligne):
-            sortie[l] = (x0 + (i + (0, 0.35, 0.8)[r]) * pas + 33 * k, machine_y() + (480 + 78 * r) * k, 66 * k, 0.5)
-    return sortie
+    return {**rangee_machine(QWERTY[0], 490, 58), **rangee_machine(QWERTY[1], 560, 62, decale=0.3), **rangee_machine(QWERTY[2], 634, 66, decale=0.75)}
 
 
 def clavier_azerty():
@@ -168,7 +162,7 @@ def clavier_azerty():
     q = clavier_qwerty()
     s = dict(q)
     s["A"], s["Q"], s["Z"], s["W"] = q["Q"], q["A"], q["W"], q["Z"]
-    s["M"] = (q["L"][0] + 78 * echelle(), q["L"][1]) + q["L"][2:]
+    s["M"] = (2 * q["L"][0] - q["K"][0], q["L"][1]) + q["L"][2:]
     return s
 
 
@@ -191,6 +185,7 @@ def entre(a, b, q, vague=0.35):
 def touches(c, clavier, vedettes=None, q=1.0, couleur=GREEN, enfonce=None):
     """Dessine les 26 touches ; `vedettes` = {lettre: couleur}."""
     vedettes = vedettes or {}
+    leviers(c, clavier, q)
     for l in sorted(LETTRES, key=lambda x: x in vedettes):       # les vedettes par-dessus
         x, y, t, r = clavier[l]
         coul = vedettes.get(l, couleur)
@@ -204,29 +199,116 @@ def touches(c, clavier, vedettes=None, q=1.0, couleur=GREEN, enfonce=None):
 
 
 # ---------- la machine à écrire ----------
-def machine(c, q=1.0, papier="", tape=None):
-    """Une machine des années 1870, de face : le rouleau et sa feuille, le panier de tiges, le socle, la place du clavier."""
-    y0, cx, vrai, c = machine_y(), W / 2, c, Reduit(c)
-    v, trait = lambda k: fondu(k, q), fondu((52, 150, 110), q)
-    # la feuille
-    c.d.rectangle(c._p(cx - 210, y0 - 30, cx + 210, y0 + 118), fill=v((30, 44, 38)), outline=v((150, 180, 166)), width=2 * c.s)
-    # le rouleau
-    c.d.rounded_rectangle(c._p(cx - 380, y0 + 96, cx + 380, y0 + 158), radius=30 * c.s, fill=v((10, 40, 29)), outline=trait, width=4 * c.s)
+OR = (196, 158, 84)                              # les filets dorés du coffre
+
+
+def lit(y):
+    """La demi-largeur du clavier à la hauteur y (dans le repère de la machine) : il s'élargit en venant vers nous."""
+    return 338 + (y - 440) / 250 * 92
+
+
+def rangee_machine(lettres, y, taille, part=0.93, decale=0.0):
+    """Une rangée de touches posée dans le lit du clavier, à l'échelle du format."""
+    k, y0 = echelle(), machine_y()
+    pas = 2 * lit(y) * part / 10 if len(lettres) <= 10 else 2 * lit(y) * part / 13.3
+    x0 = -lit(y) * part + pas * (0.5 + decale)
+    return {l: (W / 2 + (x0 + i * pas) * k, y0 + y * k, taille * k, 0.5) for i, l in enumerate(lettres)}
+
+
+def volute(c, x, y, r, sx, sy, coul):
+    """Une volute dorée, comme les décors peints du coffre."""
+    pts = []
+    for i in range(34):
+        a, q = i / 33 * 3.4 * math.pi, 1 - i / 33 * 0.86
+        pts.append((x + sx * (r - r * q * math.cos(a)), y + sy * (r - r * q * math.sin(a))))
+    c.d.line([v for z in pts for v in c._p(*z)], fill=coul, width=max(1, int(2.4 * c.s)), joint="curve")
+
+
+def fleur(c, x, y, r, coul, coeur):
+    for i in range(6):
+        a = i * math.pi / 3 + 0.3
+        px, py = x + r * 0.62 * math.cos(a), y + r * 0.62 * math.sin(a)
+        c.d.ellipse(c._p(px - r * 0.36, py - r * 0.36, px + r * 0.36, py + r * 0.36), fill=fondu(coul, 0.45), outline=coul, width=max(1, int(1.6 * c.s)))
+    c.d.ellipse(c._p(x - r * 0.26, y - r * 0.26, x + r * 0.26, y + r * 0.26), fill=coeur)
     for s in (-1, 1):
-        c.d.rounded_rectangle(c._p(cx + s * 412 - 30, y0 + 84, cx + s * 412 + 30, y0 + 170), radius=12 * c.s, fill=v((14, 54, 39)), outline=trait, width=4 * c.s)
-    # le corps
-    poly(c, ((cx - 330, y0 + 176), (cx + 330, y0 + 176), (cx + 430, y0 + 420), (cx - 430, y0 + 420)), v((6, 27, 19)), trait, 4)
-    # le panier de tiges, en demi-cercle
-    for i in range(23):
-        a = math.radians(200 + i * 140 / 22)
-        x1, y1 = cx + 250 * math.cos(a), y0 + 400 + 190 * math.sin(a)
-        x2, y2 = cx + 74 * math.cos(a), y0 + 400 + 56 * math.sin(a)
-        c.d.line(c._p(x2, y2, x1, y1), fill=v((40, 118, 87)), width=3 * c.s)
-    c.d.pieslice(c._p(cx - 74, y0 + 344, cx + 74, y0 + 456), 180, 360, fill=v((3, 14, 10)), outline=trait, width=3 * c.s)
-    # le socle, où viennent les touches
-    poly(c, ((cx - 440, y0 + 424), (cx + 440, y0 + 424), (cx + 474, y0 + 730), (cx - 474, y0 + 730)), v((4, 19, 13)), trait, 4)
-    c.d.rectangle(c._p(cx - 474, y0 + 734, cx + 474, y0 + 762), fill=v((14, 54, 39)), outline=trait, width=3 * c.s)
-    vrai.protect(cx - 474, y0 - 30, cx + 474, y0 + 762, pad=4)
+        c.d.line(c._p(x + s * r * 1.05, y + r * 0.25, x + s * r * 1.9, y + r * 0.62), fill=coul, width=max(1, int(2 * c.s)))
+
+
+def machine(c, q=1.0, papier="", tape=None):
+    """La machine de Sholes et Glidden (Remington, 1874), redessinée d'après une gravure d'époque (Wikimedia Commons,
+    « Sholesglidden2.png », domaine public) : coffre décoré, plateau, feuille tenue par deux griffes, volant à droite,
+    clavier qui avance entre deux joues inclinées."""
+    vrai, c = c, Reduit(c)
+    y0, X = machine_y(), W / 2
+    v = lambda coul: fondu(coul, q)
+    P = lambda *pts: [(X + a, y0 + b) for a, b in pts]
+    B = lambda a, b, d, e: c._p(X + a, y0 + b, X + d, y0 + e)
+    trait, vif = v((62, 176, 130)), v((128, 226, 184))
+    face, cote, dessus, noir = v((7, 30, 21)), v((4, 18, 13)), v((20, 72, 52)), v((2, 9, 6))
+    fin, moyen = max(1, int(2 * c.s)), max(1, int(4 * c.s))
+
+    # --- la feuille, son dossier et ses griffes
+    poly(c, P((176, -92), (292, -100), (228, 66), (166, 66)), cote, trait, 3)
+    poly(c, P((-196, -84), (184, -92), (170, 66), (-204, 66)), v((34, 50, 43)), v((176, 204, 191)), 3)
+    for x in (-112, 74):
+        poly(c, P((x - 7, 52), (x + 7, 52), (x + 19, -2), (x + 10, -4)), v((70, 120, 98)), trait, 2)
+        c.d.rounded_rectangle(B(x - 22, 40, x + 22, 72), radius=5 * c.s, fill=dessus, outline=trait, width=fin)
+    # --- le rouleau et ses molettes, sur le chariot
+    c.d.rounded_rectangle(B(-262, 58, 262, 88), radius=14 * c.s, fill=dessus, outline=vif, width=fin)
+    for s in (-1, 1):
+        c.d.rounded_rectangle(B(s * 282 - 17, 48, s * 282 + 17, 98), radius=7 * c.s, fill=face, outline=vif, width=moyen)
+        for i in range(3):
+            c.d.line(B(s * 282 - 9 + i * 9, 54, s * 282 - 9 + i * 9, 92), fill=trait, width=fin)
+    # --- le rail du chariot, qui dépasse à droite
+    c.d.line(B(262, 84, 446, 84), fill=trait, width=moyen)
+    c.d.line(B(262, 96, 446, 96), fill=trait, width=fin)
+    c.d.rounded_rectangle(B(432, 66, 462, 112), radius=4 * c.s, fill=face, outline=vif, width=moyen)
+    # --- le plateau : dessus, puis tranche
+    poly(c, P((-352, 98), (404, 98), (446, 116), (404, 126), (-404, 126)), dessus, trait, 3)
+    c.d.rounded_rectangle(B(-408, 124, 372, 146), radius=8 * c.s, fill=face, outline=vif, width=moyen)
+    # --- le flanc droit du coffre et sa moulure
+    poly(c, P((340, 146), (408, 128), (408, 300), (392, 330), (392, 420), (452, 470), (474, 690), (430, 690), (338, 440), (330, 430)), cote, trait, 4)
+    c.d.line([z for a in P((352, 160), (352, 262), (362, 286), (396, 292)) for z in c._p(*a)], fill=v((36, 110, 80)), width=moyen, joint="curve")
+    # --- la face du coffre : le bandeau du haut, puis le grand panneau
+    poly(c, P((-372, 146), (342, 146), (344, 222), (-376, 222)), face, trait, 4)
+    poly(c, P((-384, 222), (350, 222), (334, 434), (-346, 434)), v((6, 26, 18)), trait, 4)
+    dore = v(OR)
+    c.d.line([z for a in P((-352, 160), (322, 160), (324, 208), (-354, 208), (-352, 160)) for z in c._p(*a)], fill=v((92, 76, 42)), width=fin)
+    c.d.line([z for a in P((-300, 240), (268, 240), (322, 284), (316, 376), (262, 416), (-276, 416), (-334, 376), (-346, 284), (-300, 240)) for z in c._p(*a)],
+             fill=v((120, 98, 54)), width=fin, joint="curve")
+    for x, y, sx, sy in ((-366, 234, 1, 1), (334, 234, -1, 1), (-334, 422, 1, -1), (320, 422, -1, -1)):
+        volute(c, X + x, y0 + y, 27, sx, sy, dore)
+        volute(c, X + x + sx * 34, y0 + y + sy * 2, 15, sx, sy, v((130, 106, 58)))
+    fleur(c, X - 14, y0 + 184, 14, dore, v((240, 214, 150)))
+    fleur(c, X - 14, y0 + 326, 30, dore, v((240, 214, 150)))
+    c.d.ellipse(B(-22, 148, -6, 162), fill=v((210, 226, 218)))
+    # --- le volant
+    c.d.line(B(440, 330, 440, 560), fill=v((36, 110, 80)), width=fin)
+    for r, l, coul in ((1.0, moyen, vif), (0.76, fin, trait)):
+        c.d.ellipse(B(436 - 40 * r, 246 - 92 * r, 436 + 40 * r, 246 + 92 * r), fill=v((8, 34, 24)) if r == 1 else noir, outline=coul, width=l)
+    for i in range(4):
+        a = math.pi / 4 + i * math.pi / 2
+        c.d.line(B(436, 246, 436 + 30 * math.cos(a), 246 + 68 * math.sin(a)), fill=trait, width=moyen)
+    c.d.ellipse(B(424, 220, 448, 272), fill=face, outline=vif, width=moyen)
+    # --- le clavier : le lit en gradins, les joues, puis le bandeau de devant
+    poly(c, P((-338, 440), (334, 440), (428, 690), (-430, 690)), noir, trait, 3)
+    for y in (494, 556, 622):
+        c.d.line(B(-lit(y) + 6, y, lit(y) - 6, y), fill=v((14, 52, 37)), width=moyen)
+    for s in (-1, 1):
+        poly(c, P((s * 352, 424), (s * 334, 440), (s * 428, 690), (s * 474, 690), (s * 460, 640)), v((16, 60, 43)), vif, 3)
+    poly(c, P((-478, 690), (478, 690), (478, 752), (-478, 752)), face, vif, 4)
+    c.d.rounded_rectangle(B(-438, 704, 438, 738), radius=8 * c.s, outline=v((120, 98, 54)), width=fin)
+    for s in (-1, 1):
+        volute(c, X + s * 462, y0 + 706, 15, -s, 1, dore)
+    c.d.rounded_rectangle(B(-488, 752, 488, 768), radius=5 * c.s, fill=dessus, outline=trait, width=fin)
+    vrai.protect(X - 488 * echelle(), y0 - 100 * echelle(), X + 488 * echelle(), y0 + 768 * echelle(), pad=4)
+
+
+def leviers(c, clavier, q=1.0):
+    """La petite tige sous chaque touche, et son ombre : les touches sont posées sur des leviers, pas collées."""
+    for x, y, taille, r in clavier.values():
+        if r > 0.45:
+            c.d.line(c._p(x, y + taille * 0.4, x, y + taille * 0.86), fill=fondu((44, 128, 94), q), width=max(1, int(4 * c.s)))
 
 
 # ---------- les scènes ----------
@@ -284,7 +366,7 @@ def scene_alphabet(c, t):
     if e:
         y = machine_y() + 800 * echelle()
         c.text((W / 2, y), "Christopher Latham Sholes", c.display(46), fondu(WHITE, e), anchor="ma")
-        c.text((W / 2, y + 62), "États-Unis, fin des années 1860", c.mono(28), fondu(MUTED, e), anchor="ma")
+        c.text((W / 2, y + 62), "fin des années 1860 (dessin : le modèle de 1874)", c.mono(27), fondu(MUTED, e), anchor="ma")
 
 
 def tige(c, pivot, longueur, angle, lettre, coul, epais=12):
@@ -430,7 +512,7 @@ def scene_qwerty(c, t):
     n = sum(t >= x for x in inst)
     touches(c, k, {l: AMBRE for l in lettres[:n]}, enfonce=lettres[n - 1] if n and t < inst[n - 1] + 0.15 else None)
     if n:
-        c.text((W / 2 - 180 * echelle(), machine_y() - 8), lettres[:n], c.mono(int(64 * echelle()), 500), PAPIER)
+        c.text((W / 2 - 112 * echelle(), machine_y() - 78 * echelle()), lettres[:n], c.mono(int(56 * echelle()), 500), PAPIER)
     q = p(t, quand(4, "Dans les années"))
     if q:
         y = machine_y() + 800 * echelle()
@@ -471,7 +553,7 @@ def scene_azerty(c, t):
         if g:
             c.text((W / 2, y), "Qui ? Pourquoi ?", c.display(76), fondu(WHITE, g), anchor="ma")
             c.text((W / 2, y + 98), "Personne ne le sait.", c.mono(36, 500), fondu(MUTED, p(t, quand(5, "Personne"))), anchor="ma")
-        c.text((W / 2 - 180 * echelle(), machine_y() - 8), "AZERTY", c.mono(int(64 * echelle()), 500), PAPIER)
+        c.text((W / 2 - 112 * echelle(), machine_y() - 78 * echelle()), "AZERTY", c.mono(int(56 * echelle()), 500), PAPIER)
 
 
 def portable(c, q):
