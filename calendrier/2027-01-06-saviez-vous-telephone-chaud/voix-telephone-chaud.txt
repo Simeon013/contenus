@@ -1,0 +1,15 @@
+Ton téléphone est brûlant dans ta main. C'est grave ? Pas forcément. Regardons ce qui se passe à l'intérieur.
+
+Là, c'est le processeur : la puce qui calcule tout. Et chaque calcul dégage un peu de chaleur. Un jeu… une longue vidéo… l'appareil photo… et elle chauffe.
+
+Deuxième source : la batterie. Pendant la charge, une partie de l'énergie se perd en chaleur. Surtout sur un chargeur sans fil.
+
+Un ordinateur a souvent un ventilateur pour souffler l'air chaud dehors. Ton téléphone, non. Sa chaleur sort par la coque… donc dans ta main.
+
+Le vrai problème, c'est quand tout s'additionne : un jeu, pendant la charge, en plein soleil.
+
+Apple donne un chiffre : un iPhone est fait pour un air entre zéro et trente-cinq degrés. En plein soleil, on dépasse vite.
+
+Alors, ton téléphone se défend. Il ralentit la charge, ou l'arrête. Il assombrit l'écran. Il ralentit les applis. Il peut même couper le flash. Ce n'est pas une panne : il se protège.
+
+S'il est brûlant : débranche-le, ferme le jeu, pose-le à l'ombre… et attends. Parce que trop de chaleur, ça use la batterie pour de bon.

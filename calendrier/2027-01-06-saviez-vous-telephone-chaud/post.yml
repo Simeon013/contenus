@@ -1,0 +1,53 @@
+date: 2027-01-06 08:21
+titre: "Le saviez-vous — pourquoi ton téléphone chauffe, et ce qu'il fait quand il a trop chaud"
+pilier: saviez-vous
+sources:
+- https://support.apple.com/fr-fr/118431
+- https://support.google.com/pixelphone/answer/3333708?hl=fr
+- https://www.samsung.com/fr/support/mobile-devices/pourquoi-votre-appareil-samsung-galaxy-devient-chaud-et-comment-y-remedier/
+
+linkedin:
+  medias: [telephone-chaud-voix-4x5.mp4]
+  titre_video: Pourquoi ton téléphone chauffe, et comment il se défend
+  texte: |
+    Ton téléphone chauffe. Normal, ou pas ?
+
+    Chaque calcul dégage un peu de chaleur. Trois choses le font monter : le processeur qui travaille (un jeu, une vidéo, le GPS), la charge (surtout sans fil), et la chaleur d'à côté (le soleil, une voiture fermée). Le vrai problème, c'est quand tout s'additionne.
+
+    Et contrairement à un ordinateur, il n'a pas de ventilateur : sa chaleur sort par la coque, donc dans ta main. C'est souvent normal.
+
+    Apple donne le chiffre : un iPhone est conçu pour une température ambiante de 0 à 35 °C. Au-delà, il se protège : la recharge ralentit ou s'arrête, l'écran s'assombrit, certaines applis ralentissent, et un message « Température » peut s'afficher. Ce n'est pas une panne, c'est la batterie qu'il protège.
+
+    S'il est brûlant : débranche-le, ferme le jeu, pose-le à l'ombre, et attends. Trop de chaleur use la batterie pour de bon.
+
+    Sources : assistance Apple, Google Pixel et Samsung. Voix de la vidéo générée par IA.
+
+    #Smartphone #Batterie #CommentÇaMarche #Tech
+
+instagram:
+  type: reel
+  medias: [telephone-chaud-voix-9x16.mp4]
+  legende: |
+    Ton téléphone chauffe. Normal, ou pas ? 🌡️
+
+    Ce qui le fait chauffer, la température à ne pas dépasser, ce qu'il fait quand il a trop chaud, et les bons gestes.
+
+    Enregistre-le pour les journées chaudes.
+
+    Sources : Apple, Google, Samsung.
+    🎙️ Voix générée par IA.
+
+    #smartphone #batterie #chaleur #lesaviezvous #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Le saviez-vous : un iPhone est conçu pour une température ambiante de 0 à 35 °C. À Cotonou, en plein soleil, on la dépasse vite.
+
+    Au-delà, il se protège : la recharge ralentit ou s'arrête, l'écran s'assombrit, les applis ralentissent.
+  suite:
+  - |
+    Ce n'est pas une panne : il protège sa batterie. Laisse-le refroidir à l'ombre.
+
+    Et pour éviter d'en arriver là : pas en plein soleil, pas dans une voiture fermée, pas de jeu en chargeant.
+
+    Sources : assistance Apple et Google.

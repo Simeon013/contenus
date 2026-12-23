@@ -345,6 +345,260 @@ def ajouter_son(video, wav):
     tmp.replace(video)
 
 
+# ---------- ambiance « horloge » (l'attente, puis le soulagement) ----------
+def musique_horloge(duree, bascule=None):
+    """Un tic-tac régulier (une seconde), une nappe grave en mineur et une note qui insiste ; après `bascule`
+    (en s), le tic-tac s'efface et la nappe passe en majeur, plus haute et plus claire."""
+    bascule = duree if bascule is None else bascule
+    n = int(duree * TAUX)
+    piste = np.zeros(n + 6 * TAUX)
+
+    def nappe(notes, debut, long, force):
+        t = _t(long)
+        s = sum(np.sin(2 * np.pi * note(k) * t + 0.6 * np.sin(2 * np.pi * 0.19 * t + k)) + 0.35 * np.sin(4 * np.pi * note(k) * 1.002 * t)
+                for k in notes)
+        i = int(debut * TAUX)
+        piste[i:i + len(s)] += s * enveloppe(len(s), min(1.2, long / 3), min(1.4, long / 3)) * force
+
+    mineur = [(50, 57, 60, 65), (46, 53, 58, 62), (48, 55, 60, 63), (45, 52, 57, 61)]
+    majeur = [(53, 60, 65, 69), (55, 62, 67, 71), (57, 64, 67, 72), (53, 60, 65, 72)]
+    x, k = 0.0, 0
+    while x < bascule - 0.05:
+        long = min(4.6, bascule - x + 0.3)
+        nappe(mineur[k % 4], x, long, 0.055)
+        x, k = x + 4.0, k + 1
+    x, k = bascule, 0
+    while x < duree:
+        nappe(majeur[k % 4], x, 4.6, 0.055)
+        for j, m in enumerate(majeur[k % 4]):                # un arpège clair, au piano électrique
+            a = electrique(note(m + 12), 1.6) * 0.10
+            i = int((x + j * 0.5) * TAUX)
+            piste[i:i + len(a)] += a
+        x, k = x + 4.0, k + 1
+    for s in range(int(bascule)):                            # tic… tac…
+        t = _t(0.05)
+        f = 1900 if s % 2 else 1450
+        a = np.sin(2 * np.pi * f * t) * np.exp(-t * 130) * 0.30
+        piste[int(s * TAUX):int(s * TAUX) + len(a)] += a
+        if s % 4 == 2:                                       # la note qui insiste
+            b = electrique(note(81 if s % 8 == 2 else 77), 1.4) * 0.07
+            piste[int((s + 0.5) * TAUX):int((s + 0.5) * TAUX) + len(b)] += b
+    piste = piste[:n]
+    f = int(1.6 * TAUX)
+    piste[-f:] *= np.linspace(1, 0, f)
+    return piste
+
+
+def volet_tombe(graine=0):
+    """Un volet d'horloge qui bascule : un petit claquement mat."""
+    rnd = np.random.default_rng(graine)
+    t = _t(0.05)
+    return (adoucir(rnd.uniform(-1, 1, len(t)), 3200) * 1.6 + np.sin(2 * np.pi * 420 * t) * 0.5) * np.exp(-t * 130) * 0.4
+
+
+def extinction(duree=1.3):
+    """Le courant qui se coupe : un ronronnement qui descend et s'éteint."""
+    t = _t(duree)
+    f = 240 * np.exp(-t * 1.9) + 34
+    ph = 2 * np.pi * np.cumsum(f) / TAUX
+    return (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph)) * enveloppe(len(t), 0.02, 0.5) * 0.35
+
+
+def cloche(n=64, duree=2.6):
+    """Une cloche de minuit : partiels inharmoniques, longue résonance."""
+    t = _t(duree)
+    f = note(n)
+    s = sum(g * np.sin(2 * np.pi * f * r * t) * np.exp(-t * d) for r, g, d in ((0.5, 0.5, 0.9), (1, 1, 1.2), (1.19, 0.5, 1.7), (2, 0.6, 2.2), (2.74, 0.35, 3.2), (3.76, 0.2, 4.5)))
+    return s * enveloppe(len(t), 0.003, 0.3) * 0.22
+
+
+def feu_artifice(graine=0):
+    """Un feu d'artifice au loin : un coup sourd, puis des crépitements."""
+    rnd = np.random.default_rng(graine)
+    t = _t(1.3)
+    s = adoucir(rnd.uniform(-1, 1, len(t)), 260) * np.exp(-t * 9) * 5
+    for i in rnd.integers(int(0.18 * TAUX), int(1.0 * TAUX), 40):
+        m = int(rnd.integers(60, 300))
+        s[i:i + m] += rnd.uniform(-1, 1, m) * np.linspace(1, 0, m) * 0.25 * (1 - i / len(t))
+    return s * 0.35
+
+
+# ---------- ambiance « braise » (quelque chose qui chauffe) ----------
+def musique_braise(duree, chaleur=None, tempo=92):
+    """Une basse ronde syncopée, une grosse caisse feutrée et un shaker ; `chaleur(t)` (0 à 1) fait monter le shaker
+    et une nappe épaisse : plus il fait chaud, plus la musique est dense."""
+    chaleur = chaleur or (lambda t: 0.4)
+    double = 60 / tempo / 4
+    piste = np.zeros(int((duree + 3) * TAUX))
+    lignes = [(45, 0, 45, 0, 0, 48, 0, 0, 50, 0, 0, 48, 45, 0, 43, 0), (41, 0, 41, 0, 0, 45, 0, 0, 48, 0, 0, 45, 43, 0, 40, 0)]
+    rnd = np.random.default_rng(6)
+
+    def pose(s, instant):
+        i = int(instant * TAUX)
+        piste[i:i + len(s)] += s
+
+    k = 0
+    while k * double < duree:
+        instant, pas = k * double, k % 16
+        n = lignes[(k // 32) % 2][pas]
+        q = chaleur(instant)
+        if n:
+            t = _t(0.42)
+            f = note(n)
+            s = np.sin(2 * np.pi * f * t + 0.9 * np.exp(-t * 9) * np.sin(2 * np.pi * f * t)) + 0.5 * np.sin(4 * np.pi * f * t) + 0.25 * np.sin(6 * np.pi * f * t)
+            pose(s * np.exp(-t * 5) * enveloppe(len(t), 0.006, 0.06) * 0.30, instant)
+        if pas in (0, 8, 10):
+            t = _t(0.22)
+            pose(np.sin(2 * np.pi * (52 * t + 9 * (1 - np.exp(-t * 30)))) * np.exp(-t * 15) * 0.5, instant)
+        if k % 2 == 0 or q > 0.6:                            # le shaker, plus serré quand ça chauffe
+            t = _t(0.05)
+            b = rnd.uniform(-1, 1, len(t))
+            pose((b - adoucir(b, 5000)) * np.sin(np.linspace(0, np.pi, len(t))) * (0.03 + 0.13 * q), instant)
+        if pas == 0:                                         # la nappe : un accord tenu, plus présent à chaud
+            t = _t(16 * double + 0.5)
+            acc = (57, 60, 64, 67) if (k // 32) % 2 == 0 else (53, 57, 60, 64)
+            s = sum(np.sin(2 * np.pi * note(x) * (1 + d) * t) for x in acc for d in (-0.002, 0.002))
+            pose(s * enveloppe(len(t), 0.6, 0.6) * (0.010 + 0.045 * q), instant)
+        k += 1
+    piste = piste[:int(duree * TAUX)]
+    f = int(1.6 * TAUX)
+    piste[-f:] *= np.linspace(1, 0, f)
+    return piste
+
+
+def souffle_ventilateur(duree=3.0):
+    """Un ventilateur : du bruit filtré qui bat, il démarre puis s'arrête en douceur."""
+    t = _t(duree)
+    rnd = np.random.default_rng(2)
+    b = adoucir(rnd.uniform(-1, 1, len(t)), 900) * 2.4
+    return b * (0.75 + 0.25 * np.sin(2 * np.pi * 21 * t)) * enveloppe(len(t), 0.5, 0.9) * 0.35
+
+
+def vapeur(duree=1.4):
+    """De l'eau sur une plaque chaude : un sifflement qui retombe."""
+    t = _t(duree)
+    rnd = np.random.default_rng(4)
+    b = rnd.uniform(-1, 1, len(t))
+    return (b - adoucir(b, 3500)) * np.exp(-t * 2.6) * enveloppe(len(t), 0.03, 0.4) * 0.30
+
+
+def alerte_douce():
+    """Une alerte d'appareil : deux notes, deux fois."""
+    s = np.zeros(int(0.8 * TAUX))
+    for i, n in enumerate((79, 74, 79, 74)):
+        a = blip(n, 0.13) * 0.9
+        j = int(i * 0.17 * TAUX)
+        s[j:j + len(a)] += a
+    return s
+
+
+def descente(n=5):
+    """Ça refroidit : quelques notes de verre qui descendent."""
+    s = np.zeros(int((0.16 * n + 0.8) * TAUX))
+    for i, k in enumerate((88, 84, 81, 76, 72)[:n]):
+        a = ping(k, 0.7)
+        j = int(i * 0.16 * TAUX)
+        s[j:j + len(a)] += a
+    return s
+
+
+# ---------- ambiance « saloon » (une histoire du XIXe siècle) ----------
+def piano_droit(f, duree=0.5):
+    """Un vieux piano droit : deux cordes un peu désaccordées, marteau sec, extinction rapide."""
+    t = _t(duree)
+    s = np.zeros(len(t))
+    for d in (0.9975, 1.0035):
+        for k, g in ((1, 1.0), (2, 0.55), (3, 0.32), (4, 0.16), (5, 0.08)):
+            s += g * np.sin(2 * np.pi * f * d * k * t) * np.exp(-t * (3.6 + 1.7 * k))
+    marteau = np.random.default_rng(int(f)).uniform(-1, 1, len(t)) * np.exp(-t * 260) * 0.25
+    return (s * 0.5 + marteau) * enveloppe(len(t), 0.002, 0.05)
+
+
+def musique_saloon(duree, tempo=96):
+    """Un ragtime original, tout doux : la main gauche alterne basse et accord, la droite syncope."""
+    croche = 60 / tempo / 2
+    accords = [(48, (60, 64, 67)), (45, (57, 61, 64)), (50, (57, 62, 65)), (43, (59, 62, 65)), (48, (60, 64, 67)), (41, (57, 60, 65)), (50, (60, 62, 66)), (43, (59, 62, 65))]
+    droite = [(0, 76), (3, 79), (4, 76), (6, 72), None, (1, 73), (3, 76), (6, 69), None, (0, 74), (3, 77), (5, 74), None, (1, 71), (4, 74), (6, 67),
+              None, (0, 72), (3, 76), (4, 79), None, (1, 81), (3, 77), (6, 72), None, (0, 74), (2, 78), (5, 81), None, (1, 79), (3, 77), (4, 74)]
+    phrases, courante = [], []
+    for n in droite:
+        if n is None:
+            phrases.append(courante)
+            courante = []
+        else:
+            courante.append(n)
+    phrases.append(courante)
+    piste = np.zeros(int((duree + 6) * TAUX))
+
+    def pose(s, instant):
+        i = int(instant * TAUX)
+        piste[i:i + len(s)] += s
+
+    mesure = 0
+    while mesure * 8 * croche < duree:
+        d = mesure * 8 * croche
+        basse, accord = accords[mesure % 8]
+        for k in range(4):                                   # basse, accord, basse, accord
+            if k % 2 == 0:
+                pose(piano_droit(note(basse if k == 0 else basse + 7 - 12 * (basse > 45)), 0.55) * 0.34, d + k * 2 * croche)
+            else:
+                for n in accord:
+                    pose(piano_droit(note(n), 0.30) * 0.11, d + k * 2 * croche)
+        for c, n in phrases[mesure % len(phrases)]:
+            pose(piano_droit(note(n), 0.5) * 0.17, d + c * croche)
+        mesure += 1
+    piste = adoucir(piste[:int(duree * TAUX)], 3000)
+    f = int(1.8 * TAUX)
+    piste[-f:] *= np.linspace(1, 0, f)
+    return piste
+
+
+def frappe_machine(graine=0):
+    """Une touche de machine à écrire : le levier, puis le caractère qui claque sur le rouleau."""
+    rnd = np.random.default_rng(graine)
+    t = _t(0.12)
+    levier = rnd.uniform(-1, 1, len(t)) * np.exp(-t * 300) * 0.25
+    u = np.clip(t - 0.028, 0, None)
+    actif = t >= 0.028
+    claque = (rnd.uniform(-1, 1, len(t)) * np.exp(-u * 210) + 0.7 * np.sin(2 * np.pi * (310 + rnd.integers(0, 90)) * u) * np.exp(-u * 85)
+              + 0.35 * np.sin(2 * np.pi * 2350 * u) * np.exp(-u * 140)) * actif
+    return (levier + claque) * 0.42
+
+
+def retour_chariot(duree=0.75):
+    """Le chariot qui revient : un cliquetis de crémaillère, puis la butée."""
+    n = int(duree * TAUX)
+    s = np.zeros(n + 6000)
+    for i in range(26):
+        c = tic(i) * (0.5 + 0.5 * i / 26)
+        j = int(n * (i / 26) ** 0.85)
+        s[j:j + len(c)] += c
+    f = frappe_machine(99)
+    s[n - 200:n - 200 + len(f)] += f[:len(s) - n + 200]
+    return s
+
+
+def metal_coince():
+    """Deux tiges de métal qui s'accrochent."""
+    t = _t(0.7)
+    s = sum(g * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, g, d in ((820, 1, 9), (1317, 0.8, 11), (2093, 0.6, 15), (3170, 0.4, 20)))
+    u = np.clip(t - 0.09, 0, None)
+    s += (t >= 0.09) * sum(g * np.sin(2 * np.pi * f * u) * np.exp(-u * d) for f, g, d in ((760, 0.8, 8), (1490, 0.6, 12)))
+    return s * 0.14
+
+
+def morse(code, point=0.075):
+    """Un message en morse : « . » bref, « - » long, espace = silence."""
+    morceaux = []
+    for ch in code:
+        d = point if ch == "." else 3 * point if ch == "-" else 0
+        if d:
+            t = _t(d)
+            morceaux.append(np.sin(2 * np.pi * 640 * t) * enveloppe(len(t), 0.004, 0.006) * 0.22)
+        morceaux.append(np.zeros(int((point if d else 2 * point) * TAUX)))
+    return np.concatenate(morceaux)
+
+
 # ---------- ambiance « boîte à musique » (les fêtes) ----------
 def peigne(f, duree=1.6):
     """Une lame de boîte à musique : partiels légèrement inharmoniques, attaque nette, longue extinction."""
