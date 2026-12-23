@@ -465,18 +465,17 @@ def scene_ventilateur(c, t):
             fleche(c, cx - l / 2 - 12, yy, -d, 0, fondu(chaleur(n), s))
     q = p(t, DEBUTS[3])
     x0, y0, x1, y1 = 634, Y(0.02), W - c.m - 20, Y(0.46)
-    # un ordinateur portable ouvert : l'écran, puis le clavier vu de dessus avec son ventilateur
-    mx, he = (x0 + x1) / 2, y1 - y0
-    ye = y0 + he * 0.42
-    c.d.rounded_rectangle(c._p(x0 + 40, y0, x1 - 40, ye), radius=12 * c.s, fill=fondu((5, 20, 14), q), outline=fondu(GREEN, q), width=4 * c.s)
-    for i, l in enumerate((0.55, 0.35, 0.45)):
-        c.d.line(c._p(x0 + 66, y0 + 34 + i * 30, x0 + 66 + l * (x1 - x0 - 132), y0 + 34 + i * 30), fill=fondu((60, 150, 112), q), width=6 * c.s)
-    yb = y0 + he * 0.88
-    c.d.polygon([tuple(v * c.s for v in z) for z in ((x0 + 40, ye + 6), (x1 - 40, ye + 6), (x1, yb), (x0, yb))], fill=fondu((8, 30, 21), q), outline=fondu(GREEN, q), width=4 * c.s)
-    r = (yb - ye) * 0.38
-    my = (ye + yb) / 2 + 3
-    ventilateur(c, mx, my, r, t, fondu(GREEN, q))
-    c.text((mx, y1 - 4), "un ordinateur", c.mono(29, 500), fondu(WHITE, q), anchor="mm")
+    # l'ordinateur de référence, plateau ouvert : on voit son ventilateur
+    mx = (x0 + x1) / 2
+
+    def ecran(ex0, ey0, ex1, ey1):
+        for i, l in enumerate((0.55, 0.35, 0.45)):
+            c.d.rounded_rectangle(c._p(ex0 + 22, ey0 + 24 + i * 26, ex0 + 22 + l * (ex1 - ex0 - 44), ey0 + 31 + i * 26), radius=3 * c.s, fill=fondu((60, 150, 112), q))
+
+    pc = c.ordinateur(mx, y0, (x1 - x0) / 1.13, contenu=ecran, q=q, clavier=False)
+    ye, yb = pc["plateau"]
+    ventilateur(c, mx, ye + (yb - ye) * 0.38, (yb - ye) * 0.32, t, fondu(GREEN, q))
+    c.text((mx, pc["bas"] + 30), "un ordinateur", c.mono(29, 500), fondu(WHITE, q), anchor="mm")
     v = p(t, quand(3, "pour souffler"))
     if v:
         for i in range(3):

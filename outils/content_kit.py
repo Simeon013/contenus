@@ -284,6 +284,85 @@ class Canvas:
         self.protect(x0 - bouton, y0, x1 + bouton, y1, pad=6)
         return ex0, ey0 + largeur * 0.08, ex1, ey1 - largeur * 0.05
 
+    # --- l'ordinateur portable (toujours le même dessin, sur tous les visuels) ---
+    # (largeur de chaque touche, en unités ; 15 unités par rangée, comme un vrai clavier)
+    ORDINATEUR_RANGEES = ((1,) * 13 + (2,), (1.5,) + (1,) * 12 + (1.5,), (1.75,) + (1,) * 11 + (2.25,),
+                          (1.25,) + (1,) * 11 + (2.75,), (1.25, 1.25, 1.25, 6.25, 1.25, 1.25, 1.25, 1.25))
+    ORDINATEUR_HAUTEUR = 1.13      # hauteur totale / largeur du capot
+
+    def ordinateur(self, cx, y, largeur, contenu=None, q=1.0, ecran=(6, 22, 15), clavier=True, lettres=("AZERTYUIOP", "QSDFGHJKLM", "WXCVBN")):
+        """L'ordinateur portable de référence, vu de face et un peu de haut : à utiliser pour TOUT PC d'aujourd'hui.
+
+        Siméon, 23/12/2026 : « on dirait même pas un PC… fais une modélisation qu'on va garder et qu'on pourra utiliser
+        après ». Tout se déduit de la largeur du capot : capot au format 16:10, bordure fine, caméra en haut au
+        centre ; charnière ; plateau en perspective, un peu plus large devant ; clavier complet de 5 rangées ; pavé
+        tactile ; tranche avant avec son encoche. `y` est le haut du capot ; hauteur totale = largeur × 1,13 ; l'avant
+        du plateau dépasse de 6,5 % de chaque côté. `contenu(ex0, ey0, ex1, ey1)` dessine dans l'écran ;
+        `clavier=False` laisse le plateau nu (pour montrer l'intérieur) ; `lettres` = les 3 rangées à écrire (None : aucune).
+        Renvoie {"ecran": rectangle, "touches": {lettre: (x, y, taille)}, "plateau": (y haut, y bas), "bas": y}."""
+        def f(couleur):
+            return tuple(int(v * max(0.0, min(1.0, q))) for v in couleur)
+
+        def poly(pts, fond, trait=None, ep=1):
+            p = [tuple(self._p(*a)) for a in pts]
+            self.d.polygon(p, fill=fond)
+            if trait:
+                self.d.line(p + p[:2], fill=trait, width=max(1, int(ep * self.s)), joint="curve")
+
+        L, k = largeur, largeur / 860
+        ep = max(1.5, 4 * k)
+        coque, dessus, metal = (10, 16, 13), (17, 27, 22), (143, 179, 162)
+        x0, x1, hc = cx - L / 2, cx + L / 2, L * 0.635
+        # le capot et l'écran
+        self.d.rounded_rectangle(self._p(x0, y, x1, y + hc), radius=int(L * 0.026 * self.s), fill=coque, outline=f(metal), width=max(1, int(ep * self.s)))
+        b, bas = L * 0.020, L * 0.032
+        ex0, ey0, ex1, ey1 = x0 + b, y + b * 1.25, x1 - b, y + hc - bas
+        self.d.rounded_rectangle(self._p(ex0, ey0, ex1, ey1), radius=int(L * 0.010 * self.s), fill=f(ecran))
+        if contenu:
+            contenu(ex0, ey0, ex1, ey1)
+        r = L * 0.0042
+        self.d.ellipse(self._p(cx - r, y + b * 0.62 - r, cx + r, y + b * 0.62 + r), fill=f((90, 120, 106)))
+        # la charnière
+        yh = y + hc
+        self.d.rectangle(self._p(x0 + L * 0.07, yh, x1 - L * 0.07, yh + L * 0.016), fill=f((26, 40, 33)))
+        # le plateau
+        yt, prof = yh + L * 0.014, L * 0.44
+        yb = yt + prof
+        demi = lambda v: L * (0.5 + 0.065 * v)
+        poly(((cx - demi(0), yt), (cx + demi(0), yt), (cx + demi(1), yb), (cx - demi(1), yb)), f(dessus), f(metal), ep)
+        self.d.line(self._p(cx - demi(0) + L * 0.012, yt + ep * 1.4, cx + demi(0) - L * 0.012, yt + ep * 1.4), fill=f((44, 66, 56)), width=max(1, int(1.5 * self.s * k)))
+        touches = {}
+        if clavier:
+            haut, creux = 0.075, 0.585
+            v = lambda i: haut + creux * (i / 5) ** 1.06
+            X = lambda u, w: cx + (u / 15 * 2 - 1) * demi(w) * 0.925
+            m = 0.018
+            poly(((X(0, haut) - L * m, yt + prof * (haut - 0.022)), (X(15, haut) + L * m, yt + prof * (haut - 0.022)),
+                  (X(15, haut + creux) + L * m, yt + prof * (haut + creux + 0.020)), (X(0, haut + creux) - L * m, yt + prof * (haut + creux + 0.020))), f((5, 10, 8)))
+            for i, rangee in enumerate(self.ORDINATEUR_RANGEES):
+                w0, w1 = v(i), v(i + 1)
+                wm, u = (w0 + w1) / 2, 0
+                ya, yz = yt + prof * w0 + L * 0.0045, yt + prof * w1 - L * 0.0045
+                for j, large in enumerate(rangee):
+                    xa, xz = X(u, wm) + L * 0.0042, X(u + large, wm) - L * 0.0042
+                    self.d.rounded_rectangle(self._p(xa, ya, xz, yz), radius=max(1, int(L * 0.007 * self.s)), fill=f((25, 38, 32)), outline=f((58, 82, 71)), width=max(1, int(1.6 * k * self.s)))
+                    if lettres and 1 <= i <= 3 and 1 <= j - (i == 3) <= len(lettres[i - 1]):
+                        l = lettres[i - 1][j - (i == 3) - 1]
+                        touches[l] = ((xa + xz) / 2, (ya + yz) / 2, yz - ya)
+                        taille = int((yz - ya) * 0.50)
+                        if taille >= 8:
+                            self.text(((xa + xz) / 2, (ya + yz) / 2), l, self.display(taille), f((214, 232, 223)), anchor="mm")
+                    u += large
+        w0, w1 = 0.705, 0.955                                    # le pavé tactile
+        poly(((cx - demi(w0) * 0.36, yt + prof * w0), (cx + demi(w0) * 0.36, yt + prof * w0),
+              (cx + demi(w1) * 0.37, yt + prof * w1), (cx - demi(w1) * 0.37, yt + prof * w1)), f((22, 34, 28)), f((66, 92, 80)), max(1.2, 2.2 * k))
+        # la tranche avant et son encoche
+        xa, xz, h = cx - demi(1), cx + demi(1), L * 0.030
+        self.d.rounded_rectangle(self._p(xa - ep / 2, yb - ep / 2, xz + ep / 2, yb + h), radius=int(L * 0.014 * self.s), fill=f((30, 46, 38)), outline=f(metal), width=max(1, int(ep * self.s)))
+        self.d.rounded_rectangle(self._p(cx - L * 0.075, yb - ep / 2, cx + L * 0.075, yb + h * 0.42), radius=int(L * 0.008 * self.s), fill=f((12, 20, 16)))
+        self.protect(xa, y, xz, yb + h, pad=6)
+        return {"ecran": (ex0, ey0, ex1, ey1), "touches": touches, "plateau": (yt, yb), "bas": yb + h}
+
     # --- code ---
     KEYWORDS = r"\b(?:type|interface|const|export|import|from|await|return|function|string|number)\b"
 

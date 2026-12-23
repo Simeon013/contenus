@@ -21,6 +21,7 @@ XIXe siècle, « son auteur et les raisons de sa création sont inconnus ») ; A
 import json
 import math
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 from PIL import Image
@@ -180,8 +181,23 @@ def clavier_azerty():
     return sur_machine(AZERTY)
 
 
+def ordi_boite():
+    """La place de l'ordinateur portable : centre, haut, largeur du capot."""
+    return (W / 2, Y(0.06), 820) if F["H"] > 1400 else (W / 2, Y(0.05), 700)
+
+
+@lru_cache(maxsize=None)
+def _touches_ordi(boite):
+    return Canvas(W, H, s=1).ordinateur(*boite)["touches"]
+
+
 def clavier_ordi():
-    return disposer(AZERTY, W / 2 - 18, Y(0.60) if F["H"] > 1400 else Y(0.56), 74, 10, 0.16, decale=20)
+    """Les lettres, posées sur les touches de l'ordinateur de référence (Canvas.ordinateur)."""
+    return {l: (x, y, h * 1.06, 0.16) for l, (x, y, h) in _touches_ordi(ordi_boite()).items()}
+
+
+def clavier_norme():
+    return disposer(AZERTY, W / 2 - 18, Y(0.42) if F["H"] > 1400 else Y(0.36), 74, 10, 0.16, decale=20)
 
 
 def entre(a, b, q):
@@ -587,33 +603,41 @@ def scene_azerty(c, t):
         c.text((W / 2 - 112 * echelle(), machine_y() - 78 * echelle()), "AZERTY", c.mono(int(56 * echelle()), 500), PAPIER)
 
 
-def portable(c, q):
-    """Un ordinateur portable ouvert : l'écran, et le clavier devant."""
-    trait = fondu((52, 150, 110), q)
-    yk = Y(0.60) if F["H"] > 1400 else Y(0.56)
-    y0 = Y(0.05)
-    c.d.rounded_rectangle(c._p(190, y0, W - 190, yk - 90), radius=16 * c.s, fill=fondu((5, 21, 15), q), outline=trait, width=4 * c.s)
-    for i, l in enumerate((0.5, 0.72, 0.4, 0.62, 0.3)):
-        c.d.line(c._p(240, y0 + 54 + i * 46, 240 + l * (W - 480), y0 + 54 + i * 46), fill=fondu((34, 104, 77), q), width=10 * c.s)
-    poly(c, ((104, yk - 78), (W - 104, yk - 78), (W - 40, yk + 300), (40, yk + 300)), fondu((4, 19, 13), q), trait, 4)
+def portable(c, q, t, lettres):
+    """L'ordinateur de référence, avec un texte en cours de frappe."""
+
+    def ecran(x0, y0, x1, y1):
+        k = (x1 - x0) / 790
+        c.d.rectangle(c._p(x0, y0 + 2, x1, y0 + 44 * k), fill=fondu((14, 32, 24), q))
+        for i, coul in enumerate(((235, 95, 87), (242, 184, 75), (98, 200, 110))):
+            c.d.ellipse(c._p(x0 + (22 + i * 26) * k, y0 + 15 * k, x0 + (36 + i * 26) * k, y0 + 29 * k), fill=fondu(coul, q))
+        c.text((x0 + 44 * k, y0 + 92 * k), "Bonjour,", c.display(int(44 * k)), fondu(WHITE, q))
+        for i, l in enumerate((0.86, 0.80, 0.90, 0.52)):
+            c.d.rounded_rectangle(c._p(x0 + 44 * k, y0 + (186 + i * 44) * k, x0 + 44 * k + l * (x1 - x0 - 88 * k), y0 + (198 + i * 44) * k), radius=int(6 * k * c.s), fill=fondu((40, 104, 78), q))
+        if int(t * 2) % 2:
+            xc = x0 + 44 * k + 0.52 * (x1 - x0 - 88 * k) + 12 * k
+            c.d.rectangle(c._p(xc, y0 + 308 * k, xc + 4, y0 + 340 * k), fill=fondu(GREEN, q))
+
+    c.ordinateur(*ordi_boite(), contenu=ecran, q=q, **({} if lettres else {"lettres": None}))
 
 
 def scene_ordi(c, t):
-    a, b = quand(6, "Puis arrivent"), quand(6, "et les téléphones")
+    a, b = quand(6, "Puis arrivent"), quand(6, "et les téléphones") + 0.45      # le PC reste posé un instant
     g = p(t, quand(6, "Plus de tiges"))
     fin = p(t, b, 0.4)
-    u = doux((t - b) / 1.5)
+    u = doux((t - b) / 1.2)
     if u < 0.5:
-        portable(c, p(t, a - 0.3, 0.6) * (1 - 2 * u))
-    k = entre(clavier_azerty(), clavier_ordi(), (t - a + 0.3) / 1.6)
+        portable(c, p(t, a - 0.3, 0.4) * (1 - 2 * u), t, a + 0.35 <= t <= b)
+    k = entre(clavier_azerty(), clavier_ordi(), (t - a + 0.3) / 0.65)
     if t > b:
-        k = entre(clavier_ordi(), clavier_telephone(), (t - b) / 1.5)
+        k = entre(clavier_ordi(), clavier_telephone(), (t - b) / 1.2)
         if u > 0.45:
             msg = "" if t < quand(6, "Mais tout le") else "bonjour"[:int((t - quand(6, "Mais tout le")) * 5)]
             ecran_message(c, t, msg, None)
     doigt = t > quand(6, "Mais tout le")
     lettre = "BONJOUR"[int((t - quand(6, "Mais tout le")) * 5)] if doigt and (t - quand(6, "Mais tout le")) * 5 < 7 else None
-    touches(c, k, {lettre: AMBRE} if lettre else {}, enfonce=lettre)
+    if not a + 0.35 <= t <= b:                                 # posées : ce sont les touches du PC lui-même
+        touches(c, k, {lettre: AMBRE} if lettre else {}, enfonce=lettre)
     cx, cy, h = tel_boite()
     if g and u > 0.9:
         for i, (lab, quand_, coul) in enumerate((("0 tige", "Plus de tiges", WHITE), ("rien à coincer", "plus rien", WHITE), ("même clavier", "Alors on l'a", AMBRE))):
@@ -626,8 +650,7 @@ def scene_ordi(c, t):
 
 def scene_norme(c, t):
     a, b, d = quand(7, "pour taper"), quand(7, "Tu ne l'as"), quand(7, "Une vieille")
-    k = entre(clavier_telephone(), clavier_ordi(), (t - DEBUTS[7] + 0.35) / 1.3)
-    k = {l: (x, y - (Y(0.60) - Y(0.42) if F["H"] > 1400 else Y(0.56) - Y(0.36)), s, r) for l, (x, y, s, r) in k.items()}
+    k = entre(clavier_telephone(), clavier_norme(), (t - DEBUTS[7] + 0.35) / 1.3)
     q = p(t, DEBUTS[7])
     c.text((W / 2, Y(0.03)), "2019", c.display(150), fondu(GREEN, q), anchor="ma")
     c.text((W / 2, Y(0.03) + 170), "norme française : l'AZERTY amélioré", c.mono(32, 500), fondu(TEXT, q), anchor="ma")
