@@ -5,9 +5,10 @@
     python modeles/anim_empreinte.py planche sortie.png [4x5]   # une image par moment clé
     python modeles/anim_empreinte.py maquette sortie.mp4        # 9:16 muette, le texte de la voix en bas
 
-Style « métamorphose » (nouveau) : la même empreinte du début à la fin ; elle devient des repères, puis des nombres,
-puis un secret enfermé dans la puce. L'empreinte est inventée (`empreinte_da.py`), elle n'est à personne ; les nombres
-affichés sont une illustration.
+Style « métamorphose » (nouveau) : la même empreinte du début à la fin ; elle devient des repères, puis une
+carte de points, puis un secret enfermé dans la puce. L'empreinte est inventée (`empreinte_da.py`), elle n'est à personne.
+La carte quadrillée remplace une liste de nombres (Siméon, 25/12 : « on ne comprend pas concrètement que c'est les codes
+de l'empreinte »).
 Faits : Apple 105095 (aucune image gardée, une représentation mathématique ; impossible de refaire l'image à partir des
 données ; chiffrées, lues par la seule Secure Enclave ; jamais sur les serveurs d'Apple ni iCloud ; inaccessibles à iOS
 et aux applis ; code demandé après un redémarrage) ; Android, Fingerprint HAL (images et gabarits jamais hors du capteur
@@ -31,7 +32,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import empreinte_da  # noqa: E402
 import voix as _voix  # noqa: E402
 from animation import adoucir, video  # noqa: E402
-from content_kit import GREEN, MUTED, RED, ROOT, TEXT, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
+from content_kit import GREEN, MUTED, RED, ROOT, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
+from objets_da import doigt  # noqa: E402
 
 OUT = ROOT / "calendrier" / "2027-01-04-saviez-vous-empreinte"
 AMBRE = (242, 184, 75)
@@ -41,13 +43,13 @@ VOIX = [
     "Est-ce que ton téléphone garde une photo de ton doigt ? Non. Ce qu'il garde est bien plus malin.",
     "Regarde ton doigt de près. Il y a des crêtes… et des creux. Quand tu le poses, le capteur lit ce relief, et en tire une image très précise.",
     "Dans cette image, il cherche des repères. Par exemple, une ligne qui s'arrête. Une autre qui se divise en deux. Leur place, leur direction : c'est ça qui te rend unique.",
-    "Ces repères deviennent des nombres. Une sorte de formule de ton doigt. Et l'image, elle, n'est pas gardée.",
-    "Dans l'autre sens, ça ne marche pas. Apple l'écrit : avec ces nombres, on ne peut pas refaire ton empreinte.",
-    "La formule est chiffrée, et enfermée dans un coin protégé de ton téléphone. Elle n'en sort pas. L'appli de ta banque demande juste : c'est la bonne personne ? Et la puce répond oui… ou non.",
+    "Puis il note chaque repère, comme sur une carte : sa colonne, sa ligne, son sens. À la fin, il ne reste que des points. L'image de ton doigt, elle, n'est pas gardée.",
+    "Dans l'autre sens, ça ne marche pas. Apple l'écrit : à partir de ces données, on ne peut pas refaire ton empreinte.",
+    "La carte est chiffrée, et enfermée dans un coin protégé de ton téléphone. Elle n'en sort pas. L'appli de ta banque demande juste : c'est la bonne personne ? Et la puce répond oui… ou non.",
     "Mais alors, pourquoi il veut ton code quand tu le redémarres ? Parce que la vraie clé, c'est ton code. Ton doigt, c'est le raccourci.",
     "Donc soigne ton code. Pas ta date de naissance. Et surtout pas un, deux, trois, quatre.",
 ]
-TITRES = ["Une photo de ton doigt ?", "1. Il lit le relief", "2. Il cherche des repères", "3. Il en fait des nombres",
+TITRES = ["Une photo de ton doigt ?", "1. Il lit le relief", "2. Il cherche des repères", "3. Il en fait une carte",
           "Impossible à l'envers", "Enfermée dans la puce", "Pourquoi ton code, alors ?", "Donc, soigne ton code"]
 WAV, MOTS = OUT / "voix-empreinte.wav", OUT / "voix-empreinte-mots.json"
 AVANT, PAUSE = 0.5, 0.75
@@ -176,10 +178,40 @@ def repere(c, x, y, genre, q, angle=None, r=15):
         c.d.line(c._p(x + r * math.cos(angle), y - r * math.sin(angle), x + r * 2.5 * math.cos(angle), y - r * 2.5 * math.sin(angle)), fill=fondu(COUL[genre], q), width=4 * c.s)
 
 
-def nombres(i):
-    """Le repère i, en nombres : sa place et sa direction (illustration)."""
-    x, y, genre, a = reperes()[i]
-    return f"{int(x * 999):03d} {int(y * 999):03d} {int(math.degrees(a) % 180):03d}°"
+COLS, RANGS = 10, 13
+
+
+def carte(c, cx, cy, larg, q=1.0, points=1.0, lettres=True, melange=0.0, coul=GREEN, fond=(5, 17, 13), t=0.0, sauf=None):
+    """La carte des repères : un quadrillage (colonnes A à J, lignes 1 à 13) et les points, chacun avec son sens.
+    `points` : ceux déjà posés (0 à 1) ; `melange` : chiffrée, les points sautent n'importe où."""
+    if q <= 0:
+        return None
+    h = larg * RATIO
+    x0, y0 = cx - larg / 2, cy - h / 2
+    if fond:
+        c.d.rounded_rectangle(c._p(x0, y0, x0 + larg, y0 + h), radius=larg * 0.03 * c.s, fill=fondu(fond, q))
+    fin = max(1, round(larg / 300 * c.s))
+    for i in range(1, COLS):
+        x = x0 + larg * i / COLS
+        c.d.line(c._p(x, y0, x, y0 + h), fill=fondu((26, 66, 51), q), width=fin)
+    for j in range(1, RANGS):
+        y = y0 + h * j / RANGS
+        c.d.line(c._p(x0, y, x0 + larg, y), fill=fondu((26, 66, 51), q), width=fin)
+    c.d.rounded_rectangle(c._p(x0, y0, x0 + larg, y0 + h), radius=larg * 0.03 * c.s, outline=fondu(coul, q), width=max(2, round(larg / 130 * c.s)))
+    if lettres:
+        ta = max(13, int(larg * 0.042))
+        for i in range(COLS):
+            c.text((x0 + larg * (i + 0.5) / COLS, y0 - ta * 0.95), "ABCDEFGHIJ"[i], c.mono(ta, 500), fondu(MUTED, q), anchor="mm")
+        for j in range(RANGS):
+            c.text((x0 - ta * 0.6, y0 + h * (j + 0.5) / RANGS), str(j + 1), c.mono(ta, 500), fondu(MUTED, q), anchor="rm")
+    pts = reperes()
+    rnd = random.Random(int(t * 10))
+    for i, (px, py, genre, ang) in enumerate(pts):
+        z = max(0.0, min(1.0, points * len(pts) - i)) if sauf is None or pts[i] is not sauf else 0
+        if melange:
+            px, py, ang = px + (rnd.random() - px) * melange, py + (rnd.random() - py) * melange, ang + rnd.random() * 6 * melange
+        repere(c, x0 + min(0.95, max(0.05, px)) * larg, y0 + min(0.95, max(0.05, py)) * h, genre, z * q, ang, r=max(4.5, larg * 0.021))
+    return x0, y0, larg, h
 
 
 # ---------- les scènes ----------
@@ -205,7 +237,11 @@ def scene_photo(c, t):
     yh = cy - l * 0.78
     c.d.rounded_rectangle(c._p(X0, yh, X1, yh + l * 1.52), radius=10 * c.s, fill=mix((226, 236, 231), (70, 60, 60), n * 0.75))
     c.d.rectangle(c._p(X0 + 18, yh + 18, X1 - 18, yh + l * 1.24), fill=(10, 26, 20))
-    empreinte(c, m, yh + l * 0.63, l * 0.72, mix((120, 200, 168), (92, 60, 60), n))
+    zone = Canvas(2, 2, s=1)                                # la photo : le doigt, recadré par le tirage
+    zone.s, zone.img = c.s, Image.new("RGB", (round((X1 - X0 - 36) * c.s), round((l * 1.24 - 18) * c.s)), (10, 26, 20))
+    zone.d = ImageDraw.Draw(zone.img)
+    doigt(zone, (X1 - X0 - 36) / 2, l * 0.10, l * 0.62, couleur=mix((150, 224, 192), (150, 84, 84), n), longueur=2.6)
+    c.img.paste(zone.img, (round((X0 + 18) * c.s), round((yh + 18) * c.s)))
     c.text((m, yh + l * 1.38), "doigt.jpg ?", c.mono(int(l * 0.095), 500), (12, 30, 23), anchor="mm")
     if n:
         r = l * 0.36 * (1.25 - 0.25 * n)
@@ -215,17 +251,18 @@ def scene_photo(c, t):
 def scene_relief(c, t):
     s = p(t, quand(1, "Quand tu le poses"), 0.3)
     lec = p(t, quand(1, "le capteur lit"), 2.0)
-    larg = 430 if grand() else 300
-    cy = Y(0.265)
+    ld = 316 if grand() else 238
+    larg = ld * 0.82
+    hd = Y(0.0) + (0 if grand() else -6)
     im = p(t, quand(1, "une image très précise"), 0.6)
-    empreinte(c, W / 2, cy, larg, mix((44, 120, 92), GREEN, max(im, 0.35)))
+    _, cy, _ = doigt(c, W / 2, hd, ld, couleur=mix((44, 120, 92), GREEN, max(im, 0.35)), longueur=2.12)
     hh = larg * RATIO
     zc = p(t, quand(1, "Il y a des crêtes"), 0.5)
     if zc:                                                  # la bande qu'on regarde de près
         yy = cy + hh * 0.10
         c.d.rectangle(c._p(W / 2 - larg / 2 - 12, yy - 16, W / 2 + larg / 2 + 12, yy + 16), outline=fondu(AMBRE, zc), width=4 * c.s)
         for sx, xb in ((-1, c.m), (1, W - c.m)):
-            c.d.line(c._p(W / 2 + sx * (larg / 2 + 12), yy + 16, xb, Y(0.63)), fill=fondu(AMBRE, zc * 0.6), width=2 * c.s)
+            c.d.line(c._p(W / 2 + sx * (larg / 2 + 12), yy + 16, xb, Y(0.63)), fill=fondu(AMBRE, zc * 0.8), width=3 * c.s)
         # la coupe : la peau et ses crêtes, au-dessus du capteur
         ya, amp = Y(0.63), (Y(1) - Y(0.63))
         yb = ya + amp * 0.62                                # le dessus du capteur
@@ -316,43 +353,47 @@ def scene_reperes(c, t):
             loupe(c, X, yy, r, pt[0], pt[1], pt[2], q, titre)
 
 
-def tableau(c, x, y, q, n, pas, corps, suivi=None):
-    """La « formule » : une ligne de nombres par repère. `suivi(i)` : l'apparition de la ligne i."""
-    for i in range(n):
-        v = suivi(i) if suivi else q
-        if v > 0:
-            g = reperes()[i][2]
-            c.d.ellipse(c._p(x, y + i * pas - 7, x + 14, y + i * pas + 7), fill=fondu(COUL[g], v))
-            c.text((x + 34, y + i * pas), nombres(i), c.mono(corps, 500), fondu(WHITE, v), anchor="lm")
-
-
 def scene_nombres(c, t):
-    cx, cy, larg = place_reperes()
-    e = p(t, quand(3, "Et l'image"), 1.6)
-    x0, y0, l, h = empreinte(c, cx, cy, larg, (30, 132, 94), q=1.0, efface=e)
-    pts = reperes()
-    n = min(len(pts), 11 if grand() else 9)
-    pas = (Y(0.86) - Y(0.12)) / (n - 1)
-    X, Y0 = W - c.m - 290, Y(0.12)
-    d0 = quand(3, "deviennent")
-    for i, r in enumerate(pts):
-        xa, ya = x0 + r[0] * l, y0 + r[1] * h
-        repere(c, xa, ya, r[2], 1 - 0.45 * e, r[3])
-        if i < n:                                           # le repère part vers sa ligne
-            u = p(t, d0 + i * 0.13, 0.7)
-            if 0 < u < 1:
-                xb, yb = X + 7, Y0 + i * pas
-                x, y = xa + (xb - xa) * u, ya + (yb - ya) * u - 60 * math.sin(math.pi * u)
-                c.d.ellipse(c._p(x - 11, y - 11, x + 11, y + 11), fill=COUL[r[2]])
-    tableau(c, X, Y0, 1, n, pas, 30, lambda i: p(t, d0 + i * 0.13 + 0.6, 0.3))
-    f = p(t, quand(3, "formule"))
-    if f:
-        c.d.rounded_rectangle(c._p(X - 26, Y0 - 44, W - c.m + 14, Y0 + (n - 1) * pas + 44), radius=18 * c.s, outline=fondu(GREEN, f), width=4 * c.s)
-        c.text((X + 134, Y(0.965)), "la formule", c.mono(32, 500), fondu(GREEN, f), anchor="mm")
-    g = p(t, quand(3, "n'est pas gardée"))
-    if g:
-        c.d.rounded_rectangle(c._p(cx - 185, cy - 40, cx + 185, cy + 40), radius=14 * c.s, fill=fondu((28, 8, 9), g), outline=fondu(RED, g), width=4 * c.s)
-        c.text((cx, cy), "image effacée", c.mono(38, 500), fondu(RED, g), anchor="mm")
+    """L'empreinte posée sur une carte : chaque repère a sa case et son sens ; puis l'image s'efface, les points restent."""
+    larg = 660 if grand() else 500
+    cx, cy = W / 2 + 24, Y(0.0) + 40 + larg * RATIO / 2 + (0 if grand() else 6)
+    g = p(t, quand(3, "comme sur une carte"), 0.6)
+    e = p(t, quand(3, "il ne reste"), 1.8)
+    x0, y0, l, h = empreinte(c, cx, cy, larg * 0.98, (30, 132, 94), efface=e)
+    x0, y0, l, h = cx - larg / 2, cy - larg * RATIO / 2, larg, larg * RATIO
+    fin, _ = choisis()
+    a, b, d = p(t, quand(3, "sa colonne"), 0.4), p(t, quand(3, "sa ligne"), 0.4), p(t, quand(3, "son sens"), 0.4)
+    tous = p(t, quand(3, "son sens") + 0.6, 1.2)
+    garde = 1 - p(t, quand(3, "il ne reste"), 0.5)          # la case montrée, tant qu'on l'explique
+    i, j = int(fin[0] * COLS), int(fin[1] * RANGS)
+    if a and garde:                                         # la colonne, puis la ligne, puis la case
+        voile = Image.new("L", (1, 1), int(70 * a * garde))
+        def bande(xa, ya, xb, yb, coul, f_):
+            t_ = (round((xb - xa) * c.s), round((yb - ya) * c.s))
+            c.img.paste(Image.new("RGB", t_, coul), (round(xa * c.s), round(ya * c.s)), Image.new("L", t_, int(84 * f_ * garde)))
+        bande(x0 + l * i / COLS, y0, x0 + l * (i + 1) / COLS, y0 + h, AMBRE, a)
+        if b:
+            bande(x0, y0 + h * j / RANGS, x0 + l, y0 + h * (j + 1) / RANGS, AMBRE, b)
+    carte(c, cx, cy, larg, g, tous, fond=None)
+    X, Yy = x0 + fin[0] * l, y0 + fin[1] * h
+    repere(c, X, Yy, fin[2], max(g, 0.01) if tous < 1 else 1, fin[3] if d else None, r=20 if garde else max(4.5, larg * 0.021))
+    ta = max(13, int(larg * 0.042))
+    if garde:
+        for q, (xx, yy), s in ((a, (x0 + l * (i + 0.5) / COLS, y0 - ta * 0.95), "ABCDEFGHIJ"[i]), (b, (x0 - ta * 0.6 - 9, y0 + h * (j + 0.5) / RANGS), str(j + 1))):
+            if q:
+                c.d.rounded_rectangle(c._p(xx - 24, yy - 23, xx + 24, yy + 23), radius=8 * c.s, fill=fondu(AMBRE, q * garde))
+                c.text((xx, yy), s, c.mono(ta + 6, 500), (10, 26, 20), anchor="mm")
+        if d:                                               # sa fiche : « G 5, vers la droite »
+            xb, yb = X + 46, Yy + 40
+            c.d.rounded_rectangle(c._p(xb, yb, xb + 196, yb + 64), radius=12 * c.s, fill=(10, 26, 20), outline=fondu(AMBRE, d), width=4 * c.s)
+            c.text((xb + 24, yb + 32), f"{'ABCDEFGHIJ'[i]}{j + 1}", c.display(42), fondu(AMBRE, d), anchor="lm")
+            an = fin[3]
+            xm, ym = xb + 142, yb + 32
+            fleche(c, xm - 26 * math.cos(an), ym + 26 * math.sin(an), xm + 14 * math.cos(an), ym - 14 * math.sin(an), fondu(WHITE, d * garde), 6)
+    z = p(t, quand(3, "n'est pas gardée"))
+    if z:
+        yb = y0 + h + (62 if grand() else 48)
+        c.text((cx, yb), "l'image est effacée, la carte reste", c.mono(34 if grand() else 30, 500), fondu(GREEN, z), anchor="mm")
 
 
 def scene_envers(c, t):
@@ -373,12 +414,8 @@ def scene_envers(c, t):
         if rang:
             c.d.rounded_rectangle(c._p(gauche - l / 2, cy - hh / 2, gauche + l / 2, cy + hh / 2), radius=30 * c.s, outline=fondu(mix(TRAIT, RED, k), q), width=4 * c.s)
             c.text((gauche, cy), "?", c.display(150), fondu(mix(MUTED, RED, k), q * (0.4 + 0.6 * k)), anchor="mm")
-        boite(c, droite - l / 2 - 6, cy - hh / 2, droite + l / 2 + 6, cy + hh / 2, fondu(TRAIT, q))
-        n = 7
-        corps = 27 if grand() else 21
-        for i in range(n):
-            c.text((droite, cy - hh / 2 + hh * (i + 0.5) / n), nombres(i), c.mono(corps, 500), fondu(TEXT, q), anchor="mm")
-        d = 1 if rang == 0 else p(t, quand(4, "avec ces nombres"), 0.6)
+        carte(c, droite, cy, l, q, lettres=False)
+        d = 1 if rang == 0 else p(t, quand(4, "à partir de"), 0.6)
         x0, x1 = xa + l / 2 + 34, xb - l / 2 - 44
         if rang == 0:
             fleche(c, x0, cy, x1, cy, GREEN, 9)
@@ -408,13 +445,12 @@ def scene_coffre(c, t):
             yy = a[1] + (a[3] - a[1]) * (i + 0.5) / 8
             for xa, xb in ((a[0] - 14, a[0]), (a[2], a[2] + 14)):
                 c.d.line(c._p(xa, yy, xb, yy), fill=mix(TRAIT, GREEN, f), width=3 * c.s)
-        corps = max(16, int(l * 0.068))
-        rnd = random.Random(int(t * 9) if quand(5, "est chiffrée") < t < quand(5, "enfermée") + 0.4 else 5)
-        ch = p(t, quand(5, "chiffrée"), 0.3)
-        for i in range(5):                                  # la formule, puis sa version chiffrée
-            txt = nombres(i) if not ch else "".join(rnd.choice("0123456789abcdef#%&*") for _ in range(12))
-            c.text((m, a[1] + (a[3] - a[1]) * (0.12 + 0.095 * i)), txt, c.mono(corps, 500), fondu(WHITE if not ch else (110, 190, 156), 1 - 0.35 * f), anchor="mm")
-        cadenas(c, m, a[1] + (a[3] - a[1]) * 0.76 - 24 * ouv, l * 0.22, fondu(GREEN, 0.25 + 0.75 * f))
+        ch = p(t, quand(5, "chiffrée"), 0.4)
+        lc = l * 0.50
+        fige = min(t, quand(5, "enfermée") + 0.5)           # chiffrée : les points sautent, puis se figent, méconnaissables
+        carte(c, m, (a[1] + a[3]) / 2, lc, 1 - 0.45 * f, lettres=False, melange=ch, t=fige, coul=mix(GREEN, (90, 130, 114), ch))
+        if f:
+            cadenas(c, m, (a[1] + a[3]) / 2 - 26 * ouv, l * 0.30, fondu(GREEN, f))
         c.text((m, y0 + hh * 0.69), "zone protégée", c.mono(max(18, int(l * 0.066)), 500), fondu(GREEN, f), anchor="mm")
         g["puce"] = (a[2], (a[1] + a[3]) / 2)
 
@@ -468,7 +504,7 @@ def tape(t, debut, code, vitesse=3.2):
     return code[: max(0, min(len(code), int((t - debut) * vitesse)))]
 
 
-def carte(c, x0, y, x1, h, q, titre, sous, coul, dessin):
+def fiche(c, x0, y, x1, h, q, titre, sous, coul, dessin):
     if q <= 0:
         return
     boite(c, x0, y, x1, y + h, fondu(coul, q), fond=fondu((8, 30, 22), q), larg=4)
@@ -503,8 +539,8 @@ def scene_code(c, t):
     c.telephone(cx, cy, h, contenu=ecran, ecran=(3, 10, 7) if t < red + 1.0 else (6, 22, 15))
     X0, X1 = cx + h / 4.2 + 44, W - c.m
     hc = 190
-    carte(c, X0, Y(0.17), X1, hc, p(t, quand(6, "la vraie clé")), "ton code", "la vraie clé", GREEN, lambda x, y, q: cle(c, x, y, q))
-    carte(c, X0, Y(0.52), X1, hc, p(t, quand(6, "Ton doigt")), "ton doigt", "le raccourci", AMBRE, lambda x, y, q: empreinte(c, x, y, 92, q))
+    fiche(c, X0, Y(0.17), X1, hc, p(t, quand(6, "la vraie clé")), "ton code", "la vraie clé", GREEN, lambda x, y, q: cle(c, x, y, q))
+    fiche(c, X0, Y(0.52), X1, hc, p(t, quand(6, "Ton doigt")), "ton doigt", "le raccourci", AMBRE, lambda x, y, q: empreinte(c, x, y, 92, q))
 
 
 def scene_bon_code(c, t):
@@ -555,7 +591,7 @@ def image(t, sous_titre=False):
     return c.render()
 
 
-INSTANTS = [(0, None, 0), (0, "bien plus", 0.6), (1, "creux", 0.6), (1, "en tire", 0.6), (2, "s'arrête", 0.6), (2, "unique", 0.4), (3, "nombres", 0.3), (3, "pas gardée", 0.6),
+INSTANTS = [(0, None, 0), (3, "une carte", 0.5), (1, "creux", 0.6), (1, "en tire", 0.6), (2, "s'arrête", 0.6), (2, "unique", 0.4), (3, "son sens", 0.45), (3, "pas gardée", 0.6),
             (4, "ça ne marche", 0.4), (4, "refaire", 0.6), (5, "enfermée", 0.9), (5, "ou non", 0.4), (6, "redémarres", 0.3), (6, "le raccourci", 0.6), (7, "naissance", 0.5), (7, "quatre", 1.8)]
 
 if __name__ == "__main__":

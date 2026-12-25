@@ -222,6 +222,12 @@ Outils : `outils/animation.py` (rendu image par image, encodage MP4) avec les fo
   tout PC d'aujourd'hui passe par `Canvas.ordinateur()` de `content_kit.py` (capot 16:10 à bordure fine, caméra, charnière,
   plateau en perspective, clavier complet de 5 rangées avec les lettres AZERTY, pavé tactile, tranche avec son encoche). On
   choisit sa place et sa largeur, et on dessine dans l'écran avec `contenu` ; jamais un rectangle posé sur un trapèze.
+- **Montrer la chose, pas son symbole** (Siméon, 25 décembre 2026 : « on ne comprend pas concrètement que c'est les codes de
+  l'empreinte… prends le temps de bien dessiner les choses ; si tu ne peux pas les dessiner, il ne faut pas faire des dessins
+  qui ne ressemblent pas ») : une liste de chiffres ne représente pas une empreinte, une carte quadrillée avec ses points, oui.
+  Avant de dessiner un objet, regarder sa vraie photo ; quand un phénomène se calcule (un champ, un signal, une empreinte), le
+  calculer. Les objets réussis sont rangés dans `modeles/objets_da.py` (compteur, box, micro-ondes, bobine, socle, clés,
+  serveurs, doigt, ampoule…) : on les réutilise au lieu de les redessiner. La mécanique des vidéos est dans `modeles/video_voix.py`.
 - La première image se lit seule : c'est la miniature.
 - Une étape à la fois ; chaque étape reste immobile assez longtemps pour être lue ; les étapes s'enchaînent simplement (un fondu, ou rien) ; **pas de glitch à chaque transition** (demandé par Siméon le 27 octobre 2026 : trop régulier, ça fait mécanique). Le glitch reste, mais rare et imprévisible : 3 ou 4 fois par vidéo, 0,1 s, à des moments tirés au hasard au milieu de l'action.
 - Instagram : reel, ou première slide d'un carrousel ; Threads : jamais la vidéo (elle n'y marche pas), le texte suffit ; LinkedIn : vidéo pour un post seul (un carrousel PDF ne peut pas contenir de vidéo).
