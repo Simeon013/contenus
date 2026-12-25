@@ -51,21 +51,29 @@ def trait(c, pts, coul, larg=4):
 
 
 def fleche(c, x0, y0, x1, y1, coul, larg=7, tete=20):
+    if not any(coul):                                       # pas encore apparue
+        return
     a = math.atan2(y1 - y0, x1 - x0)
     trait(c, [(x0, y0), (x1 - tete * 0.4 * math.cos(a), y1 - tete * 0.4 * math.sin(a))], coul, larg)
     poly(c, [(x1 + (tete if not b else tete * 0.9) * math.cos(a + b) - tete * 0.6 * math.cos(a), y1 + (tete if not b else tete * 0.9) * math.sin(a + b) - tete * 0.6 * math.sin(a)) for b in (0, 2.3, -2.3)], coul)
 
 
 def croix(c, x, y, r, coul, larg=12):
+    if not any(coul):                                       # pas encore apparue
+        return
     trait(c, [(x - r, y - r), (x + r, y + r)], coul, larg)
     trait(c, [(x - r, y + r), (x + r, y - r)], coul, larg)
 
 
 def coche(c, x, y, r, coul, larg=10):
+    if not any(coul):                                       # pas encore apparue
+        return
     trait(c, [(x - r, y), (x - r * 0.25, y + r * 0.7), (x + r, y - r * 0.7)], coul, larg)
 
 
 def boite(c, x0, y0, x1, y1, coul=(52, 128, 98), fond=(6, 22, 16), r=18, larg=3):
+    if not any(coul):
+        return
     c.d.rounded_rectangle(c._p(x0, y0, x1, y1), radius=r * c.s, fill=fond, outline=coul, width=larg * c.s)
 
 

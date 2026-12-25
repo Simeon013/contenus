@@ -14,7 +14,7 @@ import sys
 from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -52,14 +52,20 @@ class Repere:
         return max(1, round(larg * self.k * self.c.s))
 
     def rect(self, x0, y0, x1, y1, r=0, fond=None, trait=None, larg=3):
+        if self.q <= 0:                                     # pas encore apparu : rien, pas une ombre noire
+            return
         self.c.d.rounded_rectangle(self._b(x0, y0, x1, y1), radius=max(0, round(r * self.k * self.c.s)),
                                    fill=fond and fondu(fond, self.q), outline=trait and fondu(trait, self.q), width=self._l(larg))
 
     def rond(self, x, y, rx, ry=None, fond=None, trait=None, larg=3):
+        if self.q <= 0:                                     # pas encore apparu : rien, pas une ombre noire
+            return
         ry = rx if ry is None else ry
         self.c.d.ellipse(self._b(x - rx, y - ry, x + rx, y + ry), fill=fond and fondu(fond, self.q), outline=trait and fondu(trait, self.q), width=self._l(larg))
 
     def ligne(self, pts, coul, larg=3):
+        if self.q <= 0:                                     # pas encore apparu : rien, pas une ombre noire
+            return
         l = self._l(larg)
         q = [tuple(v * self.c.s for v in self.P(*a)) for a in pts]
         self.c.d.line(q, fill=fondu(coul, self.q), width=l, joint="curve")
@@ -68,15 +74,21 @@ class Repere:
                 self.c.d.ellipse((a[0] - l / 2, a[1] - l / 2, a[0] + l / 2, a[1] + l / 2), fill=fondu(coul, self.q))
 
     def poly(self, pts, fond, trait=None, larg=3):
+        if self.q <= 0:                                     # pas encore apparu : rien, pas une ombre noire
+            return
         q = [tuple(v * self.c.s for v in self.P(*a)) for a in pts]
         self.c.d.polygon(q, fill=fond and fondu(fond, self.q))
         if trait:
             self.c.d.line(q + [q[0], q[1]], fill=fondu(trait, self.q), width=self._l(larg), joint="curve")
 
     def arc(self, x, y, rx, ry, a0, a1, coul, larg=3):
+        if self.q <= 0:                                     # pas encore apparu : rien, pas une ombre noire
+            return
         self.c.d.arc(self._b(x - rx, y - ry, x + rx, y + ry), a0, a1, fill=fondu(coul, self.q), width=self._l(larg))
 
     def texte(self, x, y, t, taille, coul, anchor="mm", display=False, gras=500):
+        if self.q <= 0:                                     # pas encore apparu : rien, pas une ombre noire
+            return
         px = max(8, round(taille * self.k))
         self.c.text(self.P(x, y), t, self.c.display(px) if display else self.c.mono(px, gras), fondu(coul, self.q), anchor=anchor)
 
@@ -363,6 +375,93 @@ def anneau_faraday(c, cx, cy, rayon, vif1=0.0, vif2=0.0, q=1.0):
             r.ligne([(x, yy), (x + cote * 34, yy + 10 * s), (x + cote * 80, 22 * s)], mix((206, 128, 66), (255, 214, 150), vif), 4)
 
 
+# ---------- poser un téléphone sur quelque chose ----------
+class Vue:
+    """Une vraie vue en trois dimensions : on regarde d'en haut, de biais. `plongee` = 1 : à la verticale ; 0,3 : très rasant.
+    `tour` : l'angle de l'objet sur la table (degrés). x à droite, y vers le fond, z vers le haut ; un peu de perspective."""
+
+    def __init__(self, cx, cy, plongee=0.6, tour=-20.0, fuite=0.00022):
+        self.cx, self.cy, self.s, self.k = cx, cy, plongee, math.sqrt(1 - plongee ** 2)
+        a = math.radians(tour)
+        self.ca, self.sa, self.fuite = math.cos(a), math.sin(a), fuite
+
+    def P(self, x, y, z=0.0):
+        X, Y = x * self.ca - y * self.sa, x * self.sa + y * self.ca
+        e = 1 / (1 + self.fuite * (Y * self.k - z * self.s))
+        return self.cx + X * e, self.cy - (Y * self.s + z * self.k) * e
+
+
+def _contour(l, h, r, n=12):
+    """Le tour d'un rectangle arrondi, centré, avec la direction vers l'extérieur en chaque point."""
+    pts = []
+    for (sx, sy), a0 in (((1, 1), 0), ((-1, 1), 90), ((-1, -1), 180), ((1, -1), 270)):
+        for i in range(n + 1):
+            a = math.radians(a0 + 90 * i / n)
+            pts.append((sx * (l / 2 - r) + r * math.cos(a), sy * (h / 2 - r) + r * math.sin(a), math.cos(a), math.sin(a)))
+    return pts
+
+
+def telephone_3d(c, vue, largeur, z=0.0, contenu=None, q=1.0, ecran=(6, 22, 15), rayons_x=False, ombre=None, contour=None):
+    """Le téléphone de référence, couché à la hauteur `z`, l'écran vers le haut : sa longueur (2,1 fois sa largeur), sa tranche
+    de métal, ses boutons, sa caméra. `contenu(canvas, x0, y0, x1, y1)` dessine l'écran à plat (pixels = unités de `largeur`).
+    `rayons_x` : on voit dedans. `ombre` : la hauteur de ce qui est dessous."""
+    from video_voix import incliner
+    l, h = largeur, largeur * 2.1
+    ep, ray = l * 0.115, l * 0.15
+    tour = _contour(l, h, ray)
+    S = lambda pts: [tuple(v * c.s for v in vue.P(*a)) for a in pts]
+    if ombre is not None and q > 0:                         # l'ombre portée
+        g = Image.new("L", (c.img.width // 4, c.img.height // 4))
+        d = (z - ombre) * 0.10 + l * 0.05
+        ImageDraw.Draw(g).polygon([(a / 4, b / 4) for a, b in S([(x + d, y - d * 0.8, ombre) for x, y, *_ in tour])], fill=int(210 * q * max(0.25, 1 - (z - ombre) / (l * 1.6))))
+        g = g.filter(ImageFilter.GaussianBlur((2 + (z - ombre) * 0.03) * c.s)).resize(c.img.size, Image.BILINEAR)
+        c.img.paste(Image.new("RGB", c.img.size), (0, 0), g)
+    nx, ny = vue.sa, vue.ca                                 # une face se voit si elle regarde vers nous
+    n = len(tour)
+    for i in range(n):                                      # la tranche, ombrée selon son orientation
+        x0, y0, ax, ay = tour[i]
+        x1, y1, bx, by = tour[(i + 1) % n]
+        face = -((ax + bx) / 2 * nx + (ay + by) / 2 * ny)
+        if face <= -0.05:
+            continue
+        cote = (ax + bx) / 2 * vue.ca - (ay + by) / 2 * vue.sa
+        lum = 0.34 + 0.42 * max(0, face) + 0.34 * max(0, cote)
+        c.d.polygon(S([(x0, y0, z), (x1, y1, z), (x1, y1, z + ep), (x0, y0, z + ep)]), fill=fondu(mix((18, 34, 28), (176, 214, 198), lum), q))
+    S1 = 1 if nx * 1 < 0 else -1                            # le côté visible porte les boutons
+    for ya, yb in ((h * 0.17, h * 0.27),) if S1 > 0 else ((h * 0.20, h * 0.27), (h * 0.09, h * 0.16)):
+        X = S1 * l * 0.503
+        c.d.polygon(S([(X, ya, z + ep * 0.32), (X, yb, z + ep * 0.32), (X, yb, z + ep * 0.70), (X, ya, z + ep * 0.70)]), fill=fondu((226, 240, 234), q), outline=fondu((40, 66, 55), q))
+    xb = [(i - 2.5) * l * 0.045 for i in range(6)]          # la prise et les haut-parleurs, sur la tranche du bas
+    for a in [-l * 0.28 + v for v in xb[1:5]] + [l * 0.28 + v for v in xb[1:5]]:
+        x, y = vue.P(a, -h / 2, z + ep * 0.5)
+        r_ = l * 0.010
+        c.d.ellipse(c._p(x - r_, y - r_, x + r_, y + r_), fill=fondu(NOIR, q))
+    c.d.line(S([(-l * 0.075, -h / 2, z + ep * 0.5), (l * 0.075, -h / 2, z + ep * 0.5)]), fill=fondu(NOIR, q), width=max(1, round(ep * 0.30 * c.s)))
+
+    def dessus(g):
+        w = l
+        m = Image.new("L", g.img.size)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, g.img.width - 1, g.img.height - 1), radius=ray * g.s, fill=255)
+        g.d.rounded_rectangle(g._p(0, 0, w, h), radius=ray * g.s, fill=(9, 15, 12), outline=contour or (206, 232, 221), width=round(w / 58 * g.s))
+        b = w * 0.05
+        g.d.rounded_rectangle(g._p(b, b, w - b, h - b), radius=(ray - b) * g.s, fill=(10, 27, 21) if rayons_x else ecran, outline=TRAIT if rayons_x else None, width=round(w / 130 * g.s))
+        if contenu:
+            contenu(g, b, b, w - b, h - b)
+        if rayons_x:                                        # les trois objectifs de l'appareil photo
+            for i in range(3):
+                x, y, rr = w * 0.19, h * (0.065 + 0.058 * i), w * 0.062
+                g.d.ellipse(g._p(x - rr, y - rr, x + rr, y + rr), fill=NOIR, outline=CLAIR, width=round(w * 0.014 * g.s))
+                g.d.ellipse(g._p(x - rr * 0.4, y - rr * 0.4, x + rr * 0.4, y + rr * 0.4), fill=TRAIT)
+        else:
+            rr = w * 0.03
+            g.d.ellipse(g._p(w / 2 - rr, b + w * 0.045, w / 2 + rr, b + w * 0.045 + 2 * rr), fill=(0, 0, 0), outline=(30, 50, 42), width=round(w * 0.006 * g.s))
+            g.d.line(g._p(w * 0.36, h - b - w * 0.045, w * 0.64, h - b - w * 0.045), fill=(150, 190, 174), width=round(w * 0.014 * g.s))
+        return m
+
+    incliner(c, dessus, l, h, [vue.P(-l / 2, h / 2, z + ep), vue.P(l / 2, h / 2, z + ep), vue.P(l / 2, -h / 2, z + ep), vue.P(-l / 2, -h / 2, z + ep)], q, net=1.4)
+    return ep
+
+
 # ---------- la main, les clés ----------
 def doigt(c, cx, y, largeur, q=1.0, couleur=GREEN, longueur=2.3, crete=1.0, incl=0.0):
     """Un doigt vu côté pulpe, l'empreinte sur le bout. `y` = le haut du doigt. Renvoie le centre et la largeur de l'empreinte."""
@@ -386,7 +485,10 @@ def doigt(c, cx, y, largeur, q=1.0, couleur=GREEN, longueur=2.3, crete=1.0, incl
 
 def cle(c, x, y, longueur, coul, dents=(3, 6, 2, 5, 4), q=1.0, vertical=False, trou=NOIR, texte=None):
     """Une clé, avec ses propres dents. (x, y) = le centre de l'anneau ; elle pointe à droite (ou en bas)."""
-    r = Repere(c, x, y, longueur / 300, q)
+    if q <= 0:
+        return
+    coul = mix((10, 28, 21), coul, q)                       # elle sort du fond, au lieu de passer par le noir
+    r = Repere(c, x, y, longueur / 300, 1.0)
     R = (lambda a, b: (-b, a)) if vertical else (lambda a, b: (a, b))
     r.rond(0, 0, 62, fond=coul)
     r.rond(*R(-18, 0), 22, fond=trou)

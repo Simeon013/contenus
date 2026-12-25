@@ -1,6 +1,6 @@
 """Les miniatures (couvertures) des vidéos : une seule mise en page, pour que le profil forme un ensemble.
 
-    python modeles/miniatures.py essai sortie.png     # la grille du profil, avant et après
+    python modeles/miniatures.py dossier     # toutes les miniatures, et grille.png : l'aperçu du profil
 
 Règles de la mise en page : 1080 × 1920, mais tout ce qui compte tient dans le carré visible sur le profil (3:4, de y = 240
 à y = 1680) ; en haut la rubrique, au milieu un seul objet, très grand, en bas une question de 2 à 5 mots en très gros ;
@@ -74,11 +74,12 @@ def o_whatsapp(c):
 
 def o_sans_fil(c):
     import anim_sans_fil as a
-    from objets_da import socle
-    socle(c, 540, 960, 430, 0.30, voyant=1, fil=230)
-    lueur(c, 540, 900, 560, GREEN, 0.34)
-    socle(c, 540, 960, 430, 0.30, voyant=1, fil=230)
-    a.couche(c, 540, 960 + 430 * 0.30, 530, a.ecran_charge(64, 0.3))
+    from objets_da import Vue, socle, telephone_3d
+    for i in range(2):
+        socle(c, 530, 850, 390, a.PLONGEE, voyant=1, fil=230)
+        if not i:
+            lueur(c, 530, 850, 620, GREEN, 0.40)
+    telephone_3d(c, Vue(530, 850, a.PLONGEE, a.TOUR), 440, 2, a.ecran_charge(64, 0.3), ombre=0)
 
 
 def o_chaud(c):
@@ -96,36 +97,78 @@ def o_azerty(c):
     c.ordinateur(540, 420, 760, contenu=ecran)
 
 
+def o_an_2000(c):
+    import anim_an_2000 as a
+    a.horloge(c, 540, 440, 88, "31/12/99")
+    c.d.polygon([tuple(v * c.s for v in q) for q in ((506, 622), (574, 622), (540, 668))], fill=WHITE)
+    a.horloge(c, 540, 720, 196, "1900", couleur=AMBRE)      # le bug : minuit passe, et l'année redevient 1900
+
+
+def fenetre(c, x0, y0, x1, y1, fond, barre=(24, 34, 30)):
+    c.d.rounded_rectangle(c._p(x0, y0, x1, y1), radius=22 * c.s, fill=barre, outline=(92, 112, 104), width=3 * c.s)
+    c.d.rectangle(c._p(x0 + 3, y0 + 62, x1 - 3, y1 - 22), fill=fond)
+    c.d.rounded_rectangle(c._p(x0 + 3, y1 - 60, x1 - 3, y1 - 3), radius=20 * c.s, fill=fond)
+    for i, k in enumerate(((235, 95, 87), (242, 184, 75), (98, 200, 110))):
+        c.d.ellipse(c._p(x0 + 28 + i * 38, y0 + 21, x0 + 50 + i * 38, y0 + 43), fill=k)
+
+
+def o_logo(c):
+    fenetre(c, 110, 420, 970, 1190, (236, 226, 208))
+    for i in range(3):                                      # la page du client, derrière
+        c.d.rounded_rectangle(c._p(150 + i * 268, 960, 394 + i * 268, 1150), radius=16 * c.s, fill=(222, 206, 182))
+    c.text((150, 540), "Des gâteaux", c.display(64), (62, 40, 24), anchor="lm")
+    c.d.ellipse(c._p(230, 440, 990, 1200), fill=(242, 184, 75))
+    c.text((610, 812), "PD", c.display(400), (42, 26, 14), anchor="mm")
+
+
+def o_resolutions(c):
+    from content_kit import RED
+    for i, (texte, tenue) in enumerate((("Relire l'IA", False), ("Écrire les tests", False), ("Pas de prod vendredi", False), ("Laisser l'IA coder", True))):
+        y = 430 + i * 196
+        coul = GREEN if tenue else (70, 92, 84)
+        c.d.rounded_rectangle(c._p(110, y, 970, y + 164), radius=22 * c.s, fill=(8, 26, 20), outline=coul, width=4 * c.s)
+        c.d.rounded_rectangle(c._p(150, y + 46, 222, y + 118), radius=12 * c.s, outline=coul, width=6 * c.s)
+        if tenue:
+            trait(c, [(166, y + 82), (182, y + 100), (208, y + 64)], GREEN, 10)
+        f = c.mono(52, 500)
+        c.text((268, y + 82), texte, f, WHITE if tenue else (120, 146, 136), anchor="lm")
+        if not tenue:
+            c.d.rectangle(c._p(260, y + 80, 276 + c.length(texte, f), y + 88), fill=RED)
+
+
+def o_coupure(c):
+    from content_kit import RED
+    fenetre(c, 110, 430, 970, 1200, (8, 22, 17))
+    for i, l in enumerate((0.62, 0.9, 0.84, 0.9, 0.5)):
+        c.d.rounded_rectangle(c._p(160, 550 + i * 52, 160 + 760 * l, 570 + i * 52), radius=10 * c.s, fill=(38, 74, 60))
+    c.text((540, 940), "99 %", c.display(190), RED, anchor="mm")
+    c.d.rounded_rectangle(c._p(160, 1070, 920, 1122), radius=26 * c.s, fill=(20, 40, 32))
+    c.d.rounded_rectangle(c._p(160, 1070, 160 + 760 * 0.985, 1122), radius=26 * c.s, fill=RED)
+
+
+# la vidéo → sa rubrique, son titre, son objet, la ligne en couleur
 COUVERTURES = {
-    "telephone-chaud": ("comment", ["Pourquoi", "il chauffe ?"], o_chaud, (1,)),
-    "azerty": ("saviez", ["Pourquoi", "AZERTY ?"], o_azerty, (1,)),
-    "empreinte": ("saviez", ["Il garde ton", "empreinte ?"], o_empreinte, (1,)),
-    "wifi": ("comment", ["Pourquoi", "ça rame ?"], o_wifi, (1,)),
-    "whatsapp": ("comment", ["Qui lit tes", "messages ?"], o_whatsapp, (1,)),
-    "compteur": ("comment", ["Comment", "il sait ?"], o_compteur, (1,)),
-    "sans-fil": ("comment", ["Sans fil,", "mais comment ?"], o_sans_fil, (1,)),
+    "2026-12-26-humour-logo-plus-grand": ("humour", ["Juste un peu", "plus grand…"], o_logo, (1,)),
+    "2026-12-30-saviez-vous-telephone-chaud": ("comment", ["Pourquoi", "il chauffe ?"], o_chaud, (1,)),
+    "2027-01-01-saviez-vous-an-2000": ("saviez", ["Le bug de", "l'an 2000"], o_an_2000, (1,)),
+    "2027-01-02-humour-resolutions-2027": ("humour", ["Mes bonnes", "résolutions"], o_resolutions, (1,)),
+    "2027-01-04-saviez-vous-empreinte": ("saviez", ["Il garde ton", "empreinte ?"], o_empreinte, (1,)),
+    "2027-01-06-saviez-vous-azerty": ("saviez", ["Pourquoi", "AZERTY ?"], o_azerty, (1,)),
+    "2027-01-08-comment-wifi": ("comment", ["Pourquoi", "ça rame ?"], o_wifi, (1,)),
+    "2027-01-09-humour-coupure-99": ("humour", ["Et là,", "coupure…"], o_coupure, (1,)),
+    "2027-01-11-comment-whatsapp-chiffre": ("comment", ["Qui lit tes", "messages ?"], o_whatsapp, (1,)),
+    "2027-01-13-comment-compteur": ("comment", ["Comment", "il compte ?"], o_compteur, (1,)),
+    "2027-01-15-comment-charge-sans-fil": ("comment", ["Sans fil,", "mais comment ?"], o_sans_fil, (1,)),
 }
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["essai"]:
-        from concurrent.futures import ThreadPoolExecutor  # noqa: F401
-        cles = ["telephone-chaud", "azerty", "empreinte", "wifi", "whatsapp", "compteur"]
-        # avant : la première image des vidéos, comme aujourd'hui
-        import anim_azerty, anim_compteur, anim_empreinte, anim_telephone_chaud, anim_whatsapp, anim_wifi
-        prem = {"telephone-chaud": anim_telephone_chaud.image, "azerty": anim_azerty.image, "empreinte": anim_empreinte.image,
-                "wifi": anim_wifi.f.image, "whatsapp": anim_whatsapp.f.image, "compteur": anim_compteur.f.image}
-        L, Hc, g = 400, 533, 8                               # le profil : trois colonnes, des cases 3:4
-        bloc = 3 * L + 2 * g
-        p = Canvas(2 * bloc + 260, 2 * Hc + g + 210, s=1)
-        for b, (nom, fab, coul) in enumerate((("Aujourd'hui : la première image", lambda k: prem[k](0), MUTED), ("Avec des miniatures", lambda k: miniature(*COUVERTURES[k][:3], fort=COUVERTURES[k][3]), GREEN))):
-            x0 = 80 + b * (bloc + 100)
-            p.text((x0, 70), nom, p.display(46), coul, anchor="lm")
-            for i, k in enumerate(cles):
-                im = fab(k)
-                im = im.crop((0, im.height // 2 - im.width * 2 // 3, im.width, im.height // 2 + im.width * 2 // 3)).resize((L, Hc), Image.LANCZOS)
-                p.img.paste(im, (x0 + (i % 3) * (L + g), 130 + (i // 3) * (Hc + g)))
-        p.img.save(sys.argv[2])
-    else:
-        for k, (r, t, o, fo) in COUVERTURES.items():
-            miniature(r, t, o, fo).save(Path(sys.argv[1]) / f"{k}.png")
+    dossier = Path(sys.argv[1])
+    L, Hc, g = 400, 533, 8                                  # et la grille du profil : trois colonnes, des cases 3:4, le plus récent en premier
+    n = -(-len(COUVERTURES) // 3)
+    grille = Image.new("RGB", (3 * L + 2 * g, n * Hc + (n - 1) * g))
+    for i, (nom, (r, t, o, fo)) in enumerate(reversed(COUVERTURES.items())):
+        im = miniature(r, t, o, fo).resize((1080, 1920), Image.LANCZOS)
+        im.save(dossier / f"{nom}.png", optimize=True)
+        grille.paste(im.crop((0, 240, 1080, 1680)).resize((L, Hc), Image.LANCZOS), ((i % 3) * (L + g), (i // 3) * (Hc + g)))
+    grille.save(dossier / "grille.png")
