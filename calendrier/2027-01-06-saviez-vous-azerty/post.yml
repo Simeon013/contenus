@@ -28,6 +28,7 @@ linkedin:
 instagram:
   type: reel
   medias: [azerty-voix-9x16.mp4]
+  miniature: miniature.png
   legende: |
     Pourquoi ton clavier ne commence pas par A B C D ? ⌨️
 

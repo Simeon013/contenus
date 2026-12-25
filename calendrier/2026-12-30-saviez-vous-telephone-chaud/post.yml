@@ -27,6 +27,7 @@ linkedin:
 instagram:
   type: reel
   medias: [telephone-chaud-voix-9x16.mp4]
+  miniature: miniature.png
   legende: |
     Ton téléphone chauffe. Normal, ou pas ? 🌡️
 

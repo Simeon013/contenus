@@ -222,7 +222,11 @@ Outils : `outils/animation.py` (rendu image par image, encodage MP4) avec les fo
   tout PC d'aujourd'hui passe par `Canvas.ordinateur()` de `content_kit.py` (capot 16:10 à bordure fine, caméra, charnière,
   plateau en perspective, clavier complet de 5 rangées avec les lettres AZERTY, pavé tactile, tranche avec son encoche). On
   choisit sa place et sa largeur, et on dessine dans l'écran avec `contenu` ; jamais un rectangle posé sur un trapèze.
-- La première image se lit seule : c'est la miniature.
+- La première image se lit seule.
+- **Chaque reel a sa miniature** (Siméon, 25 décembre 2026) : `miniature: miniature.png` dans la section `instagram` du post,
+  1080 × 1920, fabriquée par `modeles/miniatures.py`. Une seule mise en page pour tout le profil : la rubrique en haut, un seul
+  objet très grand, une question de 2 à 5 mots ; une couleur par rubrique (« Comment ça marche » vert, « Le saviez-vous » ambre,
+  humour violet). Tout ce qui compte tient dans la partie visible sur le profil (3:4, de y = 240 à y = 1680).
 - Une étape à la fois ; chaque étape reste immobile assez longtemps pour être lue ; les étapes s'enchaînent simplement (un fondu, ou rien) ; **pas de glitch à chaque transition** (demandé par Siméon le 27 octobre 2026 : trop régulier, ça fait mécanique). Le glitch reste, mais rare et imprévisible : 3 ou 4 fois par vidéo, 0,1 s, à des moments tirés au hasard au milieu de l'action.
 - Instagram : reel, ou première slide d'un carrousel ; Threads : jamais la vidéo (elle n'y marche pas), le texte suffit ; LinkedIn : vidéo pour un post seul (un carrousel PDF ne peut pas contenir de vidéo).
 

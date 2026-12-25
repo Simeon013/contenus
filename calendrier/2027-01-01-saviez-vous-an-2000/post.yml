@@ -27,6 +27,7 @@ linkedin:
 instagram:
   type: reel
   medias: [an-2000-voix-9x16.mp4]
+  miniature: miniature.png
   legende: |
     31/12/99 23:59:59… 01/01/00 00:00:00. Et pour la machine : 1900 ? 💥
 

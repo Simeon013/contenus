@@ -74,7 +74,11 @@ def cmd_publier(args) -> int:
                     infos = linkedin.publier(post)
                 else:
                     urls = [medias.en_ligne(post.fichier(m), post.nom) for m in post.donnees[reseau].get("medias", [])]
-                    infos = (instagram if reseau == "instagram" else threads).publier(post, urls)
+                    if reseau == "instagram":
+                        m = post.donnees[reseau].get("miniature")
+                        infos = instagram.publier(post, urls, medias.en_ligne(post.fichier(m), post.nom) if m else None)
+                    else:
+                        infos = threads.publier(post, urls)
                 infos["date"] = datetime.now(posts.FUSEAU).strftime("%Y-%m-%d %H:%M")
                 post.noter(reseau, infos)
                 try:  # l'app voit le post parti, avec son lien, sans attendre sa mise à jour

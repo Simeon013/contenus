@@ -5,6 +5,7 @@ pilier: humour
 instagram:
   type: reel
   medias: [logo-plus-grand-9x16.mp4]
+  miniature: miniature.png
   legende: |
     « Juste un peu plus grand. » 🔍
 
