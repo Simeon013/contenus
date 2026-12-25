@@ -2,7 +2,7 @@
 
     python modeles/saviez_vous_ussd.py
 
-Sortie : 5 slides et un PDF dans calendrier/2026-12-30-saviez-vous-ussd/.
+Sortie : 5 slides et un PDF dans calendrier/2027-01-19-saviez-vous-ussd/.
 Prévu en vidéo avec voix (proposition du 28/12) ; fait en carrousel pour prendre de l'avance (Siméon, 22/12).
 Mise en page « écran partagé » : le téléphone à gauche, le serveur de l'opérateur à droite.
 Faits : documentation de Microsoft sur l'USSD (Windows, pilotes réseau mobile) et rapport du groupe de travail
@@ -15,7 +15,7 @@ from pathlib import Path
 
 from carrousel_simple import AMBRE, GREEN, MUTED, ROOT, SURFACE, TEXT, WHITE, encadre, nb, rendre, source, texte, titre
 
-OUT = ROOT / "calendrier" / "2026-12-30-saviez-vous-ussd"
+OUT = ROOT / "calendrier" / "2027-01-19-saviez-vous-ussd"
 SOURCES = "Sources : documentation Microsoft (USSD) ; UIT, groupe de travail sur les services financiers numériques."
 
 

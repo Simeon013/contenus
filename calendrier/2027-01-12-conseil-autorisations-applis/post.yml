@@ -1,29 +1,9 @@
-date: 2027-01-04 08:23
+date: 2027-01-12 12:37
 titre: "Conseil — qui a accès à ton micro, ta caméra et ta position ? Le tour des autorisations"
 pilier: conseil
 sources:
 - https://support.google.com/android/answer/9431959?hl=fr
 - https://support.apple.com/fr-fr/guide/iphone/iph251e92810/ios
-
-linkedin:
-  titre_document: Qui a accès à ton micro et à ta position ?
-  medias: [carrousel.pdf]
-  texte: |
-    Une bonne résolution qui prend 5 minutes : faire le tour des autorisations de ses applis.
-
-    Chaque appli a demandé un jour l'accès à ta position, ton micro, ta caméra ou tes contacts. Tu as dit oui. Certaines n'en ont jamais eu besoin.
-
-    Sur Android : Paramètres › Sécurité et confidentialité › Confidentialité › Gestionnaire d'autorisations. Tu choisis Position, Micro ou Caméra, et tu vois toutes les applis qui y ont accès. Le bon réglage par défaut : « Autoriser seulement si l'appli est en cours d'utilisation ».
-
-    Sur iPhone : Réglages › Confidentialité et sécurité. Même principe, une liste par type d'accès.
-
-    Les 3 qu'on retire presque toujours : la position « toujours », le micro des jeux et des lampes torches, les contacts des applis de retouche photo. Si une appli en a vraiment besoin, elle te redemandera : tu ne casses rien.
-
-    (Les libellés varient un peu selon la marque et la version.)
-
-    Sources : aide Android (Google) ; guide de l'iPhone (Apple).
-
-    #Confidentialité #Smartphone #Sécurité #BonneRésolution
 
 instagram:
   type: carrousel

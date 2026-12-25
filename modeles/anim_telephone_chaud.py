@@ -1,4 +1,4 @@
-"""Vidéo avec voix du 6 janvier 2027 : pourquoi ton téléphone chauffe, et comment il se défend.
+"""Vidéo avec voix du 30 décembre 2026 : pourquoi ton téléphone chauffe, et comment il se défend.
 
     python modeles/anim_telephone_chaud.py                            # les deux vidéos (ou un format : 4x5, 9x16)
     python modeles/anim_telephone_chaud.py son                        # refait seulement la bande-son
@@ -32,7 +32,7 @@ import voix as _voix  # noqa: E402
 from animation import adoucir, video  # noqa: E402
 from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
 
-OUT = ROOT / "calendrier" / "2027-01-06-saviez-vous-telephone-chaud"
+OUT = ROOT / "calendrier" / "2026-12-30-saviez-vous-telephone-chaud"
 AMBRE = (242, 184, 75)
 
 VOIX = [
