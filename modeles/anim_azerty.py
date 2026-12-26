@@ -1,4 +1,4 @@
-"""Vidéo avec voix du 8 janvier 2027 : pourquoi le clavier commence par A Z E R T Y.
+"""Vidéo avec voix du 6 janvier 2027 : pourquoi le clavier commence par A Z E R T Y.
 
     python modeles/anim_azerty.py                            # les deux vidéos (ou un format : 4x5, 9x16)
     python modeles/anim_azerty.py son                        # refait seulement la bande-son
@@ -31,7 +31,7 @@ import voix as _voix  # noqa: E402
 from animation import adoucir, video  # noqa: E402
 from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
 
-OUT = ROOT / "calendrier" / "2027-01-08-saviez-vous-azerty"
+OUT = ROOT / "calendrier" / "2027-01-06-saviez-vous-azerty"
 AMBRE = (242, 184, 75)
 PAPIER = (222, 232, 226)
 

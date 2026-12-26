@@ -134,6 +134,50 @@ class TestPublication(unittest.TestCase):
         publier.cmd_publier(self.args())
         self.assertEqual(len(self.api.appels), n, "un post déjà publié ne doit pas repartir")
 
+    def reel(self, nom, **instagram):
+        d = self.post(nom, datetime.now(posts.FUSEAU) - timedelta(minutes=5),
+                      instagram={"type": "reel", "legende": "Légende", "medias": ["v.mp4"], **instagram})
+        (d / "v.mp4").write_bytes(b"video")
+        Image.new("RGB", (1080, 1920)).save(d / "miniature.png")
+        return d
+
+    def reels_envoyes(self):
+        return [kw["data"] for m, u, kw in self.api.appels if isinstance(kw.get("data"), dict) and kw["data"].get("media_type") == "REELS"]
+
+    def test_miniature_d_un_reel(self):
+        self.reel("r1", miniature="miniature.png")
+        self.assertEqual(publier.cmd_publier(self.args()), 0)
+        envois = self.reels_envoyes()
+        self.assertEqual(len(envois), 1)
+        self.assertTrue(envois[0]["cover_url"].endswith("/r1/miniature.jpg"))
+        self.assertTrue(envois[0]["video_url"].endswith("/r1/v.mp4"))
+
+    def test_reel_sans_miniature(self):
+        self.reel("r2")
+        self.assertEqual(publier.cmd_publier(self.args()), 0)
+        self.assertNotIn("cover_url", self.reels_envoyes()[0])
+
+    def test_miniature_refusee_la_video_part_quand_meme(self):
+        d = self.reel("r3", miniature="miniature.png")
+        vrai = publier.instagram._appel
+
+        def refuse(methode, chemin, quoi, **params):
+            if "cover_url" in params:
+                raise publier.instagram.ErreurInstagram("couverture refusée")
+            return vrai(methode, chemin, quoi, **params)
+
+        with mock.patch.object(publier.instagram, "_appel", refuse):
+            self.assertEqual(publier.cmd_publier(self.args()), 0)
+        self.assertIn("instagram", yaml.safe_load((d / "publie.yml").read_text()))
+        self.assertEqual(len(self.reels_envoyes()), 1)
+
+    def test_miniature_verifiee(self):
+        d = self.reel("r4", miniature="miniature.png")
+        Image.new("RGB", (1080, 1350)).save(d / "miniature.png")
+        self.assertTrue(any("1080×1920" in e for e in posts.verifier(posts.charger(d))))
+        (d / "miniature.png").unlink()
+        self.assertTrue(any("introuvable" in e for e in posts.verifier(posts.charger(d))))
+
     def test_futur_et_essai(self):
         futur = datetime.now(posts.FUSEAU) + timedelta(hours=2)
         self.post("p2", futur, linkedin={"texte": "plus tard"})

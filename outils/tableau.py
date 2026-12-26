@@ -114,6 +114,8 @@ def lire_post(nom, donnees, lire_fichier, fichiers, etat, branche=None, publie=N
     if "instagram" in donnees:
         ig = donnees["instagram"]
         p["reseaux"]["instagram"] = {"texte": ig.get("legende", ""), "medias": medias_de(ig.get("medias")), "forme": ig.get("type", "")}
+        if ig.get("miniature") and lire_fichier(ig["miniature"]) is not None:
+            p["miniature"] = media(Path(ig["miniature"]), nom, lire_fichier(ig["miniature"]))
     if "threads" in donnees:
         th = donnees["threads"]
         p["reseaux"]["threads"] = {"texte": th.get("texte", ""), "suite": th.get("suite", []),
@@ -127,7 +129,8 @@ def vignette(p):
     """Petite image carrée-ish du post pour le calendrier et les listes : la première image,
     ou une image tirée de la vidéo (à 1,5 s, quand le texte est en place)."""
     for nom in ("instagram", "linkedin", "threads"):
-        for m in p["reseaux"].get(nom, {}).get("medias", []):
+        # la miniature du reel, s'il en a une : c'est elle qu'on verra sur le profil
+        for m in ([p["miniature"]] if nom == "instagram" and p.get("miniature") else []) + p["reseaux"].get(nom, {}).get("medias", []):
             source = SORTIE / m
             dest = source.with_name(source.stem + "-vignette.jpg")
             if dest.exists():

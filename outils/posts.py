@@ -138,6 +138,15 @@ def verifier(post: Post, maintenant: datetime | None = None) -> list[str]:
             erreurs.append(f"instagram : un {sorte} prend {attendu[0]} à {attendu[1]} fichier(s), {len(medias)} donné(s)")
         if sorte == "reel" and any(not m.lower().endswith(".mp4") for m in medias):
             erreurs.append("instagram : un reel est une vidéo .mp4")
+        mini = ig.get("miniature")
+        if mini and sorte != "reel":
+            erreurs.append("instagram : une miniature ne sert qu'à un reel")
+        elif mini and not post.fichier(mini).exists():
+            erreurs.append(f"fichier introuvable : {mini}")
+        elif mini:
+            with Image.open(post.fichier(mini)) as im:
+                if im.size != (1080, 1920):
+                    erreurs.append(f"instagram : la miniature est en {im.size[0]}×{im.size[1]}, il la faut en 1080×1920")
         for m in medias:
             if Path(m).suffix.lower() in IMAGES and sorte != "story":
                 with Image.open(post.fichier(m)) as im:

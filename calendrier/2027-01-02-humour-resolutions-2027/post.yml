@@ -5,6 +5,7 @@ pilier: humour
 instagram:
   type: reel
   medias: [resolutions-2027-9x16.mp4]
+  miniature: miniature.png
   legende: |
     Mes résolutions de dev pour 2027 ✅
 
