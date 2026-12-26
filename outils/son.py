@@ -955,6 +955,33 @@ def musique_kalimba(duree, tempo=108):
     return _partition(duree, e)
 
 
+def verre(f, duree=2.6):
+    """Le bord d'un verre qu'on frotte du doigt : le son monte lentement et tremble un peu."""
+    t = _t(duree)
+    x = np.sin(2 * np.pi * f * t + 0.5 * np.sin(2 * np.pi * 4.6 * t)) + 0.16 * np.sin(2 * np.pi * f * 2.02 * t) + 0.06 * np.sin(2 * np.pi * f * 3.9 * t)
+    return x * enveloppe(len(t), duree * 0.3, duree * 0.45)
+
+
+def musique_verre(duree, tempo=80):
+    """« Le verre » : des accords de verres frottés, des gouttes et un pouls grave ; pour ce qui passe sans se voir."""
+    b, e = 60 / tempo, []
+    accords = [(38, (62, 69, 74, 78)), (35, (59, 66, 74, 78)), (43, (62, 67, 71, 78)), (45, (61, 64, 69, 76))]
+    gouttes = [86, None, None, 81, None, 90, None, None, 85, None, 81, None, None, 88, None, None]
+    for k in range(int(duree / (b / 2)) + 1):
+        basse, notes = accords[(k // 16) % 4]
+        if k % 8 == 0:
+            e += [(k * b / 2 + 0.10 * i, verre(note(n), 5.2 * b) * 0.075) for i, n in enumerate(notes)]
+        if k % 4 == 0:
+            t = _t(0.7)
+            e.append((k * b / 2, (np.sin(2 * np.pi * note(basse + 12) * t) + 0.3 * np.sin(4 * np.pi * note(basse + 12) * t)) * np.exp(-t * 5) * enveloppe(len(t), 0.01, 0.1) * 0.26))
+        n = gouttes[k % 16]
+        if n and k >= 8:
+            t = _t(0.35)                                    # une goutte : la note glisse vers le haut
+            f = note(n - 12) * (1 + 0.05 * (1 - np.exp(-t * 40)))
+            e.append((k * b / 2, np.sin(2 * np.pi * np.cumsum(f) / TAUX) * np.exp(-t * 14) * enveloppe(len(t), 0.002, 0.05) * 0.20))
+    return _echo(_partition(duree, e), b * 0.75, 0.35, 2)
+
+
 # ---------- bruitages de ces quatre vidéos ----------
 def balayage(duree=0.8, bas=400, haut=1800):
     """Un capteur qui lit : un filet de son qui glisse."""

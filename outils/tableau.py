@@ -8,9 +8,11 @@ La page est générée depuis le dépôt, donc fidèle à ce qui partira :
 - posts présents seulement sur une autre branche (une pull request ouverte) : en attente ;
 - idées : lues dans idees.md.
 On la publie ensuite comme Artifact (voir docs/routine-hebdo.md, « Tableau de bord »).
-Les images sont réduites (aperçus), les vidéos copiées telles quelles.
+Les images sont réduites (aperçus). Les vidéos à venir sont copiées telles quelles ; celles des posts déjà publiés sont
+allégées (720 px de large), car la page est limitée à 256 Mo en tout. Les originaux restent dans calendrier/.
 """
 
+import hashlib
 import io
 import json
 import re
@@ -313,6 +315,30 @@ def posts_avent(deja):
     return sortie
 
 
+def alleger(noms):
+    """Les vidéos des posts publiés, en 720 px de large : la page ne peut pas dépasser 256 Mo. Gardées en cache d'une fois sur l'autre."""
+    from concurrent.futures import ThreadPoolExecutor
+    from animation import ffmpeg
+    cache = Path.home() / ".cache" / "tableau-videos"
+    cache.mkdir(parents=True, exist_ok=True)
+
+    def une(video):
+        leger = cache / (hashlib.sha256(video.read_bytes()).hexdigest() + ".mp4")
+        if not leger.exists():
+            tmp = leger.with_suffix(".tmp.mp4")
+            r = subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(video), "-vf", "scale=720:-2:flags=lanczos", "-c:v", "libx264", "-preset", "fast",
+                                "-crf", "27", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", "-threads", "2", str(tmp)], check=False)
+            if r.returncode or not tmp.exists():
+                return
+            tmp.replace(leger)
+        if leger.stat().st_size < video.stat().st_size:
+            shutil.copy(leger, video)
+
+    videos = [v for n in sorted(noms) for v in (SORTIE / "m" / n).glob("*.mp4") if v.stat().st_size > 1_500_000]
+    with ThreadPoolExecutor(2) as ex:
+        list(ex.map(une, videos))
+
+
 def construire():
     if SORTIE.exists():
         shutil.rmtree(SORTIE)
@@ -322,13 +348,14 @@ def construire():
     principaux = [p for p in principaux if p["nom"] not in remplaces]
     tous = sorted(principaux + attente, key=lambda p: p["date"])
     tous = sorted(tous + posts_avent({p["nom"] for p in tous}), key=lambda p: p["date"])
+    alleger({p["nom"] for p in tous if p["etat"] == "publie"})
     donnees = {"posts": tous, "idees": idees(), "propositions": propositions(), "reserve": posts_en_reserve(), "genere": datetime.now(posts.FUSEAU).isoformat(),
                "depot": DEPOT}
     gabarit = (ROOT / "outils" / "tableau.html").read_text(encoding="utf-8")
     js = json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/")
     (SORTIE / "index.html").write_text(gabarit.replace("/*DONNEES*/null", js), encoding="utf-8")
     fichiers = sorted(str(f.relative_to(SORTIE)) for f in (SORTIE / "m").rglob("*") if f.is_file()) if (SORTIE / "m").exists() else []
-    print(f"tableau/index.html : {len(tous)} posts ({len(attente)} en attente), {len(fichiers)} médias")
+    print(f"tableau/index.html : {len(tous)} posts ({len(attente)} en attente), {len(fichiers)} médias, {sum((SORTIE / f).stat().st_size for f in fichiers) / 2 ** 20:.0f} Mo (limite de la page : 256)")
     return fichiers
 
 

@@ -1,0 +1,62 @@
+date: 2027-01-15 08:24
+titre: "Comment ça marche — la charge sans fil, ou par où passe le courant"
+pilier: conseil
+sources:
+- https://www.wirelesspowerconsortium.com/knowledge-base/magnetic-induction/how-qi-works/
+- https://en.wikipedia.org/wiki/Qi_(standard)
+- https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus
+- https://support.apple.com/en-us/108377
+- https://www.ifixit.com/Teardown/iPhone+12+and+12+Pro+Teardown/137669
+
+linkedin:
+  medias: [sans-fil-voix-4x5.mp4]
+  titre_video: Charge sans fil, par où passe le courant
+  texte: |
+    Tu poses ton téléphone, et il se charge. Pas de prise, pas de contact. Alors, par où passe le courant ?
+
+    Par deux bobines de cuivre : une dans le socle, une au dos du téléphone.
+
+    → Dans la première, le courant change de sens plus de 100 000 fois par seconde. Ça crée un champ magnétique.
+    → Ce champ traverse la coque et fait naître un courant dans la deuxième bobine. C'est lui qui remplit la batterie.
+
+    Ça s'appelle l'induction. Michael Faraday l'a montrée en 1831, avec un anneau de fer et deux fils enroulés.
+
+    Ça ne marche que si les deux bobines sont face à face et presque collées. Trois gestes utiles :
+    → pose le téléphone bien au centre ;
+    → retire une coque épaisse ou en métal ;
+    → ne laisse ni carte ni pièce entre les deux.
+
+    Et s'il tiédit un peu, c'est normal : une partie de l'énergie se perd en chaleur.
+
+    Sources : Wireless Power Consortium ; Royal Institution ; Apple ; Wikipédia ; iFixit (pour l'intérieur du téléphone). Voix de la vidéo générée par IA.
+
+    #ChargeSansFil #Smartphone #CommentÇaMarche #Tech
+
+instagram:
+  type: reel
+  medias: [sans-fil-voix-9x16.mp4]
+  miniature: miniature.png
+  legende: |
+    Pas de prise, pas de contact… et pourtant il se charge. Par où passe le courant ? ⚡
+
+    Deux bobines de cuivre, un champ magnétique, et une idée de 1831.
+
+    Pour que ça marche bien : au centre du socle, sans coque épaisse ni en métal, et rien entre les deux.
+
+    Sources : Wireless Power Consortium ; Royal Institution ; Apple ; iFixit.
+    🎙️ Voix générée par IA.
+
+    #chargesansfil #smartphone #commentcamarche #science #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Charge sans fil : par où passe le courant ?
+
+    Par deux bobines de cuivre, une dans le socle et une au dos du téléphone. La première crée un champ magnétique, qui traverse la coque et fait naître un courant dans la deuxième.
+  suite:
+  - |
+    Michael Faraday l'a montré en 1831, avec un anneau de fer et deux fils enroulés.
+
+    Mais il faut que les deux bobines soient face à face et presque collées : pose le téléphone bien au centre, retire une coque épaisse ou en métal, et ne laisse ni carte ni pièce entre les deux.
+
+    Sources : Wireless Power Consortium ; Royal Institution ; Apple.
