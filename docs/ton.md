@@ -228,7 +228,14 @@ Outils : `outils/animation.py` (rendu image par image, encodage MP4) avec les fo
   Avant de dessiner un objet, regarder sa vraie photo ; quand un phénomène se calcule (un champ, un signal, une empreinte), le
   calculer. Les objets réussis sont rangés dans `modeles/objets_da.py` (compteur, box, micro-ondes, bobine, socle, clés,
   serveurs, doigt, ampoule…) : on les réutilise au lieu de les redessiner. La mécanique des vidéos est dans `modeles/video_voix.py`.
-- La première image se lit seule : c'est la miniature.
+- La première image se lit seule.
+- **Relire les lettres à voix haute** (Siméon, 26 décembre 2026) : une marque inventée, des initiales, un sigle ou un pseudo se
+  lisent comme les lirait un inconnu, en français et sans contexte. Si ça peut être un gros mot ou une insulte (les initiales
+  de la « Pâtisserie Délice » l'étaient), on change. Un logo inventé est un dessin, pas des initiales.
+- **Chaque reel a sa miniature** (Siméon, 25 décembre 2026) : `miniature: miniature.png` dans la section `instagram` du post,
+  1080 × 1920, fabriquée par `modeles/miniatures.py`. Une seule mise en page pour tout le profil : la rubrique en haut, un seul
+  objet très grand, une question de 2 à 5 mots ; une couleur par rubrique (« Comment ça marche » vert, « Le saviez-vous » ambre,
+  humour violet). Tout ce qui compte tient dans la partie visible sur le profil (3:4, de y = 240 à y = 1680).
 - Une étape à la fois ; chaque étape reste immobile assez longtemps pour être lue ; les étapes s'enchaînent simplement (un fondu, ou rien) ; **pas de glitch à chaque transition** (demandé par Siméon le 27 octobre 2026 : trop régulier, ça fait mécanique). Le glitch reste, mais rare et imprévisible : 3 ou 4 fois par vidéo, 0,1 s, à des moments tirés au hasard au milieu de l'action.
 - Instagram : reel, ou première slide d'un carrousel ; Threads : jamais la vidéo (elle n'y marche pas), le texte suffit ; LinkedIn : vidéo pour un post seul (un carrousel PDF ne peut pas contenir de vidéo).
 

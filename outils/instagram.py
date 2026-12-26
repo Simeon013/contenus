@@ -56,8 +56,8 @@ def _media(uid, url, **params):
     return _appel("POST", f"{uid}/media", "création du média", **params)["id"]
 
 
-def publier(post, urls: list[str]) -> dict:
-    """`urls` : adresses publiques des fichiers, dans l'ordre de instagram.medias."""
+def publier(post, urls: list[str], miniature: str | None = None) -> dict:
+    """`urls` : adresses publiques des fichiers, dans l'ordre de instagram.medias ; `miniature` : celle de la couverture du reel."""
     ig = post.donnees["instagram"]
     uid = compte()["user_id"]
     legende = ig.get("legende", "").strip()
@@ -70,7 +70,15 @@ def publier(post, urls: list[str]) -> dict:
         conteneur = _appel("POST", f"{uid}/media", "création du carrousel", media_type="CAROUSEL",
                            children=",".join(enfants), caption=legende)["id"]
     elif sorte == "reel":
-        conteneur = _media(uid, urls[0], media_type="REELS", caption=legende, share_to_feed="true")
+        params = {"media_type": "REELS", "caption": legende, "share_to_feed": "true"}
+        conteneur = None
+        if miniature:
+            try:
+                conteneur = _media(uid, urls[0], cover_url=miniature, **params)
+                _attendre(conteneur)
+            except ErreurInstagram:  # la miniature est refusée : la vidéo part quand même, sans elle
+                conteneur = None
+        conteneur = conteneur or _media(uid, urls[0], **params)
     elif sorte == "story":
         conteneur = _media(uid, urls[0], media_type="STORIES")
     else:

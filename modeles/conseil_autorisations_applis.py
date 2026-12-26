@@ -2,7 +2,7 @@
 
     python modeles/conseil_autorisations_applis.py
 
-Sortie : 5 slides et un PDF dans calendrier/2027-01-04-conseil-autorisations-applis/.
+Sortie : 5 slides et un PDF dans calendrier/2027-01-12-conseil-autorisations-applis/.
 Mise en page « fausse interface » : l'écran des autorisations redessiné dans la DA, sans logo.
 Faits : aide Android de Google en français (support.google.com/android/answer/9431959) : chemin
 Paramètres › Sécurité et confidentialité › Confidentialité › Gestionnaire d'autorisations, et les choix
@@ -14,7 +14,7 @@ Les libellés peuvent varier selon la marque et la version : c'est écrit sur la
 from carrousel_simple import AMBRE, GREEN, MUTED, ROOT, SURFACE, TEXT, WHITE, encadre, nb, rendre, source, texte, titre
 from content_kit import LINE, RED
 
-OUT = ROOT / "calendrier" / "2027-01-04-conseil-autorisations-applis"
+OUT = ROOT / "calendrier" / "2027-01-12-conseil-autorisations-applis"
 SOURCES = "Sources : aide Android (Google) ; guide de l'iPhone (Apple). Les libellés varient selon la marque et la version."
 
 

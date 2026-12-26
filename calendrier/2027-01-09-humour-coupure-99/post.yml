@@ -5,6 +5,7 @@ pilier: humour
 instagram:
   type: reel
   medias: [coupure-99-9x16.mp4]
+  miniature: miniature.png
   legende: |
     Enregistrement… 97 %, 98 %, 99 %… ⚡
 

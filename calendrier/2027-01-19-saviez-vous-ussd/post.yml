@@ -1,27 +1,9 @@
-date: 2026-12-30 08:24
+date: 2027-01-19 12:33
 titre: "Le saviez-vous — *880# : comment un menu marche sans Internet (les codes USSD)"
 pilier: saviez-vous
 sources:
 - https://learn.microsoft.com/en-us/windows-hardware/drivers/network/mb-ussd-overview
 - https://www.itu.int/en/publications/Documents/tsb/2017-DFS-TechInnovationCompetition/files/basic-html/page119.html
-
-linkedin:
-  titre_document: "*880# : un menu qui marche sans Internet"
-  medias: [carrousel.pdf]
-  texte: |
-    *880#, *855#… Tu tapes un code, et un menu s'affiche. Pas d'appli, pas de données mobiles, même sur un téléphone à touches. Comment ?
-
-    C'est l'USSD. Le code ne part pas sur Internet : il passe par le réseau téléphonique lui-même, celui des appels et des SMS. C'est pour ça qu'il marche partout où il y a du réseau, même sans forfait Internet.
-
-    Et ce n'est pas un SMS : un SMS est déposé puis livré, parfois plus tard. L'USSD ouvre une session en direct avec le serveur de l'opérateur, qui répond écran par écran (182 caractères au plus par écran). Si tu tardes trop, la session se ferme.
-
-    C'est ce qui a permis au Mobile Money de toucher tout le monde en Afrique de l'Ouest, bien avant les applis.
-
-    Une règle quand même : un code USSD, c'est toi qui le tapes. Si quelqu'un te dicte un code « pour débloquer un transfert », c'est une arnaque.
-
-    Sources : documentation Microsoft sur l'USSD ; UIT (services financiers numériques).
-
-    #MobileMoney #USSD #Bénin #CommentÇaMarche #Tech
 
 instagram:
   type: carrousel
