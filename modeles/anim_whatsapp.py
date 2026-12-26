@@ -452,5 +452,22 @@ f.scenes = [scene_qui, scene_cles, scene_secret, scene_brouille, scene_serveur, 
 f.instants = [(0, None, 0.2), (0, "peuvent lire", 0.3), (0, "voici", 0.2), (1, "fabrique", 0.8), (1, "tes contacts", 1.0), (1, "jamais", 0.3), (2, "avec la clé", 0.8), (2, "le même secret", 0.6),
               (3, "ton message", 0.55), (3, "illisible", 0.4), (3, "Une clé par", 0.9), (4, "charabia", 0.2), (4, "réapparaît", 0.7), (5, "lit tout", 0.2), (5, "chiffrée", 0.5), (6, "son nom", 0.5), (6, "Chiffrement", 0.6), (6, "au milieu", 0.5)]
 
+def bande_son(son):
+    """Ambiance « le secret » : un clavecin, des clés et des serrures."""
+    q = quand
+    e = [(q(0, "Tu écris") + 0.13 * i, son.touche(i) * 1.4) for i in range(8)] + [(q(0, "Entre vous"), son.souffle(1.6, 1) * 0.6), (q(0, "Non."), son.buzzer(0.4)), (q(0, "Est-ce qu'ils"), son.blip(64, 0.14))]
+    e += [(q(1, "ton téléphone fabrique"), son.serrure(1)), (q(1, "Une clé publique"), son.clochette(84)), (q(1, "qu'il donne"), son.souffle(1.1, 2) * 0.6), (q(1, "Et une clé privée"), son.clochette(76)), (q(1, "ne sort jamais"), son.serrure(2))]
+    e += [(q(2, "ta clé privée"), son.clochette(76)), (q(2, "avec la clé publique"), son.clochette(84)), (q(2, "Le sien fait"), son.clochette(79)), (q(2, "ils tombent"), son.etincelles())]
+    e += [(q(3, "ton message devient"), son.glitch(0.5, 4)), (q(3, "ton message devient") + 0.6, son.serrure(3))] + [(q(3, "Et pour le") + 0.75 * i, son.serrure(4 + i) * 0.7) for i in range(3)]
+    e += [(DEBUTS[4] + 0.2, son.souffle(1.6, 6) * 0.7), (q(4, "ils ne voient"), son.glitch(0.4, 8)), (q(4, "le téléphone l'ouvre"), son.serrure(9)), (q(4, "et ton message"), son.ping(84, 0.7))]
+    e += [(DEBUTS[5], son.alerte_douce() * 0.8), (q(5, "il lit tout"), son.blip(55, 0.2)), (q(5, "qu'elle est bien"), son.serrure(10))]
+    e += [(q(6, "touche son nom"), son.touche(20) * 2), (q(6, "puis Chiffrement"), son.touche(21) * 2)] + [(q(6, "Si vous avez") + 0.12 * i, son.tic(i)) for i in range(12)]
+    e += [(q(6, "personne n'écoute"), son.reussite())]
+    return son.musique_clavecin(f.DUREE), e
+
+
+f.bande_son = bande_son
+
+
 if __name__ == "__main__":
     f.lancer(sys.argv[1:])

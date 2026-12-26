@@ -81,7 +81,7 @@ def mot(c, x, y, texte, taille=30, coul=WHITE, q=1.0, anchor="mm", display=False
     """Un mot posé sur le dessin ; `fond` : une plaque sombre derrière, pour rester lisible."""
     if q <= 0:
         return
-    f = c.display(taille) if display else c.mono(taille, 500)
+    f = c.display(round(taille)) if display else c.mono(round(taille), 500)
     texte = texte.replace(" ?", "\u00a0?").replace(" !", "\u00a0!").replace(" :", "\u00a0:")
     if fond is not None:
         l = c.length(texte, f)
@@ -138,6 +138,11 @@ class Film:
         c.footer(self.H - 70, right="voix générée par IA" if k == len(self.VOIX) - 1 else "")
         return c.render()
 
+    def ecrire_bande(self, son, wav):
+        """La musique et les bruitages de la vidéo, sous la voix."""
+        musique, effets = self.bande_son(son)
+        son.ecrire_wav(wav, son.mixer_voix(self.DUREE, musique, effets, _voix.charger(self.WAV, son.TAUX), AVANT))
+
     def lancer(self, args):
         """`planche sortie.png [4x5]`, `maquette sortie.mp4`, `son`, ou rien (les deux vidéos)."""
         if args[:1] == ["planche"]:
@@ -159,13 +164,7 @@ class Film:
                 sortie, wav = self.OUT / f"{self.cle}-voix-{nom}.mp4", self.OUT / f"bande-{nom}.wav"
                 if not seul:
                     video(self.image, self.DUREE, sortie)
-                musique, effets = self.bande_son(son)
-                v = _voix.charger(self.WAV, son.TAUX)
-                e = [(a, x * 0.45) for a, x in effets] + [(AVANT, v * 0.8 / (np.abs(v).max() or 1) / son.EFFETS)]
-                db, son.MUSIQUE_DB = son.MUSIQUE_DB, son.MUSIQUE_DB - 9
-                piste = son.mixer(self.DUREE, musique, e)
-                son.MUSIQUE_DB = db
-                son.ecrire_wav(wav, piste)
+                self.ecrire_bande(son, wav)
                 son.ajouter_son(sortie, wav)
                 wav.unlink()
                 print(f"{sortie.relative_to(ROOT)} ({self.DUREE:.0f} s)")

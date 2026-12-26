@@ -2,8 +2,9 @@
 
     python modeles/anim_sans_fil.py [planche sortie.png [4x5] | maquette sortie.mp4 | son]
 
-Style « vue éclatée » (nouveau) : le téléphone couché sur son socle s'ouvre en couches ; les lignes du champ magnétique
-sont calculées (le champ d'une boucle de courant), pas dessinées à la main.
+Style « on ouvre, puis on coupe » : le téléphone retourné et démonté (d'après les photos et radios d'iFixit), puis coupé en deux et vu
+de côté, toujours posé sur son socle (Siméon, 26/12 : jamais transparent ni en l'air, on ne sait plus si c'est l'avant ou l'arrière).
+Les lignes du champ magnétique sont calculées (le champ d'une boucle de courant), pas dessinées à la main.
 Faits : Wireless Power Consortium, « How Qi works » (courant alternatif dans la bobine émettrice, champ magnétique,
 tension dans la bobine réceptrice) ; Wikipédia, « Qi » (105 à 205 kHz ; bobines à 5 mm, au plus 40 mm) ; Royal
 Institution (Faraday, 29 août 1831 : anneau de fer, deux enroulements) ; Apple 108377 (au centre du chargeur ; retirer une
@@ -19,9 +20,9 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent / "outils")]
-from content_kit import GREEN, MUTED, RED, VIOLET_SOFT, WHITE  # noqa: E402
+from content_kit import GREEN, MUTED, RED, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
 from dessins_da import lueur  # noqa: E402
-from objets_da import CLAIR, CORPS, CORPS2, CUIVRE, NOIR, TRAIT, Repere, Vue, anneau_faraday, bobine, socle, telephone_3d  # noqa: E402
+from objets_da import CLAIR, CORPS, CORPS2, CUIVRE, NOIR, TRAIT, Repere, Vue, anneau_faraday, bobine, socle, socle_coupe, telephone_3d, telephone_coupe, telephone_dos, telephone_ouvert  # noqa: E402
 from video_voix import AMBRE, Film, boite, coche, croix, entre, fleche, fondu, mix, mot, p, poly, trait  # noqa: E402
 
 VOIX = [
@@ -30,7 +31,7 @@ VOIX = [
     "Le courant tourne dans la première bobine. Il change de sens plus de cent mille fois par seconde. Et ça crée, tout autour, un champ magnétique.",
     "Ce champ traverse la coque. Quand il atteint la deuxième bobine, il y fait naître un courant. Un vrai, qui part dans la batterie.",
     "Ça s'appelle l'induction. Michael Faraday l'a montrée en 1831, avec un anneau de fer et deux fils enroulés.",
-    "Mais les deux bobines doivent être face à face, et presque collées. Décale ton téléphone… et la charge s'effondre.",
+    "Mais les deux bobines doivent être face à face, et presque collées. Soulève ton téléphone : ça s'arrête. Décale-le : la charge s'effondre.",
     "Au passage, une partie de l'énergie se perd en chaleur. C'est pour ça qu'il tiédit un peu.",
     "Donc, pose-le bien au centre. Retire la coque épaisse, ou en métal. Et ne laisse rien entre les deux : ni carte, ni pièce.",
 ]
@@ -76,7 +77,7 @@ def champ(c, cx, cy, R, t, force, q=1.0, zmax=9, coul=MAGN, dessous=False):
     phase = 26 * math.sin(t * 2.6)
     k = abs(math.cos(t * 2.6))
     # sur un calque à part, ajouté à l'image : une lumière, qui ne peut qu'éclairer ce qu'il y a derrière
-    x0, x1, y0, y1 = 0, c.img.width, max(0, round((cy - zmax * R) * c.s)), min(c.img.height, round((cy + R * 0.75) * c.s))
+    x0, x1, y0, y1 = 0, c.img.width, max(0, round((cy - zmax * R) * c.s)), min(c.img.height, round((cy + R * (1.9 if dessous else 0.75)) * c.s))
     calque = Image.new("RGB", (x1 - x0, y1 - y0))
     d = ImageDraw.Draw(calque)
     for ligne in lignes():
@@ -86,9 +87,10 @@ def champ(c, cx, cy, R, t, force, q=1.0, zmax=9, coul=MAGN, dessous=False):
             for i in range(0, len(pts) - pas, pas):
                 if pts[i][1] < cy - zmax * R or (dessous is False and pts[i][1] > cy + R * 0.55):
                     continue
+                bas = min(1.0, max(0.0, (cy + R * 1.8 - pts[i][1]) / (R * 0.8))) if dessous else 1.0
                 loin = math.hypot(pts[i][0] - cx, pts[i][1] - cy) / R
                 vif = (0.42 + 0.58 * (((i / pas + phase) % 4) < 2)) * math.exp(-max(0, loin - 1.2) * 0.30) * min(1.0, (pts[i][1] - (cy - zmax * R)) / (R * 0.7))
-                d.line([(a * c.s, b * c.s - y0) for a, b in pts[i:i + pas + 1]], fill=fondu(coul, q * vif * (0.6 + 0.4 * k * force)), width=round(6 * c.s), joint="curve")
+                d.line([(a * c.s, b * c.s - y0) for a, b in pts[i:i + pas + 1]], fill=fondu(coul, bas * q * vif * (0.6 + 0.4 * k * force)), width=round(6 * c.s), joint="curve")
     petit = calque.resize((calque.width // 4, calque.height // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(3.2 * c.s)).resize(calque.size, Image.BILINEAR)
     boite_ = (x0, y0, x1, y1)
     c.img.paste(ImageChops.add(ImageChops.add(c.img.crop(boite_), petit), calque), boite_[:2])
@@ -115,30 +117,48 @@ def ecran_charge(pc, t, vif=1.0):
     return d
 
 
-def bobine_dos(t, vif, phase=0.0, pc=None):
-    """L'intérieur du téléphone vu en transparence : la bobine, et la batterie au-dessus."""
+def ecran_veille(pc):
+    """L'écran d'un téléphone qui ne charge pas : l'heure, et une petite batterie sans éclair."""
     def d(g, x0, y0, x1, y1):
         w, h, m = x1 - x0, y1 - y0, (x0 + x1) / 2
-        yb = y0 + h * 0.56
-        bobine(g, m, yb, w * 0.37, vif=vif, phase=phase)
-        a = (x0 + w * 0.34, y0 + h * 0.07, x0 + w * 0.92, y0 + h * 0.22)
-        g.d.rounded_rectangle(g._p(*a), radius=w * 0.05 * g.s, fill=NOIR, outline=CLAIR if pc else TRAIT, width=round(w * 0.018 * g.s))
-        if pc is not None:
-            i = w * 0.035
-            g.d.rounded_rectangle(g._p(a[0] + i, a[1] + i, a[0] + i + (a[2] - a[0] - 2 * i) * pc, a[3] - i), radius=w * 0.03 * g.s, fill=GREEN)
-        mb, yb_, kb = (a[0] + a[2]) / 2, (a[1] + a[3]) / 2, w * 0.0021
-        g.d.polygon([((mb + u * kb) * g.s, (yb_ + v_ * kb) * g.s) for u, v_ in ((8, -46), (-26, 8), (-2, 8), (-14, 46), (26, -12), (2, -12), (20, -46))], fill=WHITE)
-        trait(g, [(m, yb - w * 0.37), (m, a[3])], mix((206, 128, 66), (255, 206, 140), vif), w * 0.03)
-        if vif > 0.2:
-            for j in range(3):
-                u = (j / 3 + t * 0.9) % 1
-                y = entre(yb - w * 0.37, a[3], u)
-                g.d.ellipse(g._p(m - w * 0.03, y - w * 0.03, m + w * 0.03, y + w * 0.03), fill=WHITE)
+        g.text((m, y0 + h * 0.26), "10:24", g.display(max(12, int(w * 0.27))), WHITE, anchor="mm")
+        bw, bh, y = w * 0.30, w * 0.15, y0 + h * 0.60
+        g.d.rounded_rectangle(g._p(m - bw / 2, y, m + bw / 2, y + bh), radius=w * 0.03 * g.s, outline=(130, 150, 142), width=round(w * 0.014 * g.s))
+        g.d.rectangle(g._p(m + bw / 2, y + bh * 0.3, m + bw / 2 + w * 0.02, y + bh * 0.7), fill=(130, 150, 142))
+        i = w * 0.028
+        g.d.rectangle(g._p(m - bw / 2 + i, y + i, m - bw / 2 + i + (bw - 2 * i) * pc / 100, y + bh - i), fill=RED if pc < 40 else (150, 170, 162))
+        g.text((m, y + bh + h * 0.07), f"{pc} %", g.mono(max(10, int(w * 0.10)), 500), (150, 170, 162), anchor="mm")
     return d
 
 
+def statut(c, x, y, texte, coul, q=1.0, anchor="mm", taille=None):
+    """Une pastille : l'état de la charge, en toutes lettres."""
+    if q <= 0:
+        return
+    taille = taille or f.ou(38, 33)
+    ft = c.mono(taille, 500)
+    l = c.length(texte, ft) + taille * 1.7
+    x0 = x - l / 2 if anchor == "mm" else x if anchor == "lm" else x - l
+    boite(c, x0, y - taille * 0.95, x0 + l, y + taille * 0.95, fondu(coul, q), fondu(mix(NOIR, coul, 0.12), q), taille * 0.95, 4)
+    r = taille * 0.2
+    c.d.ellipse(c._p(x0 + taille * 0.72 - r, y - r, x0 + taille * 0.72 + r, y + r), fill=fondu(coul, q))
+    c.text((x0 + taille * 1.18, y), texte, ft, fondu(WHITE, q), anchor="lm")
+
+
+def glisser(c, dessin, x0, y0, x1, y1, r, alpha):
+    """Dessine un couvercle puis le rend transparent : ce qu'il cachait réapparaît dessous."""
+    if alpha <= 0:
+        return
+    z = tuple(round(v) for v in c._p(x0, y0, x1, y1))
+    z = (max(0, z[0]), max(0, z[1]), min(c.img.width, z[2]), min(c.img.height, z[3]))
+    avant = c.img.crop(z)
+    dessin()
+    if alpha < 1:
+        c.img.paste(Image.blend(avant, c.img.crop(z), alpha), z[:2])
+
+
 # ---------- les scènes ----------
-def pose(c, t, cy, haut=0.0, vif=1.0, ecran=None, lum=GREEN, force=0.34):
+def pose(c, t, cy, haut=0.0, vif=1.0, ecran=None, lum=GREEN, force=0.34, ombre=0):
     """Le socle, sa lueur, et le téléphone à `haut` au-dessus."""
     R, larg = f.ou(345, 272), f.ou(410, 324)
     x = f.W / 2 - 10
@@ -148,84 +168,176 @@ def pose(c, t, cy, haut=0.0, vif=1.0, ecran=None, lum=GREEN, force=0.34):
         socle(c, x, cy, R, PLONGEE, voyant=vif, fil=230)
     r = Repere(c, x, cy, R / 100)                           # l'éclair gravé au centre du socle
     r.poly([(a * 0.62, b * 0.62 * PLONGEE) for a, b in ((8, -46), (-26, 8), (-2, 8), (-14, 46), (26, -12), (2, -12), (20, -46))], mix(TRAIT, GREEN, vif))
-    telephone_3d(c, Vue(x, cy, PLONGEE, TOUR), larg, 2 + haut, ecran, ombre=0)
+    telephone_3d(c, Vue(x, cy, PLONGEE, TOUR), larg, 2 + haut, ecran, ombre=ombre)
     return R, x
 
 
 def scene_pose(c, t):
-    cy = Y(f.ou(0.56, 0.58))
-    b = p(t, 0.35, 0.9)
-    v = p(t, 1.15, 0.5)
-    pose(c, t, cy, (1 - b) * f.ou(330, 230), v, ecran_charge(34 + max(0, t - 1.2) * 0.8, t, v))
-    if 0 < v < 1:                                           # le petit rebond de lumière au contact
-        rr = f.ou(345, 272) * (1 + 0.5 * v)
-        c.d.ellipse(c._p(f.W / 2 - 10 - rr, cy - rr * PLONGEE, f.W / 2 - 10 + rr, cy + rr * PLONGEE), outline=fondu(GREEN, 1 - v), width=6 * c.s)
+    cy = Y(f.ou(0.60, 0.62))
+    contact = quand(0, "et il se charge") + 0.15
+    b = p(t, contact - 0.75, 0.75)
+    v = p(t, contact, 0.3)
+    flotte = 6 * math.sin(t * 3) * (1 - b)
+    R, larg = f.ou(345, 272), f.ou(410, 324)
+    x = f.W / 2 - 10
+    pose(c, t, cy, (1 - b) * f.ou(400, 270) + flotte, v, ecran_charge(34 + max(0, t - contact) * 0.8, t, v) if t >= contact else ecran_veille(34), ombre=0)
+    if 0 < v and t < contact + 0.9:                         # l'onde de lumière, au contact
+        w = p(t, contact, 0.9)
+        rr = R * (1 + 0.45 * w)
+        c.d.ellipse(c._p(x - rr, cy - rr * PLONGEE, x + rr, cy + rr * PLONGEE), outline=fondu(GREEN, 1 - w), width=8 * c.s)
+    if t < contact:
+        statut(c, f.W / 2, Y(0.985), "en l'air : pas de charge", (150, 170, 162), min(1, t / 0.2 + 0.2))
+        q = 1 - b
+        for s in (-1, 1):
+            fleche(c, x + s * f.ou(330, 290), cy - f.ou(330, 235), x + s * f.ou(330, 290), cy - f.ou(210, 150), fondu(WHITE, q), 9, 26)
+    else:
+        statut(c, f.W / 2, Y(0.985), "posé : en charge", GREEN)
     q = p(t, quand(0, "par où passe"))
     if q:
-        mot(c, f.X0 + 60, Y(f.ou(0.16, 0.14)), "?", f.ou(190, 150), AMBRE, q, display=True)
-        mot(c, f.X1 - 70, Y(f.ou(0.90, 0.92)), "?", f.ou(190, 150), AMBRE, q, display=True)
-
-
-def eclate(c, t, u, vif1=0.0, vif2=0.0, ecart=1.0, pc=None, lignes_=0.0, phase=0.0, noms=(0, 0), chute=0.0):
-    """Le socle ouvert en bas, le téléphone transparent au-dessus. `u` : l'ouverture."""
-    R, larg = f.ou(335, 262), f.ou(350, 276)
-    cy, x = Y(0.77), f.W / 2 - 10
-    pl = 0.48
-    haut = 2 + entre(0, f.ou(530, 380), u) * ecart
-    socle(c, x, cy, R, pl, voyant=vif1, fil=230, couvercle=1 - u)
-    if u > 0.05:
-        bobine(c, x, cy - 2, R * 0.82, pl, vif=vif1, phase=phase)
-    if lignes_:
-        champ(c, x, cy - 6, R * 0.58, t, 1.0, lignes_, zmax=3.6)
-        bobine(c, x, cy - 2, R * 0.82, pl, vif=vif1, phase=phase)
-    telephone_3d(c, Vue(x, cy, pl, TOUR), larg, haut, bobine_dos(t, vif2, phase=-phase, pc=pc) if u > 0.05 else ecran_charge(38, t), rayons_x=u > 0.05, ombre=0 if u < 0.4 else None)
-    if lignes_:                                             # et les lignes traversent le téléphone
-        champ(c, x, cy - 6, R * 0.58, t, 1.0, lignes_ * 0.35, zmax=3.6)
-    return R, cy, cy - haut * 0.877, larg
+        mot(c, f.X0 + 60, Y(f.ou(0.14, 0.12)), "?", f.ou(190, 150), AMBRE, q, display=True)
+        mot(c, f.X1 - 60, Y(f.ou(0.14, 0.12)), "?", f.ou(190, 150), AMBRE, q, display=True)
 
 
 def scene_ouvre(c, t):
-    u = p(t, quand(1, "Ouvrons"), 1.0)
-    R, cy, y, larg = eclate(c, t, u)
-    a, b = p(t, quand(1, "un fil de cuivre")), p(t, quand(1, "il y en a une"))
-    if a:
-        yy = cy - R * 0.62
-        mot(c, f.X1, yy, "bobine 1", f.ou(40, 34), CUIVRE, a, "rm", fond=NOIR)
-        mot(c, f.X1, yy + 46, "dans le socle", f.ou(28, 25), MUTED, a, "rm", fond=NOIR)
-    if b:
-        yy = y - larg * 0.62
-        mot(c, f.X0, yy, "bobine 2", f.ou(40, 34), CUIVRE, b, "lm", fond=NOIR)
-        mot(c, f.X0, yy + 46, "dans le", f.ou(28, 25), MUTED, b, "lm", fond=NOIR)
-        mot(c, f.X0, yy + 82, "téléphone", f.ou(28, 25), MUTED, b, "lm", fond=NOIR)
+    """À plat, vus de dessus : le téléphone se retourne, puis on enlève le dessus du socle et le dos du téléphone."""
+    h = f.ou(900, 690)
+    l = h / 2.1
+    xt, cy = f.X1 - l / 2 - 8, Y(f.ou(0.50, 0.51))
+    R = f.ou(210, 190)
+    xs = f.X0 + R + 4
+    d0 = DEBUTS[1] - 0.25
+    tour = p(t, d0, 0.85)
+    o1 = p(t, quand(1, "il y a un fil"), 0.7)
+    o2 = p(t, quand(1, "Et dans ton téléphone"), 0.8)
+    n1, n2 = p(t, quand(1, "une bobine")), p(t, quand(1, "il y en a une"))
+    # le socle
+    r = Repere(c, xs, cy, R / 100)
+    cable = [(0, 98), (0, 130), (-6, 170), (-10, 230 if f.grand else 200)]
+    r.ligne(cable, CLAIR, 13)
+    r.ligne(cable, CORPS2, 8)
+    r.rond(0, 0, 100, fond=(9, 18, 15), trait=CLAIR, larg=5)
+    bobine(c, xs, cy, R * 0.80, patte=False)
+    r.ligne([(0, 84), (0, 96)], CUIVRE, 5)
+
+    def couvercle():
+        y = cy - o1 * R * 0.8
+        r2 = Repere(c, xs, y, R / 100)
+        r2.rond(0, 0, 100, fond=CORPS, trait=CLAIR, larg=4)
+        r2.rond(0, 0, 88, trait=TRAIT, larg=2)
+        r2.poly([(a * 0.6, b * 0.6) for a, b in ((8, -46), (-26, 8), (-2, 8), (-14, 46), (26, -12), (2, -12), (20, -46))], mix(TRAIT, GREEN, 0.4))
+    glisser(c, couvercle, xs - R - 6, cy - R * 1.9, xs + R + 6, cy + R + 6, 0, 1 - o1)
+    # le téléphone : l'écran, puis le dos, puis l'intérieur
+    if tour < 1:
+        k = abs(math.cos(math.pi * tour))
+        g = Canvas(round(l) + 40, round(h) + 40, s=c.s)
+        g.img.paste((0, 0, 0), (0, 0, g.img.width, g.img.height))
+        if tour < 0.5:
+            g.telephone(g.w / 2, g.h / 2, h, contenu=lambda *e: ecran_charge(38, t)(g, *e))
+        else:
+            telephone_dos(g, g.w / 2, g.h / 2, h)
+        im = g.img.resize((max(2, round(g.img.width * k)), g.img.height), Image.BILINEAR)
+        c.img.paste(im, (round(xt * c.s - im.width / 2), round(cy * c.s - im.height / 2)))
+    else:
+        if o2 > 0:
+            telephone_ouvert(c, xt, cy, h)
+        dy = -o2 * h * 0.16
+        glisser(c, lambda: telephone_dos(c, xt, cy + dy, h), xt - l / 2 - 14, cy - h * 0.68, xt + l / 2 + 14, cy + h / 2 + 8, 0, 1 - o2)
+    nom = "ton téléphone, de dos" if tour > 0.5 else "ton téléphone"
+    ty = f.ou(30, 27)
+    mot(c, xt, cy - h / 2 - f.ou(46, 32), nom, ty, WHITE, p(t, d0 + (0.45 if tour > 0.5 else 0), 0.3))
+    mot(c, xs, cy - R - f.ou(52, 40), "le socle", ty, WHITE, p(t, d0, 0.3) * (1 - p(t, quand(1, "il y a un fil") - 0.1, 0.2)) or p(t, quand(1, "une bobine") + 0.3, 0.3))
+    if n1:
+        mot(c, xs, cy, "1", f.ou(76, 66), AMBRE, n1, display=True)
+    k = h / 420
+    if n2:
+        mot(c, xt, cy + h / 2 + f.ou(52, 36), "bobine 2", f.ou(38, 33), CUIVRE, n2)
+        mot(c, xt - 4 * k, cy + 14 * k, "2", f.ou(64, 50), AMBRE, n2, display=True)
+    e = p(t, quand(1, "Et dans ton téléphone") + 0.8, 0.4)  # les autres pièces, pour se repérer
+    mot(c, xt - 31 * k, cy + 108 * k, "batterie", f.ou(26, 22), (190, 206, 214), e)
+    mot(c, xt + 59 * k, cy - 77 * k, "carte", f.ou(24, 21), (170, 226, 204), e, fond=(26, 30, 34))
+    for i, (y, q) in enumerate(((cy + R * (1.62 if f.grand else 1.4), n1),)):
+        mot(c, xs + (R * 0.16 if f.grand else 0), y, "bobine 1", f.ou(38, 33), CUIVRE, q, fond=NOIR)
+
+
+# ---------- la coupe ----------
+def repere_coupe(c, t, q, x, y, k):
+    """La vignette qui explique la coupe : le téléphone posé, et la lame qui passe au milieu."""
+    if q <= 0:
+        return
+    socle(c, x, y, 150 * k, PLONGEE, voyant=1, fil=60)
+    v = Vue(x, y, PLONGEE, TOUR)
+    telephone_3d(c, v, 176 * k, 2, ecran_charge(38, t), ombre=0)
+    pts = [v.P(a * 176 * k, 0, z * k) for a, z in ((-0.95, 0), (0.95, 0), (0.95, 80), (-0.95, 80))]
+    z = [round(m) for m in (min(a for a, _ in pts) * c.s, min(b for _, b in pts) * c.s, max(a for a, _ in pts) * c.s, max(b for _, b in pts) * c.s)]
+    m = Image.new("L", c.img.size)
+    ImageDraw.Draw(m).polygon([tuple(u * c.s for u in a) for a in pts], fill=120)
+    c.img.paste(Image.new("RGB", c.img.size, AMBRE), (0, 0), m)
+    trait(c, pts + pts[:1], fondu(AMBRE, q), 4)
+
+
+def coupe(c, t, x, y, k, vif1, vif2, champ_, pc, dx=0.0, haut=0.0, zmax=2.6):
+    """Le socle et le téléphone coupés en deux, vus de côté. `y` : le plateau du socle ; `haut`, `dx` : le téléphone soulevé, décalé."""
+    socle_coupe(c, x, y, k, vif1, t)
+    telephone_coupe(c, x + dx, y - 2 - haut, k, vif2, pc, t)
+    if champ_ > 0:
+        champ(c, x, y + 42 * k, 142 * k, t, 1.0, champ_, zmax=zmax, dessous=True)
+
+
+def decor_coupe(c, t, q=1.0):
+    """Ce qui reste en place pendant les scènes 3 et 4 : la vignette et les noms."""
+    x, y, k = f.W / 2, Y(f.ou(0.73, 0.75)), f.ou(1.10, 0.98)
+    repere_coupe(c, t, q, f.X0 + f.ou(190, 150), Y(f.ou(0.13, 0.13)), f.ou(0.98, 0.74))
+    mot(c, f.X0, Y(f.ou(0.285, 0.30)), "on coupe ici,", f.ou(29, 25), AMBRE, q, "lm")
+    mot(c, f.X0, Y(f.ou(0.285, 0.30)) + f.ou(40, 34), "vue de côté", f.ou(29, 25), AMBRE, q, "lm")
+    return x, y, k
+
+
+def noms_coupe(c, x, y, k, q=1.0, dx=0):
+    mot(c, x, y + 165 * k, "le socle", f.ou(32, 28), WHITE, q, fond=NOIR)
+    mot(c, x + dx - 300 * k, y - 226 * k, "ton téléphone, posé", f.ou(32, 28), WHITE, q, "lm", fond=NOIR)
 
 
 def scene_champ(c, t):
-    v = p(t, quand(2, "Le courant tourne"), 0.6)
+    v = p(t, quand(2, "Le courant tourne") + 0.3, 0.6)
     l = p(t, quand(2, "Et ça crée"), 1.2)
-    alt = 0.18 * math.sin(t * 2.6) if t > quand(2, "Il change") else (t - DEBUTS[2]) * 0.12
-    R, cy, y, larg = eclate(c, t, 1.0, vif1=v, lignes_=l, phase=alt)
     s = p(t, quand(2, "Il change"))
+    x, y, k = decor_coupe(c, t)
+    batt = 0.38
+    alt = abs(math.cos(t * 2.6)) if s else 1
+    coupe(c, t, x, y, k, v * (0.55 + 0.45 * alt), 0.0, l, batt)
+    noms_coupe(c, x, y, k)
+    r = Repere(c, x, y, k)
+    mot(c, x, y + 42 * k, "bobine 1", 25 * k, CUIVRE, 1, fond=(9, 18, 15))
+    mot(c, x, y - 38 * k, "bobine 2", 25 * k, CUIVRE, 1, fond=(12, 20, 18))
+    mot(c, x + 100 * k, y - 110 * k, "batterie", 28 * k, WHITE, 1, fond=NOIR)
     if s:                                                   # le courant alternatif, mesuré
-        x0, x1, yy = f.X0, f.X0 + f.ou(240, 216), Y(0.05)
-        boite(c, x0, yy - 34, x1, yy + f.ou(152, 138), fondu(TRAIT, s), fondu((8, 26, 20), s), 14, 3)
-        ym = yy + 26
-        trait(c, [(x0 + 14 + i * (x1 - x0 - 28) / 60, ym + 32 * math.sin(i * 0.42 - t * 9)) for i in range(61)], fondu(AMBRE, s), 5)
-        mot(c, (x0 + x1) / 2, yy + f.ou(92, 86), "+ de 100 000", f.ou(29, 26), WHITE, s)
-        mot(c, (x0 + x1) / 2, yy + f.ou(126, 113), "fois/seconde", f.ou(25, 23), MUTED, s)
-    if l:
-        mot(c, f.X1, cy - R * 0.92, "champ", f.ou(34, 30), MAGN, l, "rm", fond=NOIR)
-        mot(c, f.X1, cy - R * 0.92 + 42, "magnétique", f.ou(34, 30), MAGN, l, "rm", fond=NOIR)
+        x1, x0, yy = f.X1, f.X1 - f.ou(330, 290), Y(0.06)
+        boite(c, x0, yy - 34, x1, yy + f.ou(176, 150), fondu(TRAIT, s), fondu((8, 26, 20), s), 14, 3)
+        ym = yy + 30
+        trait(c, [(x0 + 16 + i * (x1 - x0 - 32) / 60, ym + 36 * math.sin(i * 0.42 - t * 9)) for i in range(61)], fondu(AMBRE, s), 5)
+        mot(c, (x0 + x1) / 2, yy + f.ou(106, 92), "+ de 100 000", f.ou(36, 31), WHITE, s)
+        mot(c, (x0 + x1) / 2, yy + f.ou(146, 124), "fois par seconde", f.ou(27, 24), MUTED, s)
+    mot(c, f.X1, Y(f.ou(0.40, 0.385)), "champ magnétique", f.ou(36, 31), MAGN, p(t, quand(2, "un champ")), "rm", fond=NOIR)
 
 
 def scene_reveil(c, t):
     b = p(t, quand(3, "il y fait naître"), 0.6)
-    e = p(t, quand(3, "Un vrai"), 0.5)
-    pc = min(1.0, 0.18 + max(0, t - quand(3, "Un vrai")) * 0.22) if e else 0.18
-    ap = entre(1.0, 0.72, p(t, DEBUTS[3], 1.6))             # le téléphone redescend dans le champ
-    eclate(c, t, 1.0, vif1=1.0, vif2=b, lignes_=1.0, phase=0.18 * math.sin(t * 2.6), ecart=ap, pc=pc)
+    e = quand(3, "Un vrai")
+    pc = min(0.97, 0.38 + max(0, t - e) * 0.13)
+    x, y, k = decor_coupe(c, t)
+    alt = 0.55 + 0.45 * abs(math.cos(t * 2.6))
+    coupe(c, t, x, y, k, alt, b * alt, 1.0, pc)
+    noms_coupe(c, x, y, k)
+    r = Repere(c, x, y, k)
+    mot(c, x, y + 42 * k, "bobine 1", 25 * k, CUIVRE, 1, fond=(9, 18, 15))
+    mot(c, x, y - 38 * k, "bobine 2", 25 * k, mix(CUIVRE, WHITE, b), 1, fond=(12, 20, 18))
+    mot(c, x, y - 110 * k, f"batterie {pc * 100:.0f} %", 28 * k, WHITE, 1, fond=NOIR)
     if b:
-        mot(c, f.X0, Y(0.03), "un courant", f.ou(38, 32), CUIVRE, b, "lm")
-        mot(c, f.X0, Y(0.03) + 48, "tout neuf", f.ou(38, 32), CUIVRE, b, "lm")
+        yy = Y(f.ou(0.12, 0.10))
+        mot(c, f.X1, yy, "un courant", f.ou(44, 37), CUIVRE, b, "rm")
+        mot(c, f.X1, yy + f.ou(56, 46), "tout neuf", f.ou(44, 37), CUIVRE, b, "rm")
+        xb, yb = r.P(248, -74)
+        fleche(c, f.X1 - 60, yy + f.ou(100, 82), xb + 18, yb - f.ou(140, 120), fondu(CUIVRE, b), 6, 20)
 
 
 def scene_faraday(c, t):
@@ -266,43 +378,47 @@ def scene_faraday(c, t):
 
 
 def scene_face(c, t):
-    """Vue de dessus : le téléphone glisse, la charge tombe."""
-    g = p(t, quand(5, "Décale"), 1.5)
-    R = f.ou(232, 196)
-    cx, cy = f.X0 + R * 1.28, Y(0.46)
-    dx = g * R * 1.22
-    d = dx / (2 * R)                                         # la part des deux bobines encore face à face
-    lien = max(0.0, (2 / math.pi) * (math.acos(min(1, d)) - d * math.sqrt(max(0, 1 - d * d)))) ** 2.0
-    ph = t * 0.12
-    c.d.ellipse(c._p(cx - R * 1.28, cy - R * 1.28, cx + R * 1.28, cy + R * 1.28), fill=CORPS, outline=CLAIR, width=4 * c.s)
-    bobine(c, cx, cy, R * 0.98, vif=1.0, phase=ph)
-    h = f.ou(850, 760)
-    l = h / 2.1
-    x0, x1, y0, y1 = cx + dx - l / 2, cx + dx + l / 2, cy - h * 0.52, cy + h * 0.48
-    # le téléphone, transparent : seulement son contour et sa bobine
-    zone = (max(0, round(x0 * c.s)), round(y0 * c.s), min(c.img.width, round(x1 * c.s)), round(y1 * c.s))
-    m = Image.new("L", (zone[2] - zone[0], zone[3] - zone[1]))
-    ImageDraw.Draw(m).rounded_rectangle((zone[0] and 0, 0, m.width - 1, m.height - 1), radius=l * 0.13 * c.s, fill=150)
-    c.img.paste(Image.new("RGB", m.size, (8, 20, 16)), zone[:2], m)
-    c.d.rounded_rectangle(c._p(x0, y0, x1, y1), radius=l * 0.13 * c.s, outline=CLAIR, width=6 * c.s)
-    for i in range(3):                                      # ses trois objectifs et ses boutons : c'est un téléphone, vu en transparence
-        xo, yo, ro = x0 + l * 0.17, y0 + h * (0.055 + 0.058 * i), l * 0.062
-        c.d.ellipse(c._p(xo - ro, yo - ro, xo + ro, yo + ro), fill=NOIR, outline=CLAIR, width=4 * c.s)
-        c.d.ellipse(c._p(xo - ro * 0.4, yo - ro * 0.4, xo + ro * 0.4, yo + ro * 0.4), fill=TRAIT)
-    for xb, ya, yb in ((x0 - 7, 0.17, 0.24), (x0 - 7, 0.26, 0.33), (x1 + 1, 0.20, 0.31)):
-        c.d.rounded_rectangle(c._p(xb, y0 + h * ya, xb + 6, y0 + h * yb), radius=3 * c.s, fill=CLAIR)
-    bobine(c, cx + dx, cy, R * 0.80, vif=lien, support=False, phase=-ph)
-    # la puissance reçue
-    X, ya, yb = f.X1 - 40, Y(0.10), Y(0.80)
-    if g < 0.98 or True:
-        c.d.rounded_rectangle(c._p(X - 34, ya, X + 34, yb), radius=16 * c.s, fill=NOIR, outline=CLAIR, width=4 * c.s)
-        n = 12
-        for i in range(n):
-            y = yb - 14 - (i + 1) * (yb - ya - 24) / n
-            on = i < round(lien * n)
-            c.d.rounded_rectangle(c._p(X - 22, y + 5, X + 22, y + (yb - ya - 24) / n - 3), radius=5 * c.s, fill=mix(RED, GREEN, i / n * 1.4) if on else (22, 38, 32))
-    mot(c, f.X1, yb + 50, "charge", f.ou(32, 28), WHITE, 1, "rm")
-    mot(c, f.X1, yb + 94, "pleine" if lien > 0.8 else "faible" if lien > 0.12 else "presque rien", f.ou(32, 28), GREEN if lien > 0.8 else AMBRE if lien > 0.12 else RED, 1, "rm", fond=NOIR)
+    """En haut, le téléphone tel qu'on le voit ; en bas, la même chose coupée en deux. On le soulève, puis on le décale."""
+    a, b = quand(5, "Soulève"), quand(5, "Décale")
+    leve = p(t, a + 0.15, 0.6) * (1 - p(t, b - 0.45, 0.5))
+    g = p(t, b + 0.25, 1.1)
+    d = g * 0.95
+    lien = max(0.0, (2 / math.pi) * (math.acos(min(1, d)) - d * math.sqrt(max(0, 1 - d * d)))) ** 1.6 * max(0.0, 1 - leve * 1.8)
+    en = lien > 0.10
+    k = f.ou(0.74, 0.60)
+    x, yc = f.X0 + 380 * k + 6, Y(f.ou(0.885, 0.895))
+    dx = d * 400 * k
+    # en haut
+    R, larg = f.ou(236, 182), f.ou(268, 204)
+    ys = Y(f.ou(0.27, 0.26))
+    for i in range(2):
+        socle(c, x, ys, R, PLONGEE, voyant=lien, fil=0)
+        if not i and lien > 0:
+            lueur(c, x, ys, R * 1.5, GREEN, 0.34 * lien)
+    telephone_3d(c, Vue(x + dx, ys, PLONGEE, TOUR), larg, 2 + leve * f.ou(150, 105), ecran_charge(52, t, max(0.5, lien)) if en else ecran_veille(52), ombre=0)
+    # l'état, à droite
+    xs = f.X1
+    etat, coul = ("en charge", GREEN) if lien > 0.7 else ("faible", AMBRE) if en else ("charge arrêtée", RED) if leve > 0.3 else ("presque rien", RED)
+    statut(c, xs, Y(0.02), etat, coul, 1, "rm")
+    # en bas
+    coupe(c, t, x, yc, k, 1.0, lien if en else 0.0, 0.8, 0.52, dx=dx, haut=leve * f.ou(120, 84), zmax=2.2)
+    r = Repere(c, x, yc, k)
+    r.texte(0, 42, "1", 40, AMBRE, display=True)
+    Repere(c, x + dx, yc - leve * f.ou(120, 84), k).texte(0, -38, "2", 40, AMBRE, display=True)
+    q = p(t, quand(5, "face à face"), 0.4) * (1 - p(t, a, 0.3))
+    if q:                                                   # l'alignement
+        for s in (-1, 1):
+            for i in range(8):
+                y0 = yc + (74 - i * 20) * k
+                trait(c, [(x + s * 212 * k, y0), (x + s * 212 * k, y0 - 11 * k)], fondu(GREEN, q), 5)
+    if g > 0.3:                                             # l'écart entre les deux centres
+        y1 = yc + 142 * k
+        z = p(t, b + 0.7, 0.4)
+        fleche(c, x, y1, x + dx - 22, y1, fondu(RED, z), 6, 18)
+        mot(c, x + dx + 20, y1, "décalé", f.ou(30, 26), RED, z, "lm")
+    if leve > 0.5:
+        z = min(1, leve * 2 - 1)
+        mot(c, x + 316 * k, yc - 46 * k, "trop loin", f.ou(30, 26), RED, z, "lm")
 
 
 def scene_chaud(c, t):
@@ -367,7 +483,7 @@ def scene_gestes(c, t):
         if i == 0 and j == 0:
             r = h * 0.25
             c.d.ellipse(c._p(X - r * 1.25, Yy - r * 1.25, X + r * 1.25, Yy + r * 1.25), fill=fondu(CORPS2, q), outline=fondu(CLAIR, q), width=4 * c.s)
-            c.telephone(X, Yy, h * 0.74, q=q, contenu=lambda u, v, w, z: (bobine(c, (u + w) / 2, Yy, h * 0.13, vif=1, phase=t * 0.2, q=q)))
+            c.telephone(X, Yy, h * 0.74, q=q, contenu=lambda *e: ecran_charge(80, t)(c, *e) if q > 0.6 else None)
             trait(c, [(X, y0 + 12), (X, y0 + h * 0.06)], fondu(GREEN, q), 5)
         elif i == 1 and j == 0:
             coque(c, X, Yy, h * 0.70, q)
@@ -384,8 +500,9 @@ def scene_gestes(c, t):
 
 
 f.scenes = [scene_pose, scene_ouvre, scene_champ, scene_reveil, scene_faraday, scene_face, scene_chaud, scene_gestes]
-f.instants = [(0, None, 0.6), (0, "courant ?", 0.4), (1, "en spirale", 0.5), (1, "deuxième", 0.6), (2, "sens plus", 0.4), (2, "magnétique", 0.7), (3, "atteint", 0.5), (3, "la batterie", 0.8),
-              (4, "Faraday", 0.4), (4, "enroulés", 0.5), (5, "face à face", 0.4), (5, "Décale", 0.7), (5, "s'effondre", 1.0), (6, "un peu", 0.5), (7, "ou en métal", 0.4), (7, "pièce", 0.7)]
+f.instants = [(0, None, 0.4), (0, "et il se charge", 0.35), (0, "courant ?", 0.4), (1, "Ouvrons", 0.35), (1, "un fil", 0.35), (1, "une bobine", 0.6), (1, "Et dans ton", 0.4), (1, "deuxième", 0.5),
+              (2, "Le courant", 0.9), (2, "sens plus", 0.4), (2, "magnétique", 0.7), (3, "atteint", 0.3), (3, "la batterie", 0.8), (4, "enroulés", 0.5),
+              (5, "face à face", 0.6), (5, "ça s'arrête", 0.0), (5, "Décale", 0.7), (5, "s'effondre", 0.7), (6, "un peu", 0.5), (7, "pièce", 0.7)]
 
 if __name__ == "__main__":
     f.lancer(sys.argv[1:])

@@ -288,8 +288,8 @@ def scene_relief(c, t):
         a, b = p(t, quand(1, "crêtes")), p(t, quand(1, "creux"))
         c.text((c.m + dx * 1.5, ya + amp * 0.17), "crête", c.mono(31, 500), fondu(WHITE, a), anchor="mm")
         c.text((c.m + dx * 4, ya + amp * 0.17), "creux", c.mono(31, 500), fondu(WHITE, b), anchor="mm")
-        if b:
-            fleche(c, c.m + dx * 4, ya + amp * 0.25, c.m + dx * 4, yb - ecart - amp * 0.30, fondu(WHITE, b), 4)
+        if b and s > 0.5:                                   # la flèche attend que le doigt touche : avant, le creux est trop près du mot
+            fleche(c, c.m + dx * 4, ya + amp * 0.25, c.m + dx * 4, max(ya + amp * 0.31, yb - ecart - amp * 0.30), fondu(WHITE, b), 4)
         if a:
             fleche(c, c.m + dx * 1.5, ya + amp * 0.25, c.m + dx * 1.5, yb - ecart - amp * 0.14, fondu(WHITE, a), 4)
         if lec:
@@ -594,6 +594,20 @@ def image(t, sous_titre=False):
 INSTANTS = [(0, None, 0), (3, "une carte", 0.5), (1, "creux", 0.6), (1, "en tire", 0.6), (2, "s'arrête", 0.6), (2, "unique", 0.4), (3, "son sens", 0.45), (3, "pas gardée", 0.6),
             (4, "ça ne marche", 0.4), (4, "refaire", 0.6), (5, "enfermée", 0.9), (5, "ou non", 0.4), (6, "redémarres", 0.3), (6, "le raccourci", 0.6), (7, "naissance", 0.5), (7, "quatre", 1.8)]
 
+def bande_son(sortie):
+    """Ambiance « l'enquête » : un vibraphone, une contrebasse, des balais."""
+    import son
+    q = quand
+    e = [(q(0, "garde une photo"), son.clic_souris(1) * 1.6), (q(0, "Non."), son.buzzer(0.4)), (q(1, "le capteur"), son.balayage(1.4)), (q(1, "Regarde ton"), son.souffle(0.8, 1) * 0.6), (q(1, "en tire"), son.ping(79))]
+    e += [(q(2, "une ligne qui"), son.ping(81)), (q(2, "Une autre"), son.ping(84)), (q(2, "c'est ça qui"), son.etincelles(0.9))]
+    e += [(q(3, x), son.touche(i) * 1.8) for i, x in enumerate(("sa colonne", "sa ligne", "son sens"))] + [(q(3, "il ne reste") + 0.09 * i, son.tic(i) * 1.4) for i in range(10)] + [(q(3, "n'est pas gardée"), son.papier(3, 0.7) * 0.7)]
+    e += [(q(4, "ça ne marche"), son.buzzer(0.45)), (q(4, "Apple"), son.touche(9)), (q(4, "on ne peut pas"), son.blip(55, 0.2))]
+    e += [(q(5, "La carte"), son.glitch(0.3, 2)), (q(5, "enfermée"), son.serrure(2) * 1.2), (q(5, "L'appli"), son.ping(84)), (q(5, "répond oui"), son.reussite()), (q(5, "ou non"), son.blip(52, 0.2))]
+    e += [(q(6, "quand tu le"), son.extinction(0.9) * 0.8), (q(6, "la vraie clé"), son.clochette(79)), (q(6, "c'est ton code"), son.serrure(4))]
+    e += [(q(7, "Donc") , son.ping(79)), (q(7, "Pas ta date"), son.blip(55, 0.15))] + [(q(7, x), son.touche(20 + i) * 1.8) for i, x in enumerate(("un, deux", "deux, trois", "trois, quatre", "quatre."))] + [(DUREE - 1.9, son.reussite())]
+    son.ecrire_wav(sortie, son.mixer_voix(DUREE, son.musique_vibraphone(DUREE), e, _voix.charger(WAV, son.TAUX), AVANT))
+
+
 if __name__ == "__main__":
     mode = sys.argv[1:]
     if mode[:1] == ["planche"]:
@@ -607,3 +621,15 @@ if __name__ == "__main__":
     elif mode[:1] == ["maquette"]:
         video(lambda t: image(t, True).resize((720, 1280)), DUREE, Path(mode[1]), fps=15)
         print(f"{DUREE:.0f} s")
+    else:
+        import son
+        seul = mode[:1] == ["son"]
+        for nom in mode[seul:] or list(FORMATS):
+            regler(nom)
+            sortie, wav = OUT / f"empreinte-voix-{nom}.mp4", OUT / f"bande-{nom}.wav"
+            if not seul:
+                video(image, DUREE, sortie)
+            bande_son(wav)
+            son.ajouter_son(sortie, wav)
+            wav.unlink()
+            print(f"{sortie.name} ({DUREE:.0f} s)")

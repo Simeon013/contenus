@@ -302,12 +302,12 @@ class _Feuille:
         return tuple(x * self.s for x in v)
 
 
-def bobine(c, cx, cy, rayon, incl=1.0, tours=9, vif=0.0, q=1.0, support=True, phase=0.0, dedans=0.40):
+def bobine(c, cx, cy, rayon, incl=1.0, tours=9, vif=0.0, q=1.0, support=True, phase=0.0, dedans=0.40, patte=True):
     """Une bobine plate en fil de cuivre, comme dans un chargeur : `incl` = 1 vue de dessus, 0,3 en perspective. `vif` : le courant."""
     if incl < 0.95:                                         # dessinée à plat, puis inclinée : les fils gardent leur écart
         m = rayon * 1.25
         f = _Feuille(round(2 * m * c.s * 2), c.s * 2)
-        bobine(f, m, m, rayon, 1.0, tours, vif, q, support, phase, dedans)
+        bobine(f, m, m, rayon, 1.0, tours, vif, q, support, phase, dedans, patte)
         f = f.img.resize((round(2 * m * c.s), max(1, round(2 * m * incl * c.s))), Image.LANCZOS)
         c.img.paste(f.convert("RGB"), (round((cx - m) * c.s), round((cy - m * incl) * c.s)), f.getchannel("A"))
         return
@@ -330,6 +330,8 @@ def bobine(c, cx, cy, rayon, incl=1.0, tours=9, vif=0.0, q=1.0, support=True, ph
         for j in range(m):
             i = int((((j / m) + phase) % 1.0) * (len(pts) - 1))
             r.rond(*pts[i], 3.4, fond=mix(CUIVRE, WHITE, vif))
+    if not patte:
+        return
     xb, yb = pts[-1]
     r.ligne([(xb, yb), (xb * 0.2, yb), (0, 8 * incl), (0, 118 * incl + 6)], CUIVRE_F, pas * 0.95)
     r.ligne([(xb, yb), (xb * 0.2, yb), (0, 8 * incl), (0, 118 * incl + 6)], mix((206, 128, 66), (255, 206, 140), vif), pas * 0.5)
@@ -460,6 +462,119 @@ def telephone_3d(c, vue, largeur, z=0.0, contenu=None, q=1.0, ecran=(6, 22, 15),
 
     incliner(c, dessus, l, h, [vue.P(-l / 2, h / 2, z + ep), vue.P(l / 2, h / 2, z + ep), vue.P(l / 2, -h / 2, z + ep), vue.P(-l / 2, -h / 2, z + ep)], q, net=1.4)
     return ep
+
+
+# ---------- le dos et l'intérieur du téléphone ----------
+def telephone_dos(c, cx, cy, h, q=1.0):
+    """Le téléphone de référence vu de dos, fermé : le bloc photo en haut à gauche, comme sur un vrai."""
+    r = Repere(c, cx, cy, h / 420, q)
+    r.rect(-103, -92, -97, -58, 2, CLAIR)
+    r.rect(-103, -48, -97, -14, 2, CLAIR)
+    r.rect(97, -78, 103, -30, 2, CLAIR)
+    r.rect(-100, -210, 100, 210, 28, (22, 48, 39), CLAIR, 4)
+    r.poly([(20, -207), (62, -207), (-60, 207), (-70, 207), (-97, 170), (-97, 120)], (26, 56, 46))
+    r.rect(-88, -198, -4, -106, 22, (14, 34, 27), CLAIR, 2.5)
+    for x, y in ((-66, -174), (-66, -130), (-28, -152)):
+        r.rond(x, y, 18, fond=NOIR, trait=CLAIR, larg=3)
+        r.rond(x, y, 9, fond=(20, 40, 60))
+        r.rond(x - 4, y - 5, 3, fond=(150, 190, 210))
+    r.rond(-24, -184, 5, fond=(236, 226, 180))
+
+
+def telephone_ouvert(c, cx, cy, h, q=1.0, vif=0.0, phase=0.0, q_bobine=1.0):
+    """Le même, sans son dos : batterie, carte électronique, objectifs, vibreur, haut-parleur, prise, et la bobine au milieu.
+    D'après les démontages et les radios des iPhone 8 et 12 (iFixit, guides 97481 et 137669)."""
+    r = Repere(c, cx, cy, h / 420, q)
+    PCB, METAL = (20, 84, 62), (142, 166, 159)
+    r.rect(-103, -92, -97, -58, 2, CLAIR)
+    r.rect(-103, -48, -97, -14, 2, CLAIR)
+    r.rect(97, -78, 103, -30, 2, CLAIR)
+    r.rect(-100, -210, 100, 210, 28, (40, 54, 50), CLAIR, 5)
+    r.rect(-92, -202, 92, 202, 21, (10, 17, 15), TRAIT, 1.5)
+    # la batterie, à gauche
+    r.rect(-86, -98, 24, 128, 7, (44, 50, 60), (128, 144, 156), 2.5)
+    r.rect(-86, -98, 24, -86, 5, (84, 94, 106))
+    # la carte électronique, en L, et ses puces
+    r.poly([(2, -196), (74, -196), (86, -184), (86, 116), (32, 116), (32, -106), (2, -106)], PCB, (60, 150, 114), 2)
+    for x0, y0, x1, y1, f, n in ((38, -98, 80, -56, (26, 30, 34), 1), (38, 62, 58, 84, (26, 30, 34), 0), (62, 60, 80, 104, METAL, 0), (10, -188, 40, -152, METAL, 0),
+                                 (48, -186, 78, -160, (26, 30, 34), 0), (10, -144, 32, -116, (26, 30, 34), 0), (42, -148, 80, -110, METAL, 1)):
+        r.rect(x0, y0, x1, y1, 2.5, f, (150, 176, 168) if n else None, 1.4)
+    for i in range(26):                                     # les petits composants
+        x, y = 36 + (i * 17) % 46, 88 + (i * 11) % 24
+        r.rect(x, y, x + 3, y + 1.8, 0, CUIVRE if i % 3 else (190, 206, 200))
+    # les objectifs, vus par derrière le verre
+    r.rect(-88, -198, -4, -106, 14, (30, 40, 38), METAL, 2.5)
+    for x, y in ((-66, -174), (-66, -130), (-28, -152)):
+        r.rond(x, y, 18, fond=(8, 12, 12), trait=METAL, larg=3.5)
+        r.rond(x, y, 9, fond=(20, 40, 60))
+        r.rond(x - 4, y - 5, 3, fond=(150, 190, 210))
+    # en bas : vibreur, prise, haut-parleur
+    r.rect(-86, 140, -30, 172, 4, (66, 78, 78), METAL, 2)
+    r.rect(24, 134, 86, 172, 6, (22, 28, 28), METAL, 2)
+    for i in range(6):
+        r.ligne([(33 + i * 9, 142), (33 + i * 9, 164)], (60, 76, 72), 2.5)
+    r.rect(-84, 178, 84, 194, 3, PCB, (60, 150, 114), 1.5)
+    r.rect(-20, 172, 20, 201, 5, METAL, (206, 220, 214), 2)
+    r.rect(-12, 188, 12, 198, 4, NOIR)
+    for x, y in ((-84, -88 + 226), (0, 134), (82, 126), (80, -192), (-2, 196)):
+        r.rond(x, y, 4, fond=METAL, trait=(206, 220, 214), larg=1)
+    if q_bobine > 0:                                        # la bobine, collée au milieu du dos, et son ruban vers la carte
+        k = q * q_bobine
+        X, Y = r.P(-4, 14)
+        r2 = Repere(c, cx, cy, h / 420, k)
+        r2.rect(40, 6, 74, 22, 3, (176, 112, 58), (232, 170, 104), 1.5)
+        r2.rond(-4, 14, 72, fond=(20, 26, 26), trait=METAL, larg=2)
+        bobine(c, X, Y, 64 * h / 420, vif=vif, q=k, support=False, phase=phase, patte=False)
+
+
+def telephone_coupe(c, x, y, k, vif=0.0, pc=0.4, t=0.0, q=1.0, noms=1.0):
+    """Le téléphone posé à plat, coupé en deux et vu de côté (épaisseur grossie) : l'écran en haut, le dos en bas, sur `y`.
+    `k` : l'échelle (600 de large, 190 de haut)."""
+    r = Repere(c, x, y, k, q)
+    r.rect(-300, -190, 300, 0, 52, (52, 70, 64), CLAIR, 6)
+    r.rect(-284, -176, 284, -14, 40, (12, 20, 18))
+    r.rect(-262, -186, 262, -164, 8, (46, 110, 96), (150, 220, 200), 2.5)     # l'écran
+    r.rect(-262, -20, 262, -3, 6, (34, 70, 58), CLAIR, 2)                      # le dos, en verre
+    # la batterie
+    r.rect(-216, -148, 216, -72, 9, NOIR, CLAIR, 4)
+    if pc > 0:
+        r.rect(-208, -140, -208 + 416 * pc, -80, 5, GREEN)
+    r.rect(-206, -64, 206, -55, 2, (92, 104, 104))                              # la feuille qui guide le champ
+    fils_coupes(r, -38, 200, 84, vif, t)
+    if vif > 0:                                                                # le courant monte dans la batterie
+        r.ligne([(200, -38), (248, -38), (248, -110), (218, -110)], mix((206, 128, 66), (255, 206, 140), vif), 7)
+        for j in range(4):
+            u = ((j / 4 + t * 0.8) % 1) * 150
+            p_ = (200 + u, -38) if u < 48 else (248, -38 - (u - 48)) if u < 120 else (248 - (u - 120), -110)
+            r.rond(*p_, 6, fond=mix(CUIVRE, WHITE, vif))
+    else:
+        r.ligne([(200, -38), (248, -38), (248, -110), (218, -110)], (120, 78, 44), 5)
+
+
+def fils_coupes(r, y, rmax, rmin, vif, t, n=6):
+    """La bobine coupée : chaque tour de fil devient deux ronds de cuivre, un de chaque côté."""
+    pas = (rmax - rmin) / (n - 0.5)
+    for s in (-1, 1):
+        for i in range(n):
+            xx = s * (rmin + pas * (i + 0.25))
+            if vif > 0:
+                r.rond(xx, y, pas * 0.62, fond=mix((12, 20, 18), (120, 78, 30), vif))
+            r.rond(xx, y, pas * 0.44, fond=mix((206, 128, 66), (255, 214, 150), vif), trait=(120, 70, 34), larg=2)
+
+
+def socle_coupe(c, x, y, k, vif=0.0, t=0.0, q=1.0, cote=1):
+    """Le socle de charge, coupé en deux et vu de côté : son plateau est à la hauteur `y`. 760 de large, 112 de haut."""
+    r = Repere(c, x, y, k, q)
+    r.ligne([(360, 66), (430, 66), (520, 74), (1500, 80)], CLAIR, 24)
+    r.ligne([(360, 66), (430, 66), (520, 74), (1500, 80)], CORPS2, 15)
+    r.rect(-380, 2, 380, 112, 34, (20, 44, 36), CLAIR, 6)
+    r.rect(-352, 16, 352, 98, 22, (9, 18, 15))
+    r.rect(-216, 66, 216, 77, 2, (92, 104, 104))
+    fils_coupes(r, 42, 200, 84, vif, t)
+    r.rect(262, 52, 330, 82, 4, (16, 58, 44), (60, 150, 114), 2)                # sa petite carte
+    r.rect(276, 42, 300, 56, 2, (118, 140, 134))
+    r.ligne([(200, 42), (240, 42), (262, 62)], mix((206, 128, 66), (255, 206, 140), vif), 6)
+    r.rond(-364, 84, 5, fond=mix((60, 80, 72), GREEN, vif))
 
 
 # ---------- la main, les clés ----------

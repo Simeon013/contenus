@@ -9,7 +9,7 @@ jusqu'à ce que le crédit soit épuisé ») ; STS Association (codes chiffrés,
 compteur prévu, une seule fois) ; Eskom, « Prepayment Operation » (20 chiffres ; le crédit ajouté est en kWh ; à zéro, le
 compteur coupe) ; Clou Global (identifiant unique gardé en mémoire, code déjà utilisé refusé).
 Le compteur béninois a bien un clavier (photo SBEE) ; les pages lues de la SBEE ne donnent pas le nombre de chiffres du
-code : à confirmer par Siméon sur un vrai reçu avant la voix.
+code : la voix dit donc « une longue suite de chiffres ».
 """
 
 import math
@@ -24,7 +24,7 @@ from objets_da import CLAIR, CORPS, CORPS2, CUIVRE, NOIR, TRAIT, Repere, ampoule
 from video_voix import AMBRE, Film, boite, coche, croix, entre, fleche, fondu, mix, mot, p, poly, trait  # noqa: E402
 
 VOIX = [
-    "Tu tapes vingt chiffres sur ton compteur, et la lumière revient. Mais comment il sait combien tu as payé ? Personne ne l'a appelé.",
+    "Tu tapes une longue suite de chiffres sur ton compteur, et la lumière revient. Mais comment il sait combien tu as payé ? Personne ne l'a appelé.",
     "La réponse est dans le code. Quand tu paies, un ordinateur le fabrique, exprès pour ton compteur. Dedans, il cache le nombre de kilowattheures.",
     "Ton compteur, lui, a la clé dans sa mémoire. Il ouvre le code, et il lit deux choses : l'énergie achetée, et un numéro unique.",
     "Ce numéro, il s'en souvient. Retape le même code : refusé. Essaie-le chez le voisin : refusé aussi.",
@@ -315,7 +315,7 @@ def scene_coupe(c, t):
 
 def scene_numero(c, t):
     e = p(t, quand(6, "Si tu te trompes"), 0.4)
-    bon, faux = "0451 7752 647", "0451 7752 841"
+    bon, faux = "0451 7752 647", "0451 7752 847"
     lc = f.ou(330, 262)
     y = Y(f.ou(0.44, 0.42))
     h2 = f.ou(300, 236)
@@ -345,8 +345,30 @@ def scene_numero(c, t):
 
 
 f.scenes = [scene_lumiere, scene_code, scene_cle, scene_refus, scene_compte, scene_coupe, scene_numero]
-f.instants = [(0, None, 0.0), (0, "vingt", 0.6), (0, "Personne", 0.4), (1, "tu paies", 0.7), (1, "un ordinateur", 0.7), (1, "kilowattheures", 0.5), (2, "clé dans", 0.4), (2, "le code, et", 0.1),
+f.instants = [(0, None, 0.0), (0, "longue suite", 0.6), (0, "Personne", 0.4), (1, "tu paies", 0.7), (1, "un ordinateur", 0.7), (1, "kilowattheures", 0.5), (2, "clé dans", 0.4), (2, "le code, et", 0.1),
               (2, "unique", 0.6), (3, "souvient", 0.6), (3, "aussi", 0.6), (4, "doucement", 0.3), (4, "plus vite", 0.6), (5, "s'ouvre", 0.4), (5, "prochain", 1.2), (6, "vérifie bien", 1.5), (6, "d'un autre", 0.6)]
+
+def bande_son(son):
+    """Ambiance « la maison » : une kalimba, une calebasse, et les bruits du compteur."""
+    q = quand
+    on = q(0, "et la lumière")
+    e = [(0.3 + i * (on - 0.45) / 20, son.blip(76 + (i * 5) % 7, 0.06) * 0.7) for i in range(20)] + [(on, son.disjoncteur()), (on + 0.1, son.reussite()), (q(0, "Mais comment"), son.blip(64, 0.14))]
+    e += [(q(1, "Quand tu paies"), son.ping(84)), (q(1, "Dedans"), son.serrure(1))] + [(q(1, "un ordinateur") + 0.11 * i, son.touche(i) * 1.3) for i in range(12)]
+    e += [(q(2, "a la clé"), son.clochette(79)), (q(2, "Il ouvre"), son.serrure(2)), (q(2, "l'énergie achetée"), son.ping(79)), (q(2, "et un numéro"), son.ping(84))]
+    e += [(q(3, "refusé."), son.buzzer(0.45)), (q(3, "refusé aussi"), son.buzzer(0.45)), (q(3, "il s'en souvient"), son.serrure(3))]
+    ta, tv, tf, fin = q(4, "L'ampoule"), q(4, "Le ventilateur"), q(4, "Le fer à"), DEBUTS[5] - 0.4
+    e += [(ta, son.disjoncteur() * 0.4), (tv, son.souffle_ventilateur(max(1.5, tf - tv)) * 0.9), (tf, son.vapeur(1.4))]
+    t, i = ta, 0
+    while t < fin:                                          # le compteur tique, de plus en plus vite
+        e.append((t, son.tic(i) * 1.6))
+        t, i = t + (0.5 if t < tv else 0.28 if t < tf else 0.09), i + 1
+    e += [(q(5, "un interrupteur"), son.disjoncteur() * 1.2), (q(5, "un interrupteur") + 0.1, son.extinction(1.2))] + [(q(5, "Jusqu'au prochain code") + 0.09 * i, son.blip(76 + (i * 5) % 7, 0.06) * 0.7) for i in range(10)]
+    e += [(DEBUTS[6] + 0.11 * i, son.tic(i)) for i in range(11)] + [(q(6, "vérifie bien") + 0.8, son.reussite()), (q(6, "Si tu te trompes"), son.buzzer(0.4)), (q(6, "tu risques"), son.descente(4))]
+    return son.musique_kalimba(f.DUREE), e
+
+
+f.bande_son = bande_son
+
 
 if __name__ == "__main__":
     f.lancer(sys.argv[1:])

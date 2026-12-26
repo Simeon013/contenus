@@ -327,6 +327,34 @@ def mixer(duree, musique_piste, effets):
     return np.stack([piste, piste], axis=1)
 
 
+def mixer_voix(duree, musique_piste, effets, voix, instant, sous=9.0):
+    """La musique et les bruitages sous une voix : dès que la voix parle, le fond s'efface pour rester `sous` dB plus bas
+    qu'elle ; dans ses silences, il reprend sa place. `voix` : la piste mono (-1 à 1), qui commence à `instant`."""
+    n = int(duree * TAUX)
+    fond = musique_piste[:n] * 10 ** ((MUSIQUE_DB - 9) / 20) / (np.sqrt(np.mean(musique_piste[:n] ** 2)) or 1)
+    for debut, x in effets:
+        i = int(debut * TAUX)
+        fin = min(n, i + len(x))
+        if 0 <= i < n:
+            fond[i:fin] += x[:fin - i] * EFFETS * 0.45
+    v = np.zeros(n)
+    i = int(instant * TAUX)
+    fin = min(n, i + len(voix))
+    v[i:fin] = voix[:fin - i] * 0.8 / (np.abs(voix).max() or 1)
+    pas = TAUX // 50                                        # les niveaux, par tranches de 20 ms
+    m = n // pas
+
+    def niveau(x, large):
+        e = (x[:m * pas].reshape(m, pas) ** 2).mean(axis=1)
+        return np.sqrt(np.convolve(e, np.ones(large) / large, "same")) + 1e-6
+    nv, nf = niveau(v, 25), niveau(fond, 9)
+    gain = np.where(nv > 0.012, np.minimum(1.0, nv * 10 ** (-sous / 20) / nf), 1.0)
+    gain = np.convolve(np.pad(np.minimum.reduce([np.roll(gain, k) for k in (-3, -2, -1, 0, 1, 2, 3)]), 4, mode="edge"), np.ones(9) / 9, "valid")
+    fond *= np.interp(np.arange(n), (np.arange(m) + 0.5) * pas, gain)
+    piste = np.tanh((fond + v) * 1.1) / 1.1
+    return np.stack([piste, piste], axis=1)
+
+
 def ecrire_wav(chemin, stereo):
     donnees = (np.clip(stereo, -1, 1) * 32767).astype("<i2")
     with wave.open(str(chemin), "wb") as w:
@@ -803,3 +831,168 @@ def ronflement(duree=1.9):
     t = np.arange(b) / TAUX
     siffle = np.sin(2 * np.pi * (900 - 260 * t / t[-1]) * t) * np.sin(np.linspace(0, np.pi, b)) * 0.10
     return np.concatenate([adoucir(rale, 900), siffle]) * 0.6
+
+
+# ---------- quatre ambiances de janvier 2027 ----------
+def _partition(duree, evenements, fin=1.4):
+    """Pose des sons (instant, signal) sur une piste, avec un fondu à la fin."""
+    piste = np.zeros(int((duree + 6) * TAUX))
+    for instant, x in evenements:
+        i = int(instant * TAUX)
+        if 0 <= i < len(piste) - len(x):
+            piste[i:i + len(x)] += x
+    piste = piste[:int(duree * TAUX)]
+    f = int(fin * TAUX)
+    piste[-f:] *= np.linspace(1, 0, f)
+    return piste
+
+
+def _echo(piste, retard, gain=0.45, fois=3):
+    sortie = piste.copy()
+    for k in range(1, fois + 1):
+        n = int(retard * k * TAUX)
+        sortie[n:] += piste[:-n] * gain ** k
+    return sortie
+
+
+def vibraphone(f, duree=2.2):
+    """Une lame de métal : elle tient longtemps, et son moteur la fait trembler."""
+    t = _t(duree)
+    x = np.sin(2 * np.pi * f * t) + 0.28 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 7) + 0.06 * np.sin(2 * np.pi * f * 9.9 * t) * np.exp(-t * 20)
+    return x * np.exp(-t * 1.5) * (1 + 0.28 * np.sin(2 * np.pi * 5.2 * t)) * enveloppe(len(t), 0.003, 0.25)
+
+
+def musique_vibraphone(duree, tempo=88):
+    """« L'enquête » : un vibraphone et une contrebasse feutrée, avec des balais ; pour chercher des indices."""
+    b, e, rnd = 60 / tempo, [], np.random.default_rng(12)
+    accords = [(38, (65, 69, 72, 76)), (43, (65, 71, 74, 76)), (36, (64, 67, 71, 74)), (45, (61, 67, 70, 76))]
+    chant = [81, None, 79, 77, None, 76, None, 74, 76, None, 77, None, 74, None, None, 73]
+    for k in range(int(duree / b) + 1):
+        basse, notes = accords[(k // 4) % 4]
+        if k % 4 == 0:
+            e += [(k * b + 0.03 * i, vibraphone(note(n), 3 * b) * 0.10) for i, n in enumerate(notes)]
+        e.append((k * b, pincee(note(basse + (0, 7, 12, 10)[k % 4]), 0.6) * 0.30))
+        n = chant[k % 16]
+        if n and k >= 8:
+            e.append((k * b + b * 0.66 * (k % 2), vibraphone(note(n), 1.8) * 0.17))
+        for d in (0, 0.66) if k % 2 else (0,):              # les balais
+            t = _t(0.16)
+            x = rnd.uniform(-1, 1, len(t))
+            e.append(((k + d) * b, (x - adoucir(x, 4500)) * np.sin(np.linspace(0, np.pi, len(t))) ** 2 * 0.05))
+    return _partition(duree, e)
+
+
+def musique_ondes(duree, tempo=104):
+    """« Les ondes » : des notes rondes qui se répètent en s'éloignant, comme un signal, sur une nappe qui respire."""
+    b, e = 60 / tempo, []
+    motif = [72, None, None, 79, None, 76, None, None, 74, None, 81, None, None, 76, None, None]
+    fonds = [(48, 55, 64), (45, 52, 60), (41, 53, 60), (43, 50, 59)]
+    for k in range(int(duree / (b / 2)) + 1):
+        n = motif[k % 16]
+        if n:
+            t = _t(0.5)
+            f = note(n - (12 if (k // 32) % 2 else 0))
+            e.append((k * b / 2, (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t)) * np.exp(-t * 11) * enveloppe(len(t), 0.004, 0.05) * 0.30))
+        if k % 4 == 0:
+            t = _t(0.25)
+            e.append((k * b / 2, np.sin(2 * np.pi * (48 * t + 6 * (1 - np.exp(-t * 28)))) * np.exp(-t * 14) * 0.30))
+    piste = _echo(_partition(duree, e), b * 0.75, 0.5, 4)
+    nappes = []
+    for m in range(int(duree / (8 * b)) + 1):
+        t = _t(8 * b + 0.8)
+        x = sum(np.sin(2 * np.pi * note(n) * (1 + d) * t) for n in fonds[m % 4] for d in (-0.0015, 0.0015))
+        nappes.append((m * 8 * b, x * enveloppe(len(t), 0.9, 0.9) * (0.7 + 0.3 * np.sin(2 * np.pi * t / (2 * b))) * 0.028))
+    return piste + _partition(duree, nappes)
+
+
+def clavecin(f, duree=0.9):
+    """Une corde pincée de clavecin : beaucoup d'harmoniques, un petit accroc au départ."""
+    t = _t(duree)
+    x = sum(np.sin(2 * np.pi * f * k * (1 + 0.0002 * k * k) * t) * np.exp(-t * (2.4 + 0.9 * k)) / k ** 0.75 for k in range(1, 10) if f * k < 9000)
+    return (x * 0.4 + np.random.default_rng(int(f)).uniform(-1, 1, len(t)) * np.exp(-t * 700) * 0.2) * enveloppe(len(t), 0.001, 0.08)
+
+
+def musique_clavecin(duree, tempo=92):
+    """« Le secret » : un clavecin en arpèges mineurs, une basse qui descend ; l'époque des lettres cachetées."""
+    d, e = 60 / tempo / 2, []
+    accords = [(50, (62, 65, 69, 74)), (49, (61, 64, 69, 73)), (48, (60, 65, 69, 72)), (47, (59, 62, 67, 74)),
+               (46, (58, 62, 65, 74)), (45, (57, 62, 65, 69)), (43, (58, 62, 67, 70)), (45, (57, 61, 64, 69))]
+    ordre = (0, 1, 2, 3, 2, 1, 2, 1)
+    for k in range(int(duree / d) + 1):
+        basse, notes = accords[(k // 8) % 8]
+        e.append((k * d, clavecin(note(notes[ordre[k % 8]]), 0.8) * (0.17 if k % 4 else 0.23)))
+        if k % 4 == 0:
+            e.append((k * d, clavecin(note(basse), 1.2) * 0.26))
+        if k % 16 == 14 and k > 32:                         # un petit ornement
+            e += [(k * d + 0.07 * i, clavecin(note(notes[3] + j), 0.5) * 0.13) for i, j in enumerate((0, 2, 0))]
+    return adoucir(_partition(duree, e), 5200)
+
+
+def kalimba(f, duree=1.1):
+    """Une lamelle de métal pincée au pouce sur une caisse en bois."""
+    t = _t(duree)
+    x = np.sin(2 * np.pi * f * t) * np.exp(-t * 4.2) + 0.22 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * 26)
+    return (x + 0.25 * np.sin(2 * np.pi * 170 * t) * np.exp(-t * 60)) * enveloppe(len(t), 0.002, 0.08)
+
+
+def musique_kalimba(duree, tempo=108):
+    """« La maison » : deux motifs de kalimba croisés (trois contre deux), un hochet et une calebasse."""
+    c, e, rnd = 60 / tempo / 3, [], np.random.default_rng(5)
+    haut = [79, None, 76, None, 74, None, 72, None, 74, None, 76, None, 81, None, 79, None, 76, None, 74, None, 72, None, 69, None]
+    bas = [60, None, None, 67, None, None, 57, None, None, 64, None, None, 53, None, None, 60, None, None, 55, None, None, 62, None, None]
+    for k in range(int(duree / c) + 1):
+        h, g = haut[k % 24], bas[k % 24]
+        if h and (k // 24) % 4 != 3:
+            e.append((k * c + 0.006 * (k % 3), kalimba(note(h)) * 0.24))
+        if g:
+            e.append((k * c, kalimba(note(g), 1.4) * 0.27))
+        t = _t(0.05)
+        x = rnd.uniform(-1, 1, len(t))
+        e.append((k * c, (x - adoucir(x, 5500)) * np.exp(-t * 70) * (0.11 if k % 3 == 0 else 0.045)))
+        if k % 12 in (0, 7):
+            t = _t(0.3)
+            e.append((k * c, np.sin(2 * np.pi * (78 * t + 5 * (1 - np.exp(-t * 35)))) * np.exp(-t * 13) * 0.42))
+    return _partition(duree, e)
+
+
+# ---------- bruitages de ces quatre vidéos ----------
+def balayage(duree=0.8, bas=400, haut=1800):
+    """Un capteur qui lit : un filet de son qui glisse."""
+    t = _t(duree)
+    f = bas * (haut / bas) ** (t / duree)
+    return np.sin(2 * np.pi * np.cumsum(f) / TAUX) * np.sin(np.linspace(0, np.pi, len(t))) ** 1.4 * 0.13
+
+
+def serrure(graine=0):
+    """Une serrure : deux crans, puis le pêne."""
+    s = np.zeros(int(0.42 * TAUX))
+    rnd = np.random.default_rng(graine)
+    for d, f, g in ((0, 1900, 0.5), (0.10, 1500, 0.6), (0.21, 420, 1.0)):
+        t = _t(0.14)
+        x = (np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * f * 2.7 * t) + rnd.uniform(-1, 1, len(t)) * 0.7) * np.exp(-t * 55) * g
+        i = int(d * TAUX)
+        s[i:i + len(x)] += x
+    return s * 0.35
+
+
+def disjoncteur():
+    """Un interrupteur de puissance qui claque."""
+    t = _t(0.3)
+    x = np.random.default_rng(1).uniform(-1, 1, len(t))
+    return (x * np.exp(-t * 120) * 0.7 + np.sin(2 * np.pi * 110 * t) * np.exp(-t * 26) * 0.9 + np.sin(2 * np.pi * 2300 * t) * np.exp(-t * 60) * 0.25) * 0.55
+
+
+def parasites(duree=1.0, graine=0):
+    """Un signal brouillé : des grésillements irréguliers."""
+    rnd = np.random.default_rng(graine)
+    n = int(duree * TAUX)
+    g = np.repeat((rnd.uniform(0, 1, n // 1200 + 1) > 0.45) * rnd.uniform(0.3, 1, n // 1200 + 1), 1200)[:n]
+    x = rnd.uniform(-1, 1, n)
+    return adoucir((x - adoucir(x, 1200)) * g, 6000) * enveloppe(n, 0.02, 0.1) * 0.32
+
+
+def bourdon(duree=2.0, f=100):
+    """Un appareil électrique qui tourne."""
+    t = _t(duree)
+    x = np.sin(2 * np.pi * f * t) + 0.5 * np.sin(4 * np.pi * f * t) + 0.3 * np.sin(6 * np.pi * f * t + 1)
+    return x * (1 + 0.1 * np.sin(2 * np.pi * 3 * t)) * enveloppe(len(t), 0.25, 0.4) * 0.13

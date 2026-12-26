@@ -454,5 +454,22 @@ f.scenes = [scene_deux, scene_ondes, scene_plan, scene_murs, scene_bandes, scene
 f.instants = [(0, None, 0), (0, "en rond", 0.6), (1, "lampe", 0.3), (1, "faiblissent", 0.8), (2, "vue de", 0.2), (2, "tout au bout", 0.6), (3, "brique", 0.6), (3, "presque", 0.7),
               (4, "gigahertz", 0.8), (4, "plus loin", 0.6), (5, "pareilles", 0.4), (5, "brouiller", 0.8), (6, "de son coin", 0.1), (6, "la chambre", 0.5), (7, "à mi-chemin", 0.2), (7, "relance", 1.2)]
 
+def bande_son(son):
+    """Ambiance « ondes » : des notes qui s'éloignent en se répétant."""
+    q = quand
+    e = [(q(0, "ta vidéo"), son.ping(84)), (q(0, "elle tourne") + 0.1, son.parasites(0.9)), (q(0, "pourquoi"), son.blip(64, 0.14))]
+    e += [(q(1, "Elles partent") + 0.45 * i, son.ping(79, 0.9) * 0.8 ** i) for i in range(5)] + [(q(1, "Et plus tu") + 0.7 * i, son.ping(76 - 2 * i, 0.6) * 0.75 ** i) for i in range(4)]
+    e += [(q(2, "vue de dessus"), son.papier(2, 0.6) * 0.6), (q(2, "En vert"), son.blip(76)), (q(2, "En rouge"), son.blip(60, 0.14)), (q(2, "La box est"), son.ping(84)), (q(2, "et la chambre"), son.blip(55, 0.2))]
+    e += [(q(3, x), son.lame(son.note(n), 0.5, 9) * g) for x, n, g in (("Le bois", 62, 0.7), ("La brique", 55, 0.8), ("Le béton", 48, 1.0))] + [(q(3, "Et le métal"), son.metal_coince())]
+    e += [(q(4, "Le cinq"), son.balayage(0.5, 900, 2600)), (q(4, "Le deux"), son.balayage(0.8, 700, 300)), (q(4, "mais il passe mal"), son.blip(57, 0.15))]
+    e += [(q(5, "Il chauffe"), son.bourdon(max(1.5, DEBUTS[6] - q(5, "Il chauffe") - 0.5))), (q(5, "il peut brouiller"), son.parasites(1.2, 3)), (DEBUTS[6] - 0.55, son.ping(93, 0.6))]
+    e += [(q(6, "Au centre"), son.souffle(1.6, 3) * 0.7), (q(6, "Regarde"), son.reussite())]
+    e += [(q(7, "Mets un répéteur"), son.touche(3) * 2), (q(7, "Il reçoit"), son.ping(79)), (q(7, "et il le relance"), son.ping(86, 0.8)), (f.DUREE - 1.9, son.reussite())]
+    return son.musique_ondes(f.DUREE), e
+
+
+f.bande_son = bande_son
+
+
 if __name__ == "__main__":
     f.lancer(sys.argv[1:])
