@@ -131,20 +131,6 @@ def ecran_veille(pc):
     return d
 
 
-def statut(c, x, y, texte, coul, q=1.0, anchor="mm", taille=None):
-    """Une pastille : l'état de la charge, en toutes lettres."""
-    if q <= 0:
-        return
-    taille = taille or f.ou(38, 33)
-    ft = c.mono(taille, 500)
-    l = c.length(texte, ft) + taille * 1.7
-    x0 = x - l / 2 if anchor == "mm" else x if anchor == "lm" else x - l
-    boite(c, x0, y - taille * 0.95, x0 + l, y + taille * 0.95, fondu(coul, q), fondu(mix(NOIR, coul, 0.12), q), taille * 0.95, 4)
-    r = taille * 0.2
-    c.d.ellipse(c._p(x0 + taille * 0.72 - r, y - r, x0 + taille * 0.72 + r, y + r), fill=fondu(coul, q))
-    c.text((x0 + taille * 1.18, y), texte, ft, fondu(WHITE, q), anchor="lm")
-
-
 def glisser(c, dessin, x0, y0, x1, y1, r, alpha):
     """Dessine un couvercle puis le rend transparent : ce qu'il cachait réapparaît dessous."""
     if alpha <= 0:
@@ -173,7 +159,7 @@ def pose(c, t, cy, haut=0.0, vif=1.0, ecran=None, lum=GREEN, force=0.34, ombre=0
 
 
 def scene_pose(c, t):
-    cy = Y(f.ou(0.60, 0.62))
+    cy = Y(f.ou(0.66, 0.68))
     contact = quand(0, "et il se charge") + 0.15
     b = p(t, contact - 0.75, 0.75)
     v = p(t, contact, 0.3)
@@ -185,13 +171,6 @@ def scene_pose(c, t):
         w = p(t, contact, 0.9)
         rr = R * (1 + 0.45 * w)
         c.d.ellipse(c._p(x - rr, cy - rr * PLONGEE, x + rr, cy + rr * PLONGEE), outline=fondu(GREEN, 1 - w), width=8 * c.s)
-    if t < contact:
-        statut(c, f.W / 2, Y(0.985), "en l'air : pas de charge", (150, 170, 162), min(1, t / 0.2 + 0.2))
-        q = 1 - b
-        for s in (-1, 1):
-            fleche(c, x + s * f.ou(330, 290), cy - f.ou(330, 235), x + s * f.ou(330, 290), cy - f.ou(210, 150), fondu(WHITE, q), 9, 26)
-    else:
-        statut(c, f.W / 2, Y(0.985), "posé : en charge", GREEN)
     q = p(t, quand(0, "par où passe"))
     if q:
         mot(c, f.X0 + 60, Y(f.ou(0.14, 0.12)), "?", f.ou(190, 150), AMBRE, q, display=True)
@@ -294,7 +273,7 @@ def decor_coupe(c, t, q=1.0):
 
 def noms_coupe(c, x, y, k, q=1.0, dx=0):
     mot(c, x, y + 165 * k, "le socle", f.ou(32, 28), WHITE, q, fond=NOIR)
-    mot(c, x + dx - 300 * k, y - 226 * k, "ton téléphone, posé", f.ou(32, 28), WHITE, q, "lm", fond=NOIR)
+    mot(c, x + dx - 300 * k, y - 226 * k, "ton téléphone", f.ou(32, 28), WHITE, q, "lm", fond=NOIR)
 
 
 def scene_champ(c, t):
@@ -396,10 +375,6 @@ def scene_face(c, t):
         if not i and lien > 0:
             lueur(c, x, ys, R * 1.5, GREEN, 0.34 * lien)
     telephone_3d(c, Vue(x + dx, ys, PLONGEE, TOUR), larg, 2 + leve * f.ou(150, 105), ecran_charge(52, t, max(0.5, lien)) if en else ecran_veille(52), ombre=0)
-    # l'état, à droite
-    xs = f.X1
-    etat, coul = ("en charge", GREEN) if lien > 0.7 else ("faible", AMBRE) if en else ("charge arrêtée", RED) if leve > 0.3 else ("presque rien", RED)
-    statut(c, xs, Y(0.02), etat, coul, 1, "rm")
     # en bas
     coupe(c, t, x, yc, k, 1.0, lien if en else 0.0, 0.8, 0.52, dx=dx, haut=leve * f.ou(120, 84), zmax=2.2)
     r = Repere(c, x, yc, k)
@@ -503,6 +478,24 @@ f.scenes = [scene_pose, scene_ouvre, scene_champ, scene_reveil, scene_faraday, s
 f.instants = [(0, None, 0.4), (0, "et il se charge", 0.35), (0, "courant ?", 0.4), (1, "Ouvrons", 0.35), (1, "un fil", 0.35), (1, "une bobine", 0.6), (1, "Et dans ton", 0.4), (1, "deuxième", 0.5),
               (2, "Le courant", 0.9), (2, "sens plus", 0.4), (2, "magnétique", 0.7), (3, "atteint", 0.3), (3, "la batterie", 0.8), (4, "enroulés", 0.5),
               (5, "face à face", 0.6), (5, "ça s'arrête", 0.0), (5, "Décale", 0.7), (5, "s'effondre", 0.7), (6, "un peu", 0.5), (7, "pièce", 0.7)]
+
+def bande_son(son):
+    """Ambiance « le verre » : des verres frottés et des gouttes, et le ronronnement du socle."""
+    q = quand
+    contact = q(0, "et il se charge") + 0.15
+    e = [(contact, son.touche(3) * 2.2), (contact + 0.08, son.reussite()), (q(0, "par où passe"), son.blip(64, 0.14))]
+    e += [(DEBUTS[1] - 0.2, son.souffle(0.8, 1) * 0.6), (q(1, "il y a un fil"), son.souffle(0.6, 2) * 0.6), (q(1, "une bobine"), son.ping(79)), (q(1, "Et dans ton téléphone"), son.souffle(0.7, 3) * 0.6), (q(1, "il y en a une"), son.ping(84))]
+    e += [(q(2, "Le courant tourne"), son.disjoncteur() * 0.6), (q(2, "Le courant tourne") + 0.1, son.bourdon(max(2, DEBUTS[3] - q(2, "Le courant tourne") - 0.4))), (q(2, "Et ça crée"), son.balayage(1.4, 300, 900))]
+    e += [(q(3, "Ce champ"), son.balayage(1.2, 500, 1300)), (q(3, "il y fait naître"), son.etincelles(0.9)), (q(3, "Un vrai"), son.ping(84))] + [(q(3, "Un vrai") + 0.5 + 0.3 * i, son.blip(72 + 2 * i, 0.08) * 0.7) for i in range(6)]
+    e += [(q(4, "Michael"), son.clochette(79)), (q(4, "avec un anneau"), son.lame(son.note(67), 0.9, 4) * 0.7), (q(4, "et deux fils"), son.clochette(84))]
+    e += [(q(5, "face à face"), son.ping(79)), (q(5, "Soulève") + 0.3, son.extinction(0.9)), (q(5, "Décale") - 0.02, son.touche(5) * 2), (q(5, "Décale") + 0.3, son.rature(2, 0.7) * 0.6), (q(5, "la charge s'effondre"), son.descente(5))]
+    e += [(q(6, "se perd en chaleur"), son.vapeur(1.6) * 0.7)]
+    e += [(q(7, "pose-le"), son.reussite()), (q(7, "Retire"), son.metal_coince() * 0.7), (q(7, "ni carte"), son.buzzer(0.3)), (q(7, "ni pièce"), son.lame(son.note(91), 0.6, 6) * 0.6)]
+    return son.musique_verre(f.DUREE), e
+
+
+f.bande_son = bande_son
+
 
 if __name__ == "__main__":
     f.lancer(sys.argv[1:])

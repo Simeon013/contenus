@@ -228,6 +228,10 @@ Outils : `outils/animation.py` (rendu image par image, encodage MP4) avec les fo
   Avant de dessiner un objet, regarder sa vraie photo ; quand un phénomène se calcule (un champ, un signal, une empreinte), le
   calculer. Les objets réussis sont rangés dans `modeles/objets_da.py` (compteur, box, micro-ondes, bobine, socle, clés,
   serveurs, doigt, ampoule…) : on les réutilise au lieu de les redessiner. La mécanique des vidéos est dans `modeles/video_voix.py`.
+- **La bonne machine** (Siméon, 26 décembre 2026) : un calcul fait à distance (un paiement, un code, une messagerie) se dessine avec des
+  serveurs (`objets_da.serveurs`), même si la voix dit « un ordinateur ». Le PC portable, c'est seulement quand une personne s'en sert.
+- **Pas d'étiquette pour une évidence** (Siméon, 26 décembre 2026 : « ça ne sert à rien… on sait tous qu'il faut poser pour mettre en charge ») :
+  si le mouvement et l'objet le montrent déjà, ne pas l'écrire. Le texte à l'écran nomme ce qu'on ne reconnaît pas (une pièce, un phénomène), ou donne un chiffre.
 - La première image se lit seule.
 - **Relire les lettres à voix haute** (Siméon, 26 décembre 2026) : une marque inventée, des initiales, un sigle ou un pseudo se
   lisent comme les lirait un inconnu, en français et sans contexte. Si ça peut être un gros mot ou une insulte (les initiales

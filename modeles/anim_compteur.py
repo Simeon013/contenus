@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent / "outils")]
 from content_kit import GREEN, MUTED, RED, VIOLET_SOFT, WHITE  # noqa: E402
 from dessins_da import lueur  # noqa: E402
-from objets_da import CLAIR, CORPS, CORPS2, CUIVRE, NOIR, TRAIT, Repere, ampoule, cadenas, cle, compteur, fer, sept_segments, ventilo  # noqa: E402
+from objets_da import CLAIR, CORPS, CORPS2, CUIVRE, NOIR, TRAIT, Repere, ampoule, cadenas, cle, compteur, fer, sept_segments, serveurs, ventilo  # noqa: E402
 from video_voix import AMBRE, Film, boite, coche, croix, entre, fleche, fondu, mix, mot, p, poly, trait  # noqa: E402
 
 VOIX = [
@@ -66,7 +66,7 @@ def scene_lumiere(c, t):
 
 
 def scene_code(c, t):
-    """L'achat : le téléphone paie, l'ordinateur met l'énergie dans un code, le code sort en reçu."""
+    """L'achat : le téléphone paie, les serveurs mettent l'énergie dans un code, le code sort en reçu."""
     h = f.ou(470, 380)
     cxp = f.X0 + h / 4.2 + 8
     paye = p(t, quand(1, "Quand tu paies"))
@@ -83,24 +83,27 @@ def scene_code(c, t):
             mot(c, m, y0 + (y1 - y0) * 0.675, "Payer", w * 0.12, WHITE)
 
     c.telephone(cxp, Y(0.04) + h / 2, h, contenu=ecran)
-    lo = f.ou(500, 430)
+    lo = f.ou(560, 484)                                     # des serveurs, pas un PC portable : c'est là que le code est fabriqué (Siméon, 26/12)
     fab = quand(1, "un ordinateur")
     o = p(t, fab, 0.5)
-    cxo = f.X1 - lo * 1.13 / 2 - 2
+    cxo, lb = f.X1 - lo / 2 - 2, lo * 0.47
     cache = p(t, quand(1, "Dedans"), 0.6)
     if o:
-        fleche(c, cxp + h / 4.2 + 16, Y(0.20), cxo - lo / 2 - 26, Y(0.20), fondu(GREEN, o), 7)
-
-        def ec(x0, y0, x1, y1):
-            m, w = (x0 + x1) / 2, x1 - x0
-            mot(c, x0 + 20, y0 + 30, "compteur 0451 7752 647", w * 0.052, MUTED, o, "lm")
-            r = random.Random(int(t * 14))
-            fini = t > quand(1, "exprès")
-            for i, g in enumerate(groupes(CODE)):
-                x, yy = m + (i % 3 - 1) * w * 0.29 + (w * 0.145 if i > 2 else 0), y0 + (y1 - y0) * (0.46 if i < 3 else 0.72)
-                mot(c, x, yy, g if fini else "".join(r.choice("0123456789") for _ in range(4)), w * 0.095, GREEN if fini else (60, 130, 100), o, display=True)
-
-        c.ordinateur(cxo, Y(0.03), lo, contenu=ec, q=o)
+        fleche(c, cxp + h / 4.2 + 16, Y(0.16), cxo - lo / 2 - 24, Y(0.16), fondu(GREEN, o), 7)
+        yb = Y(0.03)
+        for s in (-1, 1):
+            serveurs(c, cxo + s * (lo - lb) / 2, yb, lb, t * 1.6 + s, o, rangs=8)
+        hb = lb * 1.8
+        x0, x1, y0, y1 = cxo - lo * 0.46, cxo + lo * 0.46, yb + hb * 0.50, yb + hb * 0.93
+        boite(c, x0, y0, x1, y1, fondu(GREEN, o), fondu((6, 22, 16), o), 16, 4)
+        w = x1 - x0
+        mot(c, cxo, y0 + (y1 - y0) * 0.19, "compteur 0451 7752 647", w * 0.052, MUTED, o)
+        r = random.Random(int(t * 14))
+        fini = t > quand(1, "exprès")
+        for i, g in enumerate(groupes(CODE)):
+            x, yy = cxo + (i % 3 - 1) * w * 0.29 + (w * 0.145 if i > 2 else 0), y0 + (y1 - y0) * (0.48 if i < 3 else 0.78)
+            mot(c, x, yy, g if fini else "".join(r.choice("0123456789") for _ in range(4)), w * 0.095, GREEN if fini else (60, 130, 100), o, display=True)
+        mot(c, cxo, yb + hb + f.ou(34, 26), "les serveurs", f.ou(30, 26), WHITE, o)
     # le reçu, qu'on regarde à travers
     v = p(t, quand(1, "exprès"), 0.8)
     if v:

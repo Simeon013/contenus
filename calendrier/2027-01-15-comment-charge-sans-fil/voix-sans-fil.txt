@@ -1,0 +1,15 @@
+Tu poses ton téléphone, et il se charge. Pas de prise, pas de contact. Alors, par où passe le courant ?
+
+Ouvrons. Dans le socle, il y a un fil de cuivre enroulé en spirale : une bobine. Et dans ton téléphone, il y en a une deuxième.
+
+Le courant tourne dans la première bobine. Il change de sens plus de cent mille fois par seconde. Et ça crée, tout autour, un champ magnétique.
+
+Ce champ traverse la coque. Quand il atteint la deuxième bobine, il y fait naître un courant. Un vrai, qui part dans la batterie.
+
+Ça s'appelle l'induction. Michael Faraday l'a montrée en 1831, avec un anneau de fer et deux fils enroulés.
+
+Mais les deux bobines doivent être face à face, et presque collées. Soulève ton téléphone : ça s'arrête. Décale-le : la charge s'effondre.
+
+Au passage, une partie de l'énergie se perd en chaleur. C'est pour ça qu'il tiédit un peu.
+
+Donc, pose-le bien au centre. Retire la coque épaisse, ou en métal. Et ne laisse rien entre les deux : ni carte, ni pièce.
