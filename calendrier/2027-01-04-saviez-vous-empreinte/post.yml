@@ -1,0 +1,57 @@
+date: 2027-01-04 08:23
+titre: "Le saviez-vous — ce que ton téléphone garde de ton empreinte (pas une photo)"
+pilier: saviez-vous
+sources:
+- https://support.apple.com/en-us/105095
+- https://source.android.com/docs/security/features/authentication/fingerprint-hal
+- https://support.google.com/pixelphone/answer/6285273
+
+linkedin:
+  medias: [empreinte-voix-4x5.mp4]
+  titre_video: Ton téléphone ne garde pas de photo de ton doigt
+  texte: |
+    Ton téléphone ne garde pas de photo de ton doigt.
+
+    Quand tu enregistres ton empreinte, il cherche des repères : par exemple une ligne qui s'arrête, une autre qui se divise. Il note leur place et leur direction, comme sur une carte. L'image, elle, n'est pas gardée.
+
+    Et cette carte reste enfermée :
+    → elle est chiffrée, dans une zone protégée du téléphone ;
+    → les applis ne la voient jamais. Ta banque reçoit seulement « oui » ou « non » ;
+    → Apple l'écrit : à partir de ces données, on ne peut pas refaire ton empreinte.
+
+    Alors pourquoi ton code après un redémarrage ? Parce que la vraie clé, c'est lui. Ton doigt est un raccourci. Donc soigne ton code : ni ta date de naissance, ni 1234.
+
+    Chaque fabricant a sa méthode pour choisir les repères ; la vidéo montre le principe.
+
+    Sources : assistance Apple ; documentation Android ; aide Google Pixel. Voix de la vidéo générée par IA.
+
+    #LeSaviezVous #Sécurité #Smartphone #Tech
+
+instagram:
+  type: reel
+  medias: [empreinte-voix-9x16.mp4]
+  miniature: miniature.png
+  legende: |
+    Non, ton téléphone ne garde pas une photo de ton doigt. 👆
+
+    Il garde une carte de repères, chiffrée, enfermée dans une zone protégée. Les applis reçoivent juste « oui » ou « non ».
+
+    Et la vraie clé, c'est ton code : soigne-le.
+
+    Sources : assistance Apple ; documentation Android ; aide Google Pixel.
+    🎙️ Voix générée par IA.
+
+    #empreinte #securite #smartphone #lesaviezvous #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Le saviez-vous : ton téléphone ne garde pas de photo de ton doigt.
+
+    Il repère des détails de ton empreinte (une ligne qui s'arrête, une autre qui se divise), note leur place et leur direction, et ne garde que cette carte. Chiffrée, dans une zone protégée.
+  suite:
+  - |
+    Les applis ne la voient jamais. Ta banque reçoit juste « oui » ou « non ».
+
+    Et s'il réclame ton code après un redémarrage, c'est que la vraie clé, c'est lui. Ton doigt est un raccourci. Donc : pas ta date de naissance, et surtout pas 1234.
+
+    Sources : assistance Apple ; documentation Android.

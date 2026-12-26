@@ -222,6 +222,12 @@ Outils : `outils/animation.py` (rendu image par image, encodage MP4) avec les fo
   tout PC d'aujourd'hui passe par `Canvas.ordinateur()` de `content_kit.py` (capot 16:10 à bordure fine, caméra, charnière,
   plateau en perspective, clavier complet de 5 rangées avec les lettres AZERTY, pavé tactile, tranche avec son encoche). On
   choisit sa place et sa largeur, et on dessine dans l'écran avec `contenu` ; jamais un rectangle posé sur un trapèze.
+- **Montrer la chose, pas son symbole** (Siméon, 25 décembre 2026 : « on ne comprend pas concrètement que c'est les codes de
+  l'empreinte… prends le temps de bien dessiner les choses ; si tu ne peux pas les dessiner, il ne faut pas faire des dessins
+  qui ne ressemblent pas ») : une liste de chiffres ne représente pas une empreinte, une carte quadrillée avec ses points, oui.
+  Avant de dessiner un objet, regarder sa vraie photo ; quand un phénomène se calcule (un champ, un signal, une empreinte), le
+  calculer. Les objets réussis sont rangés dans `modeles/objets_da.py` (compteur, box, micro-ondes, bobine, socle, clés,
+  serveurs, doigt, ampoule…) : on les réutilise au lieu de les redessiner. La mécanique des vidéos est dans `modeles/video_voix.py`.
 - La première image se lit seule.
 - **Relire les lettres à voix haute** (Siméon, 26 décembre 2026) : une marque inventée, des initiales, un sigle ou un pseudo se
   lisent comme les lirait un inconnu, en français et sans contexte. Si ça peut être un gros mot ou une insulte (les initiales

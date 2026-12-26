@@ -1,0 +1,13 @@
+Tu tapes une longue suite de chiffres sur ton compteur, et la lumière revient. Mais comment il sait combien tu as payé ? Personne ne l'a appelé.
+
+La réponse est dans le code. Quand tu paies, un ordinateur le fabrique, exprès pour ton compteur. Dedans, il cache le nombre de kilowattheures.
+
+Ton compteur, lui, a la clé dans sa mémoire. Il ouvre le code, et il lit deux choses : l'énergie achetée, et un numéro unique.
+
+Ce numéro, il s'en souvient. Retape le même code : refusé. Essaie-le chez le voisin : refusé aussi.
+
+Ensuite, il compte à l'envers. L'ampoule fait descendre le crédit tout doucement. Le ventilateur, un peu plus. Le fer à repasser… beaucoup plus vite.
+
+Et à zéro ? À l'intérieur, un interrupteur s'ouvre. Le courant ne passe plus. Jusqu'au prochain code.
+
+Donc, avant de payer, vérifie bien ton numéro de compteur. Si tu te trompes d'un chiffre, tu risques de payer la lumière d'un autre.

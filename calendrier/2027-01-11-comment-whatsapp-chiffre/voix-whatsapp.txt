@@ -1,0 +1,13 @@
+Tu écris à Awa sur WhatsApp. Entre vous deux, il y a les serveurs de WhatsApp. Est-ce qu'ils peuvent lire ? Non. Et voici pourquoi.
+
+Dès l'installation, ton téléphone fabrique deux clés. Une clé publique, qu'il donne à tes contacts. Et une clé privée, qui ne sort jamais de chez toi.
+
+Ton téléphone combine ta clé privée avec la clé publique d'Awa. Le sien fait la même chose à l'envers. Et là, c'est magique : ils tombent sur le même secret.
+
+Avec ce secret, ton message devient illisible. Et pour le message suivant, la clé change. Une clé par message.
+
+Les serveurs font passer le paquet. Mais ils n'ont pas la clé : ils ne voient que du charabia. Chez Awa, le téléphone l'ouvre, et ton message réapparaît.
+
+Attention quand même. Si quelqu'un tient ton téléphone déverrouillé, il lit tout. Et ta sauvegarde, vérifie dans les réglages qu'elle est bien chiffrée.
+
+Tu veux être sûr que c'est bien Awa ? Dans la discussion, touche son nom, puis Chiffrement. Si vous avez les mêmes soixante chiffres, personne n'écoute au milieu.

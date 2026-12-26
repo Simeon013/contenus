@@ -1,0 +1,15 @@
+Est-ce que ton téléphone garde une photo de ton doigt ? Non. Ce qu'il garde est bien plus malin.
+
+Regarde ton doigt de près. Il y a des crêtes… et des creux. Quand tu le poses, le capteur lit ce relief, et en tire une image très précise.
+
+Dans cette image, il cherche des repères. Par exemple, une ligne qui s'arrête. Une autre qui se divise en deux. Leur place, leur direction : c'est ça qui te rend unique.
+
+Puis il note chaque repère, comme sur une carte : sa colonne, sa ligne, son sens. À la fin, il ne reste que des points. L'image de ton doigt, elle, n'est pas gardée.
+
+Dans l'autre sens, ça ne marche pas. Apple l'écrit : à partir de ces données, on ne peut pas refaire ton empreinte.
+
+La carte est chiffrée, et enfermée dans un coin protégé de ton téléphone. Elle n'en sort pas. L'appli de ta banque demande juste : c'est la bonne personne ? Et la puce répond oui… ou non.
+
+Mais alors, pourquoi il veut ton code quand tu le redémarres ? Parce que la vraie clé, c'est ton code. Ton doigt, c'est le raccourci.
+
+Donc soigne ton code. Pas ta date de naissance. Et surtout pas un, deux, trois, quatre.
