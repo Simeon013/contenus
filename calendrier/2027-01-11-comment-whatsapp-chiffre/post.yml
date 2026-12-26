@@ -1,0 +1,59 @@
+date: 2027-01-11 08:22
+titre: "Comment ça marche — le chiffrement de WhatsApp, et ce que ses serveurs voient"
+pilier: conseil
+sources:
+- https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf
+- https://faq.whatsapp.com/820124435853543
+- https://faq.whatsapp.com/490592613091019
+
+linkedin:
+  medias: [whatsapp-voix-4x5.mp4]
+  titre_video: Ce que les serveurs de WhatsApp voient de tes messages
+  texte: |
+    Quand tu écris sur WhatsApp, ton message passe par ses serveurs. Pourtant, ils ne peuvent pas le lire.
+
+    Le principe, en trois temps :
+    → chaque téléphone fabrique deux clés. La publique se donne, la privée ne sort jamais ;
+    → en combinant ta clé privée et la clé publique de l'autre, vous tombez tous les deux sur le même secret, sans jamais l'envoyer ;
+    → ce secret brouille tes messages, avec une nouvelle clé à chaque fois.
+
+    Les serveurs transportent donc un paquet fermé.
+
+    Deux pièges restent : un téléphone laissé déverrouillé, et une sauvegarde dont le chiffrement de bout en bout n'est pas activé.
+
+    Pour vérifier une discussion : touche le nom du contact, puis « Chiffrement ». Si vous avez les mêmes 60 chiffres, personne n'écoute au milieu.
+
+    La vidéo parle des discussions entre personnes ; certains échanges avec des entreprises fonctionnent autrement.
+
+    Sources : document technique et aide de WhatsApp. Voix de la vidéo générée par IA.
+
+    #WhatsApp #Chiffrement #Sécurité #CommentÇaMarche
+
+instagram:
+  type: reel
+  medias: [whatsapp-voix-9x16.mp4]
+  miniature: miniature.png
+  legende: |
+    Tes messages passent par les serveurs de WhatsApp. Alors pourquoi ils ne peuvent pas les lire ? 🔐
+
+    Deux clés, un secret que personne n'envoie, et une nouvelle clé à chaque message.
+
+    À vérifier chez toi : que le chiffrement de ta sauvegarde est activé.
+
+    Sources : document technique et aide de WhatsApp.
+    🎙️ Voix générée par IA.
+
+    #whatsapp #chiffrement #securite #commentcamarche #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Tes messages WhatsApp passent par ses serveurs. Pourtant, ils ne peuvent pas les lire.
+
+    Ton téléphone garde une clé privée et donne une clé publique. En combinant la tienne et celle de l'autre, vous obtenez le même secret… sans jamais l'envoyer.
+  suite:
+  - |
+    Deux pièges restent : un téléphone laissé déverrouillé, et une sauvegarde sans chiffrement de bout en bout (ça s'active dans les réglages).
+
+    Pour vérifier une discussion : touche le nom, puis « Chiffrement ». Mêmes 60 chiffres des deux côtés = personne au milieu.
+
+    Sources : document technique et aide de WhatsApp.

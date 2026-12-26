@@ -1,0 +1,59 @@
+date: 2027-01-13 08:27
+titre: "Comment ça marche — comment un compteur prépayé sait combien tu as payé"
+pilier: conseil
+sources:
+- https://sbee.bj/particuliers/types-de-compteurs/
+- https://www.sts.org.za/who-we-are/what-is-the-sts-and-who-is-the-sts-association/
+- https://clouglobal.com/the-standard-transfer-specification-sts
+- https://www.eskom.co.za/prepayment/prepayment-operation/
+
+linkedin:
+  medias: [compteur-voix-4x5.mp4]
+  titre_video: Comment un compteur prépayé sait combien tu as payé
+  texte: |
+    Tu tapes un code sur ton compteur, et la lumière revient. Mais comment il sait combien tu as payé ?
+
+    Tout est dans le code. Quand tu paies, un ordinateur le fabrique exprès pour ton compteur, et y cache le nombre de kilowattheures. Ton compteur a la clé dans sa mémoire : il ouvre le code et lit deux choses, l'énergie achetée et un numéro unique.
+
+    C'est ce numéro qui empêche de tricher :
+    → le même code tapé deux fois est refusé ;
+    → tapé sur un autre compteur, il est refusé aussi.
+
+    Ensuite, le compteur compte à l'envers. À zéro, un interrupteur s'ouvre à l'intérieur et le courant ne passe plus.
+
+    Un réflexe avant de payer : relire le numéro du compteur. Un chiffre faux, et tu risques de payer la lumière d'un autre.
+
+    La vidéo montre le principe des compteurs prépayés au standard international STS. Les codes affichés sont inventés.
+
+    Sources : SBEE ; STS Association ; Clou Global ; Eskom. Voix de la vidéo générée par IA.
+
+    #Électricité #Bénin #CommentÇaMarche #Tech
+
+instagram:
+  type: reel
+  medias: [compteur-voix-9x16.mp4]
+  miniature: miniature.png
+  legende: |
+    Tu tapes un code, la lumière revient. Comment ton compteur sait combien tu as payé ? 💡
+
+    La réponse est cachée dans le code lui-même. Et il ne marche qu'une fois, sur un seul compteur.
+
+    Avant de payer, relis bien ton numéro de compteur.
+
+    Sources : SBEE ; STS Association ; Clou Global ; Eskom.
+    🎙️ Voix générée par IA.
+
+    #electricite #compteur #commentcamarche #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Tu tapes un code sur ton compteur prépayé, et la lumière revient. Personne ne l'a appelé pour lui dire combien tu as payé.
+
+    C'est le code qui le dit : il contient les kilowattheures achetés, et il est fabriqué pour ton compteur seulement.
+  suite:
+  - |
+    Il contient aussi un numéro unique. Ton compteur s'en souvient : le même code ne passe pas deux fois, et il ne marche pas chez le voisin.
+
+    Le réflexe avant de payer : relire le numéro du compteur. Un chiffre faux, et tu risques de payer la lumière d'un autre.
+
+    Sources : SBEE ; STS Association ; Eskom.

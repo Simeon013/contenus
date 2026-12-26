@@ -1,0 +1,55 @@
+date: 2027-01-08 08:26
+titre: "Comment ça marche — pourquoi le Wi-Fi rame dans la chambre"
+pilier: conseil
+sources:
+- https://support.apple.com/en-us/HT201542
+- https://www.intel.com/content/www/us/en/products/docs/wireless/2-4-vs-5ghz.html
+- https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/comment-ameliorer-la-qualite-de-son-wifi.html
+
+linkedin:
+  medias: [wifi-voix-4x5.mp4]
+  titre_video: Pourquoi le Wi-Fi rame dans la chambre
+  texte: |
+    Le Wi-Fi est parfait dans le salon, et il rame dans la chambre. C'est pourtant le même.
+
+    Ta box envoie des ondes dans tous les sens. Elles faiblissent avec la distance, et chaque mur prend sa part : le bois un peu, la brique plus, le béton beaucoup. Le métal arrête presque tout.
+
+    Trois choses à savoir :
+    → le 5 GHz est très rapide, mais il passe mal les murs ;
+    → le 2,4 GHz est plus lent, mais il va plus loin ;
+    → le micro-ondes chauffe avec des ondes proches du 2,4 GHz : quand il tourne, il peut le brouiller.
+
+    Avant de changer d'abonnement, change la box de place : au centre de la maison, en hauteur, loin du métal et du micro-ondes. Si tu ne peux pas la déplacer, mets un répéteur à mi-chemin, là où le signal est encore bon.
+
+    La carte de la vidéo est calculée, avec un modèle simplifié.
+
+    Sources : assistance Apple ; Intel ; Arcep. Voix de la vidéo générée par IA.
+
+    #WiFi #Internet #CommentÇaMarche #Tech
+
+instagram:
+  type: reel
+  medias: [wifi-voix-9x16.mp4]
+  miniature: miniature.png
+  legende: |
+    Parfait au salon, nul dans la chambre : c'est pourtant le même Wi-Fi. 📶
+
+    La distance, les murs, le micro-ondes… et souvent, une box cachée dans un coin. Mets-la au centre, en hauteur, loin du métal.
+
+    Sources : assistance Apple ; Intel ; Arcep.
+    🎙️ Voix générée par IA.
+
+    #wifi #internet #commentcamarche #astuce #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Pourquoi le Wi-Fi rame dans la chambre ?
+
+    Les ondes de ta box faiblissent avec la distance, et chaque mur prend sa part : le bois un peu, la brique plus, le béton beaucoup, et le métal arrête presque tout.
+  suite:
+  - |
+    Avant de changer d'abonnement, change la box de place : au centre de la maison, en hauteur, loin du métal et du micro-ondes.
+
+    Et si elle propose deux réseaux : le 5 GHz près de la box, le 2,4 GHz pour les pièces éloignées.
+
+    Sources : assistance Apple ; Intel ; Arcep.

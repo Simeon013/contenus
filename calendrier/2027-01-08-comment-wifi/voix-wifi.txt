@@ -1,0 +1,15 @@
+Dans le salon, ta vidéo passe toute seule. Dans la chambre, elle tourne en rond. C'est pourtant le même Wi-Fi. Alors, pourquoi ?
+
+Ta box parle avec des ondes radio. Elles partent dans tous les sens, comme la lumière d'une lampe. Et plus tu t'éloignes, plus elles faiblissent.
+
+Voici une maison, vue de dessus. En vert, ça passe bien. En rouge, ça rame. La box est dans un coin du salon… et la chambre, tout au bout.
+
+Il n'y a pas que la distance : chaque mur prend sa part. Le bois, un peu. La brique, plus. Le béton, beaucoup. Et le métal arrête presque tout.
+
+Ta box a souvent deux réseaux. Le cinq gigahertz : très rapide, mais il passe mal les murs. Le deux virgule quatre : plus lent, mais il va plus loin.
+
+Et le micro-ondes ? Il chauffe avec des ondes presque pareilles à celles du deux virgule quatre. Quand il tourne, il peut brouiller ton Wi-Fi.
+
+Alors, sors ta box de son coin. Au centre de la maison, en hauteur, loin du métal et du micro-ondes. Regarde la chambre.
+
+Tu ne peux pas la déplacer ? Mets un répéteur à mi-chemin. Il reçoit le signal, et il le relance.
