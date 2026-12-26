@@ -3,7 +3,8 @@
     python modeles/presentation.py
 
 Sortie dans calendrier/2026-10-05-presentation/ : 5 slides 1080 × 1350 et un PDF.
-Faits repris du portfolio (src/i18n/ui.ts, src/data/projects.ts) : rien d'inventé.
+Faits repris du portfolio (src/i18n/ui.ts, src/data/projects.ts) et du CV : rien d'inventé.
+Retiré du calendrier le 30/09/2026 avant publication : le script reste pour un épinglage futur.
 """
 
 import sys
@@ -29,7 +30,7 @@ def couverture(c):
     c.tag((c.m, 190), "présentation")
     c.text((c.m, 270), "Salut, moi c’est", c.display(56, 500), MUTED)
     c.glitch_slice((c.m - 6, 340), "Siméon.", c.display(170), dx=20, offset=7)
-    c.para((c.m, 580), "Développeur web et mobile freelance à Cotonou.", c.display(40, 500), width=720, fill=WHITE, leading=1.25, protect=True)
+    c.para((c.m, 580), "Développeur web et mobile à Cotonou, cofondateur et CTO de Layers-Tec.", c.display(40, 500), width=720, fill=WHITE, leading=1.25, protect=True)
     c.text((c.m - 2, 700), "Mercenaire du développement", c.display(36, 500), VIOLET)
     c.text((c.m, 700), "Mercenaire du développement", c.display(36, 500), GREEN)
 
@@ -81,7 +82,8 @@ def mes_armes(c):
     for label, valeur in [
         ("WEB", "Laravel · Filament · Next.js · FastAPI"),
         ("MOBILE", "Flutter : Android et iOS, une seule base de code"),
-        ("FREELANCE", "Depuis 2022 : entreprises, startups, une ONG"),
+        ("LAYERS-TEC", "Cofondateur et CTO depuis 2024"),
+        ("FREELANCE", "Depuis 2022 : entreprises et startups"),
         ("FORMATION", "Licence en Architecture Logicielle, ESGIS"),
     ]:
         c.hline(y)
