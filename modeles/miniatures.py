@@ -117,8 +117,8 @@ def o_logo(c):
     for i in range(3):                                      # la page du client, derrière
         c.d.rounded_rectangle(c._p(150 + i * 268, 960, 394 + i * 268, 1150), radius=16 * c.s, fill=(222, 206, 182))
     c.text((150, 540), "Des gâteaux", c.display(64), (62, 40, 24), anchor="lm")
-    c.d.ellipse(c._p(230, 440, 990, 1200), fill=(242, 184, 75))
-    c.text((610, 812), "PD", c.display(400), (42, 26, 14), anchor="mm")
+    from humour_logo_plus_grand import poser
+    poser(c.img, 545 * c.s, 800 * c.s, 900 * c.s, ombre=1)   # le logo, sorti du site
 
 
 def o_resolutions(c):

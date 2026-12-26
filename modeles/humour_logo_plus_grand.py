@@ -1,18 +1,21 @@
 """Humour du samedi 26/12 : le client qui veut « juste un logo un peu plus grand ».
 
     python modeles/humour_logo_plus_grand.py          # vidéo 9:16 + son
-    python modeles/humour_logo_plus_grand.py apercu   # une image par étape
+    python modeles/humour_logo_plus_grand.py apercu sortie.png   # une image par étape
 
 Reel court (environ 18 s), sans voix : musique et sons. Mise en page « fausse interface » :
 une page de site redessinée dans la DA (la « Pâtisserie Délice » est inventée), un compteur
 « taille du logo » et les messages du client. Pas de personnage (règle de l'humour).
-Le logo grossit à chaque demande jusqu'à manger toute la page ; dernier message : le menu.
+Le logo est un petit gâteau dessiné, sans initiales : celles de la première version prêtaient à confusion (Siméon, 26/12).
+Il grossit à chaque demande, mange la page, puis sort du site ; dernier message : le menu.
 """
 
+import math
 import sys
+from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 from animation import adoucir, video  # noqa: E402
@@ -49,12 +52,66 @@ def taille(t):
     return z
 
 
-def logo(c, cx, cy, z):
-    """Le logo inventé : un rond avec « PD » et le nom à côté ; z = facteur de taille."""
-    r = 34 * z
-    c.d.ellipse(c._p(cx - r, cy - r, cx + r, cy + r), fill=AMBRE)
-    c.text((cx, cy + 2 * z), "PD", c.display(max(8, round(30 * z))), (40, 22, 10), anchor="mm")
-    c.text((cx + r + 16 * z, cy), "Pâtisserie Délice", c.display(max(8, round(26 * z))), (60, 36, 18), anchor="lm")
+BASE = 62                   # la hauteur du logo à 100 %, en pixels ; à 2 000 % il dépasse la page
+
+
+@lru_cache(maxsize=1)
+def gateau():
+    """Le logo : un petit gâteau (caissette plissée, crème en trois tours, cerise, vermicelles), en grand, fond transparent."""
+    k = 7                                                   # 200 × 220 unités
+    im = Image.new("RGBA", (200 * k, 220 * k))
+    d = ImageDraw.Draw(im)
+    P = lambda pts: [(x * k, y * k) for x, y in pts]
+    trait_, violet, clair, ombre = (74, 44, 26), (186, 164, 246), (222, 208, 255), (140, 112, 214)
+    # la caissette et ses plis
+    d.polygon(P([(36, 128), (164, 128), (148, 212), (52, 212)]), fill=(214, 134, 52))
+    for i in range(8):
+        a0, a1 = 36 + 16 * i, 36 + 16 * i + 8
+        b0, b1 = 52 + 12 * i, 52 + 12 * i + 6
+        d.polygon(P([(a0, 128), (a1, 128), (b1, 212), (b0, 212)]), fill=(242, 184, 75))
+    d.line(P([(36, 128), (52, 212), (148, 212), (164, 128)]), fill=trait_, width=5 * k, joint="curve")
+    # la crème : trois boudins, du plus large au plus petit, avec leur ombre et leur reflet
+    for y, l, h in ((118, 78, 27), (84, 59, 25), (54, 38, 22)):
+        boite = [(100 - l) * k, (y - h) * k, (100 + l) * k, (y + h) * k]
+        d.ellipse(boite, fill=trait_)
+        e = 4.6 * k
+        dedans = [boite[0] + e, boite[1] + e, boite[2] - e, boite[3] - e]
+        d.ellipse(dedans, fill=ombre)
+        d.ellipse([dedans[0], dedans[1], dedans[2] - 5 * k, dedans[3] - 9 * k], fill=violet)
+        d.arc([(100 - l + 15) * k, (y - h + 9) * k, (100 + l - 34) * k, (y + h - 6) * k], 190, 262, fill=clair, width=5 * k)
+    # la cerise, sa queue, son reflet
+    d.arc([98 * k, 3 * k, 146 * k, 51 * k], 182, 262, fill=trait_, width=4 * k)
+    d.ellipse([80 * k, 14 * k, 120 * k, 52 * k], fill=trait_)
+    d.ellipse([84 * k, 18 * k, 116 * k, 48 * k], fill=(232, 62, 70))
+    d.ellipse([90 * k, 22 * k, 99 * k, 30 * k], fill=(255, 190, 190))
+    # les vermicelles
+    for x, y, a, coul in ((58, 112, 30, (255, 214, 120)), (82, 126, -40, (110, 226, 176)), (112, 116, 20, (255, 130, 130)), (140, 122, -30, (255, 214, 120)),
+                          (72, 84, -25, (255, 130, 130)), (98, 92, 35, (255, 214, 120)), (128, 82, -45, (110, 226, 176)), (86, 60, 20, (110, 226, 176)), (113, 62, -30, (255, 130, 130))):
+        dx, dy = 6 * math.cos(math.radians(a)), 6 * math.sin(math.radians(a))
+        d.line(P([(x - dx, y - dy), (x + dx, y + dy)]), fill=coul, width=4 * k)
+        for s in (-1, 1):
+            d.ellipse([(x + s * dx - 2) * k, (y + s * dy - 2) * k, (x + s * dx + 2) * k, (y + s * dy + 2) * k], fill=coul)
+    return im
+
+
+def poser(img, cx, cy, h, ombre=0.0):
+    """Pose le gâteau, haut de `h` pixels, centré en (cx, cy)."""
+    g = gateau()
+    s = g.resize((max(1, round(h * g.width / g.height)), max(1, round(h))), Image.LANCZOS)
+    x, y = round(cx - s.width / 2), round(cy - s.height / 2)
+    if ombre:
+        m = Image.new("L", img.size)
+        m.paste(s.getchannel("A").point(lambda v: int(v * 0.55 * ombre)), (x + 14, y + 26))
+        img.paste((0, 0, 0), (0, 0), m.filter(ImageFilter.GaussianBlur(22)))
+    img.paste(s.convert("RGB"), (x, y), s.getchannel("A"))
+
+
+def place(z):
+    """Le centre du logo dans l'image : en haut à gauche du site, puis il glisse vers le milieu en grossissant."""
+    k = adoucir(max(0.0, min(1.0, (z - 2.2) / 8)))
+    h = BASE * z
+    x0, y0 = PX + 40 + h * 0.45, PY + 117 + max(0, h - 100) * 0.46
+    return x0 + (W / 2 - x0) * k, y0 + (PY + PH / 2 + 10 - y0) * k
 
 
 def page(z):
@@ -81,12 +138,10 @@ def page(z):
         c.d.ellipse([x0 + 70, 610, x0 + 190, 730], fill=(210, 150, 90))
         c.text((x0 + 130, 780), ("Fraisier", "Moelleux", "Tarte")[i], c.mono(20, 500), (80, 60, 40), anchor="mm")
     c.text((40, 900), "Livraison à Cotonou et Calavi.", c.mono(22), (110, 90, 70))
-    # le logo, ancré en haut à gauche : il grossit vers la droite et vers le bas
-    # à partir de 300 %, il glisse vers le centre de la page, qu'il finit par couvrir
-    r = 34 * z
-    k = adoucir(max(0.0, min(1.0, (z - 3) / 12)))
-    cx0, cy0 = 40 + r, 117 + max(0, r - 34) * 0.9
-    logo(c, cx0 + (PW / 2 - cx0) * k, cy0 + (PH / 2 + 40 - cy0) * k, z)
+    # le nom reste à sa place ; le logo, lui, passe par-dessus tout le reste
+    c.text((134, 117), "Pâtisserie Délice", c.display(34), (60, 36, 18), anchor="lm")
+    cx, cy = place(z)
+    poser(c.img, cx - PX, cy - PY, BASE * z)
     return c.img
 
 
@@ -97,7 +152,7 @@ def bulle(c, x1, y, texte, couleur=TEXT, contour=LINE, q=1.0):
     largeur = max(c.length(l, f) for l in lignes) + 56
     h = len(lignes) * 46 + 36
     x0 = x1 - largeur
-    fond = tuple(int(v * q) for v in (14, 40, 28))
+    fond = (14, 40, 28)
     c.d.rounded_rectangle([x0, y, x1, y + h], radius=24, fill=fond, outline=tuple(int(v * q) for v in contour), width=2)
     for i, l in enumerate(lignes):
         c.text((x0 + 28, y + 20 + i * 46), l, f, tuple(int(v * q) for v in couleur))
@@ -126,11 +181,13 @@ def image(t):
     # la page
     c.img.paste(page(z), (PX, PY))
     c.d.rounded_rectangle([PX - 2, PY - 2, PX + PW + 2, PY + PH + 2], radius=6, outline=LINE, width=3)
+    if z > 10:                                              # trop grand pour le site : il en sort
+        poser(c.img, *place(z), BASE * z, ombre=min(1, (z - 10) / 5))
     # le dernier message du client
     envoyes = [(t0, m) for t0, m in MESSAGES if t >= t0]
     if envoyes:
         t0, m = envoyes[-1]
-        q = min(1, (t - t0) / 0.25)
+        q = min(1, (t - t0) / 0.25) if t0 else 1      # la première image se lit déjà
         dernier = m == MESSAGES[-1][1]
         c.text((W - c.m, PY + PH + 60), "le client", c.mono(24), FAINT, anchor="ra")
         bulle(c, W - c.m, PY + PH + 100 + int((1 - q) * 30), m, couleur=AMBRE if dernier else TEXT,
@@ -155,14 +212,13 @@ def sonoriser():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    if sys.argv[1:] == ["apercu"]:
-        instants = [0, 2.0, 5.0, 8.2, 11.2, 13.0, 15.5, 18.5]
+    if sys.argv[1:2] == ["apercu"]:
+        instants = [0, 4.0, 7.0, 10.0, 12.3, 13.2, 15.5, 18.5]
         vues = [image(t).resize((360, 640)) for t in instants]
         planche = Image.new("RGB", (360 * 4, 640 * 2))
         for i, v in enumerate(vues):
             planche.paste(v, ((i % 4) * 360, (i // 4) * 640))
-        planche.save(OUT / "apercu.png")
-        print(OUT / "apercu.png")
+        planche.save(sys.argv[2])
     else:
         video(image, DUREE, OUT / f"{NOM}.mp4")
         sonoriser()
