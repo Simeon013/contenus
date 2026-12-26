@@ -223,6 +223,9 @@ Outils : `outils/animation.py` (rendu image par image, encodage MP4) avec les fo
   plateau en perspective, clavier complet de 5 rangées avec les lettres AZERTY, pavé tactile, tranche avec son encoche). On
   choisit sa place et sa largeur, et on dessine dans l'écran avec `contenu` ; jamais un rectangle posé sur un trapèze.
 - La première image se lit seule.
+- **Relire les lettres à voix haute** (Siméon, 26 décembre 2026) : une marque inventée, des initiales, un sigle ou un pseudo se
+  lisent comme les lirait un inconnu, en français et sans contexte. Si ça peut être un gros mot ou une insulte (les initiales
+  de la « Pâtisserie Délice » l'étaient), on change. Un logo inventé est un dessin, pas des initiales.
 - **Chaque reel a sa miniature** (Siméon, 25 décembre 2026) : `miniature: miniature.png` dans la section `instagram` du post,
   1080 × 1920, fabriquée par `modeles/miniatures.py`. Une seule mise en page pour tout le profil : la rubrique en haut, un seul
   objet très grand, une question de 2 à 5 mots ; une couleur par rubrique (« Comment ça marche » vert, « Le saviez-vous » ambre,
