@@ -7,7 +7,7 @@ Reel court (environ 18 s), sans voix : musique et sons. Mise en page « fausse i
 une page de site redessinée dans la DA (la « Pâtisserie Délice » est inventée), un compteur
 « taille du logo » et les messages du client. Pas de personnage (règle de l'humour).
 Le logo est un petit gâteau dessiné, sans initiales : celles de la première version prêtaient à confusion (Siméon, 26/12).
-Il grossit à chaque demande, mange la page, puis sort du site ; dernier message : le menu.
+Il grossit à chaque demande, pousse le menu et le contenu hors de l'écran, puis sort du site ; dernier message : le menu.
 """
 
 import math
@@ -106,42 +106,58 @@ def poser(img, cx, cy, h, ombre=0.0):
     img.paste(s.convert("RGB"), (x, y), s.getchannel("A"))
 
 
-def place(z):
-    """Le centre du logo dans l'image : en haut à gauche du site, puis il glisse vers le milieu en grossissant."""
-    k = adoucir(max(0.0, min(1.0, (z - 2.2) / 8)))
+def mesures(z):
+    """La mise en page se recalcule comme sur un vrai site : (hauteur, largeur du logo, hauteur de l'en-tête)."""
     h = BASE * z
-    x0, y0 = PX + 40 + h * 0.45, PY + 117 + max(0, h - 100) * 0.46
+    return h, h * 200 / 220, max(106, h + 24)
+
+
+def place(z):
+    """Le centre du logo dans l'image : dans l'en-tête, à gauche ; à la toute fin, il occupe le milieu, faute de place."""
+    h, l, entete = mesures(z)
+    k = adoucir(max(0.0, min(1.0, (z - 8) / 9)))
+    x0, y0 = PX + 40 + l / 2, PY + 64 + entete / 2
     return x0 + (W / 2 - x0) * k, y0 + (PY + PH / 2 + 10 - y0) * k
 
 
 def page(z):
-    """La page de site, dessinée à part puis collée dans l'image (le logo ne déborde pas)."""
+    """La page de site, dessinée à part puis collée dans l'image. Le logo pousse tout : le nom et le menu vers la droite,
+    le contenu vers le bas (Siméon, 26/12 : « ça pousse aussi tout le reste »)."""
     c = Canvas(PW, PH, s=1, margin=40)
     c.d.rectangle([0, 0, PW, PH], fill=CREME)
-    # barre du navigateur
+    h, l, entete = mesures(z)
+    bas = entete - 106                                      # ce que le contenu a perdu en hauteur
+    # l'en-tête : le nom suit le logo, le menu suit le nom
+    c.d.rectangle([0, 64, PW, 64 + entete], fill=(246, 240, 230))
+    ym = 64 + entete / 2
+    xn = 40 + l + 18
+    c.text((xn, ym), "Pâtisserie Délice", c.display(34), (60, 36, 18), anchor="lm")
+    xm = max(PW - 372, xn + 330)
+    for i, lien in enumerate(("Accueil", "Gâteaux", "Contact")):
+        c.text((xm + i * 120, ym), lien, c.mono(20), (90, 70, 50), anchor="lm")
+    # le contenu, poussé vers le bas
+    c.text((40, 250 + bas), "Des gâteaux faits", c.display(56), (50, 30, 15))
+    c.text((40, 318 + bas), "maison, chaque matin.", c.display(56), (50, 30, 15))
+    c.d.rounded_rectangle([40, 420 + bas, 300, 486 + bas], radius=33, fill=(196, 120, 40))
+    c.text((170, 453 + bas), "Commander", c.mono(22, 500), WHITE, anchor="mm")
+    for i in range(3):
+        x0 = 40 + i * 284
+        c.d.rounded_rectangle([x0, 560 + bas, x0 + 260, 820 + bas], radius=18, fill=(226, 210, 186))
+        c.d.ellipse([x0 + 70, 610 + bas, x0 + 190, 730 + bas], fill=(210, 150, 90))
+        c.text((x0 + 130, 780 + bas), ("Fraisier", "Moelleux", "Tarte")[i], c.mono(20, 500), (80, 60, 40), anchor="mm")
+    c.text((40, 900 + bas), "Livraison à Cotonou et Calavi.", c.mono(22), (110, 90, 70))
+    cx, cy = place(z)
+    poser(c.img, cx - PX, cy - PY, h)
+    # la barre de défilement : plus la page s'allonge, plus elle rétrécit
+    vue = PH - 64
+    c.d.rectangle([PW - 14, 64, PW, PH], fill=(222, 212, 196))
+    c.d.rounded_rectangle([PW - 11, 68, PW - 3, 68 + (vue - 8) * vue / (vue + bas)], radius=4, fill=(150, 132, 112))
+    # la barre du navigateur, par-dessus : rien ne passe dessous
     c.d.rectangle([0, 0, PW, 64], fill=(28, 34, 31))
     for i, col in enumerate(((235, 95, 87), (242, 184, 75), (98, 200, 110))):
         c.d.ellipse([24 + i * 30, 24, 40 + i * 30, 40], fill=col)
     c.d.rounded_rectangle([140, 16, PW - 30, 48], radius=16, fill=(12, 18, 15))
     c.text((164, 32), "patisserie-delice.bj", c.mono(18), MUTED, anchor="lm")
-    # contenu de la page (dessiné d'abord : le logo passe par-dessus)
-    c.d.rectangle([0, 64, PW, 170], fill=(246, 240, 230))
-    for i, lien in enumerate(("Accueil", "Gâteaux", "Contact")):
-        c.text((PW - 360 + i * 120, 117), lien, c.mono(20), (90, 70, 50), anchor="lm")
-    c.text((40, 250), "Des gâteaux faits", c.display(56), (50, 30, 15))
-    c.text((40, 318), "maison, chaque matin.", c.display(56), (50, 30, 15))
-    c.d.rounded_rectangle([40, 420, 300, 486], radius=33, fill=(196, 120, 40))
-    c.text((170, 453), "Commander", c.mono(22, 500), WHITE, anchor="mm")
-    for i in range(3):
-        x0 = 40 + i * 284
-        c.d.rounded_rectangle([x0, 560, x0 + 260, 820], radius=18, fill=(226, 210, 186))
-        c.d.ellipse([x0 + 70, 610, x0 + 190, 730], fill=(210, 150, 90))
-        c.text((x0 + 130, 780), ("Fraisier", "Moelleux", "Tarte")[i], c.mono(20, 500), (80, 60, 40), anchor="mm")
-    c.text((40, 900), "Livraison à Cotonou et Calavi.", c.mono(22), (110, 90, 70))
-    # le nom reste à sa place ; le logo, lui, passe par-dessus tout le reste
-    c.text((134, 117), "Pâtisserie Délice", c.display(34), (60, 36, 18), anchor="lm")
-    cx, cy = place(z)
-    poser(c.img, cx - PX, cy - PY, BASE * z)
     return c.img
 
 

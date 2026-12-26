@@ -113,10 +113,7 @@ def fenetre(c, x0, y0, x1, y1, fond, barre=(24, 34, 30)):
 
 
 def o_logo(c):
-    fenetre(c, 110, 420, 970, 1190, (236, 226, 208))
-    for i in range(3):                                      # la page du client, derrière
-        c.d.rounded_rectangle(c._p(150 + i * 268, 960, 394 + i * 268, 1150), radius=16 * c.s, fill=(222, 206, 182))
-    c.text((150, 540), "Des gâteaux", c.display(64), (62, 40, 24), anchor="lm")
+    fenetre(c, 110, 420, 970, 1190, (246, 240, 230))         # tout le reste a été poussé dehors
     from humour_logo_plus_grand import poser
     poser(c.img, 545 * c.s, 800 * c.s, 900 * c.s, ombre=1)   # le logo, sorti du site
 
