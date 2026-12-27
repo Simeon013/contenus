@@ -1,0 +1,17 @@
+Aujourd'hui, une IA fabrique une image en quelques secondes. Et ces images sont de plus en plus réalistes. Regarde ces deux oiseaux. L'un est une vraie photo. L'autre n'a jamais existé. Lequel ?… C'est celui de gauche.
+
+Et c'est un vrai problème. Une fausse photo d'inondation peut faire peur à tout un quartier. Une fausse maison à louer peut te faire perdre ton argent. À l'œil, on ne sait plus ce qui est vrai.
+
+Alors, des entreprises qui créent ces IA ont eu une idée : cacher une marque dans leurs images. Comme ça, on peut savoir d'où elles viennent. Voici deux fois le même lion. Un seul porte la marque. Tu la vois ? Non. Et c'est fait exprès.
+
+Pour la cacher, on change un tout petit peu la couleur des points. Beaucoup trop peu pour ton œil.
+
+Mais si on montre seulement ces changements, en les grossissant… voilà la marque. Toi, tu ne la vois pas. Un logiciel, lui, sait la retrouver.
+
+Et elle est solide. On recadre l'image, on la compresse, on fait une capture d'écran : elle est toujours là. Il faut vraiment abîmer l'image pour la perdre.
+
+La plus connue s'appelle SynthID. Google l'a créée, et aujourd'hui, les images de ChatGPT la portent aussi.
+
+Pour vérifier une image, Google a un outil ouvert à tous : SynthID Detector. Tu envoies l'image, et il cherche la marque.
+
+Mais s'il ne trouve rien, l'image n'est pas forcément vraie. L'IA qui a fait ce lion ne met aucune marque. Une marque trouvée, c'est une réponse. Pas de marque… c'est encore une question.

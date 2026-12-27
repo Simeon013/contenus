@@ -38,11 +38,10 @@ VOIX = [
     "Mais si on montre seulement ces changements, en les grossissant… voilà la marque. Toi, tu ne la vois pas. Un logiciel, lui, sait la retrouver.",
     "Et elle est solide. On recadre l'image, on la compresse, on fait une capture d'écran : elle est toujours là. Il faut vraiment abîmer l'image pour la perdre.",
     "La plus connue s'appelle SynthID. Google l'a créée, et aujourd'hui, les images de ChatGPT la portent aussi.",
-    "Il existe aussi une étiquette, rangée dans le fichier : quel outil, quelle date. Très utile. Mais une simple capture d'écran, et elle disparaît.",
-    "Pour vérifier une image, Google a un outil ouvert à tous : SynthID Detector. Tu envoies l'image, et il cherche les deux : la marque, et l'étiquette.",
+    "Pour vérifier une image, Google a un outil ouvert à tous : SynthID Detector. Tu envoies l'image, et il cherche la marque.",
     "Mais s'il ne trouve rien, l'image n'est pas forcément vraie. L'IA qui a fait ce lion ne met aucune marque. Une marque trouvée, c'est une réponse. Pas de marque… c'est encore une question.",
 ]
-TITRES = ["Vrai ou faux ?", "Pourquoi c'est un problème", "L'idée : une marque cachée", "1. Elle change presque rien", "2. La marque, grossie", "3. Elle est solide", "Elle s'appelle SynthID", "Et l'étiquette ?", "Vérifie toi-même", "Rien trouvé ? Méfiance"]
+TITRES = ["Vrai ou faux ?", "Pourquoi c'est un problème", "L'idée : une marque cachée", "1. Elle change presque rien", "2. La marque, grossie", "3. Elle est solide", "Elle s'appelle SynthID", "Vérifie toi-même", "Rien trouvé ? Méfiance"]
 f = Film("2027-01-29-comment-empreinte-ia", "empreinte-ia", "ia", VOIX, TITRES, "COMMENT ÇA MARCHE")
 quand, Y, DEBUTS = f.quand, f.Y, f.DEBUTS
 BLEU = (110, 200, 255)
@@ -309,52 +308,15 @@ def scene_synthid(c, t):
     mot(c, f.W / 2, y1 + h + f.ou(70, 50), "images d'illustration", f.ou(26, 24), MUTED, b)
 
 
-def scene_etiquette(c, t):
-    """Le fichier et son étiquette ; puis une capture d'écran : la même image, sans rien."""
-    T = f.ou(470, 370)
-    x0, y0 = f.X0, Y(0.0)
-    s = quand(7, "Mais une simple")
-    lion = image("lion-30")
-    coller(c, lion, x0, y0, x0 + T, y0 + T, 22, 1, bord=CLAIR)
-    q = p(t, quand(7, "rangée dans"), 0.5)
-    if q:                                                   # l'étiquette, attachée par un fil
-        xe, ye, w, h = x0 + T + f.ou(36, 60), y0 + f.ou(70, 40), f.X1 - x0 - T - f.ou(36, 60), f.ou(330, 280)
-        c.d.line([tuple(v * c.s for v in a) for a in ((x0 + T - 20, y0 + 36), (x0 + T + 20, y0 + 26), (xe + w * 0.5, ye + 26))], fill=fondu(CLAIR, q), width=4 * c.s, joint="curve")
-        poly(c, [(xe + 34, ye), (xe + w - 34, ye), (xe + w, ye + 38), (xe + w, ye + h), (xe, ye + h), (xe, ye + 38)], fondu((226, 234, 229), q))
-        c.d.ellipse(c._p(xe + w / 2 - 13, ye + 16, xe + w / 2 + 13, ye + 42), fill=NOIR)
-        for k, (nom, val, d) in enumerate((("outil", "une IA", "quel outil"), ("date", "20/01, 08:23", "quelle date"), ("signature", "vérifiable", "quelle date"))):
-            z = p(t, quand(7, d) + (0.5 if k == 2 else 0), 0.3)
-            yy = ye + f.ou(92, 80) + k * f.ou(80, 66)
-            mot(c, xe + 26, yy, nom, f.ou(24, 22), (96, 118, 108), z * q, "lm") if z else None
-            mot(c, xe + 26, yy + f.ou(32, 28), val, f.ou(32, 28), (18, 40, 31), z * q, "lm") if z else None
-    v = p(t, s, 0.4)
-    if v:                                                   # la capture d'écran
-        fl = max(0.0, 1 - abs(t - quand(7, "capture") - 0.15) / 0.18)
-        yb = y0 + T + f.ou(110, 74)
-        xb = f.X1 - T
-        coller(c, lion, xb, yb, xb + T, yb + T, 22, v, bord=mix(CLAIR, WHITE, fl), larg=4 + 10 * fl)
-        for sx in (0, 1):                                   # les coins du cadre de capture
-            for sy in (0, 1):
-                X, Yy = xb - 18 + sx * (T + 36), yb - 18 + sy * (T + 36)
-                dx, dy = (1 - 2 * sx) * 52, (1 - 2 * sy) * 52
-                trait(c, [(X + dx, Yy), (X, Yy), (X, Yy + dy)], fondu(WHITE, v), 7)
-        fleche(c, x0 + T * 0.36, y0 + T + 24, x0 + T * 0.36, yb + T * 0.34, fondu(WHITE, v), 8, 24)
-        mot(c, x0, yb + T * 0.56, "capture", f.ou(38, 34), WHITE, v, "lm")
-        mot(c, x0, yb + T * 0.56 + f.ou(50, 42), "d'écran", f.ou(38, 34), WHITE, v, "lm")
-        z = p(t, quand(7, "et elle disparaît"), 0.4)
-        mot(c, x0, yb + T * 0.56 + f.ou(130, 104), "plus", f.ou(38, 34), RED, z, "lm")
-        mot(c, x0, yb + T * 0.56 + f.ou(178, 144), "d'étiquette", f.ou(38, 34), RED, z, "lm")
-
-
 def scene_verifie(c, t):
-    """L'outil, redessiné en simple : on dépose l'image, il cherche les deux signaux."""
+    """L'outil, redessiné en simple : on dépose l'image, il cherche la marque."""
     w = f.X1 - f.X0
-    h = f.ou(1060, 810)
-    y0 = Y(0)
+    h = f.ou(940, 730)
+    y0 = Y(f.ou(0.04, 0.03))
     boite(c, f.X0, y0, f.X1, y0 + h, CLAIR, (9, 22, 17), 28, 4)
     c.d.rounded_rectangle(c._p(f.X0 + 4, y0 + 4, f.X1 - 4, y0 + f.ou(96, 82)), radius=26 * c.s, fill=(16, 42, 32))
-    mot(c, f.X0 + 40, y0 + f.ou(50, 43), "SynthID Detector", f.ou(42, 36), WHITE, p(t, quand(8, "SynthID"), 0.4), "lm", display=True)
-    d = quand(8, "Tu envoies")
+    mot(c, f.X0 + 40, y0 + f.ou(50, 43), "SynthID Detector", f.ou(42, 36), WHITE, p(t, quand(7, "SynthID"), 0.4), "lm", display=True)
+    d = quand(7, "Tu envoies")
     T = f.ou(520, 380)
     xi, yi = f.W / 2 - T / 2, y0 + f.ou(136, 110)
     u = p(t, d, 0.7)
@@ -364,16 +326,14 @@ def scene_verifie(c, t):
             trait(c, [a[:2], a[2:]], TRAIT, 4)
     if u:
         yy = entre(yi + f.ou(700, 520), yi, u)
-        r = quand(8, "il cherche")
-        v = min(1.0, max(0.0, (t - r) / 1.5))
+        v = min(1.0, max(0.0, (t - d - 0.55) / 1.0))
         avec = paire()[1]
         scanner(c, avec, Image.blend(avec, revelee(), 0.6), xi, yy, T, v, GREEN if v >= 1 else CLAIR)
-    for k, (nom, ex) in enumerate((("la marque cachée", "la marque, et"), ("l'étiquette du fichier", "l'étiquette."))):
-        q = p(t, quand(8, ex), 0.35)
-        y = yi + T + f.ou(74, 56) + k * f.ou(120, 92)
-        boite(c, f.X0 + 40, y, f.X1 - 40, y + f.ou(98, 76), fondu(TRAIT, max(0.35, q)), fondu((12, 34, 26), max(0.35, q)), 18, 3)
-        mot(c, f.X0 + 78, y + f.ou(49, 38), nom, f.ou(36, 31), WHITE, max(0.35, q), "lm")
-        coche(c, f.X1 - 96, y + f.ou(49, 38), f.ou(20, 17), fondu(GREEN, q), 10)
+    q = p(t, d + 1.5, 0.3)
+    y, hb = yi + T + f.ou(96, 70), f.ou(120, 96)
+    boite(c, f.X0 + 40, y, f.X1 - 40, y + hb, fondu(GREEN, q) if q else (30, 60, 48), (12, 34, 26), 18, 3)
+    mot(c, f.X0 + 78, y + hb / 2, "marque trouvée" if q > 0.3 else "il cherche…", f.ou(38, 33), WHITE if q > 0.3 else MUTED, 1, "lm")
+    coche(c, f.X1 - 96, y + hb / 2, f.ou(22, 18), fondu(GREEN, q), 10)
     mot(c, f.X1 - 40, y0 + f.ou(50, 43), "écran simplifié", f.ou(25, 23), MUTED, 1, "rm")
 
 
@@ -382,7 +342,7 @@ def scene_mefiance(c, t):
     y0 = Y(0)
     x0 = f.W / 2 - cote / 2
     lion = image("lion-30")
-    r = DEBUTS[9] + 0.2
+    r = DEBUTS[8] + 0.2
     u = min(1.0, max(0.0, (t - r) / 1.5))
     scanner(c, lion, lion, x0, y0, cote, u, RED if u >= 1 else CLAIR)
     q = p(t, r + 1.5, 0.3)
@@ -390,10 +350,10 @@ def scene_mefiance(c, t):
         l, h = f.ou(470, 390), f.ou(92, 78)
         boite(c, f.W / 2 - l / 2, y0 + cote - h / 2, f.W / 2 + l / 2, y0 + cote + h / 2, fondu(RED, q), fondu((26, 9, 11), q), h / 2, 5)
         mot(c, f.W / 2, y0 + cote, "aucune marque", f.ou(42, 36), WHITE, q)
-    e = p(t, quand(9, "L'IA qui a fait"), 0.4)
+    e = p(t, quand(8, "L'IA qui a fait"), 0.4)
     mot(c, f.W / 2, y0 + cote + f.ou(104, 78), "et pourtant, c'est une IA qui l'a fait", f.ou(33, 29), AMBRE, e)
     for k, (ex, a, b, coul) in enumerate((("Une marque trouvée", "marque trouvée", "une réponse", GREEN), ("Pas de marque", "pas de marque", "encore une question", AMBRE))):
-        z = p(t, quand(9, ex), 0.4)
+        z = p(t, quand(8, ex), 0.4)
         y = y0 + cote + f.ou(160, 122) + k * f.ou(122, 98)
         h = f.ou(104, 84)
         boite(c, f.X0, y, f.X1, y + h, fondu(coul, z), fondu((10, 28, 21), z), 20, 4)
@@ -401,9 +361,34 @@ def scene_mefiance(c, t):
         mot(c, f.X1 - 36, y + h / 2, b, f.ou(33, 30), coul, z, "rm")
 
 
-f.scenes = [scene_oiseaux, scene_probleme, scene_deux, scene_points, scene_revelee, scene_solide, scene_synthid, scene_etiquette, scene_verifie, scene_mefiance]
+f.scenes = [scene_oiseaux, scene_probleme, scene_deux, scene_points, scene_revelee, scene_solide, scene_synthid, scene_verifie, scene_mefiance]
 f.instants = [(0, "réalistes", 0.4), (0, "L'autre", 0.5), (0, "gauche", 0.3), (1, "tout un", 0.6), (1, "À l'œil", 0.3), (2, "cacher une marque", 1.2), (2, "d'où elles", 0.5), (2, "Tu la vois", 0.6),
-              (2, "exprès", 0.4), (3, "ton œil", 0.4), (4, "voilà", 0.9), (5, "la perdre", 0.8), (6, "aussi", 0.3), (7, "disparaît", 0.5), (8, "l'étiquette.", 0.4), (9, "une question", 0.5)]
+              (2, "exprès", 0.4), (3, "ton œil", 0.4), (4, "voilà", 0.9), (5, "la perdre", 0.8), (6, "aussi", 0.3), (7, "Tu envoies", 0.8), (7, "il cherche la marque", 0.6), (8, "aucune marque", 0.5), (8, "une question", 0.5)]
+
+def bande_son(son):
+    """Ambiance « le scanner » : un pouls lent, un célesta, et des passages de scanner."""
+    q = quand
+    d = q(0, "Regarde ces deux")
+    e = [(0.25 + (d - 1.0) * (k / 12) ** 0.75, son.declencheur() * 0.55) for k in range(12)] + [(q(0, "Lequel"), son.blip(62, 0.14)), (q(0, "C'est celui"), son.ping(79))]
+    e += [(q(1, "Une fausse photo") + 0.7, son.lame(son.note(45), 0.8, 5) * 0.8), (q(1, "Une fausse maison") + 0.7, son.lame(son.note(43), 0.8, 5) * 0.8), (q(1, "À l'œil"), son.descente(3))]
+    c = q(2, "cacher une marque")
+    e += [(c - 0.1, son.balayage(1.6, 500, 1500)), (c + 1.6, son.sonar(81)), (q(2, "Voici deux fois"), son.souffle(0.6, 2) * 0.6), (q(2, "Tu la vois"), son.blip(64, 0.14)), (q(2, "Et c'est fait"), son.ping(84))]
+    e += [(q(3, "on change") + 0.06 * i, son.tic(i) * 1.4) for i in range(16)] + [(q(3, "un tout petit peu"), son.ping(76))]
+    a = q(4, "en les grossissant") - 0.2
+    e += [(a, son.balayage(1.8, 300, 1700)), (a, son.grains(1.8, True, 3) * 0.8), (a + 1.8, son.sonar(84)), (q(4, "Un logiciel"), son.sonar(79))]
+    for x in ("On recadre", "on la compresse", "on fait une capture"):
+        e += [(q(5, x), son.declencheur() * 0.8), (q(5, x) + 0.8, son.ping(81))]
+    v = q(5, "Il faut vraiment")
+    e += [(v, son.papier(3, 0.7) * 0.9), (v + 0.8, son.blip(50, 0.25))]
+    e += [(DEBUTS[6] - 0.1, son.clochette(79)), (q(6, "Google l'a"), son.sonar(76)), (q(6, "les images de ChatGPT"), son.sonar(81))]
+    r = q(7, "Tu envoies") + 0.55
+    e += [(q(7, "Tu envoies"), son.souffle(0.6, 6) * 0.7), (r, son.balayage(1.0, 500, 1500)), (r + 1.0, son.reussite())]
+    e += [(DEBUTS[8] + 0.2, son.balayage(1.5, 1200, 400)), (DEBUTS[8] + 1.7, son.blip(52, 0.25)), (q(8, "Une marque trouvée"), son.reussite()), (q(8, "Pas de marque"), son.sonar(74))]
+    return son.musique_scanner(f.DUREE), e
+
+
+f.bande_son = bande_son
+
 
 if __name__ == "__main__":
     f.lancer(sys.argv[1:])

@@ -169,6 +169,19 @@ def o_lion(c):
     c.d.rounded_rectangle(c._p(x0 - 4, y0 - 4, x1 + 4, y1 + 4), radius=10 * c.s, outline=GREEN, width=8 * c.s)
 
 
+def o_vrai_faux(c):
+    """Deux oiseaux : celui de gauche est fait par une IA, celui de droite est une vraie photo. On ne dit pas lequel."""
+    import anim_photo_whatsapp as b
+    from anim_ia_image import image
+    for k, (nom, dx) in enumerate((("oiseau-ia", 0.44), ("aig", 0.42))):
+        x0 = 100 + k * 450
+        im = image(nom)
+        v, *_ = b.vue(im, dx, 0.42, im.width * 0.53, im.width, (430 * c.s, 811 * c.s))
+        b.coller(c, v, x0, 415, x0 + 430, 1226, 26, bord=GREEN, larg=8)
+    c.d.ellipse(c._p(540 - 92, 820 - 92, 540 + 92, 820 + 92), fill=(0, 0, 0), outline=GREEN, width=8 * c.s)
+    c.text((540, 818), "?", c.display(120), WHITE, anchor="mm")
+
+
 # la vidéo → sa rubrique, son titre, son objet, la ligne en couleur
 COUVERTURES = {
     "2026-12-26-humour-logo-plus-grand": ("humour", ["Juste un peu", "plus grand…"], o_logo, (1,)),
@@ -184,6 +197,7 @@ COUVERTURES = {
     "2027-01-15-comment-charge-sans-fil": ("comment", ["Sans fil,", "mais comment ?"], o_sans_fil, (1,)),
     "2027-01-18-comment-photo-whatsapp": ("comment", ["Où sont", "les détails ?"], o_photo, (1,)),
     "2027-01-20-comment-ia-image": ("comment", ["D'où sort", "ce lion ?"], o_lion, (1,)),
+    "2027-01-29-comment-empreinte-ia": ("comment", ["Vrai", "ou faux ?"], o_vrai_faux, (1,)),
 }
 
 

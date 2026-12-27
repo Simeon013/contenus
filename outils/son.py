@@ -1103,3 +1103,41 @@ def grains(duree=2.0, monte=True, graine=0):
     x = adoucir(x - adoucir(x, 1400), 6500)
     g = np.linspace(0, 1, n) ** 1.4
     return x * (g if monte else g[::-1]) * enveloppe(n, 0.03, 0.12) * 0.42
+
+
+# ---------- ambiance « le scanner » (janvier 2027) ----------
+def celesta(f, duree=1.6):
+    """Une petite lame frappée, très claire et douce, comme une boîte à musique au loin."""
+    t = _t(duree)
+    x = np.sin(2 * np.pi * f * t) * np.exp(-t * 3.0) + 0.35 * np.sin(2 * np.pi * f * 3 * t) * np.exp(-t * 9) + 0.12 * np.sin(2 * np.pi * f * 6.2 * t) * np.exp(-t * 22)
+    return x * enveloppe(len(t), 0.002, 0.2)
+
+
+def musique_scanner(duree, tempo=72):
+    """« Le scanner » : un pouls grave et lent, un célesta qui cherche sa note, une nappe froide ; calme, un peu inquiet."""
+    b, e = 60 / tempo, []
+    accords = [(38, (62, 65, 69)), (34, (62, 65, 70)), (41, (60, 65, 69)), (36, (60, 64, 67))]
+    chant = [81, None, None, 77, None, 76, None, None, 74, None, 77, None, None, None, 72, None, 81, None, 84, None, None, 79, None, None, 76, None, None, 74, None, None, None, None]
+    for k in range(int(duree / (b / 2)) + 1):
+        basse, notes = accords[(k // 8) % 4]
+        if k % 8 == 0:
+            t = _t(4 * b + 0.8)
+            for n in notes:
+                for x in (-0.003, 0.003):
+                    e.append((k * b / 2, (np.sin(2 * np.pi * note(n) * (1 + x) * t) + 0.2 * np.sin(4 * np.pi * note(n) * (1 + x) * t)) * enveloppe(len(t), 0.9, 0.9) * 0.022))
+        if k % 2 == 0:                                      # le pouls : deux battements
+            for r, g in ((0, 0.30), (0.17, 0.17)):
+                t = _t(0.3)
+                e.append((k * b / 2 + r * b, (np.sin(2 * np.pi * note(basse) * t) + 0.5 * np.sin(2 * np.pi * note(basse + 12) * t)) * np.exp(-t * 11) * enveloppe(len(t), 0.006, 0.05) * g))
+        n = chant[k % 32]
+        if n:
+            e.append((k * b / 2, celesta(note(n)) * 0.15))
+    return _echo(_partition(duree, e), b * 0.75, 0.38, 3)
+
+
+def sonar(n=81, duree=1.1):
+    """Un scanner qui passe : une note claire et son reflet."""
+    t = _t(duree)
+    x = np.sin(2 * np.pi * note(n) * t) * np.exp(-t * 6)
+    x[int(0.28 * TAUX):] += 0.45 * x[:-int(0.28 * TAUX)]
+    return x * enveloppe(len(t), 0.004, 0.15) * 0.24
