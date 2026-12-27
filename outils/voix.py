@@ -113,7 +113,7 @@ def transcrire(wav, sortie_json):
     import json
     from faster_whisper import WhisperModel
     modele = WhisperModel("small", device="cpu", compute_type="int8")
-    segments, _ = modele.transcribe(str(wav), language="fr", word_timestamps=True)
+    segments, _ = modele.transcribe(charger(wav, 16000).astype(np.float32), language="fr", word_timestamps=True)
     mots = [(round(float(m.start), 3), round(float(m.end), 3), m.word.strip()) for s in segments for m in s.words]
     Path(sortie_json).write_text(json.dumps(mots, ensure_ascii=False), encoding="utf-8")
     return mots

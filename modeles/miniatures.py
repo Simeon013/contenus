@@ -143,6 +143,21 @@ def o_coupure(c):
     c.d.rounded_rectangle(c._p(160, 1070, 160 + 760 * 0.985, 1122), radius=26 * c.s, fill=RED)
 
 
+def o_photo(c):
+    """L'œil de l'aigrette : net à gauche, en gros carrés à droite."""
+    import anim_photo_whatsapp as a
+    x0, y0, x1, y1 = 120, 410, 960, 1230
+    for im, part in ((a.reduite(1600), 0), (a.reduite(520, 13), 1)):
+        i, *_ = a.vue(im, a.OEIL[0] - 0.002, a.OEIL[1], im.width * 0.125, im.width * 0.125 * (y1 - y0) / (x1 - x0), (round((x1 - x0) * c.s), round((y1 - y0) * c.s)), net=bool(part))
+        if part:
+            m = i.width // 2
+            c.img.paste(i.crop((m, 0, i.width, i.height)), (round(x0 * c.s) + m, round(y0 * c.s)))
+        else:
+            c.img.paste(i, (round(x0 * c.s), round(y0 * c.s)))
+    trait(c, [(540, y0), (540, y1)], WHITE, 8)
+    c.d.rounded_rectangle(c._p(x0 - 4, y0 - 4, x1 + 4, y1 + 4), radius=10 * c.s, outline=GREEN, width=8 * c.s)
+
+
 # la vidéo → sa rubrique, son titre, son objet, la ligne en couleur
 COUVERTURES = {
     "2026-12-26-humour-logo-plus-grand": ("humour", ["Juste un peu", "plus grand…"], o_logo, (1,)),
@@ -156,11 +171,17 @@ COUVERTURES = {
     "2027-01-11-comment-whatsapp-chiffre": ("comment", ["Qui lit tes", "messages ?"], o_whatsapp, (1,)),
     "2027-01-13-comment-compteur": ("comment", ["Comment", "il compte ?"], o_compteur, (1,)),
     "2027-01-15-comment-charge-sans-fil": ("comment", ["Sans fil,", "mais comment ?"], o_sans_fil, (1,)),
+    "2027-01-18-comment-photo-whatsapp": ("comment", ["Où sont", "les détails ?"], o_photo, (1,)),
 }
 
 
 if __name__ == "__main__":
     dossier = Path(sys.argv[1])
+    if len(sys.argv) > 2:                                   # une seule : python modeles/miniatures.py dossier 2027-01-18
+        for nom, (r, t, o, fo) in COUVERTURES.items():
+            if nom.startswith(sys.argv[2]):
+                miniature(r, t, o, fo).resize((1080, 1920), Image.LANCZOS).save(dossier / f"{nom}.png", optimize=True)
+        sys.exit()
     L, Hc, g = 400, 533, 8                                  # et la grille du profil : trois colonnes, des cases 3:4, le plus récent en premier
     n = -(-len(COUVERTURES) // 3)
     grille = Image.new("RGB", (3 * L + 2 * g, n * Hc + (n - 1) * g))

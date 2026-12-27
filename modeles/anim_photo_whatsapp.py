@@ -217,7 +217,7 @@ def scene_moins(c, t):
     moy = pix.reshape(n // 2, 2, n // 2, 2, 3).mean((1, 3))
     for i in range(n // 2):
         for j in range(n // 2):
-            q = p(t, d + (i + j) * 0.055, 0.45)
+            q = p(t, d - 0.1 + (i + j) * 0.038, 0.35)
             g = k * 0.06
             for a in range(2):
                 for b in range(2):
@@ -411,6 +411,24 @@ def scene_hd(c, t):
 f.scenes = [scene_perdue, scene_pixels, scene_moins, scene_carres, scene_motifs, scene_trop, scene_hd]
 f.instants = [(0, None, 0.3), (0, "détails ?", 0.3), (1, "Elle est faite", 0.0), (1, "lourd", 0.4), (2, "plusieurs", -0.1), (2, "plusieurs", 0.8), (2, "un seul", 0.6), (3, "découpée", 0.5),
               (3, "travaillé", 0.2), (4, "simples aux", 0.3), (4, "jette une", 0.9), (4, "presque", 0.3), (5, "en jette", 0.0), (5, "ne revient", 0.6), (5, "encore un peu", 0.7), (6, "touche HD", 0.0), (6, "tu gardes", 0.8), (6, "document", 0.7)]
+
+def bande_son(son):
+    """Ambiance « la chambre noire » : un piano électrique sur un vieux disque, et un appareil photo."""
+    q = quand
+    e = [(q(0, "une belle photo"), son.declencheur() * 1.3), (q(0, "De l'autre côté"), son.ping(79)), (q(0, "elle arrive moins"), son.descente(3)), (q(0, "Où sont"), son.blip(62, 0.14))]
+    e += [(DEBUTS[1] + 0.2, son.balayage(max(1.5, q(1, "les pixels") - DEBUTS[1] - 0.3), 260, 1500)), (q(1, "les pixels"), son.ping(84)), (q(1, "mais c'est lourd"), son.lame(son.note(45), 0.8, 5) * 0.9)]
+    e += [(q(2, "plusieurs voisins") + 0.075 * i, son.tic(i) * 1.5) for i in range(20)] + [(q(2, "deviennent un seul"), son.ping(76))]
+    e += [(q(3, "est découpée") + 0.055 * i, son.clic_souris(i) * 0.7) for i in range(15)] + [(q(3, "de huit points"), son.souffle(0.7, 3) * 0.7), (q(3, "de huit points") + 0.8, son.ping(81))]
+    e += [(q(4, "et on jette") + 0.11 * i, son.papier(i, 0.16) * 0.8) for i in range(18)]
+    a = q(5, "Mais si on en jette") + 0.3
+    e += [(a + 0.325 * i, son.glitch(0.12, i) * (0.3 + 0.1 * i)) for i in range(8)] + [(q(5, "ne revient jamais"), son.blip(50, 0.25))]
+    e += [(q(5, "À chaque nouvel") + 0.55 * k, son.declencheur() * (1 - 0.18 * k)) for k in range(4)]
+    e += [(q(6, "touche HD") + 0.2, son.touche(4) * 2.2), (q(6, "touche HD") + 0.35, son.reussite()), (q(6, "Et pour envoyer"), son.souffle(0.5, 6) * 0.6), (q(6, "envoie-la comme"), son.touche(6) * 2.2), (f.DUREE - 1.9, son.reussite())]
+    return son.musique_vinyle(f.DUREE), e
+
+
+f.bande_son = bande_son
+
 
 if __name__ == "__main__":
     f.lancer(sys.argv[1:])

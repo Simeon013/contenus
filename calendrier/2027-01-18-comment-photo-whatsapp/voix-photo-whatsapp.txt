@@ -1,0 +1,13 @@
+Tu envoies une belle photo sur WhatsApp. De l'autre côté, elle arrive moins nette. Où sont passés les détails ?
+
+Zoome très fort dans une photo. Elle est faite de petits points de couleur : les pixels. Celle-ci en a trente millions. C'est beau… mais c'est lourd.
+
+Alors, avant l'envoi, WhatsApp l'allège. D'abord, il garde moins de points : plusieurs voisins deviennent un seul.
+
+Ensuite, l'image est découpée en petits carrés, de huit points sur huit. Et chaque carré est travaillé à part.
+
+Un carré, c'est un mélange de motifs : des plus simples aux plus fins. On garde les simples, et on jette une grande partie des fins. Ton œil ne voit presque rien.
+
+Mais si on en jette trop, les carrés apparaissent. Et ce qui est jeté ne revient jamais. À chaque nouvel enregistrement, la photo peut perdre encore un peu.
+
+Alors, avant d'envoyer, touche HD : tu gardes plus de détails. Et pour envoyer la photo intacte, envoie-la comme document.

@@ -1,0 +1,65 @@
+date: 2027-01-18 08:25
+titre: "Comment ça marche — pourquoi une photo perd en netteté sur WhatsApp"
+pilier: conseil
+sources:
+- https://faq.whatsapp.com/759301289012856
+- https://en.wikipedia.org/wiki/JPEG
+- https://www.macrumors.com/2023/12/04/whatsapp-send-photos-video-original-quality/
+- https://images.nasa.gov/details/KSC-20190925-PH-GEB01_0010
+
+linkedin:
+  medias: [photo-whatsapp-voix-4x5.mp4]
+  titre_video: Pourquoi une photo perd en netteté sur WhatsApp
+  texte: |
+    Tu envoies une belle photo sur WhatsApp. De l'autre côté, elle arrive moins nette. Où sont passés les détails ?
+
+    Une photo, c'est des millions de points de couleur. Celle de la vidéo en a 30 millions et pèse 5,6 Mo. Avant l'envoi, WhatsApp l'allège.
+
+    Voici le principe de la compression JPEG, celle de la plupart de nos photos :
+    → on garde moins de points ;
+    → l'image est découpée en carrés de 8 points sur 8 ;
+    → dans chaque carré, on garde les motifs simples et on jette une grande partie des plus fins.
+
+    Bien dosé, ton œil ne voit presque rien. Trop fort, les carrés apparaissent, et ce qui est jeté ne revient jamais.
+
+    Deux réflexes :
+    → touche « HD » avant d'envoyer, pour garder plus de détails ;
+    → envoie la photo comme document si tu veux qu'elle arrive intacte (une photo à imprimer, un visuel pour un client).
+
+    Dans la vidéo, la compression est réelle, mais poussée plus fort que celle de WhatsApp pour qu'elle se voie.
+
+    Sources : aide de WhatsApp ; Wikipédia ; MacRumors. Photo : NASA. Voix de la vidéo générée par IA.
+
+    #WhatsApp #Photo #CommentÇaMarche #Tech
+
+instagram:
+  type: reel
+  medias: [photo-whatsapp-voix-9x16.mp4]
+  miniature: miniature.png
+  legende: |
+    Ta photo était nette. Sur WhatsApp, elle l'est moins. Où sont passés les détails ? 📸
+
+    Moins de points, des petits carrés, et les détails les plus fins qu'on jette.
+
+    À faire avant d'envoyer : toucher « HD ». Et pour une photo intacte, l'envoyer comme document.
+
+    Compression réelle, poussée plus fort que celle de WhatsApp pour qu'elle se voie.
+
+    Sources : aide de WhatsApp ; Wikipédia ; MacRumors. Photo : NASA.
+    🎙️ Voix générée par IA.
+
+    #whatsapp #photo #astuce #commentcamarche #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Pourquoi ta photo arrive moins nette sur WhatsApp ?
+
+    Parce qu'elle est allégée avant l'envoi : on garde moins de points, puis on jette une partie des détails les plus fins. Ton œil ne voit presque rien, sauf quand on en jette trop. Et ce qui est jeté ne revient jamais.
+  suite:
+  - |
+    Deux réflexes :
+
+    1. Touche « HD » avant d'envoyer : la photo garde plus de détails.
+    2. Pour une photo à imprimer ou un visuel de client, envoie-la comme document : le fichier arrive intact.
+
+    Sources : aide de WhatsApp ; MacRumors.
