@@ -2,13 +2,14 @@
 
     python modeles/anim_ia_image.py [planche sortie.png [4x5] | maquette sortie.mp4 | son]
 
-Style « le brouillard » (nouveau) : tout est vrai. Un modèle ouvert (DreamShaper 8, famille Stable Diffusion) a tourné sur la machine, et
-chaque étape a été enregistrée : ce qu'on voit apparaître, c'est son vrai travail (modeles/photos/ia-lion).
-Phrase donnée à l'IA (en anglais) : « a lion wearing sunglasses, relaxing on a tropical beach, palm trees, sunny ».
-Faits : Wikipédia, « Diffusion model » (le modèle apprend à inverser l'ajout de bruit ; on part d'une image de bruit au hasard et on applique
-le réseau étape par étape ; un encodeur de texte le guide) ; Hugging Face, « The Annotated Diffusion Model » (on ajoute du bruit petit à
-petit jusqu'au bruit pur ; le réseau apprend à deviner le bruit ajouté). D'autres IA dessinent autrement : la vidéo montre cette famille.
-Exception connue, dite dans les textes : ces modèles peuvent parfois reproduire une image vue très souvent pendant l'apprentissage.
+Style « le brouillard » (nouveau) : tout est vrai. Un modèle récent (FLUX.2 [klein] 4B Base, Black Forest Labs, janvier 2026) a tourné sur la
+machine avec la phrase française affichée, et chaque étape a été enregistrée : ce qu'on voit apparaître, c'est son vrai travail (modeles/photos/ia-lion).
+Première version refusée le 27/12 : elle montrait un modèle de 2022 comme si toutes les IA d'aujourd'hui marchaient ainsi (Siméon : « il faut
+dire ce qui est actuel »).
+Faits, vérifiés le 27 décembre 2026 : Black Forest Labs, FLUX 3 (juillet 2026, « multimodal flow matching model » : on part toujours de grains) ;
+OpenAI, fiche de l'image native de GPT-4o (mars 2025 : « an autoregressive model », à la différence de DALL-E, « a diffusion model ») ; TechCrunch,
+21/4/2026 (OpenAI refuse de dire comment marche ChatGPT Images 2.0) ; Google, fiche de Nano Banana 3 (renvoie à Gemini, sans expliquer) ;
+arXiv 2604.28185, avril 2026 (les cinq familles ; la tendance au mélange : une partie décide quoi dessiner, l'autre fait l'image à partir du bruit).
 """
 
 import math
@@ -26,15 +27,16 @@ from objets_da import CLAIR, NOIR, TRAIT  # noqa: E402
 from video_voix import AMBRE, Film, boite, entre, fleche, fondu, mix, mot, p, trait  # noqa: E402
 
 VOIX = [
-    "Tu écris : un lion en lunettes de soleil, sur la plage. Quelques secondes plus tard, l'image est là. Pas d'appareil photo, pas de pinceau. Alors, d'où elle sort ?",
+    "Tu écris : un lion en lunettes de soleil, sur la plage. Et l'image apparaît. Pas d'appareil photo, pas de pinceau. Alors, d'où elle sort ?",
     "D'abord, l'IA apprend. On prend une vraie photo, et on la couvre de grains. Un peu, puis beaucoup, jusqu'à ne plus rien voir.",
     "Son exercice : deviner les grains, et les enlever. Elle recommence sur des millions et des millions d'images. À force, elle sait nettoyer.",
     "Maintenant, on lui donne une image faite seulement de grains, tirés au hasard. Dessous, il n'y a rien. Mais elle nettoie quand même.",
-    "Et c'est ta phrase qui la guide. À chaque passage, elle enlève un peu de grain. Une masse sombre… du bleu, du sable… et le lion apparaît.",
-    "Change les grains de départ : la même phrase donne un autre lion. Garde les grains et change la phrase : le lion devient un éléphant… ou un bus. Et regarde le palmier, à droite : il a gardé sa place.",
-    "Elle n'a donc pas retrouvé cette photo. Elle l'a fabriquée. Regarde dans le sable : une deuxième paire de lunettes. Personne ne l'a demandée. C'est beau… mais ce n'est pas une preuve.",
+    "Et c'est ta phrase qui la guide. À chaque passage, elle enlève un peu de grain. Un peu de bleu, en haut… une ombre, au milieu… et le lion apparaît.",
+    "Change les grains de départ : la même phrase donne un autre lion. Garde les grains et change la phrase : le lion devient un éléphant… sur la même plage.",
+    "Et aujourd'hui ? Beaucoup d'IA dessinent toujours comme ça. D'autres construisent l'image morceau par morceau, un peu comme on écrit une phrase. Et certaines mélangent les deux. ChatGPT et Google, eux, ne disent pas tout.",
+    "Mais dans tous les cas, l'image est fabriquée. Ce lion a l'air vrai. Il n'a jamais existé. Alors, une belle image… ce n'est pas une preuve.",
 ]
-TITRES = ["D'où sort ce lion ?", "1. On abîme une photo", "2. Elle apprend à nettoyer", "3. Rien que des grains", "4. Le lion apparaît", "Autre grain, autre lion", "Cette plage n'existe pas"]
+TITRES = ["D'où sort ce lion ?", "1. On abîme une photo", "2. Elle apprend à nettoyer", "3. Rien que des grains", "4. Le lion apparaît", "Autre grain, autre lion", "Et aujourd'hui ?", "Il n'a jamais existé"]
 f = Film("2027-01-20-comment-ia-image", "ia-image", "ia", VOIX, TITRES, "COMMENT ÇA MARCHE")
 quand, Y, DEBUTS = f.quand, f.Y, f.DEBUTS
 DOSSIER = Path(__file__).resolve().parent / "photos" / "ia-lion"
@@ -61,7 +63,7 @@ def etape(x, cote, noms):
 
 
 LION = [f"lion-{i:02d}" for i in range(31)]
-SALIE = ["aig", "aig-b060", "aig-b150", "aig-b260", "aig-b380", "aig-b520", "aig-b680", "aig-b850", "aig-b999"]
+SALIE = ["aig"] + [f"aig-b{k:03d}" for k in (15, 30, 45, 60, 72, 84, 92, 100)]
 
 
 def champ_texte(c, x0, y, x1, n=None, q=1.0, actif=-1):
@@ -94,13 +96,13 @@ def cadre(c, im, cy0, cote, q=1.0, bord=CLAIR):
 
 def scene_demande(c, t):
     d = quand(0, "un lion")
-    fin = quand(0, "Quelques")
+    fin = quand(0, "Et l'image")
     n = int(max(0, (t - d + 0.2) / max(0.5, fin - d - 0.2)) * sum(len(a) + 1 for a, _ in PHRASE)) if t < fin else None
     h, (cx, cy) = champ_texte(c, f.X0, Y(0), f.X1, n)
     if t < fin and (t * 2) % 1 < 0.6:
         c.d.rectangle(c._p(cx + 4, cy - 20, cx + 8, cy + 20), fill=WHITE)
     cote = f.ou(840, 640)
-    a = quand(0, "l'image est là") - 1.0
+    a = quand(0, "l'image apparaît") - 0.2
     y0 = Y(0) + h + f.ou(44, 34)
     q = p(t, fin - 0.2, 0.3)
     if q:
@@ -132,9 +134,9 @@ def tuiles():
     L = [im.crop((k * 200, 0, k * 200 + 200, 200)) for k in range(9)]
     rnd = np.random.default_rng(4)
     sales = []
-    for i in L:                                             # ici, un grain ordinaire : ces vignettes sont trop petites pour le modèle
-        b = rnd.normal(0, 95, (50, 50, 3)).repeat(4, 0).repeat(4, 1)
-        sales.append(Image.fromarray(np.clip(np.asarray(i, float) * 0.55 + 60 + b, 0, 255).astype("uint8")))
+    for i in L:                                             # un simple mélange avec les grains : ces vignettes sont trop petites pour le modèle
+        x, y = int(rnd.integers(0, 440)), int(rnd.integers(0, 440))
+        sales.append(Image.blend(i, image("lion-00").crop((x, y, x + 200, y + 200)), 0.74))
     return L, sales
 
 
@@ -148,11 +150,11 @@ def scene_exercice(c, t):
         e = p(t, quand(2, "et les enlever") - 0.3, 0.7)
         dev = p(t, quand(2, "deviner"), 0.4)
         z = 1 - g
-        coller(c, _taille("aig-b380", round(T * c.s)), x0, y0, x0 + T, y0 + T, 22, z, bord=AMBRE)
+        coller(c, _taille("aig-b072", round(T * c.s)), x0, y0, x0 + T, y0 + T, 22, z, bord=AMBRE)
         c.d.rounded_rectangle(c._p(x1, y0, x1 + T, y0 + T), radius=22 * c.s, fill=fondu((10, 24, 19), z), outline=fondu(TRAIT, z), width=4 * c.s)
         if e < 1 and dev:
             mot(c, x1 + T / 2, y0 + T / 2, "?", f.ou(190, 170), AMBRE, dev * z * (1 - e), display=True)
-        coller(c, _taille("aig-n380", round(T * c.s)), x1, y0, x1 + T, y0 + T, 22, e * z, bord=GREEN)
+        coller(c, _taille("aig-n072", round(T * c.s)), x1, y0, x1 + T, y0 + T, 22, e * z, bord=GREEN)
         yy = y0 + T + f.ou(130, 100)
         fleche(c, x0 + T / 2, yy, x1 + T / 2 - 30, yy, fondu(GREEN, e * z), 9, 28)
         mot(c, x0 + T / 2, y0 + T + f.ou(56, 44), "avec les grains", f.ou(31, 27), AMBRE, z)
@@ -178,7 +180,7 @@ def scene_grains(c, t):
     y0 = Y(0) + f.ou(30, 10)
     im = image("lion-00")
     z = entre(1.0, 0.80, p(t, DEBUTS[3], 4.0))
-    i, *_ = vue(im, 0.5, 0.5, 512 * z, 512 * z, (round(cote * c.s),) * 2)
+    i, *_ = vue(im, 0.5, 0.5, im.width * z, im.width * z, (round(cote * c.s),) * 2)
     cadre(c, i, y0, cote, p(t, DEBUTS[3] - 0.2, 0.3), AMBRE)
     q = p(t, quand(3, "il n'y a rien"), 0.4) * (1 - p(t, quand(3, "Mais elle"), 0.4))
     if q:                                                   # on regarde dessous : du noir
@@ -192,9 +194,9 @@ def scene_grains(c, t):
 def scene_lion(c, t):
     """Les 30 vraies étapes, l'une après l'autre."""
     a, fin = quand(4, "À chaque passage") - 0.1, quand(4, "le lion apparaît") + 0.9
-    u = min(1.0, max(0.0, (t - a) / (fin - a)))
-    x = 30 * u
-    mots = 0 if u < 0.36 else 1 if u < 0.62 else 2
+    # les premières étapes se ressemblent : on y passe vite ; les suivantes tombent sur les mots qui les décrivent
+    x = float(np.interp(t, [a, quand(4, "Un peu de bleu"), quand(4, "une ombre"), quand(4, "le lion apparaît"), fin], [0, 16.5, 20, 24, 30]))
+    u = x / 30
     actif = -1 if t < a or u >= 1 else 2
     h, _ = champ_texte(c, f.X0, Y(0), f.X1, None, p(t, quand(4, "ta phrase") - 0.6, 0.4), actif)
     cote = f.ou(840, 640)
@@ -210,82 +212,115 @@ def scene_lion(c, t):
 
 
 def scene_autres(c, t):
-    """En haut : la même phrase, d'autres grains. En bas : les mêmes grains, d'autres phrases."""
-    g = 22
+    """En haut : la même phrase, d'autres grains. En bas : les mêmes grains, une autre phrase, et la même plage."""
+    g = 24
     T = (f.X1 - f.X0 - 2 * g) / 3
     ph = f.ou(74, 58)
-    H = T * f.ou(1.18, 0.96)
     y1 = Y(0) + ph
-    y2 = y1 + H + f.ou(118, 84)
+    B = f.ou((f.X1 - f.X0 - g) / 2, 384)
+    y2 = y1 + T + f.ou(118, 84)
+    xb = f.W / 2 - B - g / 2
     b = quand(5, "Garde les grains")
     q1, q2 = p(t, DEBUTS[5] - 0.3, 0.3), p(t, b, 0.4)
     mot(c, f.X0, y1 - ph / 2 - 4, "même phrase, autres grains", f.ou(33, 28), AMBRE, q1, "lm")
     mot(c, f.X0, y2 - ph / 2 - 4, "mêmes grains, autre phrase", f.ou(33, 28), GREEN, q2, "lm")
     r = quand(5, "la même phrase")
-    e = quand(5, "change la phrase")
-    lots = ((y1, q1, ("lion-b", "lion-c", "lion-d"), [r + 0.25 * k for k in range(3)], AMBRE, (3, 9, 14)),
-            (y2, q2, ("lion-30", "elephant", "bus"), [b + 0.3, quand(5, "un éléphant") - 0.35, quand(5, "ou un bus") - 0.3], GREEN, (0, 0, 0)))
-    for y, q, noms, ts, coul, tour in lots:
+    grains = image("lion-00")
+    for k, nom in enumerate(("lion-b", "lion-c", "lion-d")):
+        u = p(t, r + 0.25 * k, 0.7)
+        autre = grains.rotate(90 * (k + 1)).transpose(Image.FLIP_LEFT_RIGHT).resize((512, 512))    # d'autres grains
+        x = f.X0 + k * (T + g)
+        coller(c, Image.blend(autre, image(nom), u), x, y1, x + T, y1 + T, 18, q1, bord=mix(TRAIT, AMBRE, u))
+    for k, (nom, d) in enumerate((("lion-30", b + 0.3), ("elephant", quand(5, "un éléphant") - 0.3))):
+        u = p(t, d, 0.7)
+        x = xb + k * (B + g)
+        coller(c, Image.blend(grains, image(nom), u), x, y2, x + B, y2 + B, 20, q2, bord=mix(TRAIT, GREEN, u))
+    z = p(t, quand(5, "sur la même plage") - 0.1, 0.4)
+    if z:                                                   # les palmiers et le bord de l'eau, à la même place
+        for k in range(2):
+            x = xb + k * (B + g)
+            c.d.ellipse(c._p(x + B * 0.70, y2 + B * 0.31, x + B * 0.99, y2 + B * 0.58), outline=fondu(WHITE, z), width=7 * c.s)
+
+
+@lru_cache(maxsize=1)
+def ordre():
+    """L'ordre des morceaux : ligne par ligne, de gauche à droite."""
+    return [(i, j) for i in range(8) for j in range(8)]
+
+
+def scene_aujourdhui(c, t):
+    """Trois façons de faire, l'une sous l'autre, puis ceux qui ne disent pas tout."""
+    lignes = ((quand(6, "Beaucoup"), "à partir des grains", "FLUX, par exemple", GREEN),
+              (quand(6, "D'autres"), "morceau par morceau", "ChatGPT, au début de 2025", AMBRE),
+              (quand(6, "Et certaines"), "les deux ensemble", "l'une prépare, l'autre dessine", (110, 200, 255)))
+    T, e = f.ou(262, 192), f.ou(30, 20)
+    for k, (d, nom, sous, coul) in enumerate(lignes):
+        q = p(t, d - 0.1, 0.4)
         if not q:
             continue
-        for k, nom in enumerate(noms):
-            x = f.X0 + k * (T + g)
-            bruit = image("lion-00")
-            if tour[k]:                                     # d'autres grains : le même hasard, pris ailleurs
-                bruit = bruit.rotate(90 * (k + 1)).transpose(Image.FLIP_LEFT_RIGHT)
-            u = p(t, ts[k], 0.7)
-            im = Image.blend(bruit, image(nom), u)
-            i, *_ = vue(im, 0.44 if tour[k] else 0.58, 0.56 if tour[k] else 0.5, 512 * min(1, T / H), 512 * min(1, H / T), (round(T * c.s), round(H * c.s)))
-            coller(c, i, x, y, x + T, y + H, 18, q, bord=mix(TRAIT, coul, u))
-    z = p(t, quand(5, "Et regarde le palmier"), 0.4)
-    if z:                                                   # le même palmier, à la même place : il vient des grains
-        lv = min(1, T / H)
-        for k, px in enumerate((0.89, 0.89, 0.875)):
-            x = f.X0 + k * (T + g) + (px - (1 - lv)) / lv * T
-            y = y2 + 0.26 * H
-            c.d.ellipse(c._p(x - T * 0.15, y - T * 0.30, x + T * 0.15, y + T * 0.30), outline=fondu(WHITE, z), width=7 * c.s)
-
-
-LUNETTES = (0.287, 0.886)
+        y = Y(0) + k * (T + e)
+        u = min(1.0, max(0.0, (t - d) / 2.6))
+        cote = round(T * c.s)
+        fini = _taille("lion-30", cote)
+        if k == 0:
+            im = etape(30 * u, cote, LION)
+        elif k == 1:                                        # un schéma : les morceaux arrivent l'un après l'autre
+            im = Image.new("RGB", (cote, cote), (10, 24, 19))
+            pas = cote / 8
+            for n, (i, j) in enumerate(ordre()):
+                if n < u * 64:
+                    z = tuple(round(v) for v in (j * pas, i * pas, (j + 1) * pas, (i + 1) * pas))
+                    im.paste(fini.crop(z), z[:2])
+        else:                                               # un brouillon en gros morceaux, puis les grains s'effacent
+            gros = image("lion-30").resize((8, 8), Image.BOX).resize((cote, cote), Image.NEAREST)
+            if u < 0.45:
+                im = Image.new("RGB", (cote, cote), (10, 24, 19))
+                pas = cote / 8
+                for n, (i, j) in enumerate(ordre()):
+                    if n < u / 0.4 * 64:
+                        z = tuple(round(v) for v in (j * pas, i * pas, (j + 1) * pas, (i + 1) * pas))
+                        im.paste(gros.crop(z), z[:2])
+            else:
+                v = (u - 0.45) / 0.55
+                im = Image.blend(gros, etape(12 + 18 * v, cote, LION), min(1, v * 2.5))
+        coller(c, im, f.X0, y, f.X0 + T, y + T, 18, q, bord=coul)
+        x = f.X0 + T + f.ou(40, 36)
+        mot(c, x, y + T * 0.38, nom, f.ou(44, 40), coul, q, "lm", display=True)
+        mot(c, x, y + T * 0.38 + f.ou(60, 50), sous, f.ou(29, 26), MUTED, q, "lm")
+    z = p(t, quand(6, "ChatGPT et Google"), 0.4)
+    if z:
+        y = Y(0) + 3 * (T + e) + f.ou(26, 6)
+        h = f.ou(140, 116)
+        boite(c, f.X0, y, f.X1, y + h, fondu(RED, z), fondu((26, 9, 11), z), 22, 4)
+        mot(c, f.X0 + 36, y + h * 0.32, "ChatGPT et Google aujourd'hui", f.ou(33, 30), WHITE, z, "lm")
+        mot(c, f.X0 + 36, y + h * 0.70, "leur méthode exacte n'est pas publique", f.ou(28, 25), MUTED, z, "lm")
+        mot(c, f.X1 - 54, y + h / 2, "?", f.ou(92, 76), RED, z, display=True)
 
 
 def scene_preuve(c, t):
-    cote = f.ou(840, 640)
-    y0 = Y(0)
-    x0 = cadre(c, _taille("lion-30", round(cote * c.s)), y0, cote)
-    q = p(t, quand(6, "Regarde dans"), 0.5)
-    if q:
-        px, py = x0 + LUNETTES[0] * cote, y0 + LUNETTES[1] * cote
-        r0 = cote * 0.085
-        c.d.ellipse(c._p(px - r0 * 1.5, py - r0 * 0.8, px + r0 * 1.5, py + r0 * 0.8), outline=fondu(RED, q), width=6 * c.s)
-        R = f.ou(206, 168)
-        cx, cy = f.X1 - R + 4, Y(1) - R + f.ou(30, 14)
-        trait(c, [(px + r0 * 1.2, py + r0 * 0.5), (cx - R * 0.8, cy - R * 0.55)], fondu(RED, q), 4)
-        i, *_ = vue(image("lion-30"), *LUNETTES, 130, 130, (round(2 * R * c.s),) * 2)
-        coller(c, i, cx - R, cy - R, cx + R, cy + R, q=q, bord=RED, larg=7, rond=True)
-        z = p(t, quand(6, "une deuxième"), 0.4)
-        yy = Y(1) - f.ou(130, 96)
-        mot(c, f.X0, yy, "une 2e paire !", f.ou(44, 37), RED, z, "lm", display=True)
-        mot(c, f.X0, yy + f.ou(62, 50), "personne n'a demandé ça", f.ou(29, 25), MUTED, p(t, quand(6, "Personne"), 0.4), "lm")
-    k = p(t, quand(6, "mais ce n'est"), 0.25)
+    cote = f.ou(912, 740)
+    y0 = Y(0) + f.ou(40, 20)
+    z = entre(1.0, 0.72, p(t, DEBUTS[7], 5.0))
+    im = image("lion-30")
+    i, *_ = vue(im, 0.42, 0.42, im.width * z, im.width * z, (round(cote * c.s),) * 2)
+    cadre(c, i, y0, cote)
+    k = p(t, quand(7, "ce n'est pas"), 0.25)
     if k:                                                   # le tampon
-        w, h = f.ou(640, 520), f.ou(130, 108)
-        s = c.s
+        w, h, s = f.ou(700, 580), f.ou(140, 118), c.s
         im = Image.new("RGBA", (round(w * s), round(h * s)))
         d = ImageDraw.Draw(im)
         d.rounded_rectangle((3 * s, 3 * s, im.width - 3 * s, im.height - 3 * s), radius=16 * s, outline=RED + (255,), width=8 * s, fill=(20, 4, 6, 225))
-        ft = c.display(f.ou(66, 54))
-        d.text((im.width / 2, im.height / 2), "PAS UNE PREUVE", font=ft.font_variant(size=round(f.ou(66, 54) * s)) if ft.size < 40 * s else ft, fill=RED + (255,), anchor="mm")
+        d.text((im.width / 2, im.height / 2), "PAS UNE PREUVE", font=c.display(72).font_variant(size=round(f.ou(72, 60) * s)), fill=RED + (255,), anchor="mm")
         im = im.rotate(8, expand=True, resample=Image.BICUBIC)
         e = 1 + 0.5 * (1 - k)
         im = im.resize((round(im.width * e), round(im.height * e)), Image.BICUBIC)
         a = im.getchannel("A").point(lambda v: int(v * k))
-        c.img.paste(im.convert("RGB"), (round(f.W / 2 * s - im.width / 2), round((y0 + cote * 0.22) * s - im.height / 2)), a)
+        c.img.paste(im.convert("RGB"), (round(f.W / 2 * s - im.width / 2), round((y0 + cote * 0.80) * s - im.height / 2)), a)
 
 
-f.scenes = [scene_demande, scene_abime, scene_exercice, scene_grains, scene_lion, scene_autres, scene_preuve]
-f.instants = [(0, "sur la plage", 0.2), (0, "est là", 0.6), (1, "une vraie", 0.3), (1, "beaucoup", 0.2), (1, "voir.", 0.4), (2, "les enlever", 0.7), (2, "millions et", 0.4), (2, "sait", 0.4),
-              (3, "rien.", 0.2), (4, "ta phrase", 0.3), (4, "Une masse", 0.2), (4, "du bleu", 0.3), (4, "apparaît", 1.0), (5, "un autre lion", 0.6), (5, "éléphant", 0.5), (5, "bus", 0.5), (5, "sa place", 0.3), (6, "deuxième", 0.8), (6, "preuve", 0.4)]
+f.scenes = [scene_demande, scene_abime, scene_exercice, scene_grains, scene_lion, scene_autres, scene_aujourdhui, scene_preuve]
+f.instants = [(0, "sur la plage", 0.2), (0, "apparaît", 0.9), (1, "une vraie", 0.3), (1, "beaucoup", 0.2), (1, "voir.", 0.4), (2, "Elle recommence", 0.2), (2, "millions et", 0.6), (3, "rien.", 0.2),
+              (4, "Un peu de", 0.4), (4, "une ombre", 0.4), (4, "apparaît", 1.0), (5, "un autre lion", 0.6), (5, "même plage", 0.6), (6, "phrase", 0.2), (6, "ne disent", 0.6), (7, "preuve", 0.4)]
 
 if __name__ == "__main__":
     f.lancer(sys.argv[1:])

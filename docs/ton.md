@@ -228,6 +228,12 @@ Outils : `outils/animation.py` (rendu image par image, encodage MP4) avec les fo
   Avant de dessiner un objet, regarder sa vraie photo ; quand un phénomène se calcule (un champ, un signal, une empreinte), le
   calculer. Les objets réussis sont rangés dans `modeles/objets_da.py` (compteur, box, micro-ondes, bobine, socle, clés,
   serveurs, doigt, ampoule…) : on les réutilise au lieu de les redessiner. La mécanique des vidéos est dans `modeles/video_voix.py`.
+- **Dire ce qui est actuel** (Siméon, 27 décembre 2026 : « est-ce que les nouveaux modèles travaillent toujours comme ça ? Il faut dire ce qui est
+  actuel ») : avant chaque maquette, vérifier que la chose marche encore ainsi aujourd'hui, avec une source officielle récente (sa date est notée dans le
+  modèle) ; Wikipédia et les vieux articles ne suffisent pas pour un sujet qui bouge (IA, messageries, téléphones). Quand il existe plusieurs façons de
+  faire, le dire ; quand une entreprise ne dit pas comment elle fait, le dire aussi. Ne pas écrire « l'IA » comme si toutes marchaient pareil.
+- **« Aujourd'hui », pas l'année** (Siméon, 27 décembre 2026) : une vidéo préparée en décembre sort en janvier. Dans la voix et à l'écran, écrire
+  « aujourd'hui » ; la date de vérification va dans le texte du post.
 - **La bonne machine** (Siméon, 26 décembre 2026) : un calcul fait à distance (un paiement, un code, une messagerie) se dessine avec des
   serveurs (`objets_da.serveurs`), même si la voix dit « un ordinateur ». Le PC portable, c'est seulement quand une personne s'en sert.
 - **Pas d'étiquette pour une évidence** (Siméon, 26 décembre 2026 : « ça ne sert à rien… on sait tous qu'il faut poser pour mettre en charge ») :
