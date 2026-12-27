@@ -1,0 +1,68 @@
+date: 2027-01-29 08:26
+titre: "Comment ça marche — les empreintes cachées dans les images d'IA"
+pilier: conseil
+sources:
+- https://openai.com/index/advancing-content-provenance/
+- https://help.openai.com/en/articles/8912793
+- https://deepmind.google/models/synthid/
+- https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/
+- https://c2pa.org/
+- https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B
+
+linkedin:
+  medias: [empreinte-ia-voix-4x5.mp4]
+  titre_video: Les empreintes cachées dans les images d'IA
+  texte: |
+    Deux oiseaux blancs. L'un est une vraie photo, l'autre n'a jamais existé. À l'œil, on ne sait plus.
+
+    C'est pour ça que des entreprises cachent une marque dans les images que fabriquent leurs IA.
+
+    → On change un tout petit peu la couleur des points. Dans mon essai, un point passe de 155 à 158 : l'œil ne voit rien.
+    → Un logiciel, lui, sait retrouver la marque, même après un recadrage, une compression ou une capture d'écran.
+    → Si l'image est très abîmée, la marque peut se perdre.
+
+    La plus connue s'appelle SynthID. Google l'a créée, et les images de ChatGPT la portent aussi.
+
+    À côté, il y a une étiquette rangée dans le fichier : les « Content Credentials ». Elle dit quel outil a fait l'image, et quand. Mais une simple capture d'écran suffit à la perdre.
+
+    Pour vérifier une image, SynthID Detector, de Google, est ouvert à tous. Il cherche la marque et l'étiquette.
+
+    Une limite à garder en tête : s'il ne trouve rien, l'image n'est pas forcément vraie. Toutes les IA ne mettent pas de marque.
+
+    La marque montrée dans la vidéo est la mienne, fabriquée pour l'essai : la recette de SynthID n'est pas publique. Les mesures sont réelles, mais elles ne valent que pour ma marque.
+
+    Images fabriquées avec FLUX.2 [klein] 4B Base. Oiseau de droite : photo de la NASA.
+    Sources, vérifiées le 27 décembre 2026 : OpenAI ; Google DeepMind ; Google ; C2PA. Voix de la vidéo générée par IA.
+
+    #IA #IntelligenceArtificielle #CommentÇaMarche #Tech
+
+instagram:
+  type: reel
+  medias: [empreinte-ia-voix-9x16.mp4]
+  miniature: miniature.png
+  legende: |
+    Vrai ou faux ? À l'œil, on ne sait plus. 👀
+
+    Alors, des entreprises cachent une marque dans les images que fabriquent leurs IA. Toi, tu ne la vois pas. Un logiciel, lui, sait la retrouver.
+
+    Pour vérifier une image : SynthID Detector, l'outil de Google ouvert à tous. Mais attention, s'il ne trouve rien, l'image n'est pas forcément vraie.
+
+    La marque de la vidéo est la mienne, faite pour l'essai : la recette de SynthID n'est pas publique.
+
+    Images : FLUX.2 [klein]. Oiseau de droite : NASA. Sources : OpenAI ; Google DeepMind ; Google (vérifiées le 27/12/2026).
+    🎙️ Voix générée par IA.
+
+    #ia #intelligenceartificielle #commentcamarche #tech #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Certaines images faites par IA portent une marque cachée. On change un tout petit peu la couleur des points : ton œil ne voit rien, mais un logiciel sait la retrouver.
+
+    La plus connue s'appelle SynthID. Google l'a créée, et les images de ChatGPT la portent aussi.
+  suite:
+  - |
+    Pour vérifier une image, SynthID Detector, de Google, est ouvert à tous.
+
+    Mais s'il ne trouve rien, l'image n'est pas forcément vraie : toutes les IA ne mettent pas de marque. Regarde toujours qui la publie.
+
+    Sources : OpenAI ; Google DeepMind ; Google.
