@@ -10,3 +10,5 @@ Uniquement des photos libres de droits, créditées à l'écran.
 - `labo-nasa-1977.jpg` : recadrage d'une photo de la NASA (Langley, LRC-1977-B701_P-04106, juin 1977, domaine
   public) : une ingénieure dans un laboratoire. Sert seulement, passée au rendu de 1975 (visage illisible), à
   illustrer la photo n° 1 de Kodak, qui n'a pas été conservée ; toujours présentée comme « pas la vraie photo ».
+- `aigrette-nasa-2019.jpg` : une aigrette neigeuse au centre spatial Kennedy, 25 septembre 2019, photo NASA
+  (KSC-20190925-PH-GEB01_0010, domaine public), réduite de 6720 × 4480 à 3000 × 2000. Vidéo du 18 janvier 2027 (compression).

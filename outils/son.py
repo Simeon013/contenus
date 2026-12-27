@@ -1023,3 +1023,43 @@ def bourdon(duree=2.0, f=100):
     t = _t(duree)
     x = np.sin(2 * np.pi * f * t) + 0.5 * np.sin(4 * np.pi * f * t) + 0.3 * np.sin(6 * np.pi * f * t + 1)
     return x * (1 + 0.1 * np.sin(2 * np.pi * 3 * t)) * enveloppe(len(t), 0.25, 0.4) * 0.13
+
+
+# ---------- ambiance « la chambre noire » (janvier 2027) ----------
+def musique_vinyle(duree, tempo=74):
+    """« La chambre noire » : un piano électrique un peu en retard, une caisse douce et le grésillement d'un vieux disque."""
+    b, e, rnd = 60 / tempo, [], np.random.default_rng(21)
+    accords = [(41, (60, 64, 67, 72)), (40, (59, 62, 67, 71)), (38, (60, 65, 69, 72)), (43, (59, 65, 69, 74))]
+    chant = {5: 79, 7: 76, 13: 81, 14: 79, 21: 77, 23: 74, 30: 76}
+    for k in range(int(duree / (b / 2)) + 1):
+        basse, notes = accords[(k // 8) % 4]
+        t0 = k * b / 2 + (0.045 if k % 2 else 0)            # le balancement
+        if k % 8 in (0, 3):
+            e += [(t0 + 0.018 * i, electrique(note(n), 1.9 * b) * 0.085) for i, n in enumerate(notes)]
+        if k % 8 in (0, 5):
+            e.append((t0, pincee(note(basse + 12), 0.8) * 0.30))
+        if k % 32 in chant and k > 8:
+            e.append((t0 + 0.02, electrique(note(chant[k % 32]), 1.4 * b) * 0.12))
+        t = _t(0.2)
+        if k % 8 in (0, 6):
+            e.append((t0, np.sin(2 * np.pi * (54 * t + 6 * (1 - np.exp(-t * 32)))) * np.exp(-t * 16) * 0.40))
+        if k % 8 == 4:
+            x = rnd.uniform(-1, 1, len(t))
+            e.append((t0, adoucir(x - adoucir(x, 900), 4200) * np.exp(-t * 24) * 0.17))
+    piste = adoucir(_partition(duree, e), 3000)
+    craque = np.zeros(len(piste))
+    for i in rnd.integers(0, len(piste) - 200, int(duree * 9)):
+        craque[i:i + 60] += rnd.uniform(-1, 1) * np.exp(-np.arange(60) / 9) * rnd.uniform(0.01, 0.05)
+    return piste + craque
+
+
+def declencheur():
+    """Un appareil photo : le miroir monte, le rideau, le miroir retombe."""
+    s = np.zeros(int(0.32 * TAUX))
+    rnd = np.random.default_rng(5)
+    for d, g, f in ((0, 0.8, 900), (0.035, 0.6, 2400), (0.15, 0.9, 700)):
+        t = _t(0.09)
+        x = (rnd.uniform(-1, 1, len(t)) * 0.8 + np.sin(2 * np.pi * f * t) * 0.5) * np.exp(-t * 75) * g
+        i = int(d * TAUX)
+        s[i:i + len(x)] += x
+    return s * 0.4
