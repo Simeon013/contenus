@@ -1,0 +1,67 @@
+date: 2027-01-20 08:23
+titre: "Comment ça marche — comment une IA dessine une image"
+pilier: conseil
+sources:
+- https://bfl.ai/blog/flux-3
+- https://cdn.openai.com/11998be9-5319-4302-bfbf-1167e093f1fb/Native_Image_Generation_System_Card.pdf
+- https://techcrunch.com/2026/04/21/chatgpts-new-images-2-0-model-is-surprisingly-good-at-generating-text/
+- https://deepmind.google/models/model-cards/nano-banana-3/
+- https://arxiv.org/abs/2604.28185
+- https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/
+- https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B
+
+linkedin:
+  medias: [ia-image-voix-4x5.mp4]
+  titre_video: Comment une IA dessine une image
+  texte: |
+    Ce lion en lunettes de soleil n'a jamais existé. Alors, d'où il sort ?
+
+    Pour le montrer, j'ai fait tourner une IA récente, et enregistré ses 30 étapes. Ce qu'on voit dans la vidéo, c'est son vrai travail.
+
+    → Elle apprend d'abord à nettoyer : on couvre de vraies photos de grains, et elle s'entraîne à les enlever.
+    → Ensuite, on lui donne une image faite seulement de grains, tirés au hasard. Elle nettoie quand même.
+    → La phrase la guide à chaque passage. Le lion apparaît là où il n'y avait rien.
+
+    Est-ce que toutes les IA dessinent comme ça ? Non. Au 27 décembre 2026 :
+    · beaucoup partent toujours des grains, comme FLUX ;
+    · d'autres construisent l'image morceau par morceau : c'était le cas de ChatGPT début 2025, selon OpenAI ;
+    · certaines mélangent les deux ;
+    · pour leurs modèles actuels, OpenAI et Google ne donnent pas le détail.
+
+    Ce que j'en retiens : une image très réaliste ne prouve plus rien. Ce qui compte, c'est d'où elle vient et qui la publie.
+
+    Des marques cachées aident déjà à repérer certaines images d'IA : SynthID, chez Google et maintenant OpenAI, ou les « Content Credentials ». Utiles, mais une image sans marque n'est pas forcément vraie.
+
+    Images fabriquées avec FLUX.2 [klein] 4B Base (Black Forest Labs). Photos d'apprentissage de l'exemple : NASA.
+    Sources : Black Forest Labs ; OpenAI ; TechCrunch ; Google DeepMind ; arXiv 2604.28185. Voix de la vidéo générée par IA.
+
+    #IA #IntelligenceArtificielle #CommentÇaMarche #Tech
+
+instagram:
+  type: reel
+  medias: [ia-image-voix-9x16.mp4]
+  miniature: miniature.png
+  legende: |
+    Ce lion n'a jamais existé. Alors, d'où il sort ? 🦁
+
+    J'ai fait tourner une vraie IA et enregistré ses 30 étapes : au départ, il n'y a que des grains tirés au hasard.
+
+    Toutes les IA ne dessinent pas comme ça, et certaines entreprises ne disent pas comment elles font. Mais une chose est sûre : une belle image, ce n'est pas une preuve.
+
+    Images : FLUX.2 [klein]. Photos : NASA. Sources : Black Forest Labs ; OpenAI ; Google DeepMind ; TechCrunch (vérifiées le 27/12/2026).
+    🎙️ Voix et images du lion générées par IA.
+
+    #ia #intelligenceartificielle #commentcamarche #tech #cotonou #benin #tech229
+
+threads:
+  texte: |
+    Comment une IA dessine une image ? Beaucoup partent d'une image faite seulement de grains, tirés au hasard.
+
+    Elles ont appris à enlever des grains sur des millions de photos. Alors elles « nettoient », guidées par ta phrase… et un lion apparaît là où il n'y avait rien.
+  suite:
+  - |
+    Toutes ne font pas pareil : certaines construisent l'image morceau par morceau, d'autres mélangent les deux. Et pour leurs modèles actuels, OpenAI et Google ne donnent pas le détail.
+
+    Une chose est sûre : une image très réaliste ne prouve plus rien. Regarde d'abord qui la publie.
+
+    Sources : Black Forest Labs ; OpenAI ; Google DeepMind.
