@@ -28,10 +28,10 @@ sujets:
     date: 2027-01-17
     reseaux: [threads]
     type: saviez-vous
-    sujet: "Le copier-coller a un inventeur : Larry Tesler, dans les années 1970, au laboratoire Xerox PARC. Avant, déplacer une phrase demandait de passer par un mode spécial, et il détestait ça"
+    sujet: "Le copier-coller a des inventeurs : Larry Tesler et Tim Mott, au milieu des années 1970, au laboratoire Xerox PARC. Avant, déplacer une phrase demandait de passer par un mode spécial, et Tesler détestait ça"
     format: texte seul, mini-fil de 2 posts
-    sources: [https://computerhistory.org/profile/larry-tesler/]
-    note: "Le « saviez-vous » en texte du dimanche. Dates et rôle de chacun (il a travaillé avec Tim Mott) à vérifier dans une source première avant d'écrire."
+    sources: [https://www.computerhistory.org/collections/catalog/102738551, https://spectrum.ieee.org/of-modes-and-men]
+    note: "Le « saviez-vous » en texte du dimanche. Source : le musée de l’histoire de l’informatique. Année exacte à vérifier avant d’écrire (les sources hésitent entre 1973 et 1975)."
 rechange:
   - id: r1
     reseaux: [threads]
