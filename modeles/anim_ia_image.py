@@ -322,5 +322,28 @@ f.scenes = [scene_demande, scene_abime, scene_exercice, scene_grains, scene_lion
 f.instants = [(0, "sur la plage", 0.2), (0, "apparaît", 0.9), (1, "une vraie", 0.3), (1, "beaucoup", 0.2), (1, "voir.", 0.4), (2, "Elle recommence", 0.2), (2, "millions et", 0.6), (3, "rien.", 0.2),
               (4, "Un peu de", 0.4), (4, "une ombre", 0.4), (4, "apparaît", 1.0), (5, "un autre lion", 0.6), (5, "même plage", 0.6), (6, "phrase", 0.2), (6, "ne disent", 0.6), (7, "preuve", 0.4)]
 
+def bande_son(son):
+    """Ambiance « le brouillard » : un arpège qui s'éclaircit, et des grains qui se posent ou se dissipent."""
+    q = quand
+    d, fin = q(0, "un lion"), q(0, "Et l'image")
+    e = [(d - 0.1 + i * (fin - d - 0.1) / 26, son.touche(i) * 1.2) for i in range(26)] + [(fin, son.grains(1.5, False, 1)), (q(0, "l'image apparaît") + 0.9, son.ping(84)), (q(0, "Alors, d'où"), son.blip(62, 0.14))]
+    a, b = q(1, "et on la couvre"), q(1, "plus rien voir") + 0.4
+    e += [(q(1, "On prend"), son.declencheur()), (a, son.grains(b - a, True, 2))]
+    m = q(2, "Elle recommence")
+    e += [(q(2, "deviner"), son.blip(64, 0.14)), (q(2, "et les enlever") - 0.3, son.grains(0.8, False, 3)), (q(2, "et les enlever") + 0.4, son.ping(79))]
+    e += [(m + 1.0 + 0.17 * i, son.ping(72 + (i * 5) % 14, 0.35) * 0.55) for i in range(int(max(4, (DEBUTS[3] - m - 1.4) / 0.17)))]
+    e += [(DEBUTS[3] - 0.1, son.grains(1.4, True, 4)), (q(3, "il n'y a rien"), son.lame(son.note(43), 0.9, 4) * 0.9), (q(3, "Mais elle"), son.souffle(0.8, 5) * 0.6)]
+    p0, p1 = q(4, "À chaque passage"), q(4, "le lion apparaît")
+    e += [(p0, son.grains(p1 + 0.9 - p0, False, 6))] + [(p0 + (p1 - p0) * (i / 12) ** 0.9, son.tic(i) * 1.5) for i in range(13)] + [(p1 + 0.5, son.etincelles(1.0))]
+    e += [(q(5, "la même phrase") + 0.25 * k + 0.4, son.ping(76 + 3 * k, 0.6)) for k in range(3)] + [(q(5, "Garde les grains"), son.grains(0.7, True, 7)), (q(5, "un éléphant") + 0.1, son.ping(72, 0.8)), (q(5, "sur la même plage"), son.clochette(84))]
+    e += [(q(6, "Beaucoup"), son.grains(1.2, False, 8))] + [(q(6, "D'autres") + 0.16 * i, son.clic_souris(i) * 0.7) for i in range(15)]
+    e += [(q(6, "Et certaines") + 0.1 * i, son.clic_souris(i) * 0.6) for i in range(9)] + [(q(6, "Et certaines") + 1.0, son.grains(1.1, False, 9)), (q(6, "ChatGPT et Google"), son.blip(55, 0.2))]
+    e += [(q(7, "Il n'a jamais"), son.descente(4)), (q(7, "ce n'est pas"), son.disjoncteur() * 1.2)]
+    return son.musique_brouillard(f.DUREE), e
+
+
+f.bande_son = bande_son
+
+
 if __name__ == "__main__":
     f.lancer(sys.argv[1:])

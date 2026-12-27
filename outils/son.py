@@ -1063,3 +1063,43 @@ def declencheur():
         i = int(d * TAUX)
         s[i:i + len(x)] += x
     return s * 0.4
+
+
+# ---------- ambiance « le brouillard » (janvier 2027) ----------
+def _ouvert(f, duree, ouverture):
+    """Une note de synthé dont la brillance s'ouvre : `ouverture` de 0 (sourde) à 1 (claire)."""
+    t = _t(duree)
+    x = np.zeros(len(t))
+    for k in range(1, 9):
+        if f * k < 7000:
+            x += np.sin(2 * np.pi * f * k * t + 0.3 * k) / k * np.exp(-(k - 1) * (1.5 - 1.25 * ouverture)) * np.exp(-t * (1.6 + 0.9 * k))
+    return x * enveloppe(len(t), 0.006, 0.08)
+
+
+def musique_brouillard(duree, tempo=98):
+    """« Le brouillard » : un arpège sourd qui s'éclaircit puis se voile, sur une basse tenue ; quelque chose apparaît."""
+    d, e = 60 / tempo / 2, []
+    accords = [(45, (57, 60, 64, 67, 71)), (41, (57, 60, 64, 65, 72)), (48, (55, 60, 64, 67, 74)), (43, (55, 59, 62, 69, 74))]
+    ordre = (0, 2, 1, 3, 2, 4, 3, 1)
+    for k in range(int(duree / d) + 1):
+        basse, notes = accords[(k // 16) % 4]
+        o = 0.5 - 0.5 * np.cos(2 * np.pi * k / 64)
+        e.append((k * d, _ouvert(note(notes[ordre[k % 8]] + (12 if k % 16 > 11 else 0)), 0.8, o) * (0.15 + 0.05 * o)))
+        if k % 16 == 0:
+            t = _t(16 * d + 0.5)
+            e.append((k * d, (np.sin(2 * np.pi * note(basse) * t) + 0.5 * np.sin(2 * np.pi * note(basse) * 2 * t)) * enveloppe(len(t), 0.25, 0.6) * 0.09))
+            e += [(k * d, np.sin(2 * np.pi * note(n + 12) * (1 + x) * t) * enveloppe(len(t), 1.0, 1.0) * 0.010) for n in notes[:3] for x in (-0.002, 0.002)]
+        if k % 4 == 0:
+            t = _t(0.24)
+            e.append((k * d, np.sin(2 * np.pi * (50 * t + 6 * (1 - np.exp(-t * 30)))) * np.exp(-t * 15) * 0.30))
+    return _echo(_partition(duree, e), d * 1.5, 0.35, 3)
+
+
+def grains(duree=2.0, monte=True, graine=0):
+    """Un nuage de grains de sable : il se remplit (`monte`) ou se dissipe."""
+    rnd = np.random.default_rng(graine)
+    n = int(duree * TAUX)
+    x = rnd.uniform(-1, 1, n) * (np.repeat(rnd.uniform(0, 1, n // 90 + 1), 90)[:n] > 0.55)
+    x = adoucir(x - adoucir(x, 1400), 6500)
+    g = np.linspace(0, 1, n) ** 1.4
+    return x * (g if monte else g[::-1]) * enveloppe(n, 0.03, 0.12) * 0.42

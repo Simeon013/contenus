@@ -1,0 +1,15 @@
+Tu écris : un lion en lunettes de soleil, sur la plage. Et l'image apparaît. Pas d'appareil photo, pas de pinceau. Alors, d'où elle sort ?
+
+D'abord, l'IA apprend. On prend une vraie photo, et on la couvre de grains. Un peu, puis beaucoup, jusqu'à ne plus rien voir.
+
+Son exercice : deviner les grains, et les enlever. Elle recommence sur des millions et des millions d'images. À force, elle sait nettoyer.
+
+Maintenant, on lui donne une image faite seulement de grains, tirés au hasard. Dessous, il n'y a rien. Mais elle nettoie quand même.
+
+Et c'est ta phrase qui la guide. À chaque passage, elle enlève un peu de grain. Un peu de bleu, en haut… une ombre, au milieu… et le lion apparaît.
+
+Change les grains de départ : la même phrase donne un autre lion. Garde les grains et change la phrase : le lion devient un éléphant… sur la même plage.
+
+Et aujourd'hui ? Beaucoup d'IA dessinent toujours comme ça. D'autres construisent l'image morceau par morceau, un peu comme on écrit une phrase. Et certaines mélangent les deux. ChatGPT et Google, eux, ne disent pas tout.
+
+Mais dans tous les cas, l'image est fabriquée. Ce lion a l'air vrai. Il n'a jamais existé. Alors, une belle image… ce n'est pas une preuve.

@@ -158,6 +158,17 @@ def o_photo(c):
     c.d.rounded_rectangle(c._p(x0 - 4, y0 - 4, x1 + 4, y1 + 4), radius=10 * c.s, outline=GREEN, width=8 * c.s)
 
 
+def o_lion(c):
+    """Le lion, et les grains dont il sort : trois moments de la même image."""
+    import anim_ia_image as a
+    x0, y0, x1, y1 = 120, 410, 960, 1230
+    l, h = round((x1 - x0) * c.s), round((y1 - y0) * c.s)
+    for nom, g, d in (("lion-30", 0, 0.52), ("lion-25", 0.52, 0.76), ("lion-18", 0.76, 1)):
+        i = a.image(nom).resize((l, l), Image.LANCZOS)
+        c.img.paste(i.crop((round(g * l), 0, round(d * l), h)), (round(x0 * c.s) + round(g * l), round(y0 * c.s)))
+    c.d.rounded_rectangle(c._p(x0 - 4, y0 - 4, x1 + 4, y1 + 4), radius=10 * c.s, outline=GREEN, width=8 * c.s)
+
+
 # la vidéo → sa rubrique, son titre, son objet, la ligne en couleur
 COUVERTURES = {
     "2026-12-26-humour-logo-plus-grand": ("humour", ["Juste un peu", "plus grand…"], o_logo, (1,)),
@@ -172,6 +183,7 @@ COUVERTURES = {
     "2027-01-13-comment-compteur": ("comment", ["Comment", "il compte ?"], o_compteur, (1,)),
     "2027-01-15-comment-charge-sans-fil": ("comment", ["Sans fil,", "mais comment ?"], o_sans_fil, (1,)),
     "2027-01-18-comment-photo-whatsapp": ("comment", ["Où sont", "les détails ?"], o_photo, (1,)),
+    "2027-01-20-comment-ia-image": ("comment", ["D'où sort", "ce lion ?"], o_lion, (1,)),
 }
 
 
