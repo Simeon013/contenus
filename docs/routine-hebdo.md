@@ -158,7 +158,8 @@ semaine, id du sujet, `accepte` / `refuse` / `remplace`, et sa note ou son idée
 
 Chaque lundi, le workflow « Statistiques » relève les chiffres de chaque post publié
 (Instagram et Threads par leur API ; LinkedIn ne les donne pas pour un profil personnel :
-Siméon les ajoute à la main) dans `app.stats`. La proposition du dimanche s'en sert : quels
+Siméon importe chaque semaine l'export `PostPerformance` de LinkedIn dans l'app,
+onglet Statistiques › LinkedIn ; jamais de robot ni d'extension sur LinkedIn, c'est interdit) dans `app.stats`. La proposition du dimanche s'en sert : quels
 types, formats, heures et réseaux marchent, et ce qu'on en change.
 
 ## Veille de l'actualité

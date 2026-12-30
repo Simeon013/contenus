@@ -1683,7 +1683,7 @@ const somme = (st, k) => Object.values(st || {}).reduce((n, m) => n + (m[k] || 0
 const fmt = n => Math.round(n).toLocaleString("fr-FR");
 const pct = x => `${(x * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
 let statsPeriode = "tout", statsReseau = "tous", statsExceptions = false, statsOnglet = "resume";
-const ONGLETS_STATS = [["resume", "Résumé"], ["evolution", "Évolution"], ["comparer", "Ce qui marche"], ["posts", "Tous les posts"], ["linkedin", "Saisie LinkedIn"]];
+const ONGLETS_STATS = [["resume", "Résumé"], ["evolution", "Évolution"], ["comparer", "Ce qui marche"], ["posts", "Tous les posts"], ["linkedin", "LinkedIn"]];
 
 // Un post « exceptionnel » : au moins 8 fois la médiane (et 200 vues), rare (un quart des posts au plus).
 // Il est mis à part des moyennes et des échelles, pour que le reste reste lisible.
@@ -1889,7 +1889,7 @@ function constats(posts, reseaux) {
   // LinkedIn
   const sansLi = POSTS.filter(p => p.etat === "publie" && p.reseaux.linkedin && !STATS.get(p.nom)?.linkedin);
   if (sansLi.length) out.push({ ton: "action", titre: `${sansLi.length} post${sansLi.length > 1 ? "s" : ""} LinkedIn sans chiffres`,
-    conseil: "LinkedIn ne donne pas ses chiffres à l'app : saisis-les plus bas (deux minutes), sinon ton réseau le plus important reste invisible ici." });
+    conseil: "Importe le fichier de LinkedIn dans l'onglet « LinkedIn » (deux minutes), sinon ton réseau le plus important reste invisible ici." });
   if (posts.length < 8) out.push({ ton: "info", titre: `Encore peu de recul : ${posts.length} posts mesurés`,
     conseil: "Les écarts peuvent venir du hasard. On confirme sur 4 semaines avant de changer le rythme." });
   return out;
@@ -1919,7 +1919,7 @@ function vueStats(zone) {
 
   if (!mesures.length) {
     zone.append(el("section", { class: "a-venir" }, el("h2", { text: "Pas encore de chiffres sur cette sélection" }),
-      el("p", { text: "Les chiffres d'Instagram et de Threads sont relevés chaque lundi matin. LinkedIn ne les donne pas pour un profil personnel : ouvre un post publié et touche « Saisir les chiffres LinkedIn »." })));
+      el("p", { text: "Les chiffres d'Instagram et de Threads sont relevés chaque lundi matin. Ceux de LinkedIn viennent du fichier que tu importes dans l'onglet « LinkedIn »." })));
     return;
   }
 
@@ -2062,11 +2062,117 @@ function vueStats(zone) {
 
 }
 
+// ---------- import de l'export LinkedIn (.xlsx) ----------
+// linkedin.com/analytics/creator/content/ › Exporter. Le fichier est lu ici, dans la page ; seuls les chiffres partent dans Supabase.
+async function lireXlsx(tampon) {
+  // un .xlsx est un zip de fichiers XML : on lit son sommaire, puis on décompresse ce qu'il faut
+  const v = new DataView(tampon), u8 = new Uint8Array(tampon), dec = new TextDecoder();
+  let fin = -1;
+  for (let k = u8.length - 22; k >= Math.max(0, u8.length - 65557); k--) if (v.getUint32(k, true) === 0x06054b50) { fin = k; break; }
+  if (fin < 0) throw new Error("ce n'est pas un fichier Excel (.xlsx)");
+  const entrees = new Map();
+  for (let k = v.getUint32(fin + 16, true), n = v.getUint16(fin + 10, true); n > 0; n--) {
+    const ln = v.getUint16(k + 28, true);
+    entrees.set(dec.decode(u8.subarray(k + 46, k + 46 + ln)), { methode: v.getUint16(k + 10, true), taille: v.getUint32(k + 20, true), debut: v.getUint32(k + 42, true) });
+    k += 46 + ln + v.getUint16(k + 30, true) + v.getUint16(k + 32, true);
+  }
+  const xml = async nom => {
+    const e = entrees.get(nom); if (!e) return null;
+    const d = e.debut + 30 + v.getUint16(e.debut + 26, true) + v.getUint16(e.debut + 28, true);
+    const brut = u8.subarray(d, d + e.taille);
+    const txt = e.methode ? await new Response(new Blob([brut]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text() : dec.decode(brut);
+    return new DOMParser().parseFromString(txt, "application/xml");
+  };
+  const tous = (n, nom) => [...n.getElementsByTagNameNS("*", nom)];
+  const texte = n => tous(n, "t").map(t => t.textContent).join("");
+  const partages = await xml("xl/sharedStrings.xml");
+  const chaines = partages ? tous(partages, "si").map(texte) : [];
+  const feuilles = [];
+  for (const nom of [...entrees.keys()].filter(n => /^xl\/worksheets\/[^/]+\.xml$/.test(n)).sort()) {
+    const doc = await xml(nom);
+    feuilles.push(tous(doc, "row").map(rang => {
+      const cases = [];
+      tous(rang, "c").forEach((c, i) => {
+        const lettres = (c.getAttribute("r") || "").replace(/\d/g, "");
+        const col = lettres ? [...lettres].reduce((x, l) => x * 26 + l.charCodeAt(0) - 64, 0) - 1 : i;
+        const val = tous(c, "v")[0]?.textContent ?? "", type = c.getAttribute("t");
+        cases[col] = type === "s" ? chaines[+val] ?? "" : type === "inlineStr" ? texte(c) : val;
+      });
+      return Array.from(cases, x => x ?? "");
+    }));
+  }
+  return feuilles;
+}
+const COLONNES_LI = { vues: ["impressions"], portee: ["membres touchés", "members reached"], likes: ["réactions", "reactions"],
+  commentaires: ["commentaires", "comments"], partages: ["republications", "reposts"], enregistrements: ["enregistrements", "saves"] };
+const numeroLi = url => (/(?:ugcPost|share|activity)(?:[-:]|%3A)(\d{15,})/i.exec(url || "") || [])[1];
+// Feuilles → { numéro du post : mesures }. Une colonne absente du fichier n'est pas inventée.
+function chiffresLinkedin(feuilles) {
+  const trouve = new Map();
+  const nombre = t => { const c = String(t ?? "").replace(/[\s\u00a0\u202f.,]/g, ""); return /^\d+$/.test(c) ? Number(c) : null; };
+  for (const f of feuilles) {
+    const i = f.findIndex(l => l.some(c => /^(url du post|post url)$/i.test(c.trim())));
+    if (i < 0) continue;
+    const titres = f[i].map(c => c.trim().toLowerCase());
+    // une feuille peut avoir deux tableaux côte à côte : chacun commence par sa colonne « URL du post »
+    const debuts = titres.flatMap((t, k) => /^(url du post|post url)$/.test(t) ? [k] : []);
+    debuts.forEach((d, n) => {
+      const fin = debuts[n + 1] ?? titres.length;
+      const cols = Object.entries(COLONNES_LI).map(([k, noms]) => [k, titres.findIndex((t, x) => x > d && x < fin && noms.includes(t))]).filter(([, x]) => x >= 0);
+      for (const l of f.slice(i + 1)) {
+        const id = numeroLi(l[d]); if (!id) continue;
+        const m = Object.fromEntries(cols.map(([k, x]) => [k, nombre(l[x])]).filter(([, x]) => x !== null));
+        if (Object.keys(m).length) trouve.set(id, { ...trouve.get(id), ...m });
+      }
+    });
+  }
+  return trouve;
+}
+async function importerLinkedin(fichier) {
+  let trouve;
+  try { trouve = chiffresLinkedin(await lireXlsx(await fichier.arrayBuffer())); }
+  catch (e) { toast("Fichier illisible : choisis l'export .xlsx de LinkedIn, sans le modifier."); return; }
+  if (!trouve.size) { toast("Aucun post dans ce fichier : il faut l'export « PostPerformance »."); return; }
+  const publies = POSTS.filter(p => p.etat === "publie" && p.reseaux.linkedin);
+  const CLES = Object.keys(COLONNES_LI), envoi = {};
+  let complets = 0;
+  for (const p of publies) {
+    const m = trouve.get(numeroLi(p.publie?.linkedin?.url || p.publie?.linkedin?.id)); if (!m) continue;
+    // ce que le fichier ne dit pas garde sa dernière valeur connue
+    const avant = STATS.get(p.nom)?.linkedin || {};
+    envoi[p.nom] = Object.fromEntries(CLES.map(k => [k, m[k] ?? avant[k]]).filter(([, x]) => x != null));
+    if (CLES.every(k => m[k] != null)) complets++;
+  }
+  const n = Object.keys(envoi).length, absents = publies.filter(p => !envoi[p.nom]);
+  if (!n) { toast("Aucun post de ce fichier ne correspond à ceux de l'app."); return; }
+  fenetre("Importer les chiffres LinkedIn", [
+    el("p", { text: `${n} post${n > 1 ? "s" : ""} reconnu${n > 1 ? "s" : ""} sur ${publies.length} publiés, dont ${complets} avec tous les détails.` }),
+    complets < n ? el("p", { class: "note", text: "Pour les autres, seules les colonnes du fichier changent ; le reste garde sa dernière valeur." }) : null,
+    absents.length ? el("p", { class: "note", text: `Pas dans le fichier : ${absents.length} post${absents.length > 1 ? "s" : ""}. Ils ne changent pas. Pour les avoir, clique sur « Charger plus » sur LinkedIn avant d'exporter.` }) : null,
+  ], "Importer", async () => {
+    const r = await appeler(`with e as materialized (select key, value from jsonb_each(${lit(JSON.stringify(envoi))}::jsonb)), f as materialized (select prive.stats_manuelles(key, 'linkedin', value)::text as x from e) select count(x) as n from f`);
+    if (!r) return false;
+    if (Number(r[0]?.n) !== n) { toast("L'enregistrement n'est pas confirmé : recharge l'app pour vérifier."); return false; }
+    const releve = new Date().toLocaleDateString("en-CA");
+    for (const [nom, m] of Object.entries(envoi)) { if (!STATS.has(nom)) STATS.set(nom, {}); STATS.get(nom).linkedin = { ...m, source: "manuel", releve }; }
+    toast(`${n} posts LinkedIn mis à jour ✓`); rafraichir(); return true;
+  });
+}
+function blocImportLinkedin() {
+  const choix = el("input", { type: "file", accept: ".xlsx", hidden: true, "aria-label": "Fichier LinkedIn", onchange: async () => { const f = choix.files[0]; choix.value = ""; if (f) await importerLinkedin(f); } });
+  return el("section", { class: "carte bloc-stats" },
+    el("header", {}, el("h2", { text: "Importer le fichier LinkedIn" }), el("button", { class: "bouton principal-btn", type: "button", text: "Choisir le fichier", onclick: () => choix.click() }), choix),
+    el("p", { class: "legende", style: "margin:0" }, "Une fois par semaine, sur ordinateur : ouvre ",
+      el("a", { href: "https://www.linkedin.com/analytics/creator/content/", target: "_blank", rel: "noopener", text: "tes statistiques LinkedIn" }),
+      ", clique sur « Charger plus » sous le tableau des posts, puis sur « Exporter ». Choisis ici le fichier PostPerformance."));
+}
+
 // Saisie LinkedIn : d'abord les posts à saisir, puis ceux à mettre à jour (les chiffres montent encore quelques jours).
 function saisieLinkedin(zone) {
   const postsLi = POSTS.filter(p => p.etat === "publie" && p.reseaux.linkedin)
     .sort((x, y) => !!STATS.get(x.nom)?.linkedin - !!STATS.get(y.nom)?.linkedin || y.d - x.d);
   if (!postsLi.length) { zone.append(el("section", { class: "a-venir" }, el("h2", { text: "Aucun post LinkedIn publié pour l'instant" }))); return; }
+  zone.append(blocImportLinkedin());
   const ageJours = p => Math.floor((Date.now() - p.d.getTime()) / 864e5);
   const ligne = p => {
     const li = STATS.get(p.nom)?.linkedin;
