@@ -1,0 +1,45 @@
+date: 2026-12-31 08:39
+titre: "Actu forte — WhatsApp commence à protéger les messages contre les ordinateurs quantiques de demain"
+pilier: actu
+sources:
+- https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/
+- https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html
+
+linkedin:
+  texte: |
+    WhatsApp commence à protéger tes messages contre des ordinateurs qui n'existent pas encore.
+
+    Le 21 décembre, Meta a annoncé le début du déploiement d'une protection « post-quantique » dans le chiffrement de bout en bout de WhatsApp. D'abord pour les discussions à deux, sur mobile et sur le web.
+
+    Pourquoi s'en occuper maintenant ? Parce qu'un message peut être intercepté aujourd'hui, gardé de côté, puis déchiffré dans des années, le jour où un ordinateur quantique assez puissant existera. Ce qui est secret aujourd'hui peut encore l'être dans dix ans : un contrat, un dossier médical, une pièce d'identité.
+
+    La solution choisie est dite « hybride » : le verrou actuel reste, et un second, conçu pour résister à ces machines, s'y ajoute. Pour lire le message, il faudrait casser les deux.
+
+    Ce qu'il faut savoir :
+    · il n'y a rien à activer et rien à régler ;
+    · le déploiement commence : WhatsApp ne dit pas combien de discussions sont déjà couvertes, ni comment le vérifier ;
+    · la suite (d'autres fonctions et d'autres appareils) est annoncée pour le premier semestre 2027 ;
+    · WhatsApp n'est pas le premier : Signal a commencé en 2023, iMessage en 2024.
+
+    Pour une entreprise, la question à retenir est simple : parmi les données que je garde, lesquelles devront rester secrètes dans dix ans ? Ce sont celles-là qu'il faut protéger en premier, et ne pas envoyer n'importe où.
+
+    Sources : Meta (21 décembre 2026) ; The Hacker News.
+
+    #WhatsApp #Cybersécurité #Chiffrement #Numérique #Tech229
+
+threads:
+  texte: |
+    WhatsApp commence à protéger tes messages contre des ordinateurs qui n'existent pas encore.
+
+    Le risque : quelqu'un enregistre tes messages chiffrés aujourd'hui, et les ouvre dans des années avec un ordinateur quantique.
+
+    La réponse annoncée par Meta le 21 décembre : un second verrou s'ajoute au premier. Il faudrait casser les deux.
+  suite:
+  - |
+    Ça commence par les discussions à deux. Rien à activer. Mais WhatsApp ne dit pas lesquelles sont déjà couvertes. La suite est annoncée pour le premier semestre 2027.
+
+    Signal l'a fait dès 2023, iMessage en 2024.
+
+    Mon avis : c'est maintenant qu'il fallait s'y mettre. Un message intercepté aujourd'hui, on ne pourra plus le protéger demain.
+
+    Sources : Meta ; The Hacker News.
