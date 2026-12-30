@@ -27,15 +27,24 @@ d'heure ronde (:00, :30). Supabase ne lance la publication que dans ces créneau
 
 **Choisir l'heure d'un post en plus** (24 novembre 2026, après un post programmé à 17 h 12 un vendredi, parti
 le samedi à 10 h : hors créneau, un post attend le créneau suivant) :
-- toujours **dans un créneau** : lun.–ven. 7 h–9 h 50 et 12 h–13 h 50, samedi 10 h–11 h 50, dimanche 17 h–18 h 50
+- toujours **dans un créneau** : lun.–ven. 7 h–9 h 50, 12 h–13 h 50 et 18 h–18 h 50, samedi 10 h–11 h 50, dimanche 17 h–18 h 50
   (heure du Bénin, la même que la France en hiver) ;
 - **LinkedIn** : le matin (7 h 30–9 h 45) en priorité, du mardi au jeudi c'est encore mieux ; le midi (12 h–13 h 45)
   en second choix ; **jamais deux posts LinkedIn le même jour** (ils se font concurrence), jamais le week-end ;
 - **Threads** : le matin ou le midi, et au moins une heure entre deux posts Threads ;
 - **Instagram** (post ou story) : le midi ou le matin ; le samedi et le dimanche dans leur créneau.
-- **Un post déjà programmé ne bouge jamais** (Siméon, 24 novembre 2026) : ni son jour, ni son heure. Un post en plus
+- **Un post déjà programmé ne bouge jamais sans l'accord de Siméon** (24 novembre 2026) : ni son jour, ni son heure. Un post en plus
   (un projet, une actu chaude) se place autour des posts existants, jamais à leur place ; les posts habituels
   continuent, on ne parle pas que du projet.
+
+**Les vidéos : jamais deux jours de suite** (Siméon, 30 décembre 2026). Lundi, mercredi, vendredi, et c'est tout : un reel d'humour
+compte comme une vidéo, il prend donc une de ces trois places. **Le samedi, l'humour est une image**, jamais un reel. Avant de placer
+une vidéo, regarder la veille et le lendemain dans `calendrier/` et dans les propositions.
+
+**L'heure des vidéos : un test du 4 au 15 janvier 2027.** Lundi et vendredi vers 18 h 20, mercredi vers 12 h 20 (études Buffer 2026 :
+Instagram faible le matin, fort le mercredi à 12 h et 18 h ; LinkedIn fort de 15 h à 20 h). Point de comparaison : les 7 vidéos avec voix
+publiées le matin (28 octobre – 9 décembre) ont touché 96 à 135 personnes sur Instagram. Les vidéos dès le 18 janvier sont encore
+le matin : fixer leur heure le dimanche 17 janvier d'après les résultats, avec l'accord de Siméon.
 
 **Trois semaines d'avance** : chaque dimanche, on propose la semaine qui commence **dans
 15 jours**. **L'actu, elle, reste fraîche** : chaque dimanche, 1 ou 2 sujets d'actu

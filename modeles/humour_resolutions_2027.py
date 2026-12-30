@@ -23,7 +23,7 @@ from animation import adoucir, video  # noqa: E402
 from conseil_site_telephone import case_a_cocher  # noqa: E402
 from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, WHITE, Canvas  # noqa: E402
 
-OUT = ROOT / "calendrier" / "2027-01-02-humour-resolutions-2027"
+OUT = ROOT / "calendrier" / "2027-01-04-humour-resolutions-2027"
 NOM = "resolutions-2027-9x16"
 W, H = 1080, 1920
 AMBRE = (242, 184, 75)

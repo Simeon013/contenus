@@ -958,24 +958,27 @@ function editerTexte(p, reseau, contenu, rendre) {
 function creneau(dateStr, p) {
   const j = new Date(dateStr + "T12:00").getDay();
   const seulThreads = Object.keys(p.reseaux).every(r => r === "threads");
-  if (j === 6) return ["samedi", 10 * 60 + 5, 11 * 60 + 40];
-  if (j === 0) return ["dimanche", 17 * 60 + 5, 18 * 60 + 40];
-  return seulThreads ? ["Threads", 12 * 60, 13 * 60 + 45] : ["matin", 7 * 60 + 30, 9 * 60 + 45];
+  const midi = [12 * 60, 13 * 60 + 45];
+  if (j === 6) return ["samedi", [[10 * 60 + 5, 11 * 60 + 40]]];
+  if (j === 0) return ["dimanche", [[17 * 60 + 5, 18 * 60 + 40]]];
+  return seulThreads ? ["Threads", [midi]] : ["semaine", [[7 * 60 + 30, 9 * 60 + 45], midi, [18 * 60, 18 * 60 + 45]]];
 }
 const hm = m => `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`;
+const plages = l => l.map(([a, b]) => `${hm(a)} et ${hm(b)}`).join(", ou entre ");
+const horsPlages = (l, m) => !l.some(([a, b]) => m >= a && m <= b);
 function reprogrammer(p) {
   const pad = n => String(n).padStart(2, "0");
   const jour = el("input", { type: "date", id: "nouvelle-date", required: true, value: `${p.d.getFullYear()}-${pad(p.d.getMonth() + 1)}-${pad(p.d.getDate())}` });
   const h = el("input", { type: "time", id: "nouvelle-heure", required: true, value: `${pad(p.d.getHours())}:${pad(p.d.getMinutes())}` });
   const aide = el("p", { class: "note" });
-  const maj = () => { if (!jour.value) return; const [n, a, b] = creneau(jour.value, p); aide.textContent = `Créneau ${n} ce jour-là : entre ${hm(a)} et ${hm(b)}.`; };
+  const maj = () => { if (!jour.value) return; const [n, l] = creneau(jour.value, p); aide.textContent = `Créneau ${n} ce jour-là : entre ${plages(l)}.`; };
   jour.addEventListener("input", maj); maj();
   fenetre("Reprogrammer", [el("div", { class: "ligne-champs" }, el("label", {}, "Jour", jour), el("label", {}, "Heure", h)), aide], "Reprogrammer", async () => {
-    const [n, a, b] = creneau(jour.value, p);
+    const [n, l] = creneau(jour.value, p);
     const [hh, mm] = h.value.split(":").map(Number);
     const j = new Date(jour.value + "T12:00").getDay();
     if ((j === 0 || j === 6) && p.reseaux.linkedin) { toast("Pas de LinkedIn le week-end : choisis un jour de semaine."); return false; }
-    if (hh * 60 + mm < a || hh * 60 + mm > b) { toast(`Hors du créneau ${n} : entre ${hm(a)} et ${hm(b)}.`); return false; }
+    if (horsPlages(l, hh * 60 + mm)) { toast(`Hors du créneau ${n} : entre ${plages(l)}.`); return false; }
     const valeur = `${jour.value} ${h.value}`;
     const ok = await lancer(`select prive.modifier(${lit(p.nom)}, ${lit(p.branche || "main")}, 'date', '', ${lit(valeur)}) as requete`,
       `Reprogrammé ✓ ${valeur.replace(" ", " à ")}.`);
@@ -1114,7 +1117,7 @@ function vueAccueil(zone) {
       el("section", { class: "carte" }, el("header", {}, el("h2", { text: "Automatisations" }), el("a", { href: "#reglages", text: "Réglages →" })),
         el("div", { class: "auto" },
           el("div", {}, icone("horloge"), el("p", { style: "margin:0" }, el("b", { text: "Routine du dimanche" }), el("span", { text: `Garde 3 semaines d'avance · prochain passage ${JOURS[prochainDimanche.getDay()]} ${prochainDimanche.getDate()} ${MOIS[prochainDimanche.getMonth()]}, 17 h 47` }))),
-          el("div", {}, icone("eclair"), el("p", { style: "margin:0" }, el("b", { text: "Publication" }), el("span", { text: "Toutes les 10 min dans les créneaux : semaine 7 h-9 h 50 et 12 h-13 h 50, samedi 10 h-11 h 50, dimanche 17 h-18 h 50" }))),
+          el("div", {}, icone("eclair"), el("p", { style: "margin:0" }, el("b", { text: "Publication" }), el("span", { text: "Toutes les 10 min dans les créneaux : semaine 7 h-9 h 50, 12 h-13 h 50 et 18 h-18 h 50, samedi 10 h-11 h 50, dimanche 17 h-18 h 50" }))),
           el("div", {}, icone("lune"), el("p", { style: "margin:0" }, el("b", { text: "Pause la nuit" }), el("span", { text: "Rien ne part entre 22 h et 7 h" }))))))));
 }
 
@@ -1530,15 +1533,15 @@ function programmerReserve(p) {
   const jour = el("input", { type: "date", id: "reserve-date", required: true, min: `${demain.getFullYear()}-${pad(demain.getMonth() + 1)}-${pad(demain.getDate())}` });
   const h = el("input", { type: "time", id: "reserve-heure", required: true, value: Object.keys(p.reseaux).every(r => r === "threads") ? "12:41" : "08:23" });
   const aide = el("p", { class: "note" });
-  const maj = () => { if (!jour.value) return; const [n, a, b] = creneau(jour.value, p); aide.textContent = `Créneau ${n} ce jour-là : entre ${hm(a)} et ${hm(b)}.`; };
+  const maj = () => { if (!jour.value) return; const [n, l] = creneau(jour.value, p); aide.textContent = `Créneau ${n} ce jour-là : entre ${plages(l)}.`; };
   jour.addEventListener("input", maj);
   fenetre(`Programmer « ${court(p.titre)} »`, [el("div", { class: "ligne-champs" }, el("label", {}, "Jour", jour), el("label", {}, "Heure", h)), aide], "Programmer", async () => {
     if (!jour.value) { toast("Choisis un jour."); return false; }
-    const [n, a, b] = creneau(jour.value, p);
+    const [n, l] = creneau(jour.value, p);
     const [hh, mm] = h.value.split(":").map(Number);
     const j = new Date(jour.value + "T12:00").getDay();
     if ((j === 0 || j === 6) && p.reseaux.linkedin) { toast("Pas de LinkedIn le week-end : choisis un jour de semaine."); return false; }
-    if (hh * 60 + mm < a || hh * 60 + mm > b) { toast(`Hors du créneau ${n} : entre ${hm(a)} et ${hm(b)}.`); return false; }
+    if (horsPlages(l, hh * 60 + mm)) { toast(`Hors du créneau ${n} : entre ${plages(l)}.`); return false; }
     const valeur = `${jour.value} ${h.value}`;
     const ok = await lancer(`select prive.modifier(${lit(p.nom)}, 'main', 'programmer', '', ${lit(valeur)}) as requete`,
       `Programmé ✓ le ${valeur.replace(" ", " à ")}. Il part tout seul à cette date.`);
@@ -2021,7 +2024,7 @@ function vueStats(zone) {
   if (reseaux.includes("instagram")) parFormat.push(...moyennePar(p => STATS.get(p.nom)?.instagram ? `Instagram · ${p.reseaux.instagram?.forme || "image"}` : null, ["instagram"]).map(d => ({ ...d, couleur: COULEUR_RESEAU.instagram })));
   if (reseaux.includes("threads")) parFormat.push(...moyennePar(p => STATS.get(p.nom)?.threads ? `Threads · ${p.reseaux.threads?.medias?.length ? "avec visuel" : "texte seul"}` : null, ["threads"]).map(d => ({ ...d, couleur: COULEUR_RESEAU.threads })));
   parFormat.sort((a, b) => b.valeur - a.valeur);
-  const creneau = p => p.d.getDay() === 6 ? "Samedi matin" : p.d.getDay() === 0 ? "Dimanche soir" : p.d.getHours() >= 11 ? "Midi (semaine)" : "Matin (semaine)";
+  const creneau = p => p.d.getDay() === 6 ? "Samedi matin" : p.d.getDay() === 0 ? "Dimanche soir" : p.d.getHours() >= 17 ? "Soir (semaine)" : p.d.getHours() >= 11 ? "Midi (semaine)" : "Matin (semaine)";
   const parCreneau = moyennePar(creneau);
   const carteBarres = (titre, sous, donnees, opts) => el("section", { class: "carte bloc-stats" }, el("header", {}, el("h2", { text: titre })),
     sous ? el("p", { class: "legende", style: "margin:0", text: sous }) : null, donnees.length ? barresH(donnees, opts) : el("p", { class: "legende", text: "Pas assez de données." }));
@@ -2111,7 +2114,7 @@ function vueReglages(zone) {
   const champ = (titre, detail, valeur) => el("div", { class: "champ" }, el("b", { text: titre }), el("span", { text: detail }), el("span", { class: "valeur", text: valeur }));
   const carte = (titre, ...champs) => el("section", { class: "carte" }, el("header", {}, el("h2", { text: titre })), ...champs);
   zone.append(el("div", { class: "reglages" },
-    carte("Créneaux de publication", champ("Posts sur les 3 réseaux", "Heure tirée au hasard, différente chaque jour", "7 h 30 – 9 h 45"),
+    carte("Créneaux de publication", champ("Posts sur les 3 réseaux", "Matin, midi ou soir ; une vidéo un jour sur deux au plus", "7 h 30 – 9 h 45, 12 h – 13 h 45, 18 h – 18 h 45"),
       champ("Posts Threads seuls", "Mardi et jeudi", "12 h – 13 h 45"), champ("Samedi", "Instagram + Threads, contenu léger", "10 h – 11 h 40"),
       champ("Dimanche", "Threads : question, avis, récap", "17 h – 18 h 40"), champ("Pause la nuit", "Un post en retard attend le matin", "22 h – 7 h")),
     carte("Rythme par réseau", champ("LinkedIn", "Le plus pro des trois", "3 / semaine"), champ("Instagram", "Visuel, détendu, + stories à la main", "4 / semaine"),

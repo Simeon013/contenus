@@ -196,6 +196,9 @@ médias qu'on n'a pas créés, **seulement** s'ils sont réutilisables :
 
 ## Animations
 
+**Jamais deux vidéos deux jours de suite, reels d'humour compris** (Siméon, 30 décembre 2026) : lundi, mercredi, vendredi ; le
+samedi, la blague est une image. Les heures : `docs/routine-hebdo.md`.
+
 **Trois vidéos par semaine, avec voix** (décidé avec Siméon le 3 décembre 2026, après « une ou deux » le 5 novembre :
 sur Instagram, les vidéos avec voix font 130 à 160 vues, les carrousels et les images moins de 10 ; la voix rend la vidéo
 plus facile à suivre sans tout lire). En pratique : le mercredi (« comment ça marche » ou « bug de la semaine »), le
