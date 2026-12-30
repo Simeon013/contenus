@@ -1,0 +1,24 @@
+date: 2026-12-31 12:34
+titre: "Actu — iPhone : installe iOS 27.3.1 avant la soirée du 31"
+pilier: actu
+sources:
+- https://support.apple.com/en-us/150281
+- https://support.apple.com/en-us/100100
+- https://thenextweb.com/news/iphone-airdrop-flaw-calif-ios-27-3-1-update
+
+threads:
+  texte: |
+    Tu as un iPhone ? Avant la soirée du 31, installe iOS 27.3.1, sorti le 21 décembre.
+
+    Deux raisons :
+    · Apple corrige une faille qui a peut-être servi dans des attaques très ciblées, sur des versions plus anciennes ;
+    · des chercheurs ont montré qu'une carte de Noël envoyée par AirDrop pouvait s'ouvrir toute seule sur un iPhone resté en 27.3. Aucune attaque réelle de ce type n'est signalée.
+  suite:
+  - |
+    Où : Réglages › Général › Mise à jour logicielle. Fais-le en Wi-Fi, batterie chargée.
+
+    iPhone XS, XS Max ou XR ? Ta version à toi, c'est iOS 18.7.13.
+
+    Et ce soir, dans la foule, tu peux couper AirDrop : Réglages › Général › AirDrop › Réception désactivée. Tu le rallumes quand tu en as besoin.
+
+    Sources : Apple ; The Next Web.
