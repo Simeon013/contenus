@@ -23,9 +23,10 @@ import posts
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Créneaux (heure du Bénin) : lundi=0 … dimanche=6 → (début, fin) en minutes
-CRENEAUX = {"principal": (7 * 60 + 30, 9 * 60 + 45), "threads": (12 * 60, 13 * 60 + 45),
-            "samedi": (10 * 60 + 5, 11 * 60 + 40), "dimanche": (17 * 60 + 5, 18 * 60 + 40)}
+# Créneaux (heure du Bénin) : lundi=0 … dimanche=6 → [(début, fin), …] en minutes. Le soir en semaine : depuis le 30 décembre 2026.
+MATIN, MIDI, SOIR = (7 * 60 + 30, 9 * 60 + 45), (12 * 60, 13 * 60 + 45), (18 * 60, 18 * 60 + 45)
+CRENEAUX = {"principal": [MATIN, MIDI, SOIR], "threads": [MIDI],
+            "samedi": [(10 * 60 + 5, 11 * 60 + 40)], "dimanche": [(17 * 60 + 5, 18 * 60 + 40)]}
 
 
 class Echec(Exception):
@@ -65,10 +66,10 @@ def verifier_date(valeur: str, donnees: dict) -> str:
         if "linkedin" in donnees:
             raise Echec("pas de LinkedIn le week-end : choisis un jour de semaine")
     nom = creneau_de(d.weekday(), donnees)
-    debut, fin = CRENEAUX[nom]
     minutes = d.hour * 60 + d.minute
-    if not debut <= minutes <= fin:
-        raise Echec(f"hors du créneau {nom} ({debut // 60} h {debut % 60:02d} – {fin // 60} h {fin % 60:02d})")
+    if not any(debut <= minutes <= fin for debut, fin in CRENEAUX[nom]):
+        choix = " ou ".join(f"{a // 60} h {a % 60:02d} – {b // 60} h {b % 60:02d}" for a, b in CRENEAUX[nom])
+        raise Echec(f"hors du créneau {nom} ({choix})")
     return d.strftime("%Y-%m-%d %H:%M")
 
 

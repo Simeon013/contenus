@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 from animation import adoucir, video  # noqa: E402
 from content_kit import FAINT, GREEN, LINE, MUTED, RED, ROOT, SURFACE, TEXT, WHITE, Canvas  # noqa: E402
 
-OUT = ROOT / "calendrier" / "2027-01-09-humour-coupure-99"
+OUT = ROOT / "calendrier" / "2027-01-25-humour-coupure-99"
 NOM = "coupure-99-9x16"
 W, H = 1080, 1920
 AMBRE = (242, 184, 75)

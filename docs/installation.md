@@ -84,10 +84,10 @@ Dans **Variables** (pas Secrets) :
 
 GitHub ne lance pas les tâches planifiées à l'heure : en pratique toutes les 4 à 7 h.
 Supabase lance donc le workflow « Publier » par l'API GitHub **toutes les 10 minutes dans
-les créneaux** (heure du Bénin, du lundi au vendredi) : 7 h-9 h 50 et 12 h-13 h 50. Chaque
+les créneaux** (heure du Bénin, du lundi au vendredi) : 7 h-9 h 50, 12 h-13 h 50 et 18 h-18 h 50. Chaque
 post a une heure tirée au hasard dans son créneau (7 h 30-9 h 45 ou 12 h-13 h 45) et part
 au plus 10 minutes après. Le jeton utilisé n'a que le droit « Actions » sur ce dépôt.
-Environ 30 lancements par jour de semaine, soit ~660 minutes d'Actions par mois (le
+Environ 36 lancements par jour de semaine, soit ~800 minutes d'Actions par mois (le
 forfait gratuit des dépôts privés en compte 2 000).
 
 1. **Jeton GitHub** : GitHub › photo › Settings › Developer settings › Personal access

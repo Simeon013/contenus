@@ -35,7 +35,7 @@ from animation import adoucir, video  # noqa: E402
 from content_kit import GREEN, MUTED, RED, ROOT, VIOLET_SOFT, WHITE, Canvas  # noqa: E402
 from objets_da import doigt  # noqa: E402
 
-OUT = ROOT / "calendrier" / "2027-01-04-saviez-vous-empreinte"
+OUT = ROOT / "calendrier" / "2027-01-22-saviez-vous-empreinte"
 AMBRE = (242, 184, 75)
 TRAIT, FOND = (52, 128, 98), (6, 22, 16)
 
