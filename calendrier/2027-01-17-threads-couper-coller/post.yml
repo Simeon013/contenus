@@ -1,0 +1,19 @@
+date: 2027-01-17 17:26
+titre: "Threads — le saviez-vous : le couper-coller et la secrétaire qui l'a rendu simple"
+pilier: saviez-vous
+sources:
+- https://www.computerhistory.org/collections/catalog/102738551
+- https://spectrum.ieee.org/of-modes-and-men
+
+threads:
+  texte: |
+    Le saviez-vous : au début des années 1970, déplacer une phrase à l'écran, c'était toute une histoire. Il fallait d'abord passer en mode « insérer », « effacer » ou « remplacer ». Compte des semaines pour bien s'en servir.
+
+    Au laboratoire de Xerox, en Californie, Larry Tesler veut faire plus simple. Il pose alors la question à une secrétaire, Sylvia Adams : toi, comment tu corrigerais ce texte ?
+  suite:
+  - |
+    Elle montre ses gestes, il prend des notes. Avec Tim Mott, il en tire Gypsy, un logiciel de texte sans aucun mode, avec l'un des tout premiers « couper-coller ». C'était au milieu des années 1970.
+
+    Ce que j'en garde : pour faire un outil simple, on regarde d'abord travailler la personne qui va s'en servir.
+
+    Sources : Computer History Museum ; IEEE Spectrum.
