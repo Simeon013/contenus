@@ -1117,7 +1117,7 @@ function vueAccueil(zone) {
       el("section", { class: "carte" }, el("header", {}, el("h2", { text: "Automatisations" }), el("a", { href: "#reglages", text: "Réglages →" })),
         el("div", { class: "auto" },
           el("div", {}, icone("horloge"), el("p", { style: "margin:0" }, el("b", { text: "Routine du dimanche" }), el("span", { text: `Garde 3 semaines d'avance · prochain passage ${JOURS[prochainDimanche.getDay()]} ${prochainDimanche.getDate()} ${MOIS[prochainDimanche.getMonth()]}, 17 h 47` }))),
-          el("div", {}, icone("eclair"), el("p", { style: "margin:0" }, el("b", { text: "Publication" }), el("span", { text: "Toutes les 10 min dans les créneaux : semaine 7 h-9 h 50, 12 h-13 h 50 et 18 h-18 h 50, samedi 10 h-11 h 50, dimanche 17 h-18 h 50" }))),
+          el("div", {}, icone("eclair"), el("p", { style: "margin:0" }, el("b", { text: "Publication" }), el("span", { text: "À l'heure de chaque post validé, à 5 minutes près" }))),
           el("div", {}, icone("lune"), el("p", { style: "margin:0" }, el("b", { text: "Pause la nuit" }), el("span", { text: "Rien ne part entre 22 h et 7 h" }))))))));
 }
 
@@ -2226,7 +2226,7 @@ function vueReglages(zone) {
     carte("Rythme par réseau", champ("LinkedIn", "Le plus pro des trois", "3 / semaine"), champ("Instagram", "Visuel, détendu, + stories à la main", "4 / semaine"),
       champ("Threads", "Spontané, actu, avis", "7 / semaine"), champ("Avance", "Contenus prêts à l'avance (l'actu reste à la semaine)", "3 semaines")),
     carte("Automatisations", champ("Routine du dimanche", "Prépare la semaine dans 3 semaines + l'actu de la semaine suivante, met à jour cette app", "17 h 47"),
-      champ("Déclenchement", "Supabase lance la publication dans les créneaux", "toutes les 10 min"),
+      champ("Déclenchement", "Supabase lance la publication quand un post est dû", "à 5 min près"),
       champ("Jetons d'accès", "Instagram et Threads prolongés, LinkedIn vérifié", "chaque lundi")),
     carte("Comptes branchés", champ("LinkedIn", "Page personnelle", "branché"), champ("Instagram", "Compte professionnel", "branché"),
       champ("Threads", "Même compte qu'Instagram", "branché"), champ("Supabase", "Stockage des médias + horloge", "branché")),

@@ -14,6 +14,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 
+import requests  # noqa: E402
 import yaml  # noqa: E402
 from PIL import Image  # noqa: E402
 
@@ -29,10 +30,18 @@ ENV = {"LINKEDIN_TOKEN": "li", "INSTAGRAM_TOKEN": "ig", "THREADS_TOKEN": "th",
 
 class Reponse:
     def __init__(self, json=None, status=200, headers=None):
-        self._json, self.status_code, self.headers, self.text = json or {}, status, headers or {}, ""
+        self._json, self.status_code, self.headers, self.text = {} if json is None else json, status, headers or {}, ""
+
+    @property
+    def content(self):
+        return b"" if self._json is None else b"x"
 
     def json(self):
         return self._json
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.HTTPError(f"HTTP {self.status_code}", response=self)
 
 
 class FausseAPI:
@@ -40,8 +49,13 @@ class FausseAPI:
 
     def __init__(self):
         self.appels = []
+        self.envois = {}  # ce que Supabase sait parti
+        self.supabase = 200  # code HTTP de ses fonctions
+        self.echeances = None
 
     def __call__(self, methode, url, **kw):
+        if "/rest/v1/rpc/" in url:
+            return self.rpc(url.rsplit("/", 1)[1], kw["json"])
         self.appels.append((methode, url, kw))
         if "userinfo" in url:
             return Reponse({"sub": "abc"})
@@ -70,11 +84,23 @@ class FausseAPI:
             return Reponse({"status_code": "FINISHED", "permalink": "https://instagram.com/p/x"})
         return Reponse()
 
+    def rpc(self, fonction, p):
+        if self.supabase != 200:
+            return Reponse(status=self.supabase)
+        if fonction == "noter_envoi":
+            self.envois.setdefault(p["p_dossier"], {})[p["p_reseau"]] = p["p_infos"]
+        elif fonction == "synchroniser_echeances":
+            self.echeances = {e["dossier"]: e["quand"] for e in p["p_liste"]}
+            return Reponse(True)
+        return Reponse(self.envois)
+
 
 DE_NUIT = publier.de_nuit  # la vraie fonction, remplacée dans les autres tests
 
 
-class TestPublication(unittest.TestCase):
+class Base(unittest.TestCase):
+    """Un calendrier vide, des réseaux et un Supabase simulés."""
+
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.patch_cal = mock.patch.object(posts, "CALENDRIER", self.tmp)
@@ -88,6 +114,7 @@ class TestPublication(unittest.TestCase):
             mock.patch("requests.post", lambda url, **kw: self.api("POST", url, **kw)),
             mock.patch("requests.put", lambda url, **kw: self.api("PUT", url, **kw)),
             mock.patch.object(publier, "de_nuit", lambda moment: False),  # tests lancés à toute heure
+            mock.patch("time.sleep", lambda s: None),
         ]
         for p in self.patches:
             p.start()
@@ -112,6 +139,14 @@ class TestPublication(unittest.TestCase):
     def args(self, essai=False):
         return mock.Mock(essai=essai)
 
+    def du(self, nom, **donnees):
+        return self.post(nom, datetime.now(posts.FUSEAU) - timedelta(minutes=1), **donnees)
+
+    def envois_a(self, fin):
+        return [u for m, u, kw in self.api.appels if m == "POST" and u.endswith(fin)]
+
+
+class TestPublication(Base):
     def test_publie_puis_ne_republie_pas(self):
         passe = datetime.now(posts.FUSEAU) - timedelta(minutes=5)
         d = self.post("p1", passe,
@@ -212,6 +247,103 @@ class TestPublication(unittest.TestCase):
         trace = yaml.safe_load((d / "publie.yml").read_text())
         self.assertIn("linkedin", trace)
         self.assertNotIn("instagram", trace)
+
+    # ---- jamais deux fois
+
+    def test_trace_perdue_pas_republie(self):
+        d = self.du("perdu", linkedin={"texte": "ok"})
+        self.assertEqual(publier.cmd_publier(self.args()), 0)
+        trace = (d / "publie.yml").read_text()
+        (d / "publie.yml").unlink()  # le push de publie.yml a échoué : main ne le connaît pas
+        self.assertEqual(publier.cmd_publier(self.args()), 0)
+        self.assertEqual(len(self.envois_a("/rest/posts")), 1)
+        self.assertEqual((d / "publie.yml").read_text(), trace, "la trace est rétablie")
+
+    def test_supabase_muet_rien_ne_part(self):
+        self.du("muet", linkedin={"texte": "ok"})
+        self.api.supabase = 503
+        self.assertEqual(publier.cmd_publier(self.args()), 1)
+        self.assertEqual(self.api.appels, [])
+
+    def test_sql_pas_encore_installe(self):
+        d = self.du("avant", linkedin={"texte": "ok"})
+        self.api.supabase = 404
+        self.assertEqual(publier.cmd_publier(self.args()), 0)
+        self.assertTrue((d / "publie.yml").exists())
+        self.assertEqual(publier.cmd_echeances(None), 0)
+
+    def panne(self, module, quand, erreur):
+        """Une erreur sur certains appels seulement, comme une coupure réseau."""
+        vrai = module._appel
+
+        def appel(methode, chemin, quoi, **params):
+            if quand(quoi, params):
+                raise erreur
+            return vrai(methode, chemin, quoi, **params)
+        return mock.patch.object(module, "_appel", appel)
+
+    def test_lien_illisible_n_est_pas_un_echec(self):
+        d = self.du("lien", instagram={"type": "image", "legende": "x", "medias": ["00.png"]}, threads={"texte": "x"})
+        coupure = requests.ConnectionError("coupure")
+        with self.panne(instagram, lambda q, p: q == "lien du post", coupure), \
+                self.panne(threads, lambda q, p: q == "lien du post", coupure):
+            self.assertEqual(publier.cmd_publier(self.args()), 0)
+        self.assertEqual(set(yaml.safe_load((d / "publie.yml").read_text())), {"instagram", "threads"})
+
+    def test_parti_malgre_l_erreur(self):
+        d = self.du("doute", instagram={"type": "image", "legende": "x", "medias": ["00.png"]}, threads={"texte": "x"})
+        for module, cle in ((instagram, "status_code"), (threads, "status")):
+            vrai = module._appel
+            etat = {"v": "FINISHED"}
+
+            def appel(methode, chemin, quoi, vrai=vrai, cle=cle, etat=etat, **params):
+                if quoi == "publication":
+                    etat["v"] = "PUBLISHED"
+                    raise requests.ReadTimeout("pas de réponse")
+                if quoi == "état du média":
+                    return {cle: etat["v"]}
+                return vrai(methode, chemin, quoi, **params)
+            p = mock.patch.object(module, "_appel", appel)
+            p.start()
+            self.addCleanup(p.stop)
+        publier.cmd_publier(self.args())
+        self.assertEqual(set(yaml.safe_load((d / "publie.yml").read_text())), {"instagram", "threads"})
+
+    def test_linkedin_sans_reponse_signale_sans_relancer(self):
+        d = self.du("li", linkedin={"texte": "x"})
+
+        def post(url, **kw):
+            if url.endswith("/rest/posts"):
+                raise requests.ReadTimeout("pas de réponse")
+            return self.api("POST", url, **kw)
+        with mock.patch("requests.post", post):
+            self.assertEqual(publier.cmd_publier(self.args()), 1)
+        self.assertIn("À VÉRIFIER", publier.RAPPORT.read_text())
+        self.assertIn("linkedin", yaml.safe_load((d / "publie.yml").read_text()))
+
+    def test_reponse_du_fil_en_echec_ne_republie_pas_le_premier(self):
+        d = self.du("fil", threads={"texte": "Premier", "suite": ["Deux", "Trois"]})
+        with self.panne(threads, lambda q, p: p.get("text") == "Deux", threads.ErreurThreads("refus")):
+            self.assertEqual(publier.cmd_publier(self.args()), 1)
+        self.assertIn("réponse 1 sur 2", yaml.safe_load((d / "publie.yml").read_text())["threads"]["probleme"])
+
+    # ---- échéances
+
+    def test_echeances(self):
+        demain = datetime.now(posts.FUSEAU) + timedelta(days=1)
+        self.du("parti", linkedin={"texte": "x"})
+        publier.cmd_publier(self.args())
+        self.post("a", demain, threads={"texte": "x"})
+        d = self.post("b", demain, linkedin={"texte": "x"}, threads={"texte": "x"})
+        (d / "publie.yml").write_text("linkedin: {id: x, url: u}")  # reste Threads
+        self.assertEqual(publier.cmd_echeances(None), 0)
+        self.assertEqual(set(self.api.echeances), {"a", "b"})
+        self.assertEqual(datetime.fromisoformat(self.api.echeances["a"]), demain.replace(second=0, microsecond=0))
+
+    def test_echeances_supabase_muet(self):
+        self.api.supabase = 500
+        self.assertEqual(publier.cmd_echeances(None), 1)
+        self.assertIn("non transmises", publier.RAPPORT.read_text())
 
     def test_verification(self):
         futur = datetime.now(posts.FUSEAU) + timedelta(days=1)

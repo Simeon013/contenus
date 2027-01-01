@@ -47,6 +47,13 @@ def _attendre(conteneur: str, delai=600):
     raise ErreurInstagram(f"conteneur {conteneur} : toujours en traitement après {delai} s")
 
 
+def _deja_parti(conteneur: str) -> bool:
+    try:
+        return _appel("GET", conteneur, "état du média", fields="status_code").get("status_code") == "PUBLISHED"
+    except (ErreurInstagram, requests.RequestException):
+        return False
+
+
 def _media(uid, url, **params):
     if url.lower().endswith(".mp4"):
         params.setdefault("media_type", "VIDEO")
@@ -85,8 +92,17 @@ def publier(post, urls: list[str], miniature: str | None = None) -> dict:
         conteneur = _media(uid, urls[0], caption=legende)
 
     _attendre(conteneur)
-    media_id = _appel("POST", f"{uid}/media_publish", "publication", creation_id=conteneur)["id"]
-    lien = _appel("GET", media_id, "lien du post", fields="permalink").get("permalink", "")
+    try:
+        media_id = _appel("POST", f"{uid}/media_publish", "publication", creation_id=conteneur)["id"]
+    except (ErreurInstagram, requests.RequestException):
+        # Pas de réponse, ou une erreur : le post est peut-être parti quand même. Le relancer le publierait deux fois.
+        if not _deja_parti(conteneur):
+            raise
+        return {"id": "", "url": "", "probleme": "parti, mais Instagram n'a pas donné son lien"}
+    try:
+        lien = _appel("GET", media_id, "lien du post", fields="permalink").get("permalink", "")
+    except (ErreurInstagram, requests.RequestException):  # le post est parti : sans lien, mais pas en échec
+        lien = ""
     return {"id": media_id, "url": lien}
 
 

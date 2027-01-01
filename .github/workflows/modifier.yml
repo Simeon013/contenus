@@ -30,6 +30,7 @@ defaults:
 jobs:
   modifier:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,3 +65,9 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Donner à Supabase l'heure des posts
+        if: inputs.branche == 'main'  # ailleurs, le post n'est pas encore validé
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python outils/publier.py echeances

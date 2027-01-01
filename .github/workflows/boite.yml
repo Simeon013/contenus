@@ -1,11 +1,15 @@
 # Ranger dans le dépôt les idées et les demandes envoyées depuis l'app.
-# Lancé par Supabase à chaque envoi, et une fois par jour en secours.
+# Lancé par Supabase à chaque envoi, et quand une demande est cochée dans boite/demandes.md (sa
+# réponse repart vers l'app). Une fois par semaine en secours, le lundi, après la routine du dimanche.
 name: Boîte
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [boite/demandes.md]
   schedule:
-    - cron: '41 4 * * *'
+    - cron: '41 4 * * 1'
 
 permissions:
   contents: write
@@ -26,6 +30,7 @@ defaults:
 jobs:
   boite:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:

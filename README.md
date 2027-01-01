@@ -5,16 +5,16 @@ Posts LinkedIn, Instagram et Threads de Siméon Daouda, dans la DA du portfolio 
 ## Comment ça tourne
 
 ```
-dimanche          lundi → vendredi                     chaque heure
+dimanche          lundi → vendredi                     à l'heure du post
 Claude prépare  →  tu valides la pull request       →  GitHub publie ce qui est
 la semaine         (tu corriges, puis tu fusionnes)     arrivé à son heure
 ```
 
 1. **Préparer.** Chaque dimanche, une routine Claude suit `docs/routine-hebdo.md` : veille de l'actualité, choix des sujets dans `idees.md`, textes, visuels, vidéo. Elle ouvre une pull request « Semaine du … ».
 2. **Valider.** Tu relis la PR : visuels, textes, dates. Tu demandes des changements en commentaire, ou tu modifies directement. Le workflow *Vérifier le calendrier* contrôle chaque post. **Rien ne part tant que la PR n'est pas fusionnée.**
-3. **Publier.** Le workflow *Publier* tourne chaque heure. Il publie les posts de `main` dont l'heure est passée, note le lien dans `publie.yml`, et ouvre une issue si quelque chose échoue.
+3. **Publier.** Supabase lance le workflow *Publier* quand un post validé arrive à son heure (à 5 minutes près). Il publie les posts de `main` dont l'heure est passée, note le lien dans `publie.yml`, et ouvre une issue si quelque chose échoue.
 
-Un post urgent (actualité, astuce du moment) suit le même chemin, en plus court : demande à Claude un « post express », fusionne la PR, il part dans l'heure.
+Un post urgent (actualité, astuce du moment) suit le même chemin, en plus court : demande à Claude un « post express », fusionne la PR, il part à l'heure indiquée, ou tout de suite si elle est passée.
 
 ## Un post
 
