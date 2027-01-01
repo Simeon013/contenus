@@ -26,6 +26,7 @@ defaults:
 jobs:
   valider:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 10
     steps:
       - name: Fusionner la pull request de la branche
         env:
@@ -40,3 +41,18 @@ jobs:
           fi
           gh pr merge "$numero" --repo "$GITHUB_REPOSITORY" --merge
           echo "Pull request #$numero ($BRANCHE) fusionnée depuis l'app." >> "$GITHUB_STEP_SUMMARY"
+      # Une fusion faite par un workflow n'en lance pas d'autre : les heures se transmettent ici.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        if: runner.environment == 'github-hosted'  # sur ton PC : le Python installé
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Donner à Supabase l'heure des posts
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python outils/publier.py echeances

@@ -10,6 +10,7 @@ Secrets : SUPABASE_URL (https://<projet>.supabase.co) et SUPABASE_SERVICE_KEY
 
 import io
 import os
+import time
 import urllib.parse
 from pathlib import Path
 
@@ -75,3 +76,19 @@ def rpc(fonction: str, **params):
                       json=params, timeout=30)
     r.raise_for_status()
     return r.json() if r.content else None
+
+
+def rpc_insister(fonction: str, essais=3, **params):
+    """rpc, en réessayant quand Supabase ne répond pas ou répond 5xx (pas sur un refus : il serait le même)."""
+    for essai in range(essais):
+        try:
+            return rpc(fonction, **params)
+        except requests.RequestException as e:
+            if essai == essais - 1 or (e.response is not None and e.response.status_code < 500):
+                raise
+            time.sleep(3 * (essai + 1))
+
+
+def fonction_absente(e: Exception) -> bool:
+    """La fonction SQL n'est pas (encore) installée dans Supabase."""
+    return isinstance(e, requests.HTTPError) and e.response is not None and e.response.status_code == 404

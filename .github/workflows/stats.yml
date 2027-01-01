@@ -22,6 +22,7 @@ defaults:
 jobs:
   stats:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:

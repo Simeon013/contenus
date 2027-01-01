@@ -133,7 +133,12 @@ def publier(post) -> dict:
     }
     if contenu:
         corps["content"] = contenu
-    r = _verifier(requests.post(f"{API}/rest/posts", headers=_entetes(), json=corps, timeout=60), "publication du post")
+    try:
+        r = _verifier(requests.post(f"{API}/rest/posts", headers=_entetes(), json=corps, timeout=60), "publication du post")
+    except requests.ReadTimeout:
+        # Demande reçue, réponse jamais arrivée : LinkedIn ne permet pas de savoir si le post est parti.
+        return {"id": "", "url": "", "probleme": "LinkedIn n'a pas répondu : vérifier sur le profil si le post est parti. "
+                "Il n'est pas relancé, pour ne pas partir deux fois"}
     urn = r.headers.get("x-restli-id", "")
     return {"id": urn, "url": f"https://www.linkedin.com/feed/update/{urn}/"}
 

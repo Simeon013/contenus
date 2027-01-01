@@ -23,10 +23,10 @@ fabrique la vidéo qu'une fois le sujet **et** le synopsis acceptés.
 et 9 h 45, heure du Bénin) sur les trois réseaux ; **2 posts propres à Threads** (mardi et
 jeudi, entre 12 h et 13 h 45) ; **samedi**, un post léger Instagram + Threads (10 h – 11 h 40) ;
 **dimanche**, un post Threads seul (17 h – 18 h 40) ; jamais LinkedIn le week-end. Jamais
-d'heure ronde (:00, :30). Supabase ne lance la publication que dans ces créneaux.
+d'heure ronde (:00, :30). Supabase lance la publication à l'heure de chaque post, entre 7 h et 22 h.
 
 **Choisir l'heure d'un post en plus** (24 novembre 2026, après un post programmé à 17 h 12 un vendredi, parti
-le samedi à 10 h : hors créneau, un post attend le créneau suivant) :
+le samedi à 10 h ; depuis janvier 2027, un post hors créneau part quand même à son heure, et les créneaux restent les bonnes heures) :
 - toujours **dans un créneau** : lun.–ven. 7 h–9 h 50, 12 h–13 h 50 et 18 h–18 h 50, samedi 10 h–11 h 50, dimanche 17 h–18 h 50
   (heure du Bénin, la même que la France en hiver) ;
 - **LinkedIn** : le matin (7 h 30–9 h 45) en priorité, du mardi au jeudi c'est encore mieux ; le midi (12 h–13 h 45)

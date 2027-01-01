@@ -1,15 +1,21 @@
-# Chaque heure : publie les posts validés (fusionnés dans main) arrivés à leur heure,
-# note le résultat dans leur publie.yml, et ouvre une issue en cas d'échec.
+# Publie les posts validés (fusionnés dans main) arrivés à leur heure, note le résultat dans
+# leur publie.yml, et ouvre une issue en cas d'échec.
 name: Publier
 
-# GitHub ne garantit pas l'heure des tâches planifiées (en pratique : toutes les 4 à 7 h).
-# L'heure est donnée par Supabase (pg_cron), qui lance ce workflow (essai: false) toutes
-# les 10 minutes dans les créneaux de publication, en semaine : voir docs/installation.md,
-# « Heure de publication ». La planification ci-dessous reste en secours ; de nuit
-# (22 h-7 h), rien ne part.
+# L'heure est donnée par Supabase : il connaît celle de chaque post validé (app.echeances) et
+# lance ce workflow (essai: false) quand l'un d'eux est dû. Voir docs/installation.md, « Heure
+# de publication ». Aussi lancé :
+# - quand calendrier/ change dans main (fusion sur GitHub, commit de Claude), pour transmettre
+#   les nouvelles heures ; les fusions et modifications faites depuis l'app le font elles-mêmes ;
+# - en secours, une fois par jour. GitHub lance ses tâches planifiées avec 5 h 30 à 20 h de retard
+#   (mesuré en décembre 2026) : demandé à 1 h 47 (Bénin), ce passage arrive dans la journée. Un
+#   post en retard à ce moment-là ouvre une issue. De nuit (22 h-7 h), rien ne part.
 on:
+  push:
+    branches: [main]
+    paths: ['calendrier/**']
   schedule:
-    - cron: '23 * * * *'
+    - cron: '47 0 * * *'
   workflow_dispatch:
     inputs:
       essai:
@@ -38,10 +44,20 @@ defaults:
 jobs:
   publier:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 45
     steps:
       # Toujours le dernier état de main : une exécution mise en attente doit voir
       # les publie.yml notés par la précédente, sinon un post partirait deux fois.
-      - uses: actions/checkout@v4
+      # Un checkout est resté bloqué 37 minutes le 29 décembre 2026 : on le coupe et on recommence.
+      - id: code
+        uses: actions/checkout@v4
+        timeout-minutes: 4
+        continue-on-error: true
+        with:
+          ref: main
+      - if: steps.code.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 4
         with:
           ref: main
       - uses: actions/setup-python@v5
@@ -52,9 +68,13 @@ jobs:
       - run: pip install -r requirements.txt
 
       - id: publication
+        # Une vidéo peut demander plusieurs minutes de traitement. Coupé ici plutôt qu'au niveau
+        # du job, pour que la trace de ce qui est parti soit toujours enregistrée.
+        timeout-minutes: 30
         run: python outils/publier.py publier
         env:
           ESSAI: ${{ inputs.essai && '1' || '0' }}
+          SECOURS: ${{ github.event_name == 'schedule' && '1' || '0' }}
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
@@ -68,24 +88,42 @@ jobs:
       - name: Garder la trace de ce qui est parti
         if: always()
         run: |
-          cat rapport.md >> "$GITHUB_STEP_SUMMARY"
+          [ -f rapport.md ] && cat rapport.md >> "$GITHUB_STEP_SUMMARY"
           git add calendrier/*/publie.yml 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Noter les posts publiés"
             # l'app peut pousser en même temps (modification, idée) : on réessaie
-            for essai in 1 2 3; do
-              git pull --rebase origin main && git push origin HEAD:main && break
-              sleep 5
+            pousse=non
+            for essai in 1 2 3 4 5; do
+              if git pull --rebase origin main; then
+                if git push origin HEAD:main; then pousse=oui; break; fi
+              else
+                git rebase --abort || true
+              fi
+              sleep $((essai * 3))
             done
+            if [ "$pousse" = non ]; then
+              echo "- publie.yml n'a pas pu être enregistré dans main. Supabase sait ce qui est parti : rien ne sera republié, et le prochain passage rétablira la trace." | tee -a rapport.md
+              exit 1
+            fi
           fi
+
+      - name: Donner à Supabase l'heure des posts
+        if: always() && !inputs.essai
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python outils/publier.py echeances
 
       - name: Signaler l'échec
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          [ -s rapport.md ] || echo "Le workflow s'est arrêté avant de publier. Supabase le relancera." > rapport.md
+          echo "Détail : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> rapport.md
           gh label create publication --color D93F0B --description "Échec de publication" 2>/dev/null || true
           ouverte=$(gh issue list --label publication --state open --json number --jq '.[0].number')
           if [ -n "$ouverte" ]; then

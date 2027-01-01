@@ -82,28 +82,90 @@ Dans **Variables** (pas Secrets) :
 
 ## Heure de publication (Supabase pg_cron)
 
-GitHub ne lance pas les tâches planifiées à l'heure : en pratique toutes les 4 à 7 h.
-Supabase lance donc le workflow « Publier » par l'API GitHub **toutes les 10 minutes dans
-les créneaux** (heure du Bénin, du lundi au vendredi) : 7 h-9 h 50, 12 h-13 h 50 et 18 h-18 h 50. Chaque
-post a une heure tirée au hasard dans son créneau (7 h 30-9 h 45 ou 12 h-13 h 45) et part
-au plus 10 minutes après. Le jeton utilisé n'a que le droit « Actions » sur ce dépôt.
-Environ 36 lancements par jour de semaine, soit ~800 minutes d'Actions par mois (le
-forfait gratuit des dépôts privés en compte 2 000).
+GitHub ne lance pas les tâches planifiées à l'heure : en décembre 2026, avec 5 h 30 à
+20 h de retard le plus souvent. C'est donc Supabase qui lance le workflow « Publier », et
+**seulement quand un post validé est dû**.
+
+- La table `app.echeances` garde l'heure de chaque post de `main` qui a encore un réseau à
+  publier. Toutes les 5 minutes, de 7 h à 21 h 55 (heure du Bénin), `prive.publier_si_besoin()` la
+  regarde et lance « Publier » si un post est dû. Cette vérification ne coûte aucune minute GitHub.
+- **Pas parti après 30 minutes** : relancé, trois fois, puis toutes les 3 heures. **Lancement refusé
+  par GitHub** : relancé 5 minutes après.
+- La table est remplie par `python outils/publier.py echeances`, à la fin des workflows qui
+  changent le calendrier : « Publier », « Modifier » et « Valider ». Une fusion faite sur GitHub ou un
+  commit de Claude lance « Publier », qui la met à jour. La liste est complète à chaque fois.
+- **Jamais deux fois** : chaque envoi est noté tout de suite dans `app.publications`, relue avant
+  de publier. Si `publie.yml` n'a pas pu être enregistré, il est rétabli au lieu de republier.
+  Supabase ne répond pas : rien ne part, et on réessaie.
+- **Secours** : « Publier » passe aussi une fois par jour, dans la journée (demandé à 1 h 47, GitHub le
+  lance des heures plus tard). S'il trouve un post en retard, il le publie et ouvre une issue.
+
+**Si un post part en retard** (issue « Publication en échec », « EN RETARD ») : regarder la réponse de GitHub
+dans Supabase, avec la seconde requête de l'étape 4 ci-dessous. 401 : le jeton a expiré, en créer un et
+remplacer `github_publier` dans Supabase › Vault. Aucune réponse récente : voir si `publier-a-l-heure`
+est actif (`select jobname, active from cron.job`), ou si le projet Supabase est en pause.
+
+### Première installation
+
+Sur un nouveau projet Supabase. Le projet actuel a déjà le jeton.
 
 1. **Jeton GitHub** : GitHub › photo › Settings › Developer settings › Personal access
    tokens › Fine-grained tokens › Generate new token. Nom : `Déclencheur publication`.
    Expiration : 1 an (noter la date). Repository access : *Only select repositories* ›
    `contenus`. Permissions › Repository permissions › **Actions : Read and write**.
    Generate, copier le jeton (il ne se réaffiche pas).
-2. **Supabase** : projet des contenus › SQL Editor › New query, coller le script
-   `outils/heure_exacte.sql` en remplaçant `COLLE_TON_JETON_ICI` par le jeton, puis Run.
-   Le jeton est rangé dans le coffre (Vault) de Supabase, pas dans le dépôt.
-3. Vérifier : Actions › Publier doit montrer une exécution « workflow_dispatch » après
-   le test du script (rien n'est publié tant qu'aucun post n'est à l'heure).
+2. Supabase › SQL Editor › New query : coller `outils/heure_exacte.sql` en remplaçant
+   `COLLE_TON_JETON_ICI` par le jeton, puis Run. Il va dans le coffre (Vault), pas dans le dépôt.
+3. Lancer `outils/supabase/1_echeances.sql`, puis « Publier » (Run workflow, essai **décoché** :
+   il ne publie que ce qui est dû), puis `outils/supabase/2_nouveau_declenchement.sql`.
 
-Pour changer les créneaux : `select cron.unschedule('publier-matin');` (et
-`publier-midi`), puis relancer les deux `cron.schedule` du script avec d'autres heures.
-Heures en UTC (Bénin = UTC+1, toute l'année).
+### Passer de l'ancien déclenchement au nouveau (janvier 2027)
+
+L'ancien (toutes les 10 minutes dans les créneaux) reste actif jusqu'à l'étape 5. Les deux
+peuvent tourner ensemble : « Publier » ne tourne jamais en double et ne republie rien.
+
+1. **`outils/supabase/1_echeances.sql`** dans SQL Editor. Sans effet sur la publication.
+2. **Fusionner la pull request.** Au créneau suivant, l'ancien déclenchement remplit la table.
+3. **Vérifier la table** : elle doit lister les prochains posts, aux bonnes heures.
+
+   ```sql
+   select dossier, quand at time zone 'Africa/Porto-Novo' as heure, lancements from app.echeances order by quand;
+   ```
+4. **`outils/supabase/2_nouveau_declenchement.sql`**. Puis, dans les 5 minutes qui suivent l'heure d'un
+   post, vérifier que le nouveau l'a lancé (réponse attendue : 204 ; GitHub la garde 6 heures) :
+
+   ```sql
+   select d.start_time at time zone 'Africa/Porto-Novo' as heure, d.status, d.return_message
+     from cron.job_run_details d join cron.job j using (jobid)
+    where j.jobname = 'publier-a-l-heure' order by d.start_time desc limit 5;
+   select id, status_code, error_msg, created at time zone 'Africa/Porto-Novo' as heure
+     from net._http_response order by id desc limit 5;
+   ```
+5. Après deux posts partis ainsi : **`outils/supabase/3_couper_ancien.sql`** met l'ancien en pause.
+
+**Revenir en arrière**, à tout moment : `outils/supabase/retour_arriere.sql`. L'ancien repart, le nouveau s'arrête.
+
+### Coût en minutes GitHub
+
+Chaque job est arrondi à la minute supérieure. Le forfait gratuit des dépôts privés compte 2 000
+minutes par mois, pour tous les dépôts du compte.
+
+| Workflow | Lancé par | Runs par mois | Minutes par mois |
+|---|---|---|---|
+| Publier | un post dû (Supabase) | 33 | 60 |
+| Publier | secours, une fois par jour | 30 | 30 |
+| Publier | fusion ou commit qui change le calendrier | 20 | 20 |
+| Vérifier | commit d'une pull request, sauf propositions seules | 47 | 49 |
+| Boîte | envoi depuis l'app, demande cochée, lundi | 10 | 10 |
+| Statistiques, Jetons | lundi | 9 | 14 |
+| Valider, Modifier | l'app | 12 | 12 |
+| **Total** | | **environ 160** | **environ 195** |
+
+Estimation faite avec les durées de décembre 2026 (1,8 minute par publication en moyenne). Avant, le
+même mois demandait environ 1 100 minutes, dont 1 000 pour « Publier ».
+
+Un mois chargé comme décembre (61 publications) demanderait 245 à 270 minutes. Un post qui échoue sans
+cesse est relancé une dizaine de fois en 24 heures : corriger ou déplacer le post quand l'issue « Publication en échec » s'ouvre.
 
 ## Runner sur le PC (quand le quota GitHub est épuisé)
 
@@ -121,6 +183,6 @@ les workflows peuvent tourner sur un PC Windows : ses minutes ne comptent pas.
 4. **Essai** : Actions › Publier › Run workflow (essai coché) : le rapport doit lister ce qui
    partirait, sans rien publier.
 
-Le PC doit être allumé et connecté pendant les créneaux (7 h-9 h 50 et 12 h-13 h 50) ; sinon
-les posts attendent et partent au prochain lancement. Quand le quota revient (le 1er du mois),
+Le PC doit être allumé et connecté à l'heure des posts ; sinon ils attendent et partent
+quand il revient. Quand le quota revient (le 1er du mois),
 supprimer la variable `RUNNER` : tout repart chez GitHub.

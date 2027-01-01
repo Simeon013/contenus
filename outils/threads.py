@@ -58,14 +58,24 @@ def _media(uid, url, **params):
     return _appel("POST", f"{uid}/threads", "création du média", **params)["id"]
 
 
+def _deja_parti(conteneur: str) -> bool:
+    try:
+        return _appel("GET", conteneur, "état du média", fields="status").get("status") == "PUBLISHED"
+    except (ErreurThreads, requests.RequestException):
+        return False
+
+
 def _publier(uid, conteneur, essais=4) -> str:
+    """Renvoie l'id du post ; vide s'il est parti sans que Threads ait donné son id."""
     _attendre(conteneur)
     # Juste après « FINISHED », Threads répond parfois « Media Not Found » (sous-code 4279009)
     # le temps que le média soit vraiment prêt (échec du 7 octobre 2026) : on réessaie.
     for essai in range(essais):
         try:
             return _appel("POST", f"{uid}/threads_publish", "publication", creation_id=conteneur)["id"]
-        except ErreurThreads as e:
+        except (ErreurThreads, requests.RequestException) as e:
+            if _deja_parti(conteneur):  # parti malgré l'erreur : le relancer le publierait deux fois
+                return ""
             if "4279009" not in str(e) or essai == essais - 1:
                 raise
             time.sleep(15 * (essai + 1))
@@ -90,14 +100,23 @@ def publier(post, urls: list[str]) -> dict:
     premier = _publier(uid, conteneur)
 
     # Le mini-fil : chaque réponse s'accroche à la précédente.
-    precedent = premier
-    for reponse in th.get("suite", []):
-        c = _appel("POST", f"{uid}/threads", "création d'une réponse", media_type="TEXT",
-                   text=reponse.strip(), reply_to_id=precedent)["id"]
-        precedent = _publier(uid, c)
-
-    lien = _appel("GET", premier, "lien du post", fields="permalink").get("permalink", "")
-    return {"id": premier, "url": lien}
+    # Le premier post est parti : une erreur à partir d'ici se signale, sans le republier.
+    infos, precedent, suite = {"id": premier, "url": ""}, premier, th.get("suite", [])
+    for i, reponse in enumerate(suite, 1):
+        try:
+            if not precedent:
+                raise ErreurThreads("Threads n'a pas donné l'id du post précédent")
+            c = _appel("POST", f"{uid}/threads", "création d'une réponse", media_type="TEXT",
+                       text=reponse.strip(), reply_to_id=precedent)["id"]
+            precedent = _publier(uid, c)
+        except (ErreurThreads, requests.RequestException) as e:
+            infos["probleme"] = f"post parti, mais pas la réponse {i} sur {len(suite)} du fil (à ajouter à la main) : {e}"
+            break
+    try:
+        infos["url"] = _appel("GET", premier, "lien du post", fields="permalink").get("permalink", "") if premier else ""
+    except (ErreurThreads, requests.RequestException):
+        pass
+    return infos
 
 
 def renouveler_jeton() -> tuple[str, float]:

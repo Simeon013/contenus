@@ -1,8 +1,9 @@
 """Vérifie et publie les posts du calendrier.
 
     python outils/publier.py verifier            # contrôle tous les post.yml (lancé sur chaque pull request)
-    python outils/publier.py publier             # publie ce qui est arrivé à son heure (lancé chaque heure)
+    python outils/publier.py publier             # publie ce qui est arrivé à son heure (lancé par Supabase quand un post est dû)
     python outils/publier.py publier --essai     # dit ce qui partirait, sans rien publier
+    python outils/publier.py echeances           # donne à Supabase l'heure des posts validés encore à publier
     python outils/publier.py jetons              # vérifie jetons et Supabase, prolonge les jetons Instagram et Threads
 
 Chaque commande écrit rapport.md, repris par le workflow quand il ouvre une issue.
@@ -10,8 +11,10 @@ Chaque commande écrit rapport.md, repris par le workflow quand il ouvre une iss
 
 import argparse
 import os
+import subprocess
 import sys
-from datetime import datetime
+import time
+from datetime import datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -49,13 +52,83 @@ def de_nuit(moment: datetime) -> bool:
     return moment.hour >= 22 or moment.hour < 7
 
 
+def version_du_depot() -> int:
+    """Date du dernier commit : Supabase ignore une liste plus ancienne que celle qu'il a."""
+    r = subprocess.run(["git", "log", "-1", "--format=%ct"], cwd=ROOT, capture_output=True, text=True)
+    return int(r.stdout.strip() or time.time())
+
+
+def cmd_echeances(_args) -> int:
+    """Transmet l'heure de chaque post de main encore à publier (table app.echeances) : Supabase
+    lance « Publier » à cette heure-là. La liste est complète à chaque fois, donc un post modifié,
+    déplacé, annulé ou publié est à jour sans rien suivre ici."""
+    liste = [{"dossier": p.nom, "quand": p.date.isoformat()} for p in posts.tous()
+             if any(p.a_publier(r) for r in posts.RESEAUX)]
+    try:
+        prise = medias.rpc_insister("synchroniser_echeances", p_liste=liste, p_version=version_du_depot())
+    except Exception as e:
+        if medias.fonction_absente(e):
+            print("::warning::Échéances non transmises : outils/supabase/1_echeances.sql n'est pas installé dans Supabase")
+            return 0
+        texte = f"- Échéances non transmises à Supabase ({e}) : le passage de secours du jour les transmettra."
+        print(texte)
+        with open(RAPPORT, "a", encoding="utf-8") as f:
+            f.write(texte + "\n")
+        return 1
+    print(f"{len(liste)} post(s) programmé(s)" + ("" if prise else " : liste ignorée, Supabase en a une plus récente"))
+    for e in sorted(liste, key=lambda e: e["quand"]):
+        print(f"- {e['quand'][:16].replace('T', ' ')}  {e['dossier']}")
+    return 0
+
+
+def envois_connus() -> dict:
+    """Ce que Supabase sait déjà parti, {dossier: {réseau: infos}}. C'est la deuxième trace, après
+    publie.yml, qui n'arrive dans main que si le push du workflow réussit."""
+    try:
+        return medias.rpc_insister("envois_connus") or {}
+    except Exception as e:
+        if medias.fonction_absente(e):  # SQL pas encore installé : comme avant, sur la foi de publie.yml
+            return {}
+        raise
+
+
+def noter_envoi(post, reseau: str, infos: dict):
+    """Note l'envoi dans Supabase : l'app voit le post parti, et il ne repartira pas si publie.yml se perd."""
+    try:
+        medias.rpc_insister("noter_envoi", p_dossier=post.nom, p_reseau=reseau, p_infos=infos)
+    except Exception as e:
+        if not medias.fonction_absente(e):
+            raise
+        medias.rpc("noter_publication", p_dossier=post.nom, p_reseau=reseau, p_url=infos.get("url"))
+
+
 def cmd_publier(args) -> int:
     maintenant = datetime.now(posts.FUSEAU)
     lignes, echecs = [f"## Publication du {maintenant:%d/%m/%Y %H:%M} (heure du Bénin)", ""], 0
-    for post in posts.tous():
+    tous = posts.tous()
+    connus = {}
+    if any(p.date <= maintenant and p.a_publier(r) for p in tous for r in posts.RESEAUX):
+        try:
+            connus = envois_connus()
+        except Exception as e:
+            ecrire_rapport(lignes + [f"Supabase injoignable ({e}) : rien n'est publié, pour ne rien publier deux fois. "
+                                     "Le prochain passage réessaiera."])
+            return 1
+    for post in tous:
+        for reseau, infos in connus.get(post.nom, {}).items():
+            if post.a_publier(reseau):  # parti, mais absent de publie.yml : on rétablit la trace
+                post.publie[reseau] = infos
+                if not args.essai:
+                    post.noter(reseau, infos)
+                lignes.append(f"- **{post.nom}** → {reseau} : déjà parti d'après Supabase, pas republié")
         reseaux = [r for r in posts.RESEAUX if post.a_publier(r)]
         if not reseaux or post.date > maintenant:
             continue
+        # Le passage de secours ne devrait rien trouver : Supabase a déjà lancé ce qui était dû.
+        if os.environ.get("SECOURS") == "1" and post.date < maintenant - timedelta(minutes=30):
+            echecs += 1
+            lignes.append(f"- **{post.nom}** : EN RETARD, prévu le {post.date:%d/%m à %H:%M}. Supabase ne l'a pas lancé, ou ses "
+                          "lancements ont échoué (jeton GitHub expiré ? docs/installation.md, « Si un post part en retard »)")
         if de_nuit(maintenant):
             lignes.append(f"- **{post.nom}** : attend le matin (pas de publication entre 22 h et 7 h)")
             continue
@@ -81,11 +154,14 @@ def cmd_publier(args) -> int:
                         infos = threads.publier(post, urls)
                 infos["date"] = datetime.now(posts.FUSEAU).strftime("%Y-%m-%d %H:%M")
                 post.noter(reseau, infos)
-                try:  # l'app voit le post parti, avec son lien, sans attendre sa mise à jour
-                    medias.rpc("noter_publication", p_dossier=post.nom, p_reseau=reseau, p_url=infos.get("url"))
-                except Exception:
-                    pass
                 lignes.append(f"- **{post.nom}** → {reseau} : publié, {infos['url']}")
+                if infos.get("probleme"):
+                    echecs += 1
+                    lignes.append(f"  - À VÉRIFIER : {infos['probleme']}")
+                try:
+                    noter_envoi(post, reseau, infos)
+                except Exception as e:  # publie.yml garde la trace
+                    lignes.append(f"  - pas noté dans Supabase ({e})")
             except Exception as e:  # un réseau en échec ne bloque pas les autres
                 echecs += 1
                 lignes.append(f"- **{post.nom}** → {reseau} : ÉCHEC, {e}")
@@ -146,6 +222,8 @@ if __name__ == "__main__":
     sous.add_parser("verifier")
     p = sous.add_parser("publier")
     p.add_argument("--essai", action="store_true", default=os.environ.get("ESSAI") == "1")
+    sous.add_parser("echeances")
     sous.add_parser("jetons")
     args = parser.parse_args()
-    sys.exit({"verifier": cmd_verifier, "publier": cmd_publier, "jetons": cmd_jetons}[args.commande](args))
+    sys.exit({"verifier": cmd_verifier, "publier": cmd_publier, "echeances": cmd_echeances,
+              "jetons": cmd_jetons}[args.commande](args))
