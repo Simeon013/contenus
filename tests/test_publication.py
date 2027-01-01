@@ -327,6 +327,23 @@ class TestPublication(Base):
             self.assertEqual(publier.cmd_publier(self.args()), 1)
         self.assertIn("réponse 1 sur 2", yaml.safe_load((d / "publie.yml").read_text())["threads"]["probleme"])
 
+    # ---- le passage de secours
+
+    def test_secours_signale_un_retard_et_publie(self):
+        d = self.post("tard", datetime.now(posts.FUSEAU) - timedelta(hours=3), linkedin={"texte": "x"})
+        with mock.patch.dict(os.environ, SECOURS="1"):
+            self.assertEqual(publier.cmd_publier(self.args()), 1)
+            self.assertIn("EN RETARD", publier.RAPPORT.read_text())
+            self.assertTrue((d / "publie.yml").exists())
+            self.assertEqual(publier.cmd_publier(self.args()), 0, "parti : plus d'alerte")
+
+    def test_pas_d_alerte_a_l_heure_ni_hors_secours(self):
+        self.du("pile", linkedin={"texte": "x"})
+        with mock.patch.dict(os.environ, SECOURS="1"):
+            self.assertEqual(publier.cmd_publier(self.args()), 0)
+        self.post("tard", datetime.now(posts.FUSEAU) - timedelta(hours=3), linkedin={"texte": "x"})
+        self.assertEqual(publier.cmd_publier(self.args()), 0)
+
     # ---- échéances
 
     def test_echeances(self):

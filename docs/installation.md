@@ -82,21 +82,28 @@ Dans **Variables** (pas Secrets) :
 
 ## Heure de publication (Supabase pg_cron)
 
-GitHub ne lance pas les tâches planifiées à l'heure : en pratique toutes les 4 à 7 h. C'est
-donc Supabase qui lance le workflow « Publier », et **seulement quand un post validé est dû**.
+GitHub ne lance pas les tâches planifiées à l'heure : en décembre 2026, avec 5 h 30 à
+20 h de retard le plus souvent. C'est donc Supabase qui lance le workflow « Publier », et
+**seulement quand un post validé est dû**.
 
 - La table `app.echeances` garde l'heure de chaque post de `main` qui a encore un réseau à
   publier. Toutes les 5 minutes, de 7 h à 21 h 55 (heure du Bénin), `prive.publier_si_besoin()` la
   regarde et lance « Publier » si un post est dû. Cette vérification ne coûte aucune minute GitHub.
-- **Pas parti après 30 minutes** : relancé. **Lancement refusé par GitHub** : relancé 5 minutes après.
+- **Pas parti après 30 minutes** : relancé, trois fois, puis toutes les 3 heures. **Lancement refusé
+  par GitHub** : relancé 5 minutes après.
 - La table est remplie par `python outils/publier.py echeances`, à la fin des workflows qui
   changent le calendrier : « Publier », « Modifier » et « Valider ». Une fusion faite sur GitHub ou un
   commit de Claude lance « Publier », qui la met à jour. La liste est complète à chaque fois.
 - **Jamais deux fois** : chaque envoi est noté tout de suite dans `app.publications`, relue avant
   de publier. Si `publie.yml` n'a pas pu être enregistré, il est rétabli au lieu de republier.
   Supabase ne répond pas : rien ne part, et on réessaie.
-- **Secours** : « Publier » passe aussi à 14 h 17 (en semaine) et à 19 h 17 (tous les jours), au plus tôt.
-  Si Supabase ou son jeton tombe en panne, les posts partent là.
+- **Secours** : « Publier » passe aussi une fois par jour, dans la journée (demandé à 1 h 47, GitHub le
+  lance des heures plus tard). S'il trouve un post en retard, il le publie et ouvre une issue.
+
+**Si un post part en retard** (issue « Publication en échec », « EN RETARD ») : regarder la réponse de GitHub
+dans Supabase, avec la seconde requête de l'étape 4 ci-dessous. 401 : le jeton a expiré, en créer un et
+remplacer `github_publier` dans Supabase › Vault. Aucune réponse récente : voir si `publier-a-l-heure`
+est actif (`select jobname, active from cron.job`), ou si le projet Supabase est en pause.
 
 ### Première installation
 
@@ -146,19 +153,19 @@ minutes par mois, pour tous les dépôts du compte.
 | Workflow | Lancé par | Runs par mois | Minutes par mois |
 |---|---|---|---|
 | Publier | un post dû (Supabase) | 33 | 60 |
-| Publier | secours, 1 ou 2 fois par jour | 52 | 52 |
+| Publier | secours, une fois par jour | 30 | 30 |
 | Publier | fusion ou commit qui change le calendrier | 20 | 20 |
-| Vérifier | chaque commit d'une pull request | 50 | 52 |
+| Vérifier | commit d'une pull request, sauf propositions seules | 47 | 49 |
 | Boîte | envoi depuis l'app, demande cochée, lundi | 10 | 10 |
 | Statistiques, Jetons | lundi | 9 | 14 |
 | Valider, Modifier | l'app | 12 | 12 |
-| **Total** | | **environ 185** | **environ 220** |
+| **Total** | | **environ 160** | **environ 195** |
 
 Estimation faite avec les durées de décembre 2026 (1,8 minute par publication en moyenne). Avant, le
 même mois demandait environ 1 100 minutes, dont 1 000 pour « Publier ».
 
-Un post qui échoue sans cesse coûte une ou deux minutes toutes les 30 minutes, pendant 24 heures au
-plus : corriger ou déplacer le post quand l'issue « Publication en échec » s'ouvre.
+Un mois chargé comme décembre (61 publications) demanderait 245 à 270 minutes. Un post qui échoue sans
+cesse est relancé une dizaine de fois en 24 heures : corriger ou déplacer le post quand l'issue « Publication en échec » s'ouvre.
 
 ## Runner sur le PC (quand le quota GitHub est épuisé)
 

@@ -14,7 +14,7 @@ import os
 import subprocess
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -124,6 +124,11 @@ def cmd_publier(args) -> int:
         reseaux = [r for r in posts.RESEAUX if post.a_publier(r)]
         if not reseaux or post.date > maintenant:
             continue
+        # Le passage de secours ne devrait rien trouver : Supabase a déjà lancé ce qui était dû.
+        if os.environ.get("SECOURS") == "1" and post.date < maintenant - timedelta(minutes=30):
+            echecs += 1
+            lignes.append(f"- **{post.nom}** : EN RETARD, prévu le {post.date:%d/%m à %H:%M}. Supabase ne l'a pas lancé, ou ses "
+                          "lancements ont échoué (jeton GitHub expiré ? docs/installation.md, « Si un post part en retard »)")
         if de_nuit(maintenant):
             lignes.append(f"- **{post.nom}** : attend le matin (pas de publication entre 22 h et 7 h)")
             continue

@@ -7,15 +7,15 @@ name: Publier
 # de publication ». Aussi lancé :
 # - quand calendrier/ change dans main (fusion sur GitHub, commit de Claude), pour transmettre
 #   les nouvelles heures ; les fusions et modifications faites depuis l'app le font elles-mêmes ;
-# - en secours, après les créneaux : 14 h 17 en semaine et 19 h 17 tous les jours (Bénin), si
-#   GitHub est à l'heure, ce qu'il ne garantit pas. De nuit (22 h-7 h), rien ne part.
+# - en secours, une fois par jour. GitHub lance ses tâches planifiées avec 5 h 30 à 20 h de retard
+#   (mesuré en décembre 2026) : demandé à 1 h 47 (Bénin), ce passage arrive dans la journée. Un
+#   post en retard à ce moment-là ouvre une issue. De nuit (22 h-7 h), rien ne part.
 on:
   push:
     branches: [main]
     paths: ['calendrier/**']
   schedule:
-    - cron: '17 13 * * 1-5'
-    - cron: '17 18 * * *'
+    - cron: '47 0 * * *'
   workflow_dispatch:
     inputs:
       essai:
@@ -74,6 +74,7 @@ jobs:
         run: python outils/publier.py publier
         env:
           ESSAI: ${{ inputs.essai && '1' || '0' }}
+          SECOURS: ${{ github.event_name == 'schedule' && '1' || '0' }}
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}

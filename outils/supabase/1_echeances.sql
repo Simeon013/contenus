@@ -61,20 +61,25 @@ returns jsonb language sql stable security definer set search_path = '' as $$
 $$;
 
 -- Lance « Publier » seulement si un post est arrivé à son heure. Un lancement suffit pour
--- tous les posts dus. On relance si le post n'est pas parti après 30 minutes, ou dès le
--- passage suivant si GitHub a refusé la demande. Après 24 h, publier.py refuse le post
--- (date à changer) : on arrête, le passage de secours le signale.
+-- tous les posts dus. Pas parti : on relance après 30 minutes, trois fois, puis toutes les
+-- 3 heures, pour qu'un post bloqué ne mange pas les minutes GitHub. Si GitHub a refusé la
+-- demande (rien n'a tourné), on recommence dès le passage suivant, sans la compter. Après
+-- 24 h, publier.py refuse le post (date à changer) : on arrête, le secours le signale.
 create or replace function prive.publier_si_besoin()
 returns bigint language plpgsql security definer set search_path = '' as $$
 declare dus text[]; r bigint;
 begin
-  with lances as (
-    update app.echeances e set lance_le = now(), lancements = lancements + 1, requete = null
-     where e.quand <= now() and e.quand > now() - interval '24 hours'
-       and (e.lance_le is null
-            or e.lance_le < now() - interval '29 minutes'
-            or exists (select 1 from net._http_response h
-                        where h.id = e.requete and coalesce(h.status_code, 0) not between 200 and 299))
+  with etat as (
+    select d.dossier, exists (select 1 from net._http_response h
+             where h.id = d.requete and coalesce(h.status_code, 0) not between 200 and 299) as refuse
+      from app.echeances d),
+  lances as (
+    update app.echeances e set lance_le = now(), requete = null,
+           lancements = e.lancements + case when etat.refuse then 0 else 1 end
+      from etat
+     where etat.dossier = e.dossier and e.quand <= now() and e.quand > now() - interval '24 hours'
+       and (e.lance_le is null or etat.refuse
+            or e.lance_le < now() - case when e.lancements <= 3 then interval '29 minutes' else interval '179 minutes' end)
     returning e.dossier)
   select array_agg(dossier) into dus from lances;
   if dus is null then return null; end if;

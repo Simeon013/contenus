@@ -148,6 +148,19 @@ class TestDeclenchement(tp.Base):
         self.assertTrue(self.cron(), "relancé au passage suivant, sans attendre 30 minutes")
         self.assertFalse(self.cron())
 
+        self.assertEqual(sql("select lancements from app.echeances"), "1", "un refus ne compte pas")
+
+    def test_relances_espacees(self):
+        self.prevoir("bloque", -1)
+        self.assertTrue(self.cron())
+        for _ in range(3):
+            self.attendre(30)
+            self.assertTrue(self.cron())
+        self.attendre(170)
+        self.assertFalse(self.cron(), "après trois relances, une toutes les 3 heures")
+        self.attendre(10)
+        self.assertTrue(self.cron())
+
     def test_workflow_jamais_arrive(self):
         self.prevoir("perdu", -1)
         self.assertTrue(self.cron())

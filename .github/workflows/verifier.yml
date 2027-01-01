@@ -4,6 +4,7 @@ name: Vérifier le calendrier
 
 on:
   pull_request:
+    paths-ignore: ['propositions/**', 'boite/**', idees.md]  # pas de post à vérifier
 
 # Un nouveau commit sur la même pull request annule la vérification du précédent.
 concurrency:
