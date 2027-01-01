@@ -42,7 +42,7 @@ Le globe du site, centré sur Cotonou, avec le monogramme `SD_` : tes initiales 
 | Infos | formules génériques, sans preuve | textes ci-dessous |
 | Expérience | une seule ligne, sans description | trois postes ci-dessous (Layers-Tec, freelance, stage SeniorDev) |
 | Formation | « Licence professionnelle, Computer Programming » | **Licence en Architecture Logicielle** · ESGIS · 2022 |
-| Langues | English, notions de base (+ score Duolingo 23) | **Français** : bilingue ou langue maternelle · **Anglais** : compétence professionnelle limitée (intermédiaire). **Retirer l'application Duolingo** (section « Connecter des applications ») |
+| Langues | English, notions de base (+ score Duolingo 23) | **Français** : bilingue ou langue maternelle · **Anglais** : compétence professionnelle limitée (comme sur le CV : lecture technique). **Retirer l'application Duolingo** (section « Connecter des applications ») |
 | Certifications (13) | en tête : « Comprendre le marché des Actions », « ChatGPT For Beginners » | **supprimer celles sans rapport avec le dev** (la bourse). LinkedIn les trie par date : on ne peut pas les réordonner |
 | Compétences (19) | « Web Development », « Android Development » en tête | réorganiser : Laravel, Flutter, Next.js, FastAPI, Développement d'applications mobiles en premier |
 | Sélection | absente | voir plus bas |
@@ -53,7 +53,7 @@ Le globe du site, centré sur Cotonou, avec le monogramme `SD_` : tes initiales 
 
 ### Titre (français)
 ```
-Développeur web & mobile freelance | Je transforme un vrai problème de terrain en outil qui tourne | Laravel · Flutter · Next.js | Cotonou, Bénin
+Développeur web & mobile · Cofondateur & CTO de Layers-Tec | Je transforme un vrai problème de terrain en outil qui tourne | Laravel · Flutter · Next.js | Cotonou, Bénin
 ```
 
 ### Infos (français)
@@ -62,12 +62,12 @@ Une commande qui se perd entre la table et la cuisine. Un billet à contrôler �
 
 C'est là que j'interviens : je transforme un vrai problème de terrain en outil qui tourne.
 
-Je suis Siméon, développeur web et mobile à Cotonou : freelance depuis 2022 et membre de l'équipe Layers-Tec. Je conçois et développe des sites avec back-office, des applications mobiles et des outils métier, du premier écran à la mise en ligne. Et ce qui est livré reste suivi : corrections, mises à jour, nouvelles fonctionnalités.
+Je suis Siméon, développeur web et mobile à Cotonou : freelance depuis 2022, cofondateur et CTO de Layers-Tec depuis 2024. Je conçois et développe des sites avec back-office, des applications mobiles et des outils métier, du premier écran à la mise en ligne. Et ce qui est livré reste suivi : corrections, mises à jour, nouvelles fonctionnalités.
 
 Quelques réalisations :
 → QuickEat (Layers-Tec) : commande au QR code pour les restaurants. J'en ai développé l'interface web (Next.js) et contribué à l'API (FastAPI).
 → ICIBillet Scan : les organisateurs contrôlent les billets par QR code à l'entrée des événements (Flutter).
-→ Les sites de Layers-Tec et d'Ola Compagny, avec un back-office pour gérer contenus et blog (Laravel, Filament).
+→ Les sites de Layers-Tec, d'OC Digital et du Groupe ADECO (Layers-Tec), avec un back-office pour gérer contenus et blog (Laravel, Filament).
 → Une application de gestion d'assurance auto : véhicules, contrats, échéanciers et relances (Flutter).
 
 Je travaille avec :
@@ -87,7 +87,7 @@ Ton profil existe déjà en anglais : mets-y ces textes.
 
 Titre :
 ```
-Freelance web & mobile developer | I turn real-world problems into tools that run | Laravel · Flutter · Next.js | Cotonou, Benin · open to remote work
+Web & mobile developer · Co-founder & CTO of Layers-Tec | I turn real-world problems into tools that run | Laravel · Flutter · Next.js | Cotonou, Benin · open to remote work
 ```
 
 Infos :
@@ -96,12 +96,12 @@ An order lost between the table and the kitchen. A ticket to check at the door. 
 
 That's where I come in: I turn real-world problems into tools that run.
 
-I'm Siméon, a web and mobile developer based in Cotonou, Benin: freelance since 2022 and a member of the Layers-Tec team. I design and build websites with back offices, mobile apps and business tools, from the first screen to launch. And what I ship stays looked after: fixes, updates, new features.
+I'm Siméon, a web and mobile developer based in Cotonou, Benin: freelance since 2022, and co-founder and CTO of Layers-Tec since 2024. I design and build websites with back offices, mobile apps and business tools, from the first screen to launch. And what I ship stays looked after: fixes, updates, new features.
 
 Selected work:
 → QuickEat (Layers-Tec): QR-code ordering for restaurants. I built the web interface (Next.js) and contributed to the API (FastAPI).
 → ICIBillet Scan: event organisers check tickets by QR code at the door (Flutter).
-→ Websites for Layers-Tec and Ola Compagny, with a back office for content and blog (Laravel, Filament).
+→ Websites for Layers-Tec, OC Digital and Groupe ADECO (Layers-Tec), with a back office for content and blog (Laravel, Filament).
 → A car insurance management app: vehicles, contracts, payment schedules and reminders (Flutter).
 
 I work with:
@@ -117,14 +117,14 @@ Got a project in mind? Send me a message; my WhatsApp and email are at simeon013
 ```
 
 ### Expérience
-1. **Développeur web et mobile** · Layers-Tec · *[ta date d'arrivée]* – aujourd'hui · Cotonou
-   *Remplace l'intitulé si le tien est différent ; associe la Page LinkedIn de Layers-Tec pour afficher son logo.*
+1. **Cofondateur & CTO** · Layers-Tec · 2024 – aujourd'hui · Cotonou
+   *Associe la Page LinkedIn de Layers-Tec pour afficher son logo.*
    ```
-   Membre de l'équipe Layers-Tec. Sur QuickEat, commande au QR code pour les restaurants : développement de l'interface web (carte côté client, écran de salle des serveurs, back-office du manager) en Next.js, et contributions à l'API FastAPI. Développement du site de Layers-Tec (Laravel, Filament).
+   Cofondateur et CTO de Layers-Tec : choix des technologies, répartition du travail, déploiement. Sur QuickEat, commande au QR code pour les restaurants : développement de l'interface web (carte côté client, écran de salle des serveurs, back-office du manager) en Next.js, et contributions à l'API FastAPI. Sites de Layers-Tec, d'OC Digital et du Groupe ADECO, avec back-office pour gérer contenus et blog (Laravel, Filament).
    ```
 2. **Développeur web et mobile freelance** · Indépendant · août 2022 – aujourd'hui · Cotonou
    ```
-   Sites web avec back-office, applications mobiles Flutter et outils métier pour des entreprises, une ONG et des startups. Réalisations : ICIBillet Scan (contrôle des billets par QR code), site d'Ola Compagny, application de gestion d'assurance auto.
+   Applications mobiles Flutter pour des entreprises et des startups. Réalisations : ICIBillet Scan (contrôle des billets par QR code, toute l'application mobile), application de gestion d'assurance auto, application de commande pour une pâtisserie.
    ```
 3. **Stagiaire développeur (stage de fin d'études)** · SeniorDev · avril – juillet 2022
    ```
@@ -138,7 +138,7 @@ Got a project in mind? Send me a message; my WhatsApp and email are at simeon013
 |---|---|---|
 | QuickEat | Commande au QR code en restaurant : le client commande depuis sa table, la salle suit en direct. Interface web (Next.js), API FastAPI. | https://simeon013.github.io/projets/quickeat |
 | ICIBillet Scan | Les organisateurs et contrôleurs scannent le QR code des billets pour gérer l'accès aux événements (Flutter). | https://simeon013.github.io/projets/icibillet-scan |
-| Sites Layers-Tec et Ola Compagny | Sites avec back-office pour gérer contenus et blog (Laravel, Filament). | https://layers-tec.com · https://olacompagny.com |
+| Sites Layers-Tec, OC Digital et Groupe ADECO | Sites avec back-office pour gérer contenus et blog (Laravel, Filament). | https://layers-tec.com |
 | SmartQueue (en cours) | Gestion de files d'attente : établissements, services, tickets et historique (Laravel). | https://github.com/Simeon013/SmartQueue |
 
 ### Sélection (*Featured*)
@@ -157,7 +157,7 @@ Je transforme un vrai problème de terrain en outil qui tourne : sites avec back
 ```
 
 ### Recommandations
-Pour une vitrine, c'est ce qui rassure le plus. Demande-en 2 ou 3 : un collègue de Layers-Tec, un client (Ola Compagny par exemple), ton maître de stage chez SeniorDev. **Profil › Plus › Demander une recommandation**, avec un message comme :
+Pour une vitrine, c'est ce qui rassure le plus. Demande-en 2 ou 3 : un collègue de Layers-Tec, un client (OC Digital ou le Groupe ADECO par exemple), ton maître de stage chez SeniorDev. **Profil › Plus › Demander une recommandation**, avec un message comme :
 ```
 Salut [prénom], j'espère que tu vas bien ! Je remets mon profil LinkedIn à jour. Est-ce que tu accepterais d'écrire quelques lignes sur notre travail ensemble sur [projet] ? Deux ou trois phrases suffisent : ce que j'ai fait, et comment ça s'est passé. Merci beaucoup, et si je peux te rendre la pareille, dis-moi !
 ```
