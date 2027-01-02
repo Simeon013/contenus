@@ -1,0 +1,115 @@
+semaine: 2027-01-04
+constats: |
+  1. Threads : le « saviez-vous » en texte reste ce qui marche le mieux (Python et les Monty Python 335 vues et 15 j'aime au relevé du 14/12, record de j'aime) ; l'actu WhatsApp du 10/12 fait 106 vues. D'où deux textes Threads cette semaine, dont un « saviez-vous » le dimanche.
+  2. Instagram : seule la vidéo avec voix passe 100 vues (l'écran tactile 111) ; les carrousels et images restent sous 10. D'où les deux vidéos qui expliquent (mercredi, vendredi) et un reel court samedi.
+  3. Les statistiques n'ont pas été relevées depuis le 14/12, et le blocage GitHub du 16/12 a fait sauter deux posts : pense au relevé (et aux chiffres LinkedIn dans l'app). Le jeu de l'Avent est fini : la semaine n'en parle plus.
+sujets:
+  - id: lun
+    date: 2027-01-04
+    reseaux: [linkedin, instagram, threads]
+    type: conseil
+    sujet: "Qui a accès à ton micro, ta caméra et ta position ? Le tour des autorisations des applis en 5 minutes (Android et iPhone), et les 3 qu'on retire presque toujours"
+    format: carrousel 5 slides ; Threads en texte seul, mini-fil de 2 posts
+    mise_en_page: fausse interface
+    sources: [https://support.google.com/android/answer/9431959, https://support.apple.com/fr-fr/guide/iphone/iph251e92810/ios]
+    note: "Bonne résolution de janvier, concrète ; les menus exacts vérifiés dans l'aide officielle de Google et d'Apple avant de créer. Écrans redessinés dans la DA, sans logo."
+  - id: mar
+    date: 2027-01-05
+    reseaux: [threads]
+    type: conseil
+    sujet: "Bien demander à une IA : la même demande, avant et après. Le contexte, le rôle, le format attendu, un exemple : 4 ajouts qui changent tout"
+    format: texte seul, mini-fil de 2 posts
+    note: "Section « L'IA expliquée simplement » de la banque d'idées ; complète « relire ce que l'IA écrit » du 27/12."
+  - id: mer
+    date: 2027-01-06
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Pourquoi ton téléphone chauffe : le processeur, la charge, le soleil. Ce qui est normal, ce qui ne l'est pas, et ce que fait le téléphone quand il a trop chaud (il ralentit, puis coupe)"
+    format: vidéo explicative avec voix, 90 s à 2 min, 4:5 et reel 9:16 ; Threads en texte seul
+    synopsis: |
+      Style : compteur (la température du téléphone qui monte à l'écran, de 25 à plus de 40 °C, à chaque usage).
+      1. Le téléphone tiède dans la poche : rien d'anormal, chaque calcul dégage un peu de chaleur.
+      2. Un jeu, une vidéo, le GPS : le processeur travaille plus, la température monte.
+      3. La charge, surtout rapide : la batterie chauffe aussi en se remplissant.
+      4. Le soleil ou une voiture fermée : la chaleur vient de dehors, et s'ajoute.
+      5. Au-delà d'un seuil, le téléphone se protège : il baisse la luminosité, ralentit, arrête de charger, puis affiche une alerte.
+      6. Les bons gestes : pas au soleil, pas sous l'oreiller en charge, enlever la coque pendant une charge longue.
+    sources: [https://support.apple.com/fr-fr/118431, https://www.samsung.com/fr/support/]
+    note: "Banque d'idées, section 2 ; prolonge la vidéo de la batterie. Chaque seuil (températures d'Apple : 0 à 35 °C pour l'utilisation) vérifié dans la source officielle ; images montrées avant la voix."
+  - id: jeu
+    date: 2027-01-07
+    reseaux: [threads]
+    type: actu
+    sujet: "L'actu de la semaine : choisie le dimanche 3 janvier, dans la veille des 7 derniers jours"
+    format: texte seul (et LinkedIn si c'est une actu forte)
+  - id: ven
+    date: 2027-01-08
+    reseaux: [linkedin, instagram, threads]
+    type: saviez-vous
+    sujet: "Pourquoi ton clavier est en AZERTY (ou QWERTY) et pas dans l'ordre de l'alphabet : une machine à écrire des années 1870, des tiges qui se coinçaient, et une habitude qu'on n'a jamais quittée"
+    format: vidéo avec voix, 90 s à 2 min, 4:5 et reel 9:16 ; Threads en texte seul, version express en 2 posts
+    synopsis: |
+      Style : plan-séquence (on part des touches du téléphone et on recule jusqu'à la machine à écrire de 1874).
+      1. Ton clavier commence par A Z E R T Y : pourquoi pas A B C D ?
+      2. Les années 1870 : Christopher Sholes et sa machine à écrire, avec des tiges qui frappent le papier.
+      3. Les lettres voisines se bloquaient : on les a éloignées. Le QWERTY est né.
+      4. La France l'adapte : l'AZERTY.
+      5. Les ordinateurs, puis les téléphones, gardent la disposition : tout le monde l'avait déjà dans les doigts.
+      6. Fin : des claviers « plus logiques » existent (Dvorak, la norme française de 2019), presque personne ne les utilise.
+    sources: [https://www.smithsonianmag.com/, https://www.afnor.org/]
+    note: "Banque d'idées, section 1 ; sujet francophone (l'AZERTY). L'histoire des tiges qui se coincent est discutée par les historiens : je ne garde que ce qui est confirmé dans une source sérieuse, et je le dis dans la voix."
+  - id: sam
+    date: 2027-01-09
+    reseaux: [instagram, threads]
+    type: humour
+    sujet: "La coupure de courant juste avant d'enregistrer : « Enregistrement… 97 %, 98 %, 99 % »… noir. Puis le PC redémarre : « Récupérer le document ? » (version d'hier)"
+    format: reel court de 15 à 20 s, sans voix, musique et sons ; sur Threads, la blague en texte seul
+    mise_en_page: fausse interface
+    synopsis: |
+      Style : écran qui s'éteint (une barre d'enregistrement qui avance, puis tout s'éteint d'un coup, silence, et la fenêtre de récupération).
+      1. Un document de travail ouvert, « 3 h de travail » ; la barre « Enregistrement… » avance.
+      2. 99 % : écran noir, le son coupe.
+      3. Le PC redémarre : « Récupérer la dernière version ? (hier, 18 h 02) ».
+    note: "Sujet béninois et universel (banque d'idées, section 6 : le délestage juste avant de sauvegarder) ; pas de personnage, une fausse interface. On parle de coupure, sans accuser personne."
+  - id: dim
+    date: 2027-01-10
+    reseaux: [threads]
+    type: saviez-vous
+    sujet: "JavaScript, le langage de presque tous les sites, a été écrit en une dizaine de jours en 1995 par Brendan Eich, chez Netscape. Et il n'a presque rien à voir avec Java"
+    format: texte seul, mini-fil de 2 posts
+    sources: [https://brendaneich.com/]
+    note: "Le « saviez-vous » en texte du dimanche (le format qui marche le mieux sur Threads) ; banque d'idées, section 1 ; dates vérifiées dans une source première."
+rechange:
+  - id: r1
+    reseaux: [instagram, threads]
+    type: enigme
+    sujet: "Énigme : quelle invention se cache derrière ces 3 indices ? Une colle ratée, un chercheur qui chante à la chorale, du jaune (le Post-it, 3M)"
+    format: carrousel 4 slides (3 indices, puis la réponse) ; sur Threads, la question puis la réponse en suite
+    mise_en_page: question-réponse
+    note: "À la place du dimanche ; faits vérifiés chez 3M avant de créer."
+  - id: r2
+    reseaux: [linkedin, instagram, threads]
+    type: coulisses
+    sujet: "Mon année 2026 de dev en 5 chiffres : projets livrés, lignes de code, langages, une erreur dont j'ai appris, un objectif pour 2027"
+    format: carrousel 5 slides ; Threads en texte seul
+    mise_en_page: grand chiffre
+    note: "À la place du lundi ; il me faut tes vrais chiffres (je ne les invente pas) : tu me les donnes dans la note si tu l'acceptes."
+actus:
+  - id: a1
+    date: 2026-12-24
+    reseaux: [threads, linkedin]
+    type: actu
+    force: forte
+    sujet: "Le Bénin lance son Pacte pour le numérique et l'intelligence artificielle (14 décembre, avec la Banque mondiale) : environ 400 milliards de FCFA d'ici 2033 pour les infrastructures, les services en ligne, l'innovation et la formation. Ce qui est annoncé, et ce que ça peut changer pour les développeurs et les entreprises d'ici"
+    format: Threads en texte seul ; LinkedIn en texte développé (« ce que ça change pour toi »)
+    sources: [https://www.wearetech.africa/fr/fils/actualites/tech/benin-654-millions-pour-faire-du-numerique-un-moteur-de-croissance]
+    note: "Sujet béninois (la part de 20 %). Pour l'instant, la presse ; je vérifie le montant et les objectifs sur le site du ministère du Numérique ou de la Banque mondiale avant d'écrire, sinon je n'écris que ce qui est confirmé."
+  - id: a2
+    date: 2026-12-24
+    reseaux: [threads]
+    type: actu
+    force: courte
+    sujet: "Meta ajoute des protections pour les ados sur Instagram et Facebook (rappels de temps d'écran, contrôle des contenus recommandés), d'abord aux États-Unis. Ce que ça change, et ce que les parents peuvent déjà régler ailleurs"
+    format: texte seul
+    sources: [https://about.fb.com/news/]
+    note: "Vu dans une revue de presse ; je ne l'écris que si l'annonce officielle de Meta (date, pays, réglages) est trouvée."
