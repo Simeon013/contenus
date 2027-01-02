@@ -1,0 +1,72 @@
+semaine: 2027-01-11
+constats: |
+  1. Threads : ce qui protège le quotidien marche (l'arnaque au faux transfert MoMo : 390 vues dès le premier jour ; WhatsApp et les iPhone pas à jour : 250) ; l'actu institutionnelle, non (classement ONU du Bénin : 8). D'où deux actus « téléphone » pour jeudi.
+  2. Instagram : la vidéo avec voix courte (écran tactile, 111 vues) reste loin devant ; tout le reste est sous 15, y compris la vidéo de 3 min 09 (5 vues). Les vidéos de janvier font 49 à 68 s.
+  3. Dernier relevé le 21/12 : rien encore sur les reels du 26/12 et après. La semaine est déjà presque pleine : WhatsApp chiffré (lun. 11), autorisations (mar. 12), compteur (mer. 13) et charge sans fil (ven. 15) sont programmés. Il ne reste que jeudi, samedi et dimanche à choisir.
+sujets:
+  - id: jeu
+    date: 2027-01-14
+    reseaux: [threads]
+    type: actu
+    sujet: "L'actu de la semaine : choisie le dimanche 10 janvier, dans la veille des 7 derniers jours"
+    format: texte seul (et LinkedIn si c'est une actu forte)
+  - id: sam
+    date: 2027-01-16
+    reseaux: [instagram, threads]
+    type: humour
+    sujet: "Le client : « C'est URGENT !!! » Tu livres en 40 minutes. Trois semaines plus tard : « Ah oui, je regarde ça ce soir »"
+    format: reel court de 15 à 20 s, sans voix, musique et sons ; sur Threads, la blague en texte seul
+    mise_en_page: fausse interface
+    synopsis: |
+      Style : une discussion dont les dates défilent (un téléphone en grand, les bulles arrivent, puis le calendrier s'emballe).
+      1. Lundi, 8 h 02 : « C'est URGENT !!! Il me le faut ce matin. »
+      2. 8 h 42 : « C'est prêt, voici le lien. » Le message part. Une seule coche.
+      3. Les jours défilent de plus en plus vite : mardi, vendredi, la semaine suivante… toujours rien.
+      4. Trois semaines plus tard : « Ah oui ! Je regarde ça ce soir. »
+    note: "Situation que tout freelance connaît ; pas de personnage, aucun client reconnaissable, on se moque de la situation. Tu peux me dire si tu préfères ne pas parler de clients."
+  - id: dim
+    date: 2027-01-17
+    reseaux: [threads]
+    type: saviez-vous
+    sujet: "Le copier-coller a des inventeurs : Larry Tesler et Tim Mott, au milieu des années 1970, au laboratoire Xerox PARC. Avant, déplacer une phrase demandait de passer par un mode spécial, et Tesler détestait ça"
+    format: texte seul, mini-fil de 2 posts
+    sources: [https://www.computerhistory.org/collections/catalog/102738551, https://spectrum.ieee.org/of-modes-and-men]
+    note: "Le « saviez-vous » en texte du dimanche. Source : le musée de l’histoire de l’informatique. Année exacte à vérifier avant d’écrire (les sources hésitent entre 1973 et 1975)."
+rechange:
+  - id: r1
+    reseaux: [threads]
+    type: saviez-vous
+    sujet: "Le mode avion : ce qu'il coupe vraiment, ce que tu peux rallumer (Wi-Fi, Bluetooth), et pourquoi on le demande encore en 2027"
+    format: texte seul, mini-fil de 2 posts
+    note: "À la place du dimanche ; à vérifier avec les règles actuelles (EASA, FAA), elles ont changé ces dernières années."
+  - id: r2
+    reseaux: [instagram, threads]
+    type: humour
+    sujet: "« Le Wi-Fi, c'est quoi le code ? » : le mot de passe de 24 caractères dicté à voix haute, avec les majuscules et le tiret du bas"
+    format: reel court de 15 à 20 s, sans voix ; sur Threads, la blague en texte seul
+    mise_en_page: texte révélé
+    synopsis: |
+      Style : le mot de passe qui s'écrit lettre à lettre, avec les hésitations.
+      1. « C'est quoi le code ? » « Facile. »
+      2. K majuscule… le chiffre 0, pas la lettre… tiret du bas, non, l'autre tiret…
+      3. « Mot de passe incorrect. »
+    note: "À la place du samedi."
+actus:
+  - id: a1
+    date: 2026-12-31
+    reseaux: [threads, linkedin]
+    type: actu
+    force: forte
+    sujet: "WhatsApp commence à protéger tes messages contre les ordinateurs quantiques de demain. Annoncé par Meta le 21 décembre : un second verrou s'ajoute au chiffrement actuel, d'abord pour les discussions à deux. Le risque visé : enregistrer tes messages aujourd'hui pour les ouvrir dans des années. Rien à régler de ton côté"
+    format: Threads en mini-fil de 2 posts ; LinkedIn en texte développé
+    sources: [https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/, https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html]
+    note: "Ma préférée : elle prépare la vidéo du 11 janvier sur le chiffrement de WhatsApp. À dire honnêtement : le déploiement commence, et WhatsApp ne dit pas quelles discussions sont déjà couvertes. Le reste est annoncé pour le premier semestre 2027."
+  - id: a2
+    date: 2026-12-31
+    reseaux: [threads]
+    type: actu
+    force: courte
+    sujet: "Tu as un iPhone ? Installe iOS 27.3.1 avant la soirée du 31. Apple corrige depuis le 21 décembre une faille dont il pense qu'elle a pu servir dans des attaques ciblées, et des chercheurs ont montré une prise de contrôle par AirDrop sur la version d'avant"
+    format: texte seul, mini-fil de 2 posts (la faille, puis où faire la mise à jour)
+    sources: [https://support.apple.com/en-us/150281, https://thenextweb.com/news/iphone-airdrop-flaw-calif-ios-27-3-1-update]
+    note: "Utile tout de suite, mais seulement pour les iPhone. Ne pas mélanger les deux failles : celle des attaques ciblées n'est pas celle d'AirDrop ; aucune attaque réelle par AirDrop n'est signalée. Sans mode d'emploi, sans alarmer."
